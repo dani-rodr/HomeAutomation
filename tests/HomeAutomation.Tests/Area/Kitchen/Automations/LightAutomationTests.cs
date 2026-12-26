@@ -365,6 +365,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     [Theory]
     [InlineData("on", "off", "on")]
     [InlineData("on", "off", "off")]
+    [InlineData("off", "on", "on")]
     [InlineData("off", "on", "off")]
     public void ManualLightChange_Should_DisableMasterSwitch(
         string oldState,
@@ -377,12 +378,18 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.MasterSwitch.EntityId);
     }
 
-    [Fact]
-    public void ManualLightOn_WhileOccupied_Should_EnableMasterSwitch()
+    [Theory]
+    [InlineData("on", "off", "off")]
+    [InlineData("off", "on", "on")]
+    public void AutomatedLightChange_Should_NotAffectMasterSwitch(
+        string oldState,
+        string newState,
+        string motionState
+    )
     {
-        EmitLightChange("off", "on", "on", HaIdentity.DANIEL_RODRIGUEZ);
+        EmitLightChange(oldState, newState, motionState, HaIdentity.SUPERVISOR);
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldHaveNoServiceCallsForDomain("switch");
     }
 
     [Theory]

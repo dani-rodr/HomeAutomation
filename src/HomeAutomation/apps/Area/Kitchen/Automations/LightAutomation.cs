@@ -20,6 +20,8 @@ public class LightAutomation(
 
     protected override bool DisableOnManualOff => true;
 
+    protected override bool DisableOnManualOn => true;
+
     protected override IEnumerable<IDisposable> GetLightAutomations() =>
         [
             MotionSensor

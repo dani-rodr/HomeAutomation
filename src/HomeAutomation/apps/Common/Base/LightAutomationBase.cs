@@ -16,6 +16,11 @@ public abstract class LightAutomationBase(ILightAutomationEntities entities, ILo
     /// </summary>
     protected virtual bool DisableOnManualOff => false;
 
+    /// <summary>
+    /// When true, manually turning the light on always disables the automation, even when occupied.
+    /// </summary>
+    protected virtual bool DisableOnManualOn => false;
+
     protected override IEnumerable<IDisposable> GetPersistentAutomations() =>
         [
             Light
@@ -111,7 +116,9 @@ public abstract class LightAutomationBase(ILightAutomationEntities entities, ILo
             motionState
         );
 
-        if (lightState == motionState && (lightState || !DisableOnManualOff))
+        var alwaysDisable = lightState ? DisableOnManualOn : DisableOnManualOff;
+
+        if (lightState == motionState && !alwaysDisable)
         {
             Logger.LogDebug("Enabling automation via MasterSwitch (states match)");
             MasterSwitch.TurnOn();
