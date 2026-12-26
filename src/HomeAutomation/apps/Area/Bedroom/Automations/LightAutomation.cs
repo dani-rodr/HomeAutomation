@@ -17,6 +17,8 @@ public class LightAutomation(
 
     protected override int SensorActiveDelayValue => _settings.SensorActiveDelayValue;
 
+    protected override bool DisableOnManualOff => true;
+
     protected override IEnumerable<IDisposable> GetAdditionalPersistentAutomations() =>
         [.. GetLightSwitchAutomations(), .. GetSensorDelayAutomations()];
 
