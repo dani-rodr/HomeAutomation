@@ -18,6 +18,18 @@ public class LightAutomation(
 
     protected override int SensorInactiveDelayValue => _settings.SensorInactiveDelayValue;
 
+    // Turning the light off manually always disables the automation, regardless of occupancy.
+    protected override bool ShouldEnableAutomation(bool isLightOn, bool isOccupied) =>
+        isLightOn && isOccupied;
+
+    // Ignore changes nobody made by hand: the strip going offline or coming back, and the
+    // current state being replayed when the app or Home Assistant restarts.
+    protected override bool ShouldHandleManualLightChange(StateChange evt) =>
+        evt.Old is not null
+        && evt.Old.IsAvailable()
+        && evt.New.IsAvailable()
+        && evt.Old.State != evt.New?.State;
+
     protected override IEnumerable<IDisposable> GetLightAutomations() =>
         [
             MotionSensor
