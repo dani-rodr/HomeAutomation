@@ -86,8 +86,25 @@ public abstract class LightAutomationBase(ILightAutomationEntities entities, ILo
             });
     }
 
+    /// <summary>
+    /// Decides whether a manual light change enables (true) or disables (false) the automation.
+    /// </summary>
+    protected virtual bool ShouldEnableAutomation(bool isLightOn, bool isOccupied) =>
+        isLightOn == isOccupied;
+
+    /// <summary>
+    /// Filters which manual light changes may affect the master switch.
+    /// </summary>
+    protected virtual bool ShouldHandleManualLightChange(StateChange evt) => true;
+
     private void ControlMasterSwitchOnLightChange(StateChange evt)
     {
+        if (!ShouldHandleManualLightChange(evt))
+        {
+            Logger.LogDebug("Ignoring light change to {State}", evt.New?.State);
+            return;
+        }
+
         var lightState = Light.IsOn();
         var motionState = MotionSensor.IsOccupied();
 
@@ -97,14 +114,14 @@ public abstract class LightAutomationBase(ILightAutomationEntities entities, ILo
             motionState
         );
 
-        if (lightState == motionState)
+        if (ShouldEnableAutomation(lightState, motionState))
         {
-            Logger.LogDebug("Enabling automation via MasterSwitch (states match)");
+            Logger.LogDebug("Enabling automation via MasterSwitch");
             MasterSwitch.TurnOn();
             return;
         }
 
-        Logger.LogDebug("Disabling automation via MasterSwitch (states mismatch)");
+        Logger.LogDebug("Disabling automation via MasterSwitch");
         MasterSwitch.TurnOff();
     }
 

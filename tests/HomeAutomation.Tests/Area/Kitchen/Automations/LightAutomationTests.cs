@@ -362,6 +362,86 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         act.Should().NotThrow("Light state change subscription should be properly configured");
     }
 
+    [Theory]
+    [InlineData("on")]
+    [InlineData("off")]
+    public void LightManuallyTurnedOff_Should_AlwaysDisableMasterSwitch(string motionState)
+    {
+        EmitLightChange("on", "off", motionState);
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldHaveServiceCallCount(1);
+    }
+
+    [Fact]
+    public void LightManuallyTurnedOn_WhileOccupied_Should_EnableMasterSwitch()
+    {
+        EmitLightChange("off", "on", motionState: "on");
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.MasterSwitch.EntityId);
+    }
+
+    [Fact]
+    public void LightManuallyTurnedOn_WhileClear_Should_DisableMasterSwitch()
+    {
+        EmitLightChange("off", "on", motionState: "off");
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.MasterSwitch.EntityId);
+    }
+
+    [Theory]
+    [InlineData("on", "unavailable", "on")]
+    [InlineData("on", "unavailable", "off")]
+    [InlineData("unavailable", "off", "on")]
+    [InlineData("unavailable", "off", "off")]
+    public void LightAvailabilityChange_Should_NotAffectMasterSwitch(
+        string oldState,
+        string newState,
+        string motionState
+    )
+    {
+        EmitLightChange(oldState, newState, motionState, HaIdentity.MANUAL);
+
+        _mockHaContext.ShouldHaveNoServiceCalls();
+    }
+
+    [Fact]
+    public void Restart_WithLightOff_Should_NotAffectMasterSwitch()
+    {
+        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Light.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "off");
+        _mockHaContext.ClearServiceCalls();
+
+        _automation.StartAutomation();
+
+        _mockHaContext.ShouldHaveNoServiceCallsForDomain("switch");
+    }
+
+    [Fact]
+    public void LightTurnedOffByAutomation_Should_NotAffectMasterSwitch()
+    {
+        EmitLightChange("on", "off", motionState: "off", HaIdentity.SUPERVISOR);
+
+        _mockHaContext.ShouldHaveNoServiceCalls();
+    }
+
+    private void EmitLightChange(
+        string oldState,
+        string newState,
+        string motionState,
+        string userId = HaIdentity.DANIEL_RODRIGUEZ
+    )
+    {
+        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, motionState);
+        _mockHaContext.SetEntityState(_entities.Light.EntityId, newState);
+        _mockHaContext.ClearServiceCalls();
+
+        _mockHaContext.EmitStateChange(
+            StateChangeHelpers.CreateLightStateChange(_entities.Light, oldState, newState, userId)
+        );
+    }
+
     #endregion
 
 
