@@ -11,9 +11,23 @@ public abstract class LightAutomationBase(ILightAutomationEntities entities, ILo
     protected virtual int SensorActiveDelayValue => 5;
     protected virtual int SensorInactiveDelayValue => 1;
 
+    /// <summary>
+    /// When true, manually turning the light off always disables the automation, even when unoccupied.
+    /// </summary>
+    protected virtual bool DisableOnManualOff => false;
+
     protected override IEnumerable<IDisposable> GetPersistentAutomations() =>
         [
-            Light.OnChanges().IsManuallyOperated().Subscribe(ControlMasterSwitchOnLightChange),
+            Light
+                .OnChanges(
+                    new(
+                        StartImmediately: false,
+                        AllowFromUnavailable: false,
+                        Condition: s => s.IsAvailable()
+                    )
+                )
+                .IsManuallyOperated()
+                .Subscribe(ControlMasterSwitchOnLightChange),
             MasterSwitch
                 .OnTurnedOn(new(StartImmediately: false))
                 .Subscribe(ControlLightOnMotionChange),
@@ -97,14 +111,14 @@ public abstract class LightAutomationBase(ILightAutomationEntities entities, ILo
             motionState
         );
 
-        if (lightState == motionState)
+        if (lightState == motionState && (lightState || !DisableOnManualOff))
         {
             Logger.LogDebug("Enabling automation via MasterSwitch (states match)");
             MasterSwitch.TurnOn();
             return;
         }
 
-        Logger.LogDebug("Disabling automation via MasterSwitch (states mismatch)");
+        Logger.LogDebug("Disabling automation via MasterSwitch");
         MasterSwitch.TurnOff();
     }
 

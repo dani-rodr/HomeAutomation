@@ -18,6 +18,8 @@ public class LightAutomation(
 
     protected override int SensorInactiveDelayValue => _settings.SensorInactiveDelayValue;
 
+    protected override bool DisableOnManualOff => true;
+
     protected override IEnumerable<IDisposable> GetLightAutomations() =>
         [
             MotionSensor

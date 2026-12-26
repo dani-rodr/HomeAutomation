@@ -362,6 +362,71 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         act.Should().NotThrow("Light state change subscription should be properly configured");
     }
 
+    [Theory]
+    [InlineData("on", "off", "on")]
+    [InlineData("on", "off", "off")]
+    [InlineData("off", "on", "off")]
+    public void ManualLightChange_Should_DisableMasterSwitch(
+        string oldState,
+        string newState,
+        string motionState
+    )
+    {
+        EmitLightChange(oldState, newState, motionState, HaIdentity.DANIEL_RODRIGUEZ);
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.MasterSwitch.EntityId);
+    }
+
+    [Fact]
+    public void ManualLightOn_WhileOccupied_Should_EnableMasterSwitch()
+    {
+        EmitLightChange("off", "on", "on", HaIdentity.DANIEL_RODRIGUEZ);
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.MasterSwitch.EntityId);
+    }
+
+    [Theory]
+    [InlineData("on", "unavailable")]
+    [InlineData("unavailable", "off")]
+    public void LightAvailabilityChange_Should_NotAffectMasterSwitch(
+        string oldState,
+        string newState
+    )
+    {
+        EmitLightChange(oldState, newState, "off", HaIdentity.MANUAL);
+
+        _mockHaContext.ShouldHaveNoServiceCallsForDomain("switch");
+    }
+
+    [Fact]
+    public void Restart_WithLightOffAndUnoccupied_Should_NotAffectMasterSwitch()
+    {
+        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Light.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "off");
+        _mockHaContext.ClearServiceCalls();
+
+        _automation.StartAutomation();
+
+        _mockHaContext.ShouldHaveNoServiceCallsForDomain("switch");
+    }
+
+    private void EmitLightChange(
+        string oldState,
+        string newState,
+        string motionState,
+        string userId
+    )
+    {
+        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, motionState);
+        _mockHaContext.SetEntityState(_entities.Light.EntityId, newState);
+        _mockHaContext.ClearServiceCalls();
+
+        _mockHaContext.EmitStateChange(
+            StateChangeHelpers.CreateLightStateChange(_entities.Light, oldState, newState, userId)
+        );
+    }
+
     #endregion
 
 
