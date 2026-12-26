@@ -361,6 +361,11 @@
           "cSharpName": "LgWebosTvOled42c4psa"
         },
         {
+          "id": "media_player.living_room_baby_camera_speaker",
+          "friendlyName": "Baby Camera Speaker",
+          "cSharpName": "LivingRoomBabyCameraSpeaker"
+        },
+        {
           "id": "media_player.living_room_tv",
           "friendlyName": "Living Room TV",
           "cSharpName": "LivingRoomTv"
@@ -404,11 +409,6 @@
           "id": "media_player.tcl65c755",
           "friendlyName": "TCL TV",
           "cSharpName": "Tcl65c755"
-        },
-        {
-          "id": "media_player.xiaomi_air_fryer",
-          "friendlyName": "Xiaomi Air Fryer",
-          "cSharpName": "XiaomiAirFryer"
         },
         {
           "id": "media_player.xiaomi_tv_box",
@@ -675,14 +675,9 @@
       "domain": "automation",
       "entities": [
         {
-          "id": "automation.daniel_pc_handle_shutdown_notification_actions",
-          "friendlyName": "Daniel PC - Handle Shutdown Notification Actions",
-          "cSharpName": "DanielPcHandleShutdownNotificationActions"
-        },
-        {
-          "id": "automation.daniel_pc_weekday_shutdown_prompt",
-          "friendlyName": "Daniel PC - Weekday Shutdown Prompt",
-          "cSharpName": "DanielPcWeekdayShutdownPrompt"
+          "id": "automation.auto_turn_on_charger",
+          "friendlyName": "Auto Turn on charger",
+          "cSharpName": "AutoTurnOnCharger"
         },
         {
           "id": "automation.set_theme",
@@ -730,6 +725,11 @@
           "id": "binary_sensor.adguard_home_running",
           "friendlyName": "AdGuard Home Running",
           "cSharpName": "AdguardHomeRunning"
+        },
+        {
+          "id": "binary_sensor.athena_home",
+          "friendlyName": "Athena Home",
+          "cSharpName": "AthenaHome"
         },
         {
           "id": "binary_sensor.baby_camera_noise",
@@ -832,9 +832,19 @@
           "cSharpName": "BrowserModD407d4aeC3026b27BrowserFullykiosk"
         },
         {
+          "id": "binary_sensor.budgetbakers_wallet_bpi_archived",
+          "friendlyName": "BudgetBakers Wallet BPI Archived",
+          "cSharpName": "BudgetbakersWalletBpiArchived"
+        },
+        {
           "id": "binary_sensor.budgetbakers_wallet_budgetbakers_wallet_api_status",
           "friendlyName": "BudgetBakers Wallet BudgetBakers Wallet API Status",
           "cSharpName": "BudgetbakersWalletBudgetbakersWalletApiStatus"
+        },
+        {
+          "id": "binary_sensor.budgetbakers_wallet_credit_card_archived",
+          "friendlyName": "BudgetBakers Wallet Credit Card Archived",
+          "cSharpName": "BudgetbakersWalletCreditCardArchived"
         },
         {
           "id": "binary_sensor.budgetbakers_wallet_data_annotation_archived",
@@ -852,14 +862,14 @@
           "cSharpName": "BudgetbakersWalletMaribankArchived"
         },
         {
-          "id": "binary_sensor.budgetbakers_wallet_maya_archived",
-          "friendlyName": "BudgetBakers Wallet Maya Archived",
-          "cSharpName": "BudgetbakersWalletMayaArchived"
+          "id": "binary_sensor.budgetbakers_wallet_meralco_archived",
+          "friendlyName": "BudgetBakers Wallet Meralco Archived",
+          "cSharpName": "BudgetbakersWalletMeralcoArchived"
         },
         {
-          "id": "binary_sensor.budgetbakers_wallet_spaylater_archived",
-          "friendlyName": "BudgetBakers Wallet SPaylater Archived",
-          "cSharpName": "BudgetbakersWalletSpaylaterArchived"
+          "id": "binary_sensor.budgetbakers_wallet_metrobank_archived",
+          "friendlyName": "BudgetBakers Wallet Metrobank Archived",
+          "cSharpName": "BudgetbakersWalletMetrobankArchived"
         },
         {
           "id": "binary_sensor.ceiling_fan_cloud_connection",
@@ -882,74 +892,9 @@
           "cSharpName": "ContactSensorDoorTmp"
         },
         {
-          "id": "binary_sensor.daniel_pc_canleave",
-          "friendlyName": "daniel-pc canleave",
-          "cSharpName": "DanielPcCanleave"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_canpair",
-          "friendlyName": "daniel-pc canpair",
-          "cSharpName": "DanielPcCanpair"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_canreact",
-          "friendlyName": "daniel-pc canreact",
-          "cSharpName": "DanielPcCanreact"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_canstopsharing",
-          "friendlyName": "daniel-pc canstopsharing",
-          "cSharpName": "DanielPcCanstopsharing"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_cantoggleblur",
-          "friendlyName": "daniel-pc cantoggleblur",
-          "cSharpName": "DanielPcCantoggleblur"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_cantogglechat",
-          "friendlyName": "daniel-pc cantogglechat",
-          "cSharpName": "DanielPcCantogglechat"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_cantogglehand",
-          "friendlyName": "daniel-pc cantogglehand",
-          "cSharpName": "DanielPcCantogglehand"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_cantogglemute",
-          "friendlyName": "daniel-pc cantogglemute",
-          "cSharpName": "DanielPcCantogglemute"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_cantogglesharetray",
-          "friendlyName": "daniel-pc cantogglesharetray",
-          "cSharpName": "DanielPcCantogglesharetray"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_cantogglevideo",
-          "friendlyName": "daniel-pc cantogglevideo",
-          "cSharpName": "DanielPcCantogglevideo"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_hasunreadmessages",
-          "friendlyName": "daniel-pc hasunreadmessages",
-          "cSharpName": "DanielPcHasunreadmessages"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_isinmeeting",
-          "friendlyName": "daniel-pc isinmeeting",
-          "cSharpName": "DanielPcIsinmeeting"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_isrecordingon",
-          "friendlyName": "daniel-pc isrecordingon",
-          "cSharpName": "DanielPcIsrecordingon"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_issharing",
-          "friendlyName": "daniel-pc issharing",
-          "cSharpName": "DanielPcIssharing"
+          "id": "binary_sensor.daniel_home",
+          "friendlyName": "Daniel Home",
+          "cSharpName": "DanielHome"
         },
         {
           "id": "binary_sensor.daniel_pc_network_status",
@@ -960,21 +905,6 @@
           "id": "binary_sensor.daniel_pc_ssh_status",
           "friendlyName": "DANIEL-PC SSH status",
           "cSharpName": "DanielPcSshStatus"
-        },
-        {
-          "id": "binary_sensor.daniel_pc_teamsrunning",
-          "friendlyName": "daniel-pc teamsrunning",
-          "cSharpName": "DanielPcTeamsrunning"
-        },
-        {
-          "id": "binary_sensor.data_annotation_can_withdraw",
-          "friendlyName": "Data Annotation Can Withdraw",
-          "cSharpName": "DataAnnotationCanWithdraw"
-        },
-        {
-          "id": "binary_sensor.data_annotation_in_progress_task",
-          "friendlyName": "Data Annotation In Progress Task",
-          "cSharpName": "DataAnnotationInProgressTask"
         },
         {
           "id": "binary_sensor.desk_motion_sensor_smart_presence",
@@ -1032,9 +962,19 @@
           "cSharpName": "GuestBrowserFullykiosk"
         },
         {
+          "id": "binary_sensor.guest_focus",
+          "friendlyName": "Guest Focus",
+          "cSharpName": "GuestFocus"
+        },
+        {
           "id": "binary_sensor.guest_kiosk_mode",
           "friendlyName": "Guest Kiosk Mode",
           "cSharpName": "GuestKioskMode"
+        },
+        {
+          "id": "binary_sensor.guest_kiosk_screensaver",
+          "friendlyName": "Guest Kiosk Screensaver",
+          "cSharpName": "GuestKioskScreensaver"
         },
         {
           "id": "binary_sensor.house",
@@ -1082,9 +1022,24 @@
           "cSharpName": "KitchenMotionSensors"
         },
         {
+          "id": "binary_sensor.krzl_focus",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Focus",
+          "cSharpName": "KrzlFocus"
+        },
+        {
           "id": "binary_sensor.krzl_kiosk_mode",
           "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Kiosk Mode",
           "cSharpName": "KrzlKioskMode"
+        },
+        {
+          "id": "binary_sensor.krzl_kiosk_screensaver",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Kiosk Screensaver",
+          "cSharpName": "KrzlKioskScreensaver"
+        },
+        {
+          "id": "binary_sensor.living_room_baby_camera_onvif_connection",
+          "friendlyName": "Baby Camera ONVIF connection",
+          "cSharpName": "LivingRoomBabyCameraOnvifConnection"
         },
         {
           "id": "binary_sensor.living_room_presence_sensors",
@@ -1095,11 +1050,6 @@
           "id": "binary_sensor.matter_server_running",
           "friendlyName": "Matter Server Running",
           "cSharpName": "MatterServerRunning"
-        },
-        {
-          "id": "binary_sensor.mi_watch_ble",
-          "friendlyName": "bermuda_8c_ce_fd_a9_79_a6 Mi Watch BLE",
-          "cSharpName": "MiWatchBle"
         },
         {
           "id": "binary_sensor.mipad",
@@ -1172,6 +1122,11 @@
           "cSharpName": "PantryLightsOverheated"
         },
         {
+          "id": "binary_sensor.pantry_mi_body_composition_scale_b3e1_stabilized",
+          "friendlyName": "Mi Body Composition Scale (B3E1) Stabilized",
+          "cSharpName": "PantryMiBodyCompositionScaleB3e1Stabilized"
+        },
+        {
           "id": "binary_sensor.pantry_motion_sensor_smart_presence",
           "friendlyName": "Pantry Motion Sensor Smart Presence",
           "cSharpName": "PantryMotionSensorSmartPresence"
@@ -1195,11 +1150,6 @@
           "id": "binary_sensor.poco_f4_gt_work_profile",
           "friendlyName": "POCO F4 GT Work profile",
           "cSharpName": "PocoF4GtWorkProfile"
-        },
-        {
-          "id": "binary_sensor.redmi_watch_5_ble",
-          "friendlyName": "Redmi Watch 5 BLE",
-          "cSharpName": "RedmiWatch5Ble"
         },
         {
           "id": "binary_sensor.rgb_light_strip_cloud_connection",
@@ -1415,8 +1365,13 @@
         },
         {
           "jsonName": "lastError",
-          "cSharpName": "LastError",
+          "cSharpName": "LastError_0",
           "clrType": null
+        },
+        {
+          "jsonName": "last_error",
+          "cSharpName": "LastError_1",
+          "clrType": "System.String"
         },
         {
           "jsonName": "lastDataChangeAt",
@@ -1496,7 +1451,7 @@
         {
           "jsonName": "balanceAsOf",
           "cSharpName": "BalanceAsOf",
-          "clrType": null
+          "clrType": "System.String"
         },
         {
           "jsonName": "fetchedAt",
@@ -1532,6 +1487,86 @@
           "jsonName": "scraped_at",
           "cSharpName": "ScrapedAt",
           "clrType": "System.String"
+        },
+        {
+          "jsonName": "availableCredit",
+          "cSharpName": "AvailableCredit",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "creditLimit",
+          "cSharpName": "CreditLimit",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "connection_status",
+          "cSharpName": "ConnectionStatus",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "camera_discovered",
+          "cSharpName": "CameraDiscovered",
+          "clrType": "System.Boolean"
+        },
+        {
+          "jsonName": "transport_mode",
+          "cSharpName": "TransportMode",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "transport",
+          "cSharpName": "Transport",
+          "clrType": null
+        },
+        {
+          "jsonName": "pullpoint_state",
+          "cSharpName": "PullpointState",
+          "clrType": null
+        },
+        {
+          "jsonName": "webhook_state",
+          "cSharpName": "WebhookState",
+          "clrType": null
+        },
+        {
+          "jsonName": "last_response",
+          "cSharpName": "LastResponse",
+          "clrType": null
+        },
+        {
+          "jsonName": "last_notification",
+          "cSharpName": "LastNotification",
+          "clrType": null
+        },
+        {
+          "jsonName": "webhook_url_error",
+          "cSharpName": "WebhookUrlError",
+          "clrType": null
+        },
+        {
+          "jsonName": "advertised_topics",
+          "cSharpName": "AdvertisedTopics",
+          "clrType": null
+        },
+        {
+          "jsonName": "fixed_topic_set",
+          "cSharpName": "FixedTopicSet",
+          "clrType": null
+        },
+        {
+          "jsonName": "event_properties_error",
+          "cSharpName": "EventPropertiesError",
+          "clrType": null
+        },
+        {
+          "jsonName": "event_capabilities",
+          "cSharpName": "EventCapabilities",
+          "clrType": null
+        },
+        {
+          "jsonName": "onvif_device_info",
+          "cSharpName": "OnvifDeviceInfo",
+          "clrType": null
         }
       ]
     },
@@ -1689,11 +1724,6 @@
           "cSharpName": "ControllerRgbDf1c0dUnpairRemotes"
         },
         {
-          "id": "button.daniel_pc_applause",
-          "friendlyName": "daniel-pc applause",
-          "cSharpName": "DanielPcApplause"
-        },
-        {
           "id": "button.daniel_pc_hass_agent_big_picture_mode",
           "friendlyName": "DANIEL-PC_hass-agent DANIEL-PC_Big_Picture_Mode",
           "cSharpName": "DanielPcHassAgentBigPictureMode"
@@ -1744,21 +1774,6 @@
           "cSharpName": "DanielPcHassAgentUpdatePlugEspDevices"
         },
         {
-          "id": "button.daniel_pc_laugh",
-          "friendlyName": "daniel-pc laugh",
-          "cSharpName": "DanielPcLaugh"
-        },
-        {
-          "id": "button.daniel_pc_like",
-          "friendlyName": "daniel-pc like",
-          "cSharpName": "DanielPcLike"
-        },
-        {
-          "id": "button.daniel_pc_love",
-          "friendlyName": "daniel-pc love",
-          "cSharpName": "DanielPcLove"
-        },
-        {
           "id": "button.daniel_pc_power",
           "friendlyName": "DANIEL-PC Power",
           "cSharpName": "DanielPcPower"
@@ -1767,46 +1782,6 @@
           "id": "button.daniel_pc_restart",
           "friendlyName": "DANIEL-PC Restart",
           "cSharpName": "DanielPcRestart"
-        },
-        {
-          "id": "button.daniel_pc_wow",
-          "friendlyName": "daniel-pc wow",
-          "cSharpName": "DanielPcWow"
-        },
-        {
-          "id": "button.data_annotation_claim_project_learn_to_write_amazing_rationale_commen_2",
-          "friendlyName": "Data Annotation Claim Project - Learn to write amazing rationale commen\u2026",
-          "cSharpName": "DataAnnotationClaimProjectLearnToWriteAmazingRationaleCommen2"
-        },
-        {
-          "id": "button.data_annotation_claim_project_raccoon_swe",
-          "friendlyName": "Data Annotation Claim Project - Raccoon - SWE",
-          "cSharpName": "DataAnnotationClaimProjectRaccoonSwe"
-        },
-        {
-          "id": "button.data_annotation_claim_project_submit_this_task_if_you_need_the_passke",
-          "friendlyName": "Data Annotation Claim Project - Submit this task if you need the passke\u2026",
-          "cSharpName": "DataAnnotationClaimProjectSubmitThisTaskIfYouNeedThePasske"
-        },
-        {
-          "id": "button.data_annotation_clear_priority_cache",
-          "friendlyName": "Data Annotation Clear Priority Cache",
-          "cSharpName": "DataAnnotationClearPriorityCache"
-        },
-        {
-          "id": "button.data_annotation_rebuild_discovery",
-          "friendlyName": "Data Annotation Rebuild Discovery",
-          "cSharpName": "DataAnnotationRebuildDiscovery"
-        },
-        {
-          "id": "button.data_annotation_withdraw_funds",
-          "friendlyName": "Data Annotation Withdraw Funds",
-          "cSharpName": "DataAnnotationWithdrawFunds"
-        },
-        {
-          "id": "button.dataannotation_daniel_rodriguez_dataannotation_sync_now",
-          "friendlyName": "Data Annotation Sync Now",
-          "cSharpName": "DataannotationDanielRodriguezDataannotationSyncNow"
         },
         {
           "id": "button.desk_motion_sensor_factory_reset",
@@ -1845,7 +1820,7 @@
         },
         {
           "id": "button.google_assistant_synchronize_devices",
-          "friendlyName": "Google Assistant Synchronize devices",
+          "friendlyName": "Google Home Synchronize devices",
           "cSharpName": "GoogleAssistantSynchronizeDevices"
         },
         {
@@ -2022,16 +1997,6 @@
           "id": "button.sala_motion_sensor_restart_esp32",
           "friendlyName": "Sala Motion Sensor Restart ESP32",
           "cSharpName": "SalaMotionSensorRestartEsp32"
-        },
-        {
-          "id": "button.thinkpadt14_wake_on_lan",
-          "friendlyName": "ThinkpadT14 Wake on LAN",
-          "cSharpName": "Thinkpadt14WakeOnLan"
-        },
-        {
-          "id": "button.thinkpadt14_wake_on_wlan",
-          "friendlyName": "ThinkpadT14 Wake on WLAN",
-          "cSharpName": "Thinkpadt14WakeOnWlan"
         },
         {
           "id": "button.tv_backlight_3_lite_launch_app",
@@ -2211,22 +2176,37 @@
           "jsonName": "swing_mode",
           "cSharpName": "SwingMode",
           "clrType": "System.String"
+        },
+        {
+          "jsonName": "temperature_unit",
+          "cSharpName": "TemperatureUnit",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "outside_temperature",
+          "cSharpName": "OutsideTemperature",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "outside_temperature_unit",
+          "cSharpName": "OutsideTemperatureUnit",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "room_humidity",
+          "cSharpName": "RoomHumidity",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "room_humidity_unit",
+          "cSharpName": "RoomHumidityUnit",
+          "clrType": "System.String"
         }
       ]
     },
     {
       "domain": "conversation",
       "entities": [
-        {
-          "id": "conversation.codex_conversation_account_1_codex_conversation",
-          "friendlyName": "Codex Conversation Account 1 Codex Conversation",
-          "cSharpName": "CodexConversationAccount1CodexConversation"
-        },
-        {
-          "id": "conversation.google_generative_ai",
-          "friendlyName": "Google Generative AI",
-          "cSharpName": "GoogleGenerativeAi"
-        },
         {
           "id": "conversation.home_assistant",
           "friendlyName": "Home Assistant",
@@ -2337,14 +2317,14 @@
           "cSharpName": "Iphone"
         },
         {
+          "id": "device_tracker.iphone_17_pro_max",
+          "friendlyName": "IPhone 17 Pro Max",
+          "cSharpName": "Iphone17ProMax"
+        },
+        {
           "id": "device_tracker.krzl",
           "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB",
           "cSharpName": "Krzl"
-        },
-        {
-          "id": "device_tracker.mi_watch_lite_79a6_bermuda_tracker",
-          "friendlyName": "bermuda_8c_ce_fd_a9_79_a6 Bermuda Tracker",
-          "cSharpName": "MiWatchLite79a6BermudaTracker"
         },
         {
           "id": "device_tracker.my_iphone",
@@ -2365,11 +2345,6 @@
           "id": "device_tracker.poco_f4_gt_mobile",
           "friendlyName": "POCO F4 GT",
           "cSharpName": "PocoF4GtMobile"
-        },
-        {
-          "id": "device_tracker.redmi_watch_5_active_7e31_bermuda_tracker",
-          "friendlyName": "Redmi Watch 5 Bermuda Tracker",
-          "cSharpName": "RedmiWatch5Active7e31BermudaTracker"
         }
       ],
       "attributes": [
@@ -3383,11 +3358,6 @@
           "cSharpName": "KitchenMotionSensorTimeout2"
         },
         {
-          "id": "number.mi_watch_lite_79a6_calibration_ref_power_at_1m_0_for_default",
-          "friendlyName": "bermuda_8c_ce_fd_a9_79_a6 Calibration Ref Power at 1m. 0 for default.",
-          "cSharpName": "MiWatchLite79a6CalibrationRefPowerAt1m0ForDefault"
-        },
-        {
           "id": "number.mipad_esphome_bluetooth_away_delay",
           "friendlyName": "Mipad Esphome Bluetooth Away Delay",
           "cSharpName": "MipadEsphomeBluetoothAwayDelay"
@@ -3536,11 +3506,6 @@
           "id": "number.pantry_motion_sensor_timeout",
           "friendlyName": "Pantry Motion Sensor timeout",
           "cSharpName": "PantryMotionSensorTimeout"
-        },
-        {
-          "id": "number.redmi_watch_5_active_7e31_calibration_ref_power_at_1m_0_for_default",
-          "friendlyName": "Redmi Watch 5 Calibration Ref Power at 1m. 0 for default.",
-          "cSharpName": "RedmiWatch5Active7e31CalibrationRefPowerAt1m0ForDefault"
         },
         {
           "id": "number.rgb_light_strip_smooth_off",
@@ -3763,6 +3728,16 @@
           "jsonName": "device_class",
           "cSharpName": "DeviceClass",
           "clrType": "System.String"
+        },
+        {
+          "jsonName": "restored",
+          "cSharpName": "Restored",
+          "clrType": "System.Boolean"
+        },
+        {
+          "jsonName": "supported_features",
+          "cSharpName": "SupportedFeatures",
+          "clrType": "System.Double"
         }
       ]
     },
@@ -3794,7 +3769,7 @@
         {
           "jsonName": "device_trackers",
           "cSharpName": "DeviceTrackers",
-          "clrType": "System.Collections.Generic.IReadOnlyList\u00601[System.String]"
+          "clrType": "System.Object"
         },
         {
           "jsonName": "source",
@@ -3829,7 +3804,7 @@
         {
           "jsonName": "in_zones",
           "cSharpName": "InZones",
-          "clrType": "System.Collections.Generic.IReadOnlyList\u00601[System.String]"
+          "clrType": "System.Object"
         }
       ]
     },
@@ -3894,6 +3869,16 @@
           "jsonName": "friendly_name",
           "cSharpName": "FriendlyName",
           "clrType": "System.String"
+        },
+        {
+          "jsonName": "restored",
+          "cSharpName": "Restored",
+          "clrType": "System.Boolean"
+        },
+        {
+          "jsonName": "supported_features",
+          "cSharpName": "SupportedFeatures",
+          "clrType": "System.Double"
         }
       ]
     },
@@ -4063,6 +4048,11 @@
           "cSharpName": "BedLightsLightPreset"
         },
         {
+          "id": "select.bedroom_ac_auxiliary_heat",
+          "friendlyName": "AC Auxiliary heat",
+          "cSharpName": "BedroomAcAuxiliaryHeat"
+        },
+        {
           "id": "select.bedroom_lasco_dual_plug_indicator_light_mode",
           "friendlyName": "Lasco Dual Plug Indicator light mode",
           "cSharpName": "BedroomLascoDualPlugIndicatorLightMode"
@@ -4151,6 +4141,11 @@
           "id": "select.laptop_charger_power_on_behavior",
           "friendlyName": "Mipad Charger Power-on behavior",
           "cSharpName": "LaptopChargerPowerOnBehavior"
+        },
+        {
+          "id": "select.living_room_baby_camera_spotlight_intensity",
+          "friendlyName": "Baby Camera Spotlight Intensity",
+          "cSharpName": "LivingRoomBabyCameraSpotlightIntensity"
         },
         {
           "id": "select.mipad_esphome_assistant",
@@ -4520,9 +4515,9 @@
           "cSharpName": "BrowserModD407d4aeC3026b27Panel"
         },
         {
-          "id": "sensor.budgetbakers_wallet_bpi_balance",
-          "friendlyName": "BudgetBakers Wallet BPI Balance",
-          "cSharpName": "BudgetbakersWalletBpiBalance"
+          "id": "sensor.budgetbakers_wallet_bpi_currency",
+          "friendlyName": "BudgetBakers Wallet BPI Currency",
+          "cSharpName": "BudgetbakersWalletBpiCurrency"
         },
         {
           "id": "sensor.budgetbakers_wallet_bpi_last_record_date",
@@ -4530,9 +4525,19 @@
           "cSharpName": "BudgetbakersWalletBpiLastRecordDate"
         },
         {
+          "id": "sensor.budgetbakers_wallet_bpi_record_count",
+          "friendlyName": "BudgetBakers Wallet BPI Record Count",
+          "cSharpName": "BudgetbakersWalletBpiRecordCount"
+        },
+        {
           "id": "sensor.budgetbakers_wallet_budgetbakers_wallet_accounts",
           "friendlyName": "BudgetBakers Wallet BudgetBakers Wallet Accounts",
           "cSharpName": "BudgetbakersWalletBudgetbakersWalletAccounts"
+        },
+        {
+          "id": "sensor.budgetbakers_wallet_budgetbakers_wallet_gmail_import",
+          "friendlyName": "BudgetBakers Wallet BudgetBakers Wallet Gmail Import",
+          "cSharpName": "BudgetbakersWalletBudgetbakersWalletGmailImport"
         },
         {
           "id": "sensor.budgetbakers_wallet_budgetbakers_wallet_last_sync",
@@ -4545,19 +4550,19 @@
           "cSharpName": "BudgetbakersWalletBudgetbakersWalletRecentTransactions"
         },
         {
-          "id": "sensor.budgetbakers_wallet_cash_balance",
-          "friendlyName": "BudgetBakers Wallet Cash Balance",
-          "cSharpName": "BudgetbakersWalletCashBalance"
+          "id": "sensor.budgetbakers_wallet_credit_card_currency",
+          "friendlyName": "BudgetBakers Wallet Credit Card Currency",
+          "cSharpName": "BudgetbakersWalletCreditCardCurrency"
         },
         {
-          "id": "sensor.budgetbakers_wallet_cash_currency",
-          "friendlyName": "BudgetBakers Wallet Cash Currency",
-          "cSharpName": "BudgetbakersWalletCashCurrency"
+          "id": "sensor.budgetbakers_wallet_credit_card_last_record_date",
+          "friendlyName": "BudgetBakers Wallet Credit Card Last Record Date",
+          "cSharpName": "BudgetbakersWalletCreditCardLastRecordDate"
         },
         {
-          "id": "sensor.budgetbakers_wallet_data_annotation_balance",
-          "friendlyName": "BudgetBakers Wallet Data Annotation Balance",
-          "cSharpName": "BudgetbakersWalletDataAnnotationBalance"
+          "id": "sensor.budgetbakers_wallet_credit_card_record_count",
+          "friendlyName": "BudgetBakers Wallet Credit Card Record Count",
+          "cSharpName": "BudgetbakersWalletCreditCardRecordCount"
         },
         {
           "id": "sensor.budgetbakers_wallet_data_annotation_currency",
@@ -4575,11 +4580,6 @@
           "cSharpName": "BudgetbakersWalletDataAnnotationRecordCount"
         },
         {
-          "id": "sensor.budgetbakers_wallet_gotyme_balance",
-          "friendlyName": "BudgetBakers Wallet GoTyme Balance",
-          "cSharpName": "BudgetbakersWalletGotymeBalance"
-        },
-        {
           "id": "sensor.budgetbakers_wallet_gotyme_currency",
           "friendlyName": "BudgetBakers Wallet GoTyme Currency",
           "cSharpName": "BudgetbakersWalletGotymeCurrency"
@@ -4593,11 +4593,6 @@
           "id": "sensor.budgetbakers_wallet_gotyme_record_count",
           "friendlyName": "BudgetBakers Wallet GoTyme Record Count",
           "cSharpName": "BudgetbakersWalletGotymeRecordCount"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_maribank_balance",
-          "friendlyName": "BudgetBakers Wallet Maribank Balance",
-          "cSharpName": "BudgetbakersWalletMaribankBalance"
         },
         {
           "id": "sensor.budgetbakers_wallet_maribank_currency",
@@ -4615,29 +4610,9 @@
           "cSharpName": "BudgetbakersWalletMaribankRecordCount"
         },
         {
-          "id": "sensor.budgetbakers_wallet_maya_balance",
-          "friendlyName": "BudgetBakers Wallet Maya Balance",
-          "cSharpName": "BudgetbakersWalletMayaBalance"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_maya_currency",
-          "friendlyName": "BudgetBakers Wallet Maya Currency",
-          "cSharpName": "BudgetbakersWalletMayaCurrency"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_maya_last_record_date",
-          "friendlyName": "BudgetBakers Wallet Maya Last Record Date",
-          "cSharpName": "BudgetbakersWalletMayaLastRecordDate"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_maya_record_count",
-          "friendlyName": "BudgetBakers Wallet Maya Record Count",
-          "cSharpName": "BudgetbakersWalletMayaRecordCount"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_meralco_balance",
-          "friendlyName": "BudgetBakers Wallet Meralco Balance",
-          "cSharpName": "BudgetbakersWalletMeralcoBalance"
+          "id": "sensor.budgetbakers_wallet_meralco_currency",
+          "friendlyName": "BudgetBakers Wallet Meralco Currency",
+          "cSharpName": "BudgetbakersWalletMeralcoCurrency"
         },
         {
           "id": "sensor.budgetbakers_wallet_meralco_last_record_date",
@@ -4645,59 +4620,24 @@
           "cSharpName": "BudgetbakersWalletMeralcoLastRecordDate"
         },
         {
-          "id": "sensor.budgetbakers_wallet_metrobank_balance",
-          "friendlyName": "BudgetBakers Wallet Metrobank Balance",
-          "cSharpName": "BudgetbakersWalletMetrobankBalance"
+          "id": "sensor.budgetbakers_wallet_meralco_record_count",
+          "friendlyName": "BudgetBakers Wallet Meralco Record Count",
+          "cSharpName": "BudgetbakersWalletMeralcoRecordCount"
         },
         {
-          "id": "sensor.budgetbakers_wallet_seabank_balance",
-          "friendlyName": "BudgetBakers Wallet SeaBank Balance",
-          "cSharpName": "BudgetbakersWalletSeabankBalance"
+          "id": "sensor.budgetbakers_wallet_metrobank_currency",
+          "friendlyName": "BudgetBakers Wallet Metrobank Currency",
+          "cSharpName": "BudgetbakersWalletMetrobankCurrency"
         },
         {
-          "id": "sensor.budgetbakers_wallet_seabank_last_record_date",
-          "friendlyName": "BudgetBakers Wallet SeaBank Last Record Date",
-          "cSharpName": "BudgetbakersWalletSeabankLastRecordDate"
+          "id": "sensor.budgetbakers_wallet_metrobank_last_record_date",
+          "friendlyName": "BudgetBakers Wallet Metrobank Last Record Date",
+          "cSharpName": "BudgetbakersWalletMetrobankLastRecordDate"
         },
         {
-          "id": "sensor.budgetbakers_wallet_spaylater_balance",
-          "friendlyName": "BudgetBakers Wallet SPaylater Balance",
-          "cSharpName": "BudgetbakersWalletSpaylaterBalance"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_spaylater_currency",
-          "friendlyName": "BudgetBakers Wallet SPaylater Currency",
-          "cSharpName": "BudgetbakersWalletSpaylaterCurrency"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_spaylater_last_record_date",
-          "friendlyName": "BudgetBakers Wallet SPaylater Last Record Date",
-          "cSharpName": "BudgetbakersWalletSpaylaterLastRecordDate"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_spaylater_record_count",
-          "friendlyName": "BudgetBakers Wallet SPaylater Record Count",
-          "cSharpName": "BudgetbakersWalletSpaylaterRecordCount"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_wise_aud_balance",
-          "friendlyName": "BudgetBakers Wallet Wise - AUD Balance",
-          "cSharpName": "BudgetbakersWalletWiseAudBalance"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_wise_aud_currency",
-          "friendlyName": "BudgetBakers Wallet Wise - AUD Currency",
-          "cSharpName": "BudgetbakersWalletWiseAudCurrency"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_wise_aud_last_record_date",
-          "friendlyName": "BudgetBakers Wallet Wise - AUD Last Record Date",
-          "cSharpName": "BudgetbakersWalletWiseAudLastRecordDate"
-        },
-        {
-          "id": "sensor.budgetbakers_wallet_wise_aud_record_count",
-          "friendlyName": "BudgetBakers Wallet Wise - AUD Record Count",
-          "cSharpName": "BudgetbakersWalletWiseAudRecordCount"
+          "id": "sensor.budgetbakers_wallet_metrobank_record_count",
+          "friendlyName": "BudgetBakers Wallet Metrobank Record Count",
+          "cSharpName": "BudgetbakersWalletMetrobankRecordCount"
         },
         {
           "id": "sensor.buttons",
@@ -4730,6 +4670,11 @@
           "cSharpName": "ControllerRgbDf1c0dPairedRemotes"
         },
         {
+          "id": "sensor.counters",
+          "friendlyName": "Home Assistant Counters",
+          "cSharpName": "Counters"
+        },
+        {
           "id": "sensor.covers",
           "friendlyName": "Home Assistant Covers",
           "cSharpName": "Covers"
@@ -4738,11 +4683,6 @@
           "id": "sensor.custom_integrations",
           "friendlyName": "Home Assistant Custom integrations",
           "cSharpName": "CustomIntegrations"
-        },
-        {
-          "id": "sensor.daniel_pc_display_switch",
-          "friendlyName": "DANIEL-PC Display switch",
-          "cSharpName": "DanielPcDisplaySwitch"
         },
         {
           "id": "sensor.daniel_pc_hass_agent_activewindow",
@@ -4775,11 +4715,6 @@
           "cSharpName": "DanielPcHassAgentVpnconnected"
         },
         {
-          "id": "sensor.daniel_pc_ms_teams_status",
-          "friendlyName": "daniel-pc MS Teams Status",
-          "cSharpName": "DanielPcMsTeamsStatus"
-        },
-        {
           "id": "sensor.daniel_pc_network_interface",
           "friendlyName": "DANIEL-PC Network interface",
           "cSharpName": "DanielPcNetworkInterface"
@@ -4788,56 +4723,6 @@
           "id": "sensor.daniel_pc_processes",
           "friendlyName": "DANIEL-PC Processes",
           "cSharpName": "DanielPcProcesses"
-        },
-        {
-          "id": "sensor.daniel_pc_teamsstatus",
-          "friendlyName": "MS Teams Status",
-          "cSharpName": "DanielPcTeamsstatus"
-        },
-        {
-          "id": "sensor.data_annotation_last_payout",
-          "friendlyName": "Data Annotation Last Payout",
-          "cSharpName": "DataAnnotationLastPayout"
-        },
-        {
-          "id": "sensor.data_annotation_next_payout",
-          "friendlyName": "Data Annotation Next Payout",
-          "cSharpName": "DataAnnotationNextPayout"
-        },
-        {
-          "id": "sensor.data_annotation_next_withdrawal",
-          "friendlyName": "Data Annotation Next Withdrawal",
-          "cSharpName": "DataAnnotationNextWithdrawal"
-        },
-        {
-          "id": "sensor.data_annotation_project_learn_to_write_amazing_rationale_commen_2",
-          "friendlyName": "Data Annotation Project - Learn to write amazing rationale commen\u2026",
-          "cSharpName": "DataAnnotationProjectLearnToWriteAmazingRationaleCommen2"
-        },
-        {
-          "id": "sensor.data_annotation_project_raccoon_swe",
-          "friendlyName": "Data Annotation Project - Raccoon - SWE",
-          "cSharpName": "DataAnnotationProjectRaccoonSwe"
-        },
-        {
-          "id": "sensor.data_annotation_project_submit_this_task_if_you_need_the_passke",
-          "friendlyName": "Data Annotation Project - Submit this task if you need the passke\u2026",
-          "cSharpName": "DataAnnotationProjectSubmitThisTaskIfYouNeedThePasske"
-        },
-        {
-          "id": "sensor.dataannotation_daniel_rodriguez_dataannotation_profile",
-          "friendlyName": "Data Annotation Profile",
-          "cSharpName": "DataannotationDanielRodriguezDataannotationProfile"
-        },
-        {
-          "id": "sensor.dataannotation_daniel_rodriguez_dataannotation_project_count",
-          "friendlyName": "Data Annotation Project Count",
-          "cSharpName": "DataannotationDanielRodriguezDataannotationProjectCount"
-        },
-        {
-          "id": "sensor.dataannotation_projects_count",
-          "friendlyName": "DataAnnotation Projects",
-          "cSharpName": "DataannotationProjectsCount"
         },
         {
           "id": "sensor.dates",
@@ -4906,7 +4791,7 @@
         },
         {
           "id": "sensor.forecast_uv_index",
-          "friendlyName": "Forecast UV Index",
+          "friendlyName": "Home UV Index",
           "cSharpName": "ForecastUvIndex"
         },
         {
@@ -4920,14 +4805,24 @@
           "cSharpName": "GoveeToMqttVersion"
         },
         {
+          "id": "sensor.groups",
+          "friendlyName": "Home Assistant Groups",
+          "cSharpName": "Groups"
+        },
+        {
+          "id": "sensor.guest_activity",
+          "friendlyName": "Guest Activity",
+          "cSharpName": "GuestActivity"
+        },
+        {
           "id": "sensor.guest_app_version",
           "friendlyName": "Guest App Version",
           "cSharpName": "GuestAppVersion"
         },
         {
-          "id": "sensor.guest_audio_output",
-          "friendlyName": "Guest Audio Output",
-          "cSharpName": "GuestAudioOutput"
+          "id": "sensor.guest_average_active_pace",
+          "friendlyName": "Guest Average Active Pace",
+          "cSharpName": "GuestAverageActivePace"
         },
         {
           "id": "sensor.guest_battery_state",
@@ -4965,29 +4860,34 @@
           "cSharpName": "GuestBssid"
         },
         {
-          "id": "sensor.guest_connection_type",
-          "friendlyName": "Guest Connection Type",
-          "cSharpName": "GuestConnectionType"
+          "id": "sensor.guest_current_cadence",
+          "friendlyName": "Guest Current Cadence",
+          "cSharpName": "GuestCurrentCadence"
+        },
+        {
+          "id": "sensor.guest_current_pace",
+          "friendlyName": "Guest Current Pace",
+          "cSharpName": "GuestCurrentPace"
+        },
+        {
+          "id": "sensor.guest_distance",
+          "friendlyName": "Guest Distance",
+          "cSharpName": "GuestDistance"
+        },
+        {
+          "id": "sensor.guest_floors_ascended",
+          "friendlyName": "Guest Floors Ascended",
+          "cSharpName": "GuestFloorsAscended"
+        },
+        {
+          "id": "sensor.guest_floors_descended",
+          "friendlyName": "Guest Floors Descended",
+          "cSharpName": "GuestFloorsDescended"
         },
         {
           "id": "sensor.guest_geocoded_location",
           "friendlyName": "Guest Geocoded Location",
           "cSharpName": "GuestGeocodedLocation"
-        },
-        {
-          "id": "sensor.guest_kiosk_brightness",
-          "friendlyName": "Guest Kiosk Brightness",
-          "cSharpName": "GuestKioskBrightness"
-        },
-        {
-          "id": "sensor.guest_kiosk_volume",
-          "friendlyName": "Guest Kiosk Volume",
-          "cSharpName": "GuestKioskVolume"
-        },
-        {
-          "id": "sensor.guest_last_update_trigger",
-          "friendlyName": "Guest Last Update Trigger",
-          "cSharpName": "GuestLastUpdateTrigger"
         },
         {
           "id": "sensor.guest_location_permission",
@@ -5000,14 +4900,9 @@
           "cSharpName": "GuestPanel"
         },
         {
-          "id": "sensor.guest_sim_1",
-          "friendlyName": "Guest SIM 1",
-          "cSharpName": "GuestSim1"
-        },
-        {
-          "id": "sensor.guest_sim_2",
-          "friendlyName": "Guest SIM 2",
-          "cSharpName": "GuestSim2"
+          "id": "sensor.guest_pressure",
+          "friendlyName": "Guest Pressure",
+          "cSharpName": "GuestPressure"
         },
         {
           "id": "sensor.guest_ssid",
@@ -5015,9 +4910,9 @@
           "cSharpName": "GuestSsid"
         },
         {
-          "id": "sensor.ha_latest_version",
-          "friendlyName": "Latest version",
-          "cSharpName": "HaLatestVersion"
+          "id": "sensor.guest_steps",
+          "friendlyName": "Guest Steps",
+          "cSharpName": "GuestSteps"
         },
         {
           "id": "sensor.humidifiers",
@@ -5140,14 +5035,19 @@
           "cSharpName": "KitchenMotionSensorPresenceSensorVersion2"
         },
         {
+          "id": "sensor.krzl_activity",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Activity",
+          "cSharpName": "KrzlActivity"
+        },
+        {
           "id": "sensor.krzl_app_version",
           "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB App Version",
           "cSharpName": "KrzlAppVersion"
         },
         {
-          "id": "sensor.krzl_audio_output",
-          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Audio Output",
-          "cSharpName": "KrzlAudioOutput"
+          "id": "sensor.krzl_average_active_pace",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Average Active Pace",
+          "cSharpName": "KrzlAverageActivePace"
         },
         {
           "id": "sensor.krzl_battery_state",
@@ -5160,9 +5060,34 @@
           "cSharpName": "KrzlBssid"
         },
         {
-          "id": "sensor.krzl_connection_type",
-          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Connection Type",
-          "cSharpName": "KrzlConnectionType"
+          "id": "sensor.krzl_current_cadence",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Current Cadence",
+          "cSharpName": "KrzlCurrentCadence"
+        },
+        {
+          "id": "sensor.krzl_current_pace",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Current Pace",
+          "cSharpName": "KrzlCurrentPace"
+        },
+        {
+          "id": "sensor.krzl_distance",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Distance",
+          "cSharpName": "KrzlDistance"
+        },
+        {
+          "id": "sensor.krzl_floors_ascended",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Floors Ascended",
+          "cSharpName": "KrzlFloorsAscended"
+        },
+        {
+          "id": "sensor.krzl_floors_descended",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Floors Descended",
+          "cSharpName": "KrzlFloorsDescended"
+        },
+        {
+          "id": "sensor.krzl_focus_name",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Focus name",
+          "cSharpName": "KrzlFocusName"
         },
         {
           "id": "sensor.krzl_geocoded_location",
@@ -5170,39 +5095,24 @@
           "cSharpName": "KrzlGeocodedLocation"
         },
         {
-          "id": "sensor.krzl_kiosk_brightness",
-          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Kiosk Brightness",
-          "cSharpName": "KrzlKioskBrightness"
-        },
-        {
-          "id": "sensor.krzl_kiosk_volume",
-          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Kiosk Volume",
-          "cSharpName": "KrzlKioskVolume"
-        },
-        {
-          "id": "sensor.krzl_last_update_trigger",
-          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Last Update Trigger",
-          "cSharpName": "KrzlLastUpdateTrigger"
-        },
-        {
           "id": "sensor.krzl_location_permission",
           "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Location permission",
           "cSharpName": "KrzlLocationPermission"
         },
         {
-          "id": "sensor.krzl_sim_1",
-          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB SIM 1",
-          "cSharpName": "KrzlSim1"
-        },
-        {
-          "id": "sensor.krzl_sim_2",
-          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB SIM 2",
-          "cSharpName": "KrzlSim2"
+          "id": "sensor.krzl_pressure",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Pressure",
+          "cSharpName": "KrzlPressure"
         },
         {
           "id": "sensor.krzl_ssid",
           "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB SSID",
           "cSharpName": "KrzlSsid"
+        },
+        {
+          "id": "sensor.krzl_steps",
+          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Steps",
+          "cSharpName": "KrzlSteps"
         },
         {
           "id": "sensor.last_update_babycam_summary",
@@ -5238,11 +5148,6 @@
           "id": "sensor.meralco_electricity_rates_rate_trend",
           "friendlyName": "Meralco Electricity Rates Rate Trend",
           "cSharpName": "MeralcoElectricityRatesRateTrend"
-        },
-        {
-          "id": "sensor.mi_watch_lite_79a6_area",
-          "friendlyName": "bermuda_8c_ce_fd_a9_79_a6 Area",
-          "cSharpName": "MiWatchLite79a6Area"
         },
         {
           "id": "sensor.mipad_browser_id",
@@ -5565,6 +5470,11 @@
           "cSharpName": "Sonoff100238104eAction"
         },
         {
+          "id": "sensor.spook_mood",
+          "friendlyName": "Happiness Mood",
+          "cSharpName": "SpookMood"
+        },
+        {
           "id": "sensor.stt",
           "friendlyName": "Home Assistant Speech-to-text",
           "cSharpName": "Stt"
@@ -5618,6 +5528,11 @@
           "id": "sensor.texts",
           "friendlyName": "Home Assistant Texts",
           "cSharpName": "Texts"
+        },
+        {
+          "id": "sensor.timers",
+          "friendlyName": "Home Assistant Timers",
+          "cSharpName": "Timers"
         },
         {
           "id": "sensor.times",
@@ -6534,7 +6449,7 @@
         {
           "jsonName": "running",
           "cSharpName": "Running",
-          "clrType": "System.Double"
+          "clrType": "System.Object"
         },
         {
           "jsonName": "trigger",
@@ -6780,6 +6695,76 @@
           "jsonName": "last_payout_amount_formatted",
           "cSharpName": "LastPayoutAmountFormatted",
           "clrType": "System.String"
+        },
+        {
+          "jsonName": "availableCredit",
+          "cSharpName": "AvailableCredit",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "creditLimit",
+          "cSharpName": "CreditLimit",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "media_sync_enabled",
+          "cSharpName": "MediaSyncEnabled",
+          "clrType": "System.Boolean"
+        },
+        {
+          "jsonName": "last_sync_start",
+          "cSharpName": "LastSyncStart",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "last_sync_activity",
+          "cSharpName": "LastSyncActivity",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "last_sync_success",
+          "cSharpName": "LastSyncSuccess",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "stall_count",
+          "cSharpName": "StallCount",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "last_progress",
+          "cSharpName": "LastProgress",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "lastPollAt",
+          "cSharpName": "LastPollAt",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "dryRun",
+          "cSharpName": "DryRun",
+          "clrType": "System.Boolean"
+        },
+        {
+          "jsonName": "handled",
+          "cSharpName": "Handled",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "lastSuccessAt",
+          "cSharpName": "LastSuccessAt",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "pendingReceipts",
+          "cSharpName": "PendingReceipts",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "recentActions",
+          "cSharpName": "RecentActions",
+          "clrType": "System.Collections.Generic.IReadOnlyList\u00601[System.Object]"
         }
       ]
     },
@@ -6813,11 +6798,6 @@
           "cSharpName": "AdguardHomeAverageProcessingSpeed"
         },
         {
-          "id": "sensor.adguard_home_average_processing_speed_2",
-          "friendlyName": "AdGuard Home Average processing speed",
-          "cSharpName": "AdguardHomeAverageProcessingSpeed2"
-        },
-        {
           "id": "sensor.adguard_home_cpu_percent",
           "friendlyName": "AdGuard Home CPU percent",
           "cSharpName": "AdguardHomeCpuPercent"
@@ -6828,29 +6808,14 @@
           "cSharpName": "AdguardHomeDnsQueries"
         },
         {
-          "id": "sensor.adguard_home_dns_queries_2",
-          "friendlyName": "AdGuard Home DNS queries",
-          "cSharpName": "AdguardHomeDnsQueries2"
-        },
-        {
           "id": "sensor.adguard_home_dns_queries_blocked",
           "friendlyName": "AdGuard Home DNS queries blocked",
           "cSharpName": "AdguardHomeDnsQueriesBlocked"
         },
         {
-          "id": "sensor.adguard_home_dns_queries_blocked_2",
-          "friendlyName": "AdGuard Home DNS queries blocked",
-          "cSharpName": "AdguardHomeDnsQueriesBlocked2"
-        },
-        {
           "id": "sensor.adguard_home_dns_queries_blocked_ratio",
           "friendlyName": "AdGuard Home DNS queries blocked ratio",
           "cSharpName": "AdguardHomeDnsQueriesBlockedRatio"
-        },
-        {
-          "id": "sensor.adguard_home_dns_queries_blocked_ratio_2",
-          "friendlyName": "AdGuard Home DNS queries blocked ratio",
-          "cSharpName": "AdguardHomeDnsQueriesBlockedRatio2"
         },
         {
           "id": "sensor.adguard_home_memory_percent",
@@ -6863,29 +6828,14 @@
           "cSharpName": "AdguardHomeParentalControlBlocked"
         },
         {
-          "id": "sensor.adguard_home_parental_control_blocked_2",
-          "friendlyName": "AdGuard Home Parental control blocked",
-          "cSharpName": "AdguardHomeParentalControlBlocked2"
-        },
-        {
           "id": "sensor.adguard_home_safe_browsing_blocked",
           "friendlyName": "AdGuard Home Safe browsing blocked",
           "cSharpName": "AdguardHomeSafeBrowsingBlocked"
         },
         {
-          "id": "sensor.adguard_home_safe_browsing_blocked_2",
-          "friendlyName": "AdGuard Home Safe browsing blocked",
-          "cSharpName": "AdguardHomeSafeBrowsingBlocked2"
-        },
-        {
           "id": "sensor.adguard_home_safe_searches_enforced",
           "friendlyName": "AdGuard Home Safe searches enforced",
           "cSharpName": "AdguardHomeSafeSearchesEnforced"
-        },
-        {
-          "id": "sensor.adguard_home_safe_searches_enforced_2",
-          "friendlyName": "AdGuard Home Safe searches enforced",
-          "cSharpName": "AdguardHomeSafeSearchesEnforced2"
         },
         {
           "id": "sensor.aud_to_php_exchange_rate",
@@ -6896,6 +6846,11 @@
           "id": "sensor.baby_camera_rssi",
           "friendlyName": "Baby Camera RSSI",
           "cSharpName": "BabyCameraRssi"
+        },
+        {
+          "id": "sensor.backup_last_successful_automatic_backup_size",
+          "friendlyName": "Backup Last successful automatic backup size",
+          "cSharpName": "BackupLastSuccessfulAutomaticBackupSize"
         },
         {
           "id": "sensor.baseus_tag_distance",
@@ -7148,6 +7103,41 @@
           "cSharpName": "BrowserModD407d4aeC3026b27BrowserWidth"
         },
         {
+          "id": "sensor.budgetbakers_wallet_bpi_balance",
+          "friendlyName": "BudgetBakers Wallet BPI Balance",
+          "cSharpName": "BudgetbakersWalletBpiBalance"
+        },
+        {
+          "id": "sensor.budgetbakers_wallet_credit_card_balance",
+          "friendlyName": "BudgetBakers Wallet Credit Card Balance",
+          "cSharpName": "BudgetbakersWalletCreditCardBalance"
+        },
+        {
+          "id": "sensor.budgetbakers_wallet_data_annotation_balance",
+          "friendlyName": "BudgetBakers Wallet Data Annotation Balance",
+          "cSharpName": "BudgetbakersWalletDataAnnotationBalance"
+        },
+        {
+          "id": "sensor.budgetbakers_wallet_gotyme_balance",
+          "friendlyName": "BudgetBakers Wallet GoTyme Balance",
+          "cSharpName": "BudgetbakersWalletGotymeBalance"
+        },
+        {
+          "id": "sensor.budgetbakers_wallet_maribank_balance",
+          "friendlyName": "BudgetBakers Wallet Maribank Balance",
+          "cSharpName": "BudgetbakersWalletMaribankBalance"
+        },
+        {
+          "id": "sensor.budgetbakers_wallet_meralco_balance",
+          "friendlyName": "BudgetBakers Wallet Meralco Balance",
+          "cSharpName": "BudgetbakersWalletMeralcoBalance"
+        },
+        {
+          "id": "sensor.budgetbakers_wallet_metrobank_balance",
+          "friendlyName": "BudgetBakers Wallet Metrobank Balance",
+          "cSharpName": "BudgetbakersWalletMetrobankBalance"
+        },
+        {
           "id": "sensor.cloudflared_cpu_percent",
           "friendlyName": "Cloudflared CPU percent",
           "cSharpName": "CloudflaredCpuPercent"
@@ -7163,31 +7153,6 @@
           "cSharpName": "ContactSensorBattery"
         },
         {
-          "id": "sensor.currency_exchange_aud_to_php",
-          "friendlyName": "Currency Exchange AUD to PHP",
-          "cSharpName": "CurrencyExchangeAudToPhp"
-        },
-        {
-          "id": "sensor.daniel_pc_free_disk_space_c",
-          "friendlyName": "DANIEL-PC Free disk space C:",
-          "cSharpName": "DanielPcFreeDiskSpaceC"
-        },
-        {
-          "id": "sensor.daniel_pc_free_disk_space_d",
-          "friendlyName": "DANIEL-PC Free disk space D:",
-          "cSharpName": "DanielPcFreeDiskSpaceD"
-        },
-        {
-          "id": "sensor.daniel_pc_free_disk_space_e",
-          "friendlyName": "DANIEL-PC Free disk space E:",
-          "cSharpName": "DanielPcFreeDiskSpaceE"
-        },
-        {
-          "id": "sensor.daniel_pc_free_disk_space_f",
-          "friendlyName": "DANIEL-PC Free disk space F:",
-          "cSharpName": "DanielPcFreeDiskSpaceF"
-        },
-        {
           "id": "sensor.daniel_pc_free_memory",
           "friendlyName": "DANIEL-PC Free memory",
           "cSharpName": "DanielPcFreeMemory"
@@ -7201,46 +7166,6 @@
           "id": "sensor.daniel_pc_temperature",
           "friendlyName": "DANIEL-PC Temperature",
           "cSharpName": "DanielPcTemperature"
-        },
-        {
-          "id": "sensor.data_annotation_available_funds",
-          "friendlyName": "Data Annotation Available Funds",
-          "cSharpName": "DataAnnotationAvailableFunds"
-        },
-        {
-          "id": "sensor.data_annotation_best_month",
-          "friendlyName": "Data Annotation Best Month",
-          "cSharpName": "DataAnnotationBestMonth"
-        },
-        {
-          "id": "sensor.data_annotation_pending_approval",
-          "friendlyName": "Data Annotation Pending Approval",
-          "cSharpName": "DataAnnotationPendingApproval"
-        },
-        {
-          "id": "sensor.data_annotation_this_month",
-          "friendlyName": "Data Annotation This Month",
-          "cSharpName": "DataAnnotationThisMonth"
-        },
-        {
-          "id": "sensor.data_annotation_total_earnings",
-          "friendlyName": "Data Annotation Total Earnings",
-          "cSharpName": "DataAnnotationTotalEarnings"
-        },
-        {
-          "id": "sensor.data_annotation_total_paid_out",
-          "friendlyName": "Data Annotation Total Paid Out",
-          "cSharpName": "DataAnnotationTotalPaidOut"
-        },
-        {
-          "id": "sensor.data_annotation_total_tasks",
-          "friendlyName": "Data Annotation Total Tasks",
-          "cSharpName": "DataAnnotationTotalTasks"
-        },
-        {
-          "id": "sensor.data_annotation_usd_to_php_rate",
-          "friendlyName": "Data Annotation USD to PHP Rate",
-          "cSharpName": "DataAnnotationUsdToPhpRate"
         },
         {
           "id": "sensor.delta_monthly_energy_reading",
@@ -7354,7 +7279,7 @@
         },
         {
           "id": "sensor.energy_bathroom_lights_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy bathroom lights cost",
           "cSharpName": "EnergyBathroomLightsCost"
         },
         {
@@ -7364,7 +7289,7 @@
         },
         {
           "id": "sensor.energy_bed_fan_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy bed fan cost",
           "cSharpName": "EnergyBedFanCost"
         },
         {
@@ -7374,7 +7299,7 @@
         },
         {
           "id": "sensor.energy_bedlights_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy bedlights cost",
           "cSharpName": "EnergyBedlightsCost"
         },
         {
@@ -7384,7 +7309,7 @@
         },
         {
           "id": "sensor.energy_ceiling_fan_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy ceiling fan cost",
           "cSharpName": "EnergyCeilingFanCost"
         },
         {
@@ -7394,7 +7319,7 @@
         },
         {
           "id": "sensor.energy_consumption_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy consumption cost",
           "cSharpName": "EnergyConsumptionCost"
         },
         {
@@ -7409,7 +7334,7 @@
         },
         {
           "id": "sensor.energy_kitchen_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy kitchen cost",
           "cSharpName": "EnergyKitchenCost"
         },
         {
@@ -7419,7 +7344,7 @@
         },
         {
           "id": "sensor.energy_lg_tv_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy lg tv cost",
           "cSharpName": "EnergyLgTvCost"
         },
         {
@@ -7434,7 +7359,7 @@
         },
         {
           "id": "sensor.energy_pantry_lights_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy pantry lights cost",
           "cSharpName": "EnergyPantryLightsCost"
         },
         {
@@ -7444,7 +7369,7 @@
         },
         {
           "id": "sensor.energy_pc_cost_2",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy pc cost",
           "cSharpName": "EnergyPcCost2"
         },
         {
@@ -7454,7 +7379,7 @@
         },
         {
           "id": "sensor.energy_projector_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy projector cost",
           "cSharpName": "EnergyProjectorCost"
         },
         {
@@ -7464,7 +7389,7 @@
         },
         {
           "id": "sensor.energy_rice_cooker_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy rice cooker cost",
           "cSharpName": "EnergyRiceCookerCost"
         },
         {
@@ -7474,7 +7399,7 @@
         },
         {
           "id": "sensor.energy_sala_fan_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy sala fan cost",
           "cSharpName": "EnergySalaFanCost"
         },
         {
@@ -7484,7 +7409,7 @@
         },
         {
           "id": "sensor.energy_sala_lights_1_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy sala lights 1 cost",
           "cSharpName": "EnergySalaLights1Cost"
         },
         {
@@ -7494,7 +7419,7 @@
         },
         {
           "id": "sensor.energy_tcl_tv_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy tcl tv cost",
           "cSharpName": "EnergyTclTvCost"
         },
         {
@@ -7509,7 +7434,7 @@
         },
         {
           "id": "sensor.energy_unaccounted_estimate_3kw_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy unaccounted estimate 3kw cost",
           "cSharpName": "EnergyUnaccountedEstimate3kwCost"
         },
         {
@@ -7524,7 +7449,7 @@
         },
         {
           "id": "sensor.energy_water_dispenser_cost_2",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Energy water dispenser cost",
           "cSharpName": "EnergyWaterDispenserCost2"
         },
         {
@@ -7581,11 +7506,6 @@
           "id": "sensor.guest_browser_width",
           "friendlyName": "Guest Browser width",
           "cSharpName": "GuestBrowserWidth"
-        },
-        {
-          "id": "sensor.guest_storage",
-          "friendlyName": "Guest Storage",
-          "cSharpName": "GuestStorage"
         },
         {
           "id": "sensor.hygrometer_battery",
@@ -7753,11 +7673,6 @@
           "cSharpName": "KrzlBatteryLevel"
         },
         {
-          "id": "sensor.krzl_storage",
-          "friendlyName": "KRZL \uD83D\uDC78\uD83C\uDFFB Storage",
-          "cSharpName": "KrzlStorage"
-        },
-        {
           "id": "sensor.laptop_charger_power",
           "friendlyName": "Mipad Charger Power",
           "cSharpName": "LaptopChargerPower"
@@ -7773,9 +7688,14 @@
           "cSharpName": "MatterServerMemoryPercent"
         },
         {
-          "id": "sensor.meralco_electricity_rates_rate_2",
+          "id": "sensor.meralco_electricity_rates_generation_charge",
+          "friendlyName": "Meralco Electricity Rates Generation Charge",
+          "cSharpName": "MeralcoElectricityRatesGenerationCharge"
+        },
+        {
+          "id": "sensor.meralco_electricity_rates_rate",
           "friendlyName": "Meralco Electricity Rates Rate",
-          "cSharpName": "MeralcoElectricityRatesRate2"
+          "cSharpName": "MeralcoElectricityRatesRate"
         },
         {
           "id": "sensor.meralco_electricity_rates_rate_change",
@@ -7801,11 +7721,6 @@
           "id": "sensor.mi_body_composition_scale_b3e1_mass_non_stabilized",
           "friendlyName": "Mi Body Composition Scale (B3E1) Mass Non Stabilized",
           "cSharpName": "MiBodyCompositionScaleB3e1MassNonStabilized"
-        },
-        {
-          "id": "sensor.mi_watch_lite_79a6_distance",
-          "friendlyName": "bermuda_8c_ce_fd_a9_79_a6 Distance",
-          "cSharpName": "MiWatchLite79a6Distance"
         },
         {
           "id": "sensor.mipad_browser_height",
@@ -8149,7 +8064,7 @@
         },
         {
           "id": "sensor.smart_plug_power_meter_cost",
-          "friendlyName": "sensor Cost",
+          "friendlyName": "Smart plug power meter cost",
           "cSharpName": "SmartPlugPowerMeterCost"
         },
         {
@@ -8171,6 +8086,41 @@
           "id": "sensor.speedtest_upload",
           "friendlyName": "SpeedTest Upload",
           "cSharpName": "SpeedtestUpload"
+        },
+        {
+          "id": "sensor.spook_happiness",
+          "friendlyName": "Happiness",
+          "cSharpName": "SpookHappiness"
+        },
+        {
+          "id": "sensor.spook_happiness_configuration",
+          "friendlyName": "Happiness Configuration",
+          "cSharpName": "SpookHappinessConfiguration"
+        },
+        {
+          "id": "sensor.spook_happiness_recoverable",
+          "friendlyName": "Happiness Recoverable",
+          "cSharpName": "SpookHappinessRecoverable"
+        },
+        {
+          "id": "sensor.spook_happiness_reliable",
+          "friendlyName": "Happiness Reliable",
+          "cSharpName": "SpookHappinessReliable"
+        },
+        {
+          "id": "sensor.spook_happiness_secure",
+          "friendlyName": "Happiness Secure",
+          "cSharpName": "SpookHappinessSecure"
+        },
+        {
+          "id": "sensor.spook_happiness_system",
+          "friendlyName": "Happiness System",
+          "cSharpName": "SpookHappinessSystem"
+        },
+        {
+          "id": "sensor.spook_happiness_up_to_date",
+          "friendlyName": "Happiness Up to date",
+          "cSharpName": "SpookHappinessUpToDate"
         },
         {
           "id": "sensor.sun_solar_azimuth",
@@ -8214,7 +8164,7 @@
         },
         {
           "id": "sensor.temperature_weather",
-          "friendlyName": "Temperature (Weather)",
+          "friendlyName": "Home Temperature (Weather)",
           "cSharpName": "TemperatureWeather"
         },
         {
@@ -8281,11 +8231,6 @@
           "id": "sensor.wattage_6",
           "friendlyName": "Wattage (Ceiling Fan)",
           "cSharpName": "Wattage6"
-        },
-        {
-          "id": "sensor.wattage_bed_fan",
-          "friendlyName": "Wattage (Bed Fan)",
-          "cSharpName": "WattageBedFan"
         },
         {
           "id": "sensor.wattage_lg_tv",
@@ -8386,7 +8331,12 @@
         },
         {
           "jsonName": "friendly_name",
-          "cSharpName": "FriendlyName",
+          "cSharpName": "FriendlyName_0",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "friendlyName",
+          "cSharpName": "FriendlyName_1",
           "clrType": "System.String"
         },
         {
@@ -8651,13 +8601,128 @@
         },
         {
           "jsonName": "fetched_at",
-          "cSharpName": "FetchedAt",
+          "cSharpName": "FetchedAt_0",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "fetchedAt",
+          "cSharpName": "FetchedAt_1",
           "clrType": "System.String"
         },
         {
           "jsonName": "scraped_at",
           "cSharpName": "ScrapedAt",
           "clrType": "System.String"
+        },
+        {
+          "jsonName": "id",
+          "cSharpName": "Id",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "slug",
+          "cSharpName": "Slug",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "accountType",
+          "cSharpName": "AccountType",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "archived",
+          "cSharpName": "Archived",
+          "clrType": "System.Boolean"
+        },
+        {
+          "jsonName": "excludeFromStats",
+          "cSharpName": "ExcludeFromStats",
+          "clrType": "System.Boolean"
+        },
+        {
+          "jsonName": "recordCount",
+          "cSharpName": "RecordCount",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "lastRecordDate",
+          "cSharpName": "LastRecordDate",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "balance",
+          "cSharpName": "Balance",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "currencyCode",
+          "cSharpName": "CurrencyCode",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "balanceSource",
+          "cSharpName": "BalanceSource",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "balanceAsOf",
+          "cSharpName": "BalanceAsOf",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "availableCredit",
+          "cSharpName": "AvailableCredit",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "creditLimit",
+          "cSharpName": "CreditLimit",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "model_version",
+          "cSharpName": "ModelVersion",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "checks_passed",
+          "cSharpName": "ChecksPassed",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "checks_failed",
+          "cSharpName": "ChecksFailed",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "checks_off",
+          "cSharpName": "ChecksOff",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "checks_ignored",
+          "cSharpName": "ChecksIgnored",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "checks_could_not_look",
+          "cSharpName": "ChecksCouldNotLook",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "checks_nothing_to_look_at",
+          "cSharpName": "ChecksNothingToLookAt",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "findings_ignored",
+          "cSharpName": "FindingsIgnored",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "failed",
+          "cSharpName": "Failed",
+          "clrType": "System.Collections.Generic.IReadOnlyList\u00601[System.String]"
         }
       ]
     },
@@ -8824,19 +8889,9 @@
           "cSharpName": "AdguardHomeFiltering"
         },
         {
-          "id": "switch.adguard_home_filtering_2",
-          "friendlyName": "AdGuard Home Filtering",
-          "cSharpName": "AdguardHomeFiltering2"
-        },
-        {
           "id": "switch.adguard_home_parental_control",
           "friendlyName": "AdGuard Home Parental control",
           "cSharpName": "AdguardHomeParentalControl"
-        },
-        {
-          "id": "switch.adguard_home_parental_control_2",
-          "friendlyName": "AdGuard Home Parental control",
-          "cSharpName": "AdguardHomeParentalControl2"
         },
         {
           "id": "switch.adguard_home_protection",
@@ -8844,19 +8899,9 @@
           "cSharpName": "AdguardHomeProtection"
         },
         {
-          "id": "switch.adguard_home_protection_2",
-          "friendlyName": "AdGuard Home Protection",
-          "cSharpName": "AdguardHomeProtection2"
-        },
-        {
           "id": "switch.adguard_home_query_log",
           "friendlyName": "AdGuard Home Query log",
           "cSharpName": "AdguardHomeQueryLog"
-        },
-        {
-          "id": "switch.adguard_home_query_log_2",
-          "friendlyName": "AdGuard Home Query log",
-          "cSharpName": "AdguardHomeQueryLog2"
         },
         {
           "id": "switch.adguard_home_safe_browsing",
@@ -8864,19 +8909,9 @@
           "cSharpName": "AdguardHomeSafeBrowsing"
         },
         {
-          "id": "switch.adguard_home_safe_browsing_2",
-          "friendlyName": "AdGuard Home Safe browsing",
-          "cSharpName": "AdguardHomeSafeBrowsing2"
-        },
-        {
           "id": "switch.adguard_home_safe_search",
           "friendlyName": "AdGuard Home Safe search",
           "cSharpName": "AdguardHomeSafeSearch"
-        },
-        {
-          "id": "switch.adguard_home_safe_search_2",
-          "friendlyName": "AdGuard Home Safe search",
-          "cSharpName": "AdguardHomeSafeSearch2"
         },
         {
           "id": "switch.air_fryer_toggle",
@@ -9044,13 +9079,18 @@
           "cSharpName": "BedLightsAutoUpdateEnabled"
         },
         {
+          "id": "switch.bedroom_ac_half_degree_via_add0_5",
+          "friendlyName": "AC Half-degree via Add0.5",
+          "cSharpName": "BedroomAcHalfDegreeViaAdd05"
+        },
+        {
           "id": "switch.bedroom_fan_automation",
           "friendlyName": "Bedroom Fan Automation",
           "cSharpName": "BedroomFanAutomation"
         },
         {
           "id": "switch.bedroom_lasco_dual_plug_charger",
-          "friendlyName": "Charger",
+          "friendlyName": "Channel 2 Charger",
           "cSharpName": "BedroomLascoDualPlugCharger"
         },
         {
@@ -9115,27 +9155,27 @@
         },
         {
           "id": "switch.cloud_alexa",
-          "friendlyName": "Home Assistant Cloud Alexa",
+          "friendlyName": "Home Assistant Link Alexa",
           "cSharpName": "CloudAlexa"
         },
         {
           "id": "switch.cloud_alexa_report_state",
-          "friendlyName": "Home Assistant Cloud Alexa state reporting",
+          "friendlyName": "Home Assistant Link Alexa state reporting",
           "cSharpName": "CloudAlexaReportState"
         },
         {
           "id": "switch.cloud_google",
-          "friendlyName": "Home Assistant Cloud Google Assistant",
+          "friendlyName": "Home Assistant Link Google Assistant",
           "cSharpName": "CloudGoogle"
         },
         {
           "id": "switch.cloud_google_report_state",
-          "friendlyName": "Home Assistant Cloud Google Assistant state reporting",
+          "friendlyName": "Home Assistant Link Google Assistant state reporting",
           "cSharpName": "CloudGoogleReportState"
         },
         {
           "id": "switch.cloud_remote",
-          "friendlyName": "Home Assistant Cloud Remote",
+          "friendlyName": "Home Assistant Link Remote",
           "cSharpName": "CloudRemote"
         },
         {
@@ -9150,63 +9190,13 @@
         },
         {
           "id": "switch.daniel_pc",
-          "friendlyName": "Daniel-PC",
+          "friendlyName": "DANIEL-PC",
           "cSharpName": "DanielPc"
         },
         {
-          "id": "switch.daniel_pc_isbackgroundblurred",
-          "friendlyName": "daniel-pc isbackgroundblurred",
-          "cSharpName": "DanielPcIsbackgroundblurred"
-        },
-        {
-          "id": "switch.daniel_pc_ishandraised",
-          "friendlyName": "daniel-pc ishandraised",
-          "cSharpName": "DanielPcIshandraised"
-        },
-        {
-          "id": "switch.daniel_pc_ismuted",
-          "friendlyName": "daniel-pc ismuted",
-          "cSharpName": "DanielPcIsmuted"
-        },
-        {
-          "id": "switch.daniel_pc_isvideoon",
-          "friendlyName": "daniel-pc isvideoon",
-          "cSharpName": "DanielPcIsvideoon"
-        },
-        {
-          "id": "switch.data_annotation_auto_accept",
-          "friendlyName": "Data Annotation Auto Accept",
-          "cSharpName": "DataAnnotationAutoAccept"
-        },
-        {
-          "id": "switch.data_annotation_auto_withdraw",
-          "friendlyName": "Data Annotation Auto Withdraw",
-          "cSharpName": "DataAnnotationAutoWithdraw"
-        },
-        {
-          "id": "switch.data_annotation_claim_projects_locked",
-          "friendlyName": "Data Annotation Claim Projects Locked",
-          "cSharpName": "DataAnnotationClaimProjectsLocked"
-        },
-        {
-          "id": "switch.data_annotation_currency_to_php",
-          "friendlyName": "Data Annotation Currency to PHP",
-          "cSharpName": "DataAnnotationCurrencyToPhp"
-        },
-        {
-          "id": "switch.data_annotation_fast_polling",
-          "friendlyName": "Data Annotation Fast Polling",
-          "cSharpName": "DataAnnotationFastPolling"
-        },
-        {
-          "id": "switch.data_annotation_notifications",
-          "friendlyName": "Data Annotation Notifications",
-          "cSharpName": "DataAnnotationNotifications"
-        },
-        {
-          "id": "switch.data_annotation_withdraw_locked",
-          "friendlyName": "Data Annotation Withdraw Locked",
-          "cSharpName": "DataAnnotationWithdrawLocked"
+          "id": "switch.desk_adguard_home_dhcp_server",
+          "friendlyName": "AdGuard Home DHCP server",
+          "cSharpName": "DeskAdguardHomeDhcpServer"
         },
         {
           "id": "switch.desk_motion_sensor_auto_calibrate",
@@ -9330,7 +9320,7 @@
         },
         {
           "id": "switch.mipad_charger_socket_1",
-          "friendlyName": "Mipad Charger Socket 1",
+          "friendlyName": "Mipad Charger Socket",
           "cSharpName": "MipadChargerSocket1"
         },
         {
@@ -9385,12 +9375,12 @@
         },
         {
           "id": "switch.pantry_lasco_dual_plug_socket_1",
-          "friendlyName": "Lasco Dual Plug Socket 1",
+          "friendlyName": "Channel 1 Socket",
           "cSharpName": "PantryLascoDualPlugSocket1"
         },
         {
           "id": "switch.pantry_lasco_dual_plug_socket_2",
-          "friendlyName": "Lasco Dual Plug Socket 2",
+          "friendlyName": "Channel 2 Socket",
           "cSharpName": "PantryLascoDualPlugSocket2"
         },
         {
@@ -9440,7 +9430,7 @@
         },
         {
           "id": "switch.rice_cooker_socket_1",
-          "friendlyName": "Rice Cooker Socket 1",
+          "friendlyName": "Rice Cooker Socket",
           "cSharpName": "RiceCookerSocket1"
         },
         {
@@ -9560,7 +9550,7 @@
         },
         {
           "id": "switch.sonoff_100238104e_1",
-          "friendlyName": "Fan",
+          "friendlyName": "Channel 1 Fan",
           "cSharpName": "Sonoff100238104e1"
         },
         {
@@ -9615,7 +9605,7 @@
         },
         {
           "id": "switch.water_dispenser_socket_1",
-          "friendlyName": "Water Dispenser Socket 1",
+          "friendlyName": "Water Dispenser Socket",
           "cSharpName": "WaterDispenserSocket1"
         },
         {
@@ -9827,13 +9817,8 @@
           "cSharpName": "AdguardHomeUpdate"
         },
         {
-          "id": "update.apexcharts_card_update",
-          "friendlyName": "apexcharts-card Update",
-          "cSharpName": "ApexchartsCardUpdate"
-        },
-        {
           "id": "update.attribute_as_sensor_update",
-          "friendlyName": "Attribute as Sensor Update",
+          "friendlyName": "Attribute as Sensor",
           "cSharpName": "AttributeAsSensorUpdate"
         },
         {
@@ -9852,13 +9837,18 @@
           "cSharpName": "BedroomMotionSensorFirmware"
         },
         {
+          "id": "update.benchpress_notify_update",
+          "friendlyName": "Benchpress Notify Update",
+          "cSharpName": "BenchpressNotifyUpdate"
+        },
+        {
           "id": "update.bermuda_ble_trilateration_update",
-          "friendlyName": "Bermuda BLE Trilateration Update",
+          "friendlyName": "Bermuda BLE Trilateration",
           "cSharpName": "BermudaBleTrilaterationUpdate"
         },
         {
           "id": "update.browser_mod_update",
-          "friendlyName": "browser_mod Update",
+          "friendlyName": "browser_mod",
           "cSharpName": "BrowserModUpdate"
         },
         {
@@ -9868,33 +9858,18 @@
         },
         {
           "id": "update.button_card_update",
-          "friendlyName": "button-card Update",
+          "friendlyName": "button-card",
           "cSharpName": "ButtonCardUpdate"
         },
         {
           "id": "update.card_mod_update",
-          "friendlyName": "card-mod Update",
+          "friendlyName": "card-mod",
           "cSharpName": "CardModUpdate"
         },
         {
           "id": "update.cloudflared_update",
           "friendlyName": "Cloudflared Update",
           "cSharpName": "CloudflaredUpdate"
-        },
-        {
-          "id": "update.codex_conversation_update",
-          "friendlyName": "Codex Conversation Update",
-          "cSharpName": "CodexConversationUpdate"
-        },
-        {
-          "id": "update.codex_conversation_update_2",
-          "friendlyName": "Codex Conversation Update",
-          "cSharpName": "CodexConversationUpdate2"
-        },
-        {
-          "id": "update.dataannotation_projects_update",
-          "friendlyName": "Data Annotation Update",
-          "cSharpName": "DataannotationProjectsUpdate"
         },
         {
           "id": "update.desk_motion_sensor_firmware",
@@ -9908,18 +9883,13 @@
         },
         {
           "id": "update.frosted_glass_theme_update",
-          "friendlyName": "Frosted Glass Theme Update",
+          "friendlyName": "Frosted Glass Theme",
           "cSharpName": "FrostedGlassThemeUpdate"
         },
         {
           "id": "update.garbage_lid_firmware",
           "friendlyName": "Kitchen Motion Sensor Firmware",
           "cSharpName": "GarbageLidFirmware"
-        },
-        {
-          "id": "update.gitea_update",
-          "friendlyName": "Gitea Update",
-          "cSharpName": "GiteaUpdate"
         },
         {
           "id": "update.go2rtc_update",
@@ -9933,13 +9903,8 @@
         },
         {
           "id": "update.gree_a_c_update",
-          "friendlyName": "Gree A/C Update",
+          "friendlyName": "Gree A/C",
           "cSharpName": "GreeACUpdate"
-        },
-        {
-          "id": "update.hacs_update",
-          "friendlyName": "HACS Update",
-          "cSharpName": "HacsUpdate"
         },
         {
           "id": "update.home_assistant_core_update",
@@ -9968,7 +9933,7 @@
         },
         {
           "id": "update.home_assistant_swipe_navigation_update",
-          "friendlyName": "Home Assistant Swipe Navigation Update",
+          "friendlyName": "Home Assistant Swipe Navigation",
           "cSharpName": "HomeAssistantSwipeNavigationUpdate"
         },
         {
@@ -9978,22 +9943,17 @@
         },
         {
           "id": "update.iphone_device_tracker_update",
-          "friendlyName": "iPhone Device Tracker Update",
+          "friendlyName": "iPhone Device Tracker",
           "cSharpName": "IphoneDeviceTrackerUpdate"
         },
         {
           "id": "update.kiosk_mode_update",
-          "friendlyName": "Kiosk Mode Update",
+          "friendlyName": "Kiosk Mode",
           "cSharpName": "KioskModeUpdate"
         },
         {
-          "id": "update.linked_cards_update",
-          "friendlyName": "Linked Cards Update",
-          "cSharpName": "LinkedCardsUpdate"
-        },
-        {
           "id": "update.material_rounded_theme_based_on_material_you_by_google_on_android_update",
-          "friendlyName": "Material You Theme - A Fully Featured Implementation of Material Design 3 Update",
+          "friendlyName": "Material You Theme - A Fully Featured Implementation of Material Design 3",
           "cSharpName": "MaterialRoundedThemeBasedOnMaterialYouByGoogleOnAndroidUpdate"
         },
         {
@@ -10013,22 +9973,22 @@
         },
         {
           "id": "update.mushroom_update",
-          "friendlyName": "Mushroom Update",
+          "friendlyName": "Mushroom",
           "cSharpName": "MushroomUpdate"
         },
         {
-          "id": "update.n8n_update",
-          "friendlyName": "n8n Update",
-          "cSharpName": "N8nUpdate"
+          "id": "update.nabu_casa_webhook_proxy_for_ha_mcp_update",
+          "friendlyName": "Nabu Casa - Webhook Proxy for HA MCP Update",
+          "cSharpName": "NabuCasaWebhookProxyForHaMcpUpdate"
         },
         {
           "id": "update.navbar_card_update",
-          "friendlyName": "Navbar card Update",
+          "friendlyName": "Navbar card",
           "cSharpName": "NavbarCardUpdate"
         },
         {
           "id": "update.netdaemon_update",
-          "friendlyName": "NetDaemon Update",
+          "friendlyName": "NetDaemon",
           "cSharpName": "NetdaemonUpdate"
         },
         {
@@ -10043,7 +10003,7 @@
         },
         {
           "id": "update.node_red_companion_update",
-          "friendlyName": "Node-RED Companion Update",
+          "friendlyName": "Node-RED Companion",
           "cSharpName": "NodeRedCompanionUpdate"
         },
         {
@@ -10052,19 +10012,9 @@
           "cSharpName": "NodeRedUpdate"
         },
         {
-          "id": "update.openrouter_fixed_update",
-          "friendlyName": "OpenRouter Fixed Update",
-          "cSharpName": "OpenrouterFixedUpdate"
-        },
-        {
           "id": "update.pantry_motion_sensor_firmware",
           "friendlyName": "Pantry Motion Sensor Firmware",
           "cSharpName": "PantryMotionSensorFirmware"
-        },
-        {
-          "id": "update.passive_ble_monitor_integration_update",
-          "friendlyName": "Passive BLE monitor integration Update",
-          "cSharpName": "PassiveBleMonitorIntegrationUpdate"
         },
         {
           "id": "update.sala_motion_sensor_firmware",
@@ -10098,12 +10048,12 @@
         },
         {
           "id": "update.sonoff_lan_update",
-          "friendlyName": "Sonoff LAN Update",
+          "friendlyName": "Sonoff LAN",
           "cSharpName": "SonoffLanUpdate"
         },
         {
           "id": "update.spook_your_homie_update",
-          "friendlyName": "Spook \uD83D\uDC7B Your homie Update",
+          "friendlyName": "Spook \uD83D\uDC7B Your homie",
           "cSharpName": "SpookYourHomieUpdate"
         },
         {
@@ -10113,7 +10063,7 @@
         },
         {
           "id": "update.ssh_update",
-          "friendlyName": "SSH Update",
+          "friendlyName": "SSH",
           "cSharpName": "SshUpdate"
         },
         {
@@ -10128,7 +10078,7 @@
         },
         {
           "id": "update.tapo_cameras_control_update",
-          "friendlyName": "Tapo: Cameras Control Update",
+          "friendlyName": "Tapo: Cameras Control",
           "cSharpName": "TapoCamerasControlUpdate"
         },
         {
@@ -10138,23 +10088,18 @@
         },
         {
           "id": "update.watchman_update",
-          "friendlyName": "Watchman Update",
+          "friendlyName": "Watchman",
           "cSharpName": "WatchmanUpdate"
         },
         {
           "id": "update.webrtc_camera_update",
-          "friendlyName": "WebRTC Camera Update",
+          "friendlyName": "WebRTC Camera",
           "cSharpName": "WebrtcCameraUpdate"
         },
         {
           "id": "update.xiaomi_home_update",
-          "friendlyName": "Xiaomi Home Update",
+          "friendlyName": "Xiaomi Home",
           "cSharpName": "XiaomiHomeUpdate"
-        },
-        {
-          "id": "update.xiaomi_miot_auto_update",
-          "friendlyName": "Xiaomi Miot Update",
-          "cSharpName": "XiaomiMiotAutoUpdate"
         },
         {
           "id": "update.zigbee_contact_sensor_bedroom",
@@ -10255,7 +10200,7 @@
       "entities": [
         {
           "id": "weather.home",
-          "friendlyName": "home",
+          "friendlyName": "Home home",
           "cSharpName": "Home"
         }
       ],
@@ -10380,7 +10325,7 @@
         {
           "jsonName": "persons",
           "cSharpName": "Persons",
-          "clrType": "System.Collections.Generic.IReadOnlyList\u00601[System.String]"
+          "clrType": "System.Object"
         },
         {
           "jsonName": "editable",
@@ -10396,6 +10341,11 @@
           "jsonName": "friendly_name",
           "cSharpName": "FriendlyName",
           "clrType": "System.String"
+        },
+        {
+          "jsonName": "device_trackers",
+          "cSharpName": "DeviceTrackers",
+          "clrType": "System.Collections.Generic.IReadOnlyList\u00601[System.String]"
         }
       ]
     },
@@ -10863,6 +10813,38 @@
         }
       ],
       "attributes": [
+        {
+          "jsonName": "friendly_name",
+          "cSharpName": "FriendlyName",
+          "clrType": "System.String"
+        },
+        {
+          "jsonName": "supported_features",
+          "cSharpName": "SupportedFeatures",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "restored",
+          "cSharpName": "Restored",
+          "clrType": "System.Boolean"
+        }
+      ]
+    },
+    {
+      "domain": "timer_list",
+      "entities": [
+        {
+          "id": "timer_list.living_room_mipad_esphome_timers",
+          "friendlyName": "Mipad Esphome Timers",
+          "cSharpName": "LivingRoomMipadEsphomeTimers"
+        }
+      ],
+      "attributes": [
+        {
+          "jsonName": "restored",
+          "cSharpName": "Restored",
+          "clrType": "System.Boolean"
+        },
         {
           "jsonName": "friendly_name",
           "cSharpName": "FriendlyName",
