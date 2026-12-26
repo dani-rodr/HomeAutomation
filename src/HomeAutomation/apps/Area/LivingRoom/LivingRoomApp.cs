@@ -9,6 +9,7 @@ public class LivingRoomApp(
     ILivingRoomLightEntities motionEntities,
     ILivingRoomFanEntities fanEntities,
     IAirQualityEntities airQualityEntities,
+    ITabletEntities tabletEntities,
     IAppConfig<LivingRoomSettings> settings,
     ITclDisplay tclDisplay,
     IDimmingLightControllerFactory dimmingLightControllerFactory,
@@ -27,7 +28,7 @@ public class LivingRoomApp(
             Settings.AirQuality
         );
 
-        // yield return new TabletAutomation(tabletEntities, tabletAutomationLogger);
+        yield return automationFactory.Create<TabletAutomation>(tabletEntities);
 
         yield return motionSensor;
 
