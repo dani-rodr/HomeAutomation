@@ -13,13 +13,12 @@ public class SecurityDevices(GlobalDevices globalDevices, Entities entities)
     public CounterEntity PeopleCounter => globalDevices.PeopleCounter;
 
     public IEnumerable<BinarySensorEntity> DanielHomeTriggers =>
-        [entities.BinarySensor.RedmiWatch5Ble, entities.BinarySensor.Oneplus13Ble];
+        [entities.BinarySensor.Oneplus13Ble];
 
     public IEnumerable<BinarySensorEntity> DanielAwayTriggers =>
         [entities.BinarySensor.PocoF4GtBluetoothState, entities.BinarySensor.Oneplus13Ble];
 
-    public IEnumerable<BinarySensorEntity> AthenaHomeTriggers =>
-        [entities.BinarySensor.MiWatchBle, entities.BinarySensor.Iphone];
+    public IEnumerable<BinarySensorEntity> AthenaHomeTriggers => [entities.BinarySensor.Iphone];
 
     public IEnumerable<BinarySensorEntity> AthenaAwayTriggers => [entities.BinarySensor.Iphone];
 

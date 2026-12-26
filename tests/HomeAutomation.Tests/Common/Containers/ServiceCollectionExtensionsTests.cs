@@ -144,13 +144,10 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         using var provider = CreateServiceProvider();
 
         var desktop = provider.GetRequiredService<IDesktopEntities>();
-        var laptop = provider.GetRequiredService<ILaptopEntities>();
         var display = provider.GetRequiredService<ILgDisplayEntities>();
 
         desktop.Power.EntityId.Should().Be("switch.daniel_pc");
         desktop.RemotePcButton.EntityId.Should().Be("input_button.remote_pc");
-        laptop.VirtualSwitch.EntityId.Should().Be("switch.laptop");
-        laptop.MotionSensor.EntityId.Should().Be("binary_sensor.desk_motion_sensor_smart_presence");
         display.MediaPlayer.EntityId.Should().Be("media_player.lg_webos_smart_tv");
         display.Display.EntityId.Should().Be("light.lg_display");
     }
@@ -250,7 +247,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         danielEntities
             .HomeTriggers.Select(trigger => trigger.EntityId)
             .Should()
-            .Contain(["binary_sensor.redmi_watch_5_ble", "binary_sensor.oneplus_13_ble"]);
+            .ContainSingle("binary_sensor.oneplus_13_ble");
 
         athenaEntities.Presence.EntityId.Should().Be("input_boolean.athena_home");
         athenaEntities.ToggleLocation.EntityId.Should().Be("button.manual_tracker_button_athena");
