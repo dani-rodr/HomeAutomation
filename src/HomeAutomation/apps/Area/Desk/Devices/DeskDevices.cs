@@ -12,13 +12,4 @@ public class DeskDevices(HomeAssistantGenerated.Entities entities)
     public MediaPlayerEntity MediaPlayer { get; } = entities.MediaPlayer.LgWebosSmartTv;
     public SwitchEntity DesktopPower { get; } = entities.Switch.DanielPc;
     public InputButtonEntity RemotePcButton { get; } = entities.InputButton.RemotePc;
-    public SwitchEntity LaptopVirtualSwitch { get; } = entities.Switch.Laptop;
-    public SwitchEntity LaptopPowerPlug { get; } = entities.Switch.Sonoff1002380fe51;
-    public ButtonEntity LaptopWakeOnLanButton { get; } = entities.Button.Thinkpadt14WakeOnWlan;
-    public SensorEntity LaptopSession { get; } = entities.Sensor.Thinkpadt14Sessionstate;
-    public NumericSensorEntity LaptopBatteryLevel { get; } =
-        entities.Sensor.Thinkpadt14BatteryChargeRemainingPercentage;
-    public ButtonEntity LaptopLock { get; } = entities.Button.Thinkpadt14Lock;
-    public ButtonEntity LaptopSleep { get; } = entities.Button.Thinkpadt14Sleep;
-    public InputBooleanEntity ProjectNationWeek { get; } = entities.InputBoolean.ProjectNationWeek;
 }
