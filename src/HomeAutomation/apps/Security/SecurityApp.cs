@@ -32,5 +32,6 @@ public class SecurityApp(
             notificationServices,
             eventHandler
         );
+        yield return automationFactory.Create<EmptyHouseAutomation>();
     }
 }

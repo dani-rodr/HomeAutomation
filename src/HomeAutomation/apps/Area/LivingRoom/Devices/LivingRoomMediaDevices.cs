@@ -11,4 +11,6 @@ public class LivingRoomMediaDevices(HomeAssistantGenerated.Entities entities)
     public LightEntity TvBacklight { get; } = entities.Light.TvBacklight3Lite;
     public LightEntity TabletLight { get; } = entities.Light.MipadScreen;
     public BinarySensorEntity TabletActive { get; } = entities.BinarySensor.Mipad;
+    public NumericSensorEntity TabletBatteryLevel { get; } = entities.Sensor.Mipad5BatteryLevel;
+    public SwitchEntity TabletCharger { get; } = entities.Switch.MipadChargerSocket1;
 }
