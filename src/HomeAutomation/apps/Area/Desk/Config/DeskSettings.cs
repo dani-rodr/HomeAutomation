@@ -17,7 +17,7 @@ public sealed class DeskLightSettings : IValidatableObject
         Description = "Long occupancy delay in seconds used for sustained desk presence."
     )]
     [Range(1, 600)]
-    public int LongSensorDelaySeconds { get; init; } = 60;
+    public int LongSensorDelaySeconds { get; init; } = 150;
 
     [Display(
         Name = "Short Sensor Delay (s)",

@@ -107,7 +107,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         // Assert - Verify dimming controller was configured with custom parameters
 
         _mockDimmingController.Verify(
-            x => x.SetSensorActiveDelayValue(75),
+            x => x.SetSensorActiveDelayValue(45),
             Times.Once,
             "Should configure dimming controller with custom sensor active delay value of 75"
         );

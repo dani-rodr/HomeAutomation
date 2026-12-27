@@ -27,7 +27,7 @@ public sealed class ClimateSettings
     public ClimateSetting Sunrise { get; init; } = new(25, 24, 25, HaEntityStates.COOL, 5, 18);
 
     [Required]
-    public ClimateSetting Sunset { get; init; } = new(24, 23, 25, HaEntityStates.COOL, 18, 0);
+    public ClimateSetting Sunset { get; init; } = new(25, 23, 25, HaEntityStates.COOL, 18, 0);
 
     [Required]
     public ClimateSetting Midnight { get; init; } = new(24, 22, 25, HaEntityStates.COOL, 0, 5);
@@ -43,7 +43,7 @@ public sealed class ClimateSettings
         Name = "Enable Fan Assist",
         Description = "Whether bedroom fan assist can be enabled from climate automation."
     )]
-    public bool EnableFanAssist { get; init; } = true;
+    public bool EnableFanAssist { get; init; } = false;
 
     [Display(
         Name = "Fan Assist At Or Above Setpoint (C)",
@@ -151,14 +151,14 @@ public sealed class WeatherPowerSavingSettings : IValidatableObject
         Description = "Outdoor temperature threshold in Celsius that enables weather-based power saving while the manual switch is on."
     )]
     [Range(10, 45)]
-    public double TriggerOutdoorTempC { get; init; }
+    public double TriggerOutdoorTempC { get; init; } = 30;
 
     [Display(
         Name = "Recovery Outdoor Temp (C)",
         Description = "Outdoor temperature threshold in Celsius below which weather-based power saving is disabled."
     )]
     [Range(10, 45)]
-    public double RecoveryOutdoorTempC { get; init; }
+    public double RecoveryOutdoorTempC { get; init; } = 30;
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
