@@ -14,11 +14,11 @@ install_dotnet() {
     return
   fi
 
-  msg "Installing .NET 10 SDK"
+  msg "Installing .NET 11 SDK"
   curl -fsSL https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb -o /tmp/packages-microsoft-prod.deb
   dpkg -i /tmp/packages-microsoft-prod.deb >/dev/null
   apt-get update
-  apt-get install -y dotnet-sdk-10.0
+  apt-get install -y dotnet-sdk-11.0
 }
 
 install_node() {

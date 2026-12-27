@@ -9,6 +9,7 @@ ForEach ($file in Get-ChildItem . -Recurse | Where-Object { $_.Extension -like "
     Select-String -Pattern $regex -AllMatches | 
         ForEach-Object { $_.Matches } | 
         ForEach-Object { $_.Groups[1].Value.ToString() } | 
+        Where-Object { $_ -notlike "NetDaemon.*" } | # version is set in Directory.Build.props
         Sort-Object -Unique
     
     ForEach ($package in $packages) {

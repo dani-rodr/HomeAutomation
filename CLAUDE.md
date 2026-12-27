@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Agent reference for the HomeAutomation repository — a **NetDaemon v5** (.NET 9 / C# 13) home automation app running on Home Assistant.
+Agent reference for the HomeAutomation repository — a **NetDaemon V7** (.NET 11 / C# 14) home automation app running on Home Assistant.
 
 - [NetDaemon docs](https://netdaemon.xyz/) · [GitHub](https://github.com/net-daemon/netdaemon)
 - **Coding standards & naming conventions →** [CODING_GUIDELINES.md](./CODING_GUIDELINES.md)
@@ -139,6 +139,7 @@ Wrap with try-catch + CancellationToken; never fire-and-forget async inside `Sub
 
 ## Project Config Notes
 
+- **Versions**: .NET, NetDaemon and add-on slug live in `Directory.Build.props`; keep `nd-codegen` in `.config/dotnet-tools.json` on the same version
 - **Generated code**: `HomeAssistantGenerated.cs` (run `nd-codegen` to refresh)
 - **Global usings**: `apps/GlobalUsings.cs` — add when ≥ 3 files share a namespace
 - **EditorConfig**: `.editorconfig` enforces style rules

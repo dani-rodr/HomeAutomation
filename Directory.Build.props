@@ -1,4 +1,10 @@
 <Project>
+  <!-- Single place for runtime versions. CI and the publish scripts read these too. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <NetDaemonVersion>26.51.0</NetDaemonVersion>
+    <NetDaemonAddonSlug>c6a2317c_netdaemon7</NetDaemonAddonSlug>
+  </PropertyGroup>
   <PropertyGroup>
     <RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>

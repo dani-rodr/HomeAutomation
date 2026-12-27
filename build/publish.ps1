@@ -13,8 +13,10 @@ if ([string]::IsNullOrWhiteSpace($settings.HomeAssistant.Host)) {
     $settings = $settingsDev
 }
 
-#CHANGE ME
-$slug = 'c6a2317c_netdaemon6' # the slug can be found in the url of the browser when navigating to the NetDaemon addon
+# The slug lives in Directory.Build.props
+[xml]$props = Get-Content (Join-Path $PSScriptRoot "../Directory.Build.props")
+$slug = $props.SelectSingleNode('//NetDaemonAddonSlug').InnerText
+if ($slug -notmatch '_netdaemon\d+$') { throw "Invalid NetDaemonAddonSlug: $slug" }
 
 $version = $slug.Split('_')[-1] # adapt if you are not using the default foldername for the addon
 $json = '{"addon": "' + $slug + '"}'
