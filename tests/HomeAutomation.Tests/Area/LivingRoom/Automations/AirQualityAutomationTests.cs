@@ -33,8 +33,8 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
                 DirtyThresholdPm25 = 75,
                 ManualOverrideResetMinutes = 10,
             },
-            Light = new LivingRoomLightSettings(),
-            Fan = new LivingRoomFanSettings(),
+            Light = TestAreaSettings.LivingRoomLight,
+            Fan = TestAreaSettings.LivingRoomFan,
         };
 
         _automation = new AirQualityAutomation(_entities, _settings.AirQuality, _mockLogger.Object);

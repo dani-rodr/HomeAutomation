@@ -3,6 +3,7 @@ using HomeAutomation.apps.Area.Bedroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bedroom.Config;
 using HomeAutomation.apps.Area.Bedroom.Devices;
 using HomeAutomation.apps.Area.Bedroom.Services.Schedulers;
+using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.apps.Area.Bedroom;
 
@@ -10,7 +11,7 @@ public class BedroomApp(
     IBedroomLightEntities motionEntities,
     IBedroomFanEntities fanEntities,
     IClimateEntities climateEntities,
-    IAppConfig<BedroomSettings> settings,
+    ILiveAppConfig<BedroomSettings> settings,
     IClimateAutomationScheduler climateAutomationScheduler,
     MotionSensor motionSensor,
     IAutomationFactory automationFactory

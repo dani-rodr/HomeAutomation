@@ -24,33 +24,33 @@ public sealed class BedroomSettings
 public sealed class ClimateSettings
 {
     [Required]
-    public ClimateSetting Sunrise { get; init; } = new(25, 24, 25, HaEntityStates.COOL, 5, 18);
+    public ClimateSetting Sunrise { get; init; } = new();
 
     [Required]
-    public ClimateSetting Sunset { get; init; } = new(24, 23, 25, HaEntityStates.COOL, 18, 0);
+    public ClimateSetting Sunset { get; init; } = new();
 
     [Required]
-    public ClimateSetting Midnight { get; init; } = new(24, 22, 25, HaEntityStates.COOL, 0, 5);
+    public ClimateSetting Midnight { get; init; } = new();
 
     [Display(
         Name = "Power Saving Temp Offset (C)",
         Description = "Temperature increase applied while power-saving mode is enabled."
     )]
     [Range(0, 5)]
-    public int PowerSavingTempOffsetC { get; init; } = 2;
+    public int PowerSavingTempOffsetC { get; init; }
 
     [Display(
         Name = "Enable Fan Assist",
         Description = "Whether bedroom fan assist can be enabled from climate automation."
     )]
-    public bool EnableFanAssist { get; init; } = true;
+    public bool EnableFanAssist { get; init; }
 
     [Display(
         Name = "Fan Assist At Or Above Setpoint (C)",
         Description = "Enable fan assist when the selected AC setpoint is at or above this temperature."
     )]
     [Range(16, 30)]
-    public int FanAssistAtOrAboveSetpointC { get; init; } = 25;
+    public int FanAssistAtOrAboveSetpointC { get; init; }
 
     [Required]
     public WeatherPowerSavingSettings WeatherPowerSaving { get; init; } = new();
@@ -75,14 +75,14 @@ public sealed class BedroomLightSettings
         Description = "Delay in seconds before bedroom occupancy is considered active for lighting."
     )]
     [Range(1, 300)]
-    public int SensorActiveDelayValue { get; init; } = 45;
+    public int SensorActiveDelayValue { get; init; }
 
     [Display(
         Name = "Light Switch Double Click Timeout (s)",
         Description = "Maximum gap in seconds between button presses to detect a double click."
     )]
     [Range(1, 10)]
-    public int LightSwitchDoubleClickTimeoutSeconds { get; init; } = 2;
+    public int LightSwitchDoubleClickTimeoutSeconds { get; init; }
 }
 
 public sealed class ClimateAutomationSettings
@@ -92,56 +92,56 @@ public sealed class ClimateAutomationSettings
         Description = "Hours without motion before re-enabling the bedroom climate master switch."
     )]
     [Range(0, 24)]
-    public int MasterSwitchReenableWhenNoMotionHours { get; init; } = 1;
+    public int MasterSwitchReenableWhenNoMotionHours { get; init; }
 
     [Display(
         Name = "Reenable After Manual Off (h)",
         Description = "Hours after manual turn-off before climate automation can re-enable."
     )]
     [Range(0, 48)]
-    public int MasterSwitchReenableAfterOffHours { get; init; } = 8;
+    public int MasterSwitchReenableAfterOffHours { get; init; }
 
     [Display(
         Name = "Door Open Reapply (min)",
         Description = "Minutes after door-open events before climate settings are re-applied."
     )]
     [Range(0, 120)]
-    public int DoorOpenReapplyMinutes { get; init; } = 5;
+    public int DoorOpenReapplyMinutes { get; init; }
 
     [Display(
         Name = "Motion Occupied Reapply (min)",
         Description = "Minutes after motion is detected before climate settings are re-applied."
     )]
     [Range(0, 120)]
-    public int MotionOccupiedReapplyMinutes { get; init; } = 5;
+    public int MotionOccupiedReapplyMinutes { get; init; }
 
     [Display(
         Name = "Motion Cleared Reapply (min)",
         Description = "Minutes after motion clears before climate settings are re-applied."
     )]
     [Range(0, 120)]
-    public int MotionClearedReapplyMinutes { get; init; } = 10;
+    public int MotionClearedReapplyMinutes { get; init; }
 
     [Display(
         Name = "Vacant Turn-Off (min)",
         Description = "Minutes the house must be vacant before turning bedroom AC off."
     )]
     [Range(0, 240)]
-    public int HouseVacantTurnOffMinutes { get; init; } = 30;
+    public int HouseVacantTurnOffMinutes { get; init; }
 
     [Display(
         Name = "Return Minimum Vacant (min)",
         Description = "Minimum vacant minutes required before return-home climate logic runs."
     )]
     [Range(0, 240)]
-    public int HouseReturnMinVacantMinutes { get; init; } = 20;
+    public int HouseReturnMinVacantMinutes { get; init; }
 
     [Display(
         Name = "Reset Schedule Cron",
         Description = "Cron expression for scheduled bedroom climate reset checks."
     )]
     [Required]
-    public string ResetScheduleCron { get; init; } = "0 0 * * *";
+    public string ResetScheduleCron { get; init; } = string.Empty;
 }
 
 public sealed class WeatherPowerSavingSettings : IValidatableObject
@@ -236,7 +236,7 @@ public sealed class ClimateSetting : IValidatableObject
     [Display(Name = "Mode", Description = "Climate mode to apply (cool, dry, auto, fan_only).")]
     [SettingsSelectOptions(typeof(ClimateModeSelectOptionsProvider))]
     [Required]
-    public string Mode { get; init; } = HaEntityStates.COOL;
+    public string Mode { get; init; } = string.Empty;
 
     public bool IsValidHourRange() => HourStart is >= 0 and <= 23 && HourEnd is >= 0 and <= 23;
 

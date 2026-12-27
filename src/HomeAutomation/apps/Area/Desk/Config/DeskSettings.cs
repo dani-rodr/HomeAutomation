@@ -17,28 +17,28 @@ public sealed class DeskLightSettings : IValidatableObject
         Description = "Long occupancy delay in seconds used for sustained desk presence."
     )]
     [Range(1, 600)]
-    public int LongSensorDelaySeconds { get; init; } = 60;
+    public int LongSensorDelaySeconds { get; init; }
 
     [Display(
         Name = "Short Sensor Delay (s)",
         Description = "Short occupancy delay in seconds used for quick desk transitions."
     )]
     [Range(1, 600)]
-    public int ShortSensorDelaySeconds { get; init; } = 20;
+    public int ShortSensorDelaySeconds { get; init; }
 
     [Display(
         Name = "Brightness When Sala On",
         Description = "Desk light brightness level (1-255) when sala lights are on."
     )]
     [Range(1, 255)]
-    public int BrightnessWhenSalaOn { get; init; } = 230;
+    public int BrightnessWhenSalaOn { get; init; }
 
     [Display(
         Name = "Brightness When Sala Off",
         Description = "Desk light brightness level (1-255) when sala lights are off."
     )]
     [Range(1, 255)]
-    public int BrightnessWhenSalaOff { get; init; } = 125;
+    public int BrightnessWhenSalaOff { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

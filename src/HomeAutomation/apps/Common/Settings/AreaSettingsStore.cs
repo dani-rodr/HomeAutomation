@@ -99,7 +99,7 @@ public sealed class AreaSettingsStore(
     public JsonObject ResetSettings(string areaKey)
     {
         var descriptor = ResolveDescriptor(areaKey);
-        var defaultSettings = SerializeToJsonObject(CreateDefaultSettings(descriptor.SettingsType));
+        var defaultSettings = LoadDefaults(descriptor);
 
         SaveSectionToFile(descriptor, defaultSettings);
 
@@ -118,15 +118,14 @@ public sealed class AreaSettingsStore(
     {
         if (!File.Exists(descriptor.SettingsFilePath))
         {
-            var defaultSettings = SerializeToJsonObject(
-                CreateDefaultSettings(descriptor.SettingsType)
-            );
+            var defaultSettings = LoadDefaults(descriptor);
             SaveSectionToFile(descriptor, defaultSettings);
             return DeserializeToType(defaultSettings, descriptor.SettingsType);
         }
 
-        var section = LoadSectionFromFile(descriptor);
-        return DeserializeToType(section, descriptor.SettingsType);
+        // Settings missing from the file, such as newly added ones, come from the defaults
+        var settings = Merge(LoadDefaults(descriptor), LoadSectionFromFile(descriptor));
+        return DeserializeToType(settings, descriptor.SettingsType);
     }
 
     private AreaSettingsDescriptor ResolveDescriptor(string areaKey)
@@ -149,14 +148,53 @@ public sealed class AreaSettingsStore(
             );
         }
 
-        var root = LoadYamlAsJsonObject(descriptor.SettingsFilePath);
+        return ParseSection(
+            File.ReadAllText(descriptor.SettingsFilePath),
+            descriptor,
+            descriptor.SettingsFilePath
+        );
+    }
+
+    private static JsonObject LoadDefaults(AreaSettingsDescriptor descriptor)
+    {
+        var resourceName = $"{descriptor.Key}.settings.yaml";
+        using var stream =
+            descriptor.SettingsType.Assembly.GetManifestResourceStream(resourceName)
+            ?? throw new InvalidOperationException(
+                $"Default settings '{resourceName}' are not embedded in the app."
+            );
+        using var reader = new StreamReader(stream);
+
+        return ParseSection(reader.ReadToEnd(), descriptor, resourceName);
+    }
+
+    private static JsonObject Merge(JsonObject defaults, JsonObject overrides)
+    {
+        foreach (var (key, value) in overrides)
+        {
+            defaults[key] =
+                defaults[key] is JsonObject section && value is JsonObject sectionOverrides
+                    ? Merge(section.DeepClone().AsObject(), sectionOverrides)
+                    : value?.DeepClone();
+        }
+
+        return defaults;
+    }
+
+    private static JsonObject ParseSection(
+        string yaml,
+        AreaSettingsDescriptor descriptor,
+        string source
+    )
+    {
+        var root = ParseYamlAsJsonObject(yaml, source);
         if (
             root[descriptor.SettingsSectionKey] is not JsonObject section
             && root[ToCamelCase(descriptor.SettingsSectionKey)] is not JsonObject
         )
         {
             throw new InvalidOperationException(
-                $"Settings file '{descriptor.SettingsFilePath}' does not contain section '{descriptor.SettingsSectionKey}'."
+                $"Settings file '{source}' does not contain section '{descriptor.SettingsSectionKey}'."
             );
         }
 
@@ -175,14 +213,13 @@ public sealed class AreaSettingsStore(
         SaveAtomically(descriptor.SettingsFilePath, yaml);
     }
 
-    private static JsonObject LoadYamlAsJsonObject(string filePath)
+    private static JsonObject ParseYamlAsJsonObject(string yaml, string source)
     {
-        var yaml = File.ReadAllText(filePath);
         var raw = YamlDeserializer.Deserialize<object?>(yaml);
         var node = ToJsonNode(raw);
         return node as JsonObject
             ?? throw new InvalidOperationException(
-                $"Settings YAML '{filePath}' must contain an object."
+                $"Settings YAML '{source}' must contain an object."
             );
     }
 
@@ -194,12 +231,6 @@ public sealed class AreaSettingsStore(
                 $"Unable to deserialize settings to '{settingsType.Name}'."
             );
     }
-
-    private static object CreateDefaultSettings(Type settingsType) =>
-        Activator.CreateInstance(settingsType)
-        ?? throw new InvalidOperationException(
-            $"Unable to create default settings instance for '{settingsType.Name}'."
-        );
 
     private static JsonObject SerializeToJsonObject(object settings)
     {

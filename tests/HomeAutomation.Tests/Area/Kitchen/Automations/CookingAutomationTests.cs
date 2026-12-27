@@ -33,7 +33,7 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
                 BoilingAutoOffMinutes = 12,
                 BoilingPowerThresholdWatts = 1550,
             },
-            Light = new KitchenLightSettings(),
+            Light = TestAreaSettings.KitchenLight,
         };
 
         _automation = new CookingAutomation(_entities, kitchenSettings.Cooking, _mockLogger.Object);

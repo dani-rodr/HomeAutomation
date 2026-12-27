@@ -2,13 +2,14 @@ using HomeAutomation.apps.Area.Bathroom.Automations;
 using HomeAutomation.apps.Area.Bathroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bathroom.Config;
 using HomeAutomation.apps.Area.Bathroom.Devices;
+using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.apps.Area.Bathroom;
 
 public class BathroomApp(
     IBathroomLightEntities motionEntities,
     MotionSensor motionSensor,
-    IAppConfig<BathroomSettings> settings,
+    ILiveAppConfig<BathroomSettings> settings,
     IDimmingLightControllerFactory dimmingLightControllerFactory,
     IAutomationFactory automationFactory
 ) : AppBase<BathroomSettings>(settings)

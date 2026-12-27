@@ -2,13 +2,14 @@ using HomeAutomation.apps.Area.Kitchen.Automations;
 using HomeAutomation.apps.Area.Kitchen.Automations.Entities;
 using HomeAutomation.apps.Area.Kitchen.Config;
 using HomeAutomation.apps.Area.Kitchen.Devices;
+using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.apps.Area.Kitchen;
 
 public class KitchenApp(
     IKitchenLightEntities motionEntities,
     ICookingEntities cookingEntities,
-    IAppConfig<KitchenSettings> settings,
+    ILiveAppConfig<KitchenSettings> settings,
     MotionSensor motionSensor,
     IAutomationFactory automationFactory
 ) : AppBase<KitchenSettings>(settings)

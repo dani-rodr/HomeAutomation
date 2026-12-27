@@ -10,7 +10,7 @@ HomeAutomation.apps.Area.Bedroom.Config.BedroomSettings:
     sunset:
       hourStart: 18
       hourEnd: 0
-      doorOpenTemp: 24
+      doorOpenTemp: 25
       comfortTemp: 23
       awayTemp: 25
       mode: cool
@@ -22,10 +22,10 @@ HomeAutomation.apps.Area.Bedroom.Config.BedroomSettings:
       awayTemp: 25
       mode: cool
     powerSavingTempOffsetC: 2
-    enableFanAssist: true
+    enableFanAssist: false
     fanAssistAtOrAboveSetpointC: 25
     weatherPowerSaving:
-      triggerOutdoorTempC: 32.0
+      triggerOutdoorTempC: 30.0
       recoveryOutdoorTempC: 30.0
     automation:
       masterSwitchReenableWhenNoMotionHours: 1

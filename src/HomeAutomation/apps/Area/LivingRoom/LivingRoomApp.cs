@@ -2,6 +2,7 @@ using HomeAutomation.apps.Area.LivingRoom.Automations;
 using HomeAutomation.apps.Area.LivingRoom.Automations.Entities;
 using HomeAutomation.apps.Area.LivingRoom.Config;
 using HomeAutomation.apps.Area.LivingRoom.Devices;
+using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.apps.Area.LivingRoom;
 
@@ -10,7 +11,7 @@ public class LivingRoomApp(
     ILivingRoomFanEntities fanEntities,
     IAirQualityEntities airQualityEntities,
     ITabletEntities tabletEntities,
-    IAppConfig<LivingRoomSettings> settings,
+    ILiveAppConfig<LivingRoomSettings> settings,
     ITclDisplay tclDisplay,
     IDimmingLightControllerFactory dimmingLightControllerFactory,
     MotionSensor motionSensor,

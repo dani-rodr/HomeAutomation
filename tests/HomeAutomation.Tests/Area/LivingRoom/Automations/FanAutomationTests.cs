@@ -260,8 +260,8 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
         new()
         {
             AirQuality = new LivingRoomAirQualitySettings(),
-            Light = new LivingRoomLightSettings(),
-            Fan = new LivingRoomFanSettings(),
+            Light = TestAreaSettings.LivingRoomLight,
+            Fan = TestAreaSettings.LivingRoomFan,
         };
 
     /// <summary>
