@@ -151,7 +151,7 @@ public class ClimateAutomationSchedulerTests : HaContextTestBase
                     TriggerOutdoorTempC = 32,
                     RecoveryOutdoorTempC = 30,
                 },
-                Automation = new ClimateAutomationSettings(),
+                Automation = TestAreaSettings.ClimateAutomation,
             },
             Light = new BedroomLightSettings(),
         };
@@ -200,7 +200,7 @@ public class ClimateAutomationSchedulerTests : HaContextTestBase
                     TriggerOutdoorTempC = 32,
                     RecoveryOutdoorTempC = 30,
                 },
-                Automation = new ClimateAutomationSettings(),
+                Automation = TestAreaSettings.ClimateAutomation,
             },
             Light = new BedroomLightSettings(),
         };

@@ -1,21 +1,15 @@
-using System.Text.Json;
+using System.Reflection;
 using HomeAutomation.apps.Common.Settings;
 using Microsoft.Extensions.Logging.Abstractions;
+using YamlDotNet.Serialization;
 
 namespace HomeAutomation.Tests.Common.Settings;
 
 /// <summary>
-/// The code defaults are used when a settings file is missing, such as on a new add-on version.
-/// They must match the YAML files in the repository.
+/// The YAML files are the only source of default settings, so each must be complete and valid.
 /// </summary>
 public class AreaSettingsDefaultsTests
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        WriteIndented = true,
-    };
-
     private static readonly AreaSettingsRegistry Registry = AreaSettingsRegistry.CreateFromAssembly(
         typeof(AreaSettingsRegistry).Assembly
     );
@@ -24,36 +18,83 @@ public class AreaSettingsDefaultsTests
 
     [Theory]
     [MemberData(nameof(AreaKeys))]
-    public void CodeDefaults_Should_MatchRepositoryYaml(string areaKey)
+    public void Yaml_Should_DefineEverySetting(string areaKey)
     {
-        Registry.TryGet(areaKey, out var area).Should().BeTrue();
-        File.Exists(area.SettingsFilePath).Should().BeTrue();
+        var area = GetArea(areaKey);
 
-        using var notifier = new AreaSettingsChangeNotifier();
-        var store = new AreaSettingsStore(
-            Registry,
-            notifier,
-            NullLogger<AreaSettingsStore>.Instance
-        );
+        var defined = new HashSet<string>();
+        CollectKeys(ReadDefaults(area), "", defined);
 
-        var yaml = store.GetSettings(areaKey, area.SettingsType);
-        var defaults = Activator.CreateInstance(area.SettingsType)!;
-
-        ToJson(defaults).Should().Be(ToJson(yaml));
+        defined.Should().BeEquivalentTo(GetSettingNames(area.SettingsType, ""));
     }
 
     [Theory]
     [MemberData(nameof(AreaKeys))]
-    public void CodeDefaults_Should_BeValid(string areaKey)
+    public void MissingSettingsFile_Should_UseValidDefaultsFromYaml(string areaKey)
     {
-        Registry.TryGet(areaKey, out var area).Should().BeTrue();
+        var directory = Directory.CreateTempSubdirectory("area-settings-defaults-");
+        try
+        {
+            var area = GetArea(areaKey) with
+            {
+                SettingsFilePath = Path.Combine(directory.FullName, "missing.settings.yaml"),
+            };
+            using var notifier = new AreaSettingsChangeNotifier();
+            var store = new AreaSettingsStore(
+                new AreaSettingsRegistry([area]),
+                notifier,
+                NullLogger<AreaSettingsStore>.Instance
+            );
 
-        AreaSettingsValidator
-            .Validate(Activator.CreateInstance(area.SettingsType)!)
-            .Should()
-            .BeEmpty();
+            var settings = store.GetSettings(areaKey, area.SettingsType);
+
+            AreaSettingsValidator.Validate(settings).Should().BeEmpty();
+            File.Exists(area.SettingsFilePath).Should().BeTrue();
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
     }
 
-    private static string ToJson(object settings) =>
-        JsonSerializer.Serialize(settings, settings.GetType(), JsonOptions);
+    private static AreaSettingsDescriptor GetArea(string areaKey)
+    {
+        Registry.TryGet(areaKey, out var area).Should().BeTrue();
+        return area;
+    }
+
+    private static object ReadDefaults(AreaSettingsDescriptor area)
+    {
+        using var stream = area.SettingsType.Assembly.GetManifestResourceStream(
+            $"{area.Key}.settings.yaml"
+        )!;
+        using var reader = new StreamReader(stream);
+        var root = new Deserializer().Deserialize<Dictionary<string, object>>(reader);
+
+        return root[area.SettingsSectionKey];
+    }
+
+    private static void CollectKeys(object node, string path, HashSet<string> keys)
+    {
+        if (node is not IDictionary<object, object> section)
+        {
+            keys.Add(path);
+            return;
+        }
+
+        foreach (var (key, value) in section)
+        {
+            CollectKeys(value, $"{path}/{key}", keys);
+        }
+    }
+
+    private static IEnumerable<string> GetSettingNames(Type type, string path) =>
+        type.GetProperties(BindingFlags.Instance | BindingFlags.Public)
+            .SelectMany(property =>
+            {
+                var name = $"{path}/{char.ToLowerInvariant(property.Name[0])}{property.Name[1..]}";
+                return property.PropertyType.IsPrimitive || property.PropertyType == typeof(string)
+                    ? [name]
+                    : GetSettingNames(property.PropertyType, name);
+            });
 }

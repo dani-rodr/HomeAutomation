@@ -33,6 +33,14 @@
     <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Default area settings: the only place their values are defined -->
+    <EmbeddedResource
+      Include="apps\Area\*\Config\*.settings.yaml"
+      LogicalName="%(Filename)%(Extension)"
+      WithCulture="false"
+    />
+  </ItemGroup>
+  <ItemGroup>
     <AssemblyMetadata Include="NetDaemonAddonSlug" Value="$(NetDaemonAddonSlug)" />
   </ItemGroup>
 </Project>

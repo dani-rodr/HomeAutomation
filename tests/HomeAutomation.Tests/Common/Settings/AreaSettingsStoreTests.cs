@@ -27,7 +27,7 @@ public sealed class AreaSettingsStoreTests : IDisposable
             SettingsFilePath: Path.Combine(_tempDirectory, "bathroom.settings.yaml")
         );
 
-        File.WriteAllText(_descriptor.SettingsFilePath, CreateDefaultsYaml());
+        File.WriteAllText(_descriptor.SettingsFilePath, CreateSettingsYaml());
 
         var registry = new AreaSettingsRegistry([_descriptor]);
         _changeNotifier = new Mock<IAreaSettingsChangeNotifier>();
@@ -97,7 +97,7 @@ public sealed class AreaSettingsStoreTests : IDisposable
     }
 
     [Fact]
-    public void ResetSettings_ShouldRestoreCodeDefaultsAndPublish()
+    public void ResetSettings_ShouldRestoreDefaultsAndPublish()
     {
         File.WriteAllText(
             _descriptor.SettingsFilePath,
@@ -117,12 +117,15 @@ public sealed class AreaSettingsStoreTests : IDisposable
 
         var reset = store.ResetSettings("bathroom");
 
-        reset["light"]?["motionOnDelaySeconds"]?.GetValue<int>().Should().Be(2);
+        reset["light"]
+            ?["motionOnDelaySeconds"]?.GetValue<int>()
+            .Should()
+            .Be(DefaultValue("motionOnDelaySeconds"));
         store
             .GetSettings("bathroom")["light"]
             ?["motionOnDelaySeconds"]?.GetValue<int>()
             .Should()
-            .Be(2);
+            .Be(DefaultValue("motionOnDelaySeconds"));
 
         _changeNotifier.Verify(
             x =>
@@ -136,7 +139,7 @@ public sealed class AreaSettingsStoreTests : IDisposable
     }
 
     [Fact]
-    public void GetSettings_WhenYamlMissingFields_ShouldFillFromCodeDefaults()
+    public void GetSettings_WhenYamlMissingFields_ShouldFillFromDefaults()
     {
         File.WriteAllText(
             _descriptor.SettingsFilePath,
@@ -150,11 +153,14 @@ public sealed class AreaSettingsStoreTests : IDisposable
         var settings = CreateStore().GetSettings("bathroom");
 
         settings["light"]?["motionOnDelaySeconds"]?.GetValue<int>().Should().Be(4);
-        settings["light"]?["masterSwitchDisableDelayMinutes"]?.GetValue<int>().Should().Be(5);
+        settings["light"]
+            ?["masterSwitchDisableDelayMinutes"]?.GetValue<int>()
+            .Should()
+            .Be(DefaultValue("masterSwitchDisableDelayMinutes"));
     }
 
     [Fact]
-    public void GetSettings_WhenYamlMissing_ShouldCreateFileFromCodeDefaults()
+    public void GetSettings_WhenYamlMissing_ShouldCreateFileFromDefaults()
     {
         File.Delete(_descriptor.SettingsFilePath);
 
@@ -163,8 +169,14 @@ public sealed class AreaSettingsStoreTests : IDisposable
         var settings = store.GetSettings("bathroom");
 
         File.Exists(_descriptor.SettingsFilePath).Should().BeTrue();
-        settings["light"]?["motionOnDelaySeconds"]?.GetValue<int>().Should().Be(2);
-        settings["light"]?["masterSwitchDisableDelayMinutes"]?.GetValue<int>().Should().Be(5);
+        settings["light"]
+            ?["motionOnDelaySeconds"]?.GetValue<int>()
+            .Should()
+            .Be(DefaultValue("motionOnDelaySeconds"));
+        settings["light"]
+            ?["masterSwitchDisableDelayMinutes"]?.GetValue<int>()
+            .Should()
+            .Be(DefaultValue("masterSwitchDisableDelayMinutes"));
     }
 
     public void Dispose()
@@ -175,7 +187,18 @@ public sealed class AreaSettingsStoreTests : IDisposable
         }
     }
 
-    private static string CreateDefaultsYaml() =>
+    private static int DefaultValue(string setting)
+    {
+        using var stream = typeof(BathroomSettings).Assembly.GetManifestResourceStream(
+            "bathroom.settings.yaml"
+        )!;
+        using var reader = new StreamReader(stream);
+        var line = reader.ReadToEnd().Split('\n').Single(x => x.Contains($"{setting}:"));
+
+        return int.Parse(line.Split(':')[1]);
+    }
+
+    private static string CreateSettingsYaml() =>
         $"""
             {typeof(BathroomSettings).FullName}:
               light:

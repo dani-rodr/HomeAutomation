@@ -170,5 +170,5 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         public ButtonEntity Restart => new(haContext, "button.restart");
     }
 
-    private static DeskSettings CreateSettings() => new() { Light = new DeskLightSettings() };
+    private static DeskSettings CreateSettings() => new() { Light = TestAreaSettings.DeskLight };
 }

@@ -95,7 +95,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
                 TriggerOutdoorTempC = 32,
                 RecoveryOutdoorTempC = 30,
             },
-            Automation = new ClimateAutomationSettings(),
+            Automation = TestAreaSettings.ClimateAutomation,
         };
 
         _mockClimateAutomationScheduler
@@ -190,7 +190,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
                         TriggerOutdoorTempC = 32,
                         RecoveryOutdoorTempC = 30,
                     },
-                    Automation = new ClimateAutomationSettings(),
+                    Automation = TestAreaSettings.ClimateAutomation,
                 }
             );
 

@@ -44,8 +44,8 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         new()
         {
             AirQuality = new LivingRoomAirQualitySettings(),
-            Light = new LivingRoomLightSettings(),
-            Fan = new LivingRoomFanSettings(),
+            Light = TestAreaSettings.LivingRoomLight,
+            Fan = TestAreaSettings.LivingRoomFan,
         };
 
     #region Dimming Controller Integration Tests

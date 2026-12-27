@@ -2,12 +2,13 @@ using HomeAutomation.apps.Area.Desk.Automations;
 using HomeAutomation.apps.Area.Desk.Automations.Entities;
 using HomeAutomation.apps.Area.Desk.Config;
 using HomeAutomation.apps.Area.Desk.Devices;
+using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.apps.Area.Desk;
 
 public class DeskApp(
     IDeskLightEntities deskMotionEntities,
-    IAppConfig<DeskSettings> settings,
+    ILiveAppConfig<DeskSettings> settings,
     ILgDisplay lgDisplay,
     IDesktop desktop,
     MotionSensor motionSensor,

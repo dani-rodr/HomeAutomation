@@ -38,7 +38,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     #region Custom Timing Tests (Kitchen-Specific)
 
     private static KitchenSettings CreateSettings() =>
-        new() { Cooking = new KitchenCookingSettings(), Light = new KitchenLightSettings() };
+        new() { Cooking = new KitchenCookingSettings(), Light = TestAreaSettings.KitchenLight };
 
     [Fact]
     public void MotionDetected_WithCustomTiming_Should_SetupCorrectSubscription()

@@ -23,21 +23,21 @@ public sealed class LivingRoomAirQualitySettings : IValidatableObject
         Description = "PM2.5 value at or below which air quality is treated as clean."
     )]
     [Range(0, 100)]
-    public int CleanThresholdPm25 { get; init; } = 7;
+    public int CleanThresholdPm25 { get; init; }
 
     [Display(
         Name = "Dirty Threshold PM2.5",
         Description = "PM2.5 value at or above which air quality is treated as dirty."
     )]
     [Range(1, 500)]
-    public int DirtyThresholdPm25 { get; init; } = 75;
+    public int DirtyThresholdPm25 { get; init; }
 
     [Display(
         Name = "Manual Override Reset (min)",
         Description = "Minutes before manual fan override is cleared."
     )]
     [Range(1, 180)]
-    public int ManualOverrideResetMinutes { get; init; } = 10;
+    public int ManualOverrideResetMinutes { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
@@ -58,49 +58,49 @@ public sealed class LivingRoomLightSettings
         Description = "Base wait time for living room occupancy sensor transitions."
     )]
     [Range(1, 300)]
-    public int SensorWaitSeconds { get; init; } = 30;
+    public int SensorWaitSeconds { get; init; }
 
     [Display(
         Name = "Sensor Active Delay (s)",
         Description = "Delay in seconds before occupancy is considered active."
     )]
     [Range(1, 900)]
-    public int SensorActiveDelayValue { get; init; } = 45;
+    public int SensorActiveDelayValue { get; init; }
 
     [Display(
         Name = "Sensor Inactive Delay (s)",
         Description = "Delay in seconds before occupancy is considered inactive."
     )]
     [Range(1, 60)]
-    public int SensorInactiveDelayValue { get; init; } = 1;
+    public int SensorInactiveDelayValue { get; init; }
 
     [Display(
         Name = "Dimming Brightness (%)",
         Description = "Brightness percentage used during dimming transitions."
     )]
     [Range(1, 100)]
-    public int DimmingBrightnessPct { get; init; } = 80;
+    public int DimmingBrightnessPct { get; init; }
 
     [Display(
         Name = "Dimming Delay (s)",
         Description = "Seconds to wait before dimming lights after trigger."
     )]
     [Range(1, 300)]
-    public int DimmingDelaySeconds { get; init; } = 15;
+    public int DimmingDelaySeconds { get; init; }
 
     [Display(
         Name = "TV-Off Reenable (min)",
         Description = "Minutes after TV turns off before re-enabling master switch automation."
     )]
     [Range(1, 240)]
-    public int TvOffMasterSwitchReenableMinutes { get; init; } = 30;
+    public int TvOffMasterSwitchReenableMinutes { get; init; }
 
     [Display(
         Name = "Kitchen Occupancy Delay (s)",
         Description = "Delay in seconds used when kitchen occupancy influences living room lights."
     )]
     [Range(1, 120)]
-    public int KitchenOccupancyDelaySeconds { get; init; } = 10;
+    public int KitchenOccupancyDelaySeconds { get; init; }
 }
 
 public sealed class LivingRoomFanSettings
@@ -110,12 +110,12 @@ public sealed class LivingRoomFanSettings
         Description = "Seconds to wait after motion before turning the living room fan on."
     )]
     [Range(1, 120)]
-    public int MotionOnDelaySeconds { get; init; } = 3;
+    public int MotionOnDelaySeconds { get; init; }
 
     [Display(
         Name = "Motion Off Delay (min)",
         Description = "Minutes to wait after motion clears before turning the living room fan off."
     )]
     [Range(1, 60)]
-    public int MotionOffDelayMinutes { get; init; } = 1;
+    public int MotionOffDelayMinutes { get; init; }
 }

@@ -20,14 +20,14 @@ public sealed class KitchenCookingSettings
         Description = "Maximum minutes the boiler can stay active before auto shut-off."
     )]
     [Range(1, 180)]
-    public int BoilingAutoOffMinutes { get; init; } = 12;
+    public int BoilingAutoOffMinutes { get; init; }
 
     [Display(
         Name = "Boiling Power Threshold (W)",
         Description = "Power level in watts that indicates boiling mode is active."
     )]
     [Range(500, 5000)]
-    public int BoilingPowerThresholdWatts { get; init; } = 1550;
+    public int BoilingPowerThresholdWatts { get; init; }
 }
 
 public sealed class KitchenLightSettings
@@ -37,26 +37,26 @@ public sealed class KitchenLightSettings
         Description = "Base wait time used by the kitchen sensor logic before state transitions."
     )]
     [Range(0, 120)]
-    public int SensorWaitSeconds { get; init; } = 20;
+    public int SensorWaitSeconds { get; init; }
 
     [Display(
         Name = "Sensor Active Delay (s)",
         Description = "Delay in seconds before treating the kitchen sensor as actively occupied."
     )]
     [Range(0, 120)]
-    public int SensorActiveDelayValue { get; init; } = 20;
+    public int SensorActiveDelayValue { get; init; }
 
     [Display(
         Name = "Sensor Inactive Delay (s)",
         Description = "Delay in seconds before treating the kitchen sensor as inactive."
     )]
     [Range(0, 120)]
-    public int SensorInactiveDelayValue { get; init; } = 3;
+    public int SensorInactiveDelayValue { get; init; }
 
     [Display(
         Name = "Motion On Delay (s)",
         Description = "Seconds to wait after kitchen motion before turning lights on."
     )]
     [Range(0, 120)]
-    public int MotionOnDelaySeconds { get; init; } = 1;
+    public int MotionOnDelaySeconds { get; init; }
 }
