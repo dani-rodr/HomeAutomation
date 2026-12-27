@@ -139,6 +139,7 @@ Wrap with try-catch + CancellationToken; never fire-and-forget async inside `Sub
 
 ## Project Config Notes
 
+- **Versions**: .NET, NetDaemon and add-on slug live in `Directory.Build.props`; keep `nd-codegen` in `.config/dotnet-tools.json` on the same version
 - **Generated code**: `HomeAssistantGenerated.cs` (run `nd-codegen` to refresh)
 - **Global usings**: `apps/GlobalUsings.cs` — add when ≥ 3 files share a namespace
 - **EditorConfig**: `.editorconfig` enforces style rules

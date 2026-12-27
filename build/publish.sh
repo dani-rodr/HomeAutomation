@@ -15,8 +15,11 @@ ip="192.168.0.134"
 port=$(jq -r '.HomeAssistant.Port' "$APPSETTINGS")
 token=$(jq -r '.HomeAssistant.Token' "$APPSETTINGS_DEV")
 
-# CHANGE ME
-slug='c6a2317c_netdaemon7'
+# Versions and slug live in Directory.Build.props
+PROPS="$SCRIPT_DIR/../Directory.Build.props"
+prop() { sed -n "s:.*<$1>\([^<]*\)<.*:\1:p" "$PROPS"; }
+slug=$(prop NetDaemonAddonSlug)
+[[ "$slug" =~ _netdaemon[0-9]+$ ]] || { echo "Invalid NetDaemonAddonSlug: $slug"; exit 1; }
 version="${slug##*_}"
 addon_json="{\"addon\": \"$slug\"}"
 
@@ -42,7 +45,7 @@ ha_call() {
 
 # ha_call "light/toggle" "{\"entity_id\": \"light.sala_lights_group\"}"
 dotnet publish -c Release "$PROJECT_PATH"
-publish_dir=$(find "$PROJECT_DIR/bin/Release" -type d -path "*/net11.0/publish" | head -n 1)
+publish_dir=$(find "$PROJECT_DIR/bin/Release" -type d -path "*/$(prop TargetFramework)/publish" | head -n 1)
 
 # Rsync with change detection
 echo "Deploying via rsync..."

@@ -19,16 +19,20 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup .NET 11
+      - name: Read .NET version
+        id: versions
+        run: echo "dotnet=$(sed -n 's:.*<TargetFramework>net\([0-9]*\)\..*:\1:p' Directory.Build.props).x" >> "$GITHUB_OUTPUT"
+
+      - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '11.x'
+          dotnet-version: ${{ steps.versions.outputs.dotnet }}
 
       - name: Cache NuGet packages
         uses: actions/cache@v4
         with:
           path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Build.props') }}
           restore-keys: nuget-${{ runner.os }}-
 
       - name: Cache build outputs
@@ -37,7 +41,7 @@ jobs:
           path: |
             **/bin
             **/obj
-          key: build-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}-${{ hashFiles('**/*.cs') }}
+          key: build-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Build.props') }}-${{ hashFiles('**/*.cs') }}
           restore-keys: |
             build-${{ runner.os }}-
 
@@ -117,11 +121,20 @@ jobs:
           echo "Before: $before_sha"
           echo "After:  $after_sha"
 
-          if git diff --quiet $before_sha $after_sha -- src/HomeAutomation; then
+          if git diff --quiet $before_sha $after_sha -- src/HomeAutomation Directory.Build.props; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
+
+      - name: Read add-on slug
+        id: addon
+        run: |
+          slug=$(sed -n 's:.*<NetDaemonAddonSlug>\([a-z0-9_]*\)<.*:\1:p' Directory.Build.props)
+          # The folder is synced with --delete, so never continue with a wrong name
+          [[ "$slug" =~ _netdaemon[0-9]+$ ]] || { echo "Invalid NetDaemonAddonSlug: $slug"; exit 1; }
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          echo "folder=${slug##*_}" >> "$GITHUB_OUTPUT"
 
       - name: Download build artifact
         if: steps.changes.outputs.changed == 'true'
@@ -149,7 +162,7 @@ jobs:
 
       - name: Deploy via rsync
         if: steps.changes.outputs.changed == 'true'
-        run: rsync -az --delete --exclude='apps/Area/*/Config/*.settings.yaml' -e "ssh -o StrictHostKeyChecking=no" publish_output/ root@${{ secrets.HA_IP }}:/config/netdaemon7/
+        run: rsync -az --delete --exclude='apps/Area/*/Config/*.settings.yaml' -e "ssh -o StrictHostKeyChecking=no" publish_output/ root@${{ secrets.HA_IP }}:/config/${{ steps.addon.outputs.folder }}/
 
       - name: Restart NetDaemon addon
         if: steps.changes.outputs.changed == 'true'
@@ -157,7 +170,7 @@ jobs:
           curl -s -X POST \
             -H "Authorization: Bearer ${{ secrets.HA_TOKEN }}" \
             -H "Content-Type: application/json" \
-            -d '{"addon": "c6a2317c_netdaemon7"}' \
+            -d '{"addon": "${{ steps.addon.outputs.slug }}"}' \
             http://${{ secrets.HA_IP }}:${{ secrets.HA_PORT }}/api/services/hassio/addon_restart
 
       - name: Notify mobile app of deployment
