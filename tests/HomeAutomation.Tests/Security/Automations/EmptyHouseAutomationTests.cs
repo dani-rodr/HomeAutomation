@@ -26,7 +26,7 @@ public class EmptyHouseAutomationTests : AutomationTestBase<EmptyHouseAutomation
     }
 
     [Fact]
-    public void NoMotionFor5Minutes_Should_TurnOnRoomAutomations()
+    public void NoMotionFor5Minutes_Should_TurnKitchenOffAndOtherAutomationsOn()
     {
         HaContext.SimulateStateChange(HOUSE, "on", "off");
 
@@ -35,19 +35,30 @@ public class EmptyHouseAutomationTests : AutomationTestBase<EmptyHouseAutomation
 
         HaContext.AdvanceTimeBySeconds(1);
         HaContext.ShouldHaveCalledSwitchTurnOn("switch.sala_fan_automation");
-        HaContext.ShouldHaveCalledSwitchTurnOn("switch.kitchen_motion_sensor");
+        HaContext.ShouldHaveCalledSwitchTurnOff("switch.kitchen_motion_sensor");
+        HaContext.ShouldHaveCalledLightTurnOff("light.rgb_light_strip");
         HaContext.ShouldHaveCalledSwitchTurnOn("switch.bedroom_fan_automation");
         HaContext.ShouldHaveCalledSwitchTurnOn("switch.bedroom_motion_sensor");
         HaContext.ShouldHaveCalledSwitchTurnOn("switch.pantry_motion_sensor");
-        HaContext.ShouldHaveServiceCallCount(5);
+        HaContext.ShouldHaveServiceCallCount(6);
     }
 
-    [Theory]
-    [InlineData(KITCHEN)]
-    [InlineData(DESK)]
-    public void SomeoneInKitchenOrDesk_Should_NotReset(string sensor)
+    [Fact]
+    public void KitchenSensorTriggers_Should_NotDelayReset()
     {
-        HaContext.SimulateStateChange(sensor, "off", "on");
+        HaContext.SimulateStateChange(HOUSE, "on", "off");
+        HaContext.AdvanceTimeBySeconds(240);
+        HaContext.SimulateStateChange(KITCHEN, "off", "on");
+
+        HaContext.AdvanceTimeBySeconds(60);
+
+        HaContext.ShouldHaveServiceCallCount(6);
+    }
+
+    [Fact]
+    public void SomeoneAtDesk_Should_NotReset()
+    {
+        HaContext.SimulateStateChange(DESK, "off", "on");
         HaContext.SimulateStateChange(HOUSE, "on", "off");
 
         HaContext.AdvanceTimeBySeconds(3600);
@@ -60,14 +71,14 @@ public class EmptyHouseAutomationTests : AutomationTestBase<EmptyHouseAutomation
     {
         HaContext.SimulateStateChange(HOUSE, "on", "off");
         HaContext.AdvanceTimeBySeconds(240);
-        HaContext.SimulateStateChange(KITCHEN, "off", "on");
-        HaContext.SimulateStateChange(KITCHEN, "on", "off");
+        HaContext.SimulateStateChange(DESK, "off", "on");
+        HaContext.SimulateStateChange(DESK, "on", "off");
 
         HaContext.AdvanceTimeBySeconds(299);
         HaContext.ShouldHaveNoServiceCalls();
 
         HaContext.AdvanceTimeBySeconds(1);
-        HaContext.ShouldHaveServiceCallCount(5);
+        HaContext.ShouldHaveServiceCallCount(6);
     }
 
     protected override void Dispose(bool disposing)
