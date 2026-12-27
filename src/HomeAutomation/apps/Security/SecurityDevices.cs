@@ -16,7 +16,7 @@ public class SecurityDevices(GlobalDevices globalDevices, Entities entities)
         [entities.BinarySensor.Oneplus13Ble];
 
     public IEnumerable<BinarySensorEntity> DanielAwayTriggers =>
-        [entities.BinarySensor.PocoF4GtBluetoothState, entities.BinarySensor.Oneplus13Ble];
+        [entities.BinarySensor.Oneplus13Ble];
 
     public IEnumerable<BinarySensorEntity> AthenaHomeTriggers => [entities.BinarySensor.Iphone];
 

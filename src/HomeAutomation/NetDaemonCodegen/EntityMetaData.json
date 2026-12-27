@@ -34,19 +34,9 @@
           "cSharpName": "BedLights1"
         },
         {
-          "id": "light.browser_mod_d407d4ae_c3026b27_screen",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Screen",
-          "cSharpName": "BrowserModD407d4aeC3026b27Screen"
-        },
-        {
           "id": "light.controller_rgb_df1c0d",
           "friendlyName": "Controller RGB DF1C0D",
           "cSharpName": "ControllerRgbDf1c0d"
-        },
-        {
-          "id": "light.guest_screen",
-          "friendlyName": "Guest Screen",
-          "cSharpName": "GuestScreen"
         },
         {
           "id": "light.lg_display",
@@ -329,16 +319,6 @@
           "id": "media_player.adb_65c755",
           "friendlyName": "ADB 65C755",
           "cSharpName": "Adb65c755"
-        },
-        {
-          "id": "media_player.browser_mod_d407d4ae_c3026b27",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27",
-          "cSharpName": "BrowserModD407d4aeC3026b27"
-        },
-        {
-          "id": "media_player.guest",
-          "friendlyName": "Guest",
-          "cSharpName": "Guest"
         },
         {
           "id": "media_player.lg_tv",
@@ -817,21 +797,6 @@
           "cSharpName": "BrowserGuestOnline"
         },
         {
-          "id": "binary_sensor.browser_mod_d407d4ae_c3026b27",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27",
-          "cSharpName": "BrowserModD407d4aeC3026b27"
-        },
-        {
-          "id": "binary_sensor.browser_mod_d407d4ae_c3026b27_browser_dark_mode",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Browser dark mode",
-          "cSharpName": "BrowserModD407d4aeC3026b27BrowserDarkMode"
-        },
-        {
-          "id": "binary_sensor.browser_mod_d407d4ae_c3026b27_browser_fullykiosk",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Browser FullyKiosk",
-          "cSharpName": "BrowserModD407d4aeC3026b27BrowserFullykiosk"
-        },
-        {
           "id": "binary_sensor.budgetbakers_wallet_bpi_archived",
           "friendlyName": "BudgetBakers Wallet BPI Archived",
           "cSharpName": "BudgetbakersWalletBpiArchived"
@@ -870,16 +835,6 @@
           "id": "binary_sensor.budgetbakers_wallet_metrobank_archived",
           "friendlyName": "BudgetBakers Wallet Metrobank Archived",
           "cSharpName": "BudgetbakersWalletMetrobankArchived"
-        },
-        {
-          "id": "binary_sensor.ceiling_fan_cloud_connection",
-          "friendlyName": "Ceiling Fan Cloud connection",
-          "cSharpName": "CeilingFanCloudConnection"
-        },
-        {
-          "id": "binary_sensor.ceiling_fan_overheated",
-          "friendlyName": "Ceiling Fan Overheated",
-          "cSharpName": "CeilingFanOverheated"
         },
         {
           "id": "binary_sensor.contact_sensor_door",
@@ -945,21 +900,6 @@
           "id": "binary_sensor.front_door_ui_wrapper",
           "friendlyName": "Front Door UI",
           "cSharpName": "FrontDoorUiWrapper"
-        },
-        {
-          "id": "binary_sensor.guest",
-          "friendlyName": "Guest",
-          "cSharpName": "Guest"
-        },
-        {
-          "id": "binary_sensor.guest_browser_dark_mode",
-          "friendlyName": "Guest Browser dark mode",
-          "cSharpName": "GuestBrowserDarkMode"
-        },
-        {
-          "id": "binary_sensor.guest_browser_fullykiosk",
-          "friendlyName": "Guest Browser FullyKiosk",
-          "cSharpName": "GuestBrowserFullykiosk"
         },
         {
           "id": "binary_sensor.guest_focus",
@@ -1140,16 +1080,6 @@
           "id": "binary_sensor.pantry_motion_sensors",
           "friendlyName": "Pantry Presence Sensors",
           "cSharpName": "PantryMotionSensors"
-        },
-        {
-          "id": "binary_sensor.poco_f4_gt_bluetooth_state",
-          "friendlyName": "POCO F4 GT Bluetooth state",
-          "cSharpName": "PocoF4GtBluetoothState"
-        },
-        {
-          "id": "binary_sensor.poco_f4_gt_work_profile",
-          "friendlyName": "POCO F4 GT Work profile",
-          "cSharpName": "PocoF4GtWorkProfile"
         },
         {
           "id": "binary_sensor.rgb_light_strip_cloud_connection",
@@ -1707,11 +1637,6 @@
           "id": "button.budgetbakers_wallet_budgetbakers_wallet_sync_now",
           "friendlyName": "BudgetBakers Wallet BudgetBakers Wallet Sync Now",
           "cSharpName": "BudgetbakersWalletBudgetbakersWalletSyncNow"
-        },
-        {
-          "id": "button.ceiling_fan_restart",
-          "friendlyName": "Ceiling Fan Restart",
-          "cSharpName": "CeilingFanRestart"
         },
         {
           "id": "button.controller_rgb_df1c0d_restart",
@@ -2327,6 +2252,11 @@
           "cSharpName": "Krzl"
         },
         {
+          "id": "device_tracker.mi_watch_lite_79a6_bermuda_tracker",
+          "friendlyName": "bermuda_8c_ce_fd_a9_79_a6 Bermuda Tracker",
+          "cSharpName": "MiWatchLite79a6BermudaTracker"
+        },
+        {
           "id": "device_tracker.my_iphone",
           "friendlyName": "IPhone 11",
           "cSharpName": "MyIphone"
@@ -2342,9 +2272,9 @@
           "cSharpName": "Oneplus13"
         },
         {
-          "id": "device_tracker.poco_f4_gt_mobile",
-          "friendlyName": "POCO F4 GT",
-          "cSharpName": "PocoF4GtMobile"
+          "id": "device_tracker.redmi_watch_5_active_7e31_bermuda_tracker",
+          "friendlyName": "Redmi Watch 5 Bermuda Tracker",
+          "cSharpName": "RedmiWatch5Active7e31BermudaTracker"
         }
       ],
       "attributes": [
@@ -2668,11 +2598,6 @@
           "id": "input_button.remote_pc",
           "friendlyName": "Remote PC",
           "cSharpName": "RemotePc"
-        },
-        {
-          "id": "input_button.show_pc",
-          "friendlyName": "Show PC",
-          "cSharpName": "ShowPc"
         }
       ],
       "attributes": [
@@ -3113,11 +3038,6 @@
           "cSharpName": "BedroomMotionSensorTimeout"
         },
         {
-          "id": "number.ceiling_fan_turn_off_in",
-          "friendlyName": "Ceiling Fan Turn off in",
-          "cSharpName": "CeilingFanTurnOffIn"
-        },
-        {
           "id": "number.controller_rgb_df1c0d_effect_speed",
           "friendlyName": "Controller RGB DF1C0D Effect speed",
           "cSharpName": "ControllerRgbDf1c0dEffectSpeed"
@@ -3358,6 +3278,11 @@
           "cSharpName": "KitchenMotionSensorTimeout2"
         },
         {
+          "id": "number.mi_watch_lite_79a6_calibration_ref_power_at_1m_0_for_default",
+          "friendlyName": "bermuda_8c_ce_fd_a9_79_a6 Calibration Ref Power at 1m. 0 for default.",
+          "cSharpName": "MiWatchLite79a6CalibrationRefPowerAt1m0ForDefault"
+        },
+        {
           "id": "number.mipad_esphome_bluetooth_away_delay",
           "friendlyName": "Mipad Esphome Bluetooth Away Delay",
           "cSharpName": "MipadEsphomeBluetoothAwayDelay"
@@ -3506,6 +3431,11 @@
           "id": "number.pantry_motion_sensor_timeout",
           "friendlyName": "Pantry Motion Sensor timeout",
           "cSharpName": "PantryMotionSensorTimeout"
+        },
+        {
+          "id": "number.redmi_watch_5_active_7e31_calibration_ref_power_at_1m_0_for_default",
+          "friendlyName": "Redmi Watch 5 Calibration Ref Power at 1m. 0 for default.",
+          "cSharpName": "RedmiWatch5Active7e31CalibrationRefPowerAt1m0ForDefault"
         },
         {
           "id": "number.rgb_light_strip_smooth_off",
@@ -3886,24 +3816,9 @@
       "domain": "script",
       "entities": [
         {
-          "id": "script.1714535235439",
-          "friendlyName": "Launch App",
-          "cSharpName": "_1714535235439"
-        },
-        {
           "id": "script.ask_pc_shutdown",
           "friendlyName": "Ask PC Shutdown ",
           "cSharpName": "AskPcShutdown"
-        },
-        {
-          "id": "script.launch_hlk_radar_tool",
-          "friendlyName": "Launch HLK Radar Tool",
-          "cSharpName": "LaunchHlkRadarTool"
-        },
-        {
-          "id": "script.set_poco_f4_gt_alarm",
-          "friendlyName": "Set Poco F4 GT Alarm",
-          "cSharpName": "SetPocoF4GtAlarm"
         }
       ],
       "attributes": [
@@ -3941,11 +3856,6 @@
           "id": "select.ac_external_temperature_sensor",
           "friendlyName": "AC External Temperature Sensor",
           "cSharpName": "AcExternalTemperatureSensor"
-        },
-        {
-          "id": "select.ai_entities",
-          "friendlyName": "AI Entities",
-          "cSharpName": "AiEntities"
         },
         {
           "id": "select.baby_camera_automatic_alarm",
@@ -4269,7 +4179,7 @@
         },
         {
           "id": "select.sonoff_1002352c40_1",
-          "friendlyName": "EWeLink Plug Bedroom 2 Bed Plug 2",
+          "friendlyName": "EWeLink Ceiling Fan Bed Plug 2",
           "cSharpName": "Sonoff1002352c401"
         },
         {
@@ -4338,6 +4248,16 @@
           "jsonName": "device_class",
           "cSharpName": "DeviceClass",
           "clrType": "System.String"
+        },
+        {
+          "jsonName": "restored",
+          "cSharpName": "Restored",
+          "clrType": "System.Boolean"
+        },
+        {
+          "jsonName": "supported_features",
+          "cSharpName": "SupportedFeatures",
+          "clrType": "System.Double"
         }
       ]
     },
@@ -4485,36 +4405,6 @@
           "cSharpName": "BinarySensors"
         },
         {
-          "id": "sensor.browser_mod_d407d4ae_c3026b27_browser_id",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Browser ID",
-          "cSharpName": "BrowserModD407d4aeC3026b27BrowserId"
-        },
-        {
-          "id": "sensor.browser_mod_d407d4ae_c3026b27_browser_path",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Browser path",
-          "cSharpName": "BrowserModD407d4aeC3026b27BrowserPath"
-        },
-        {
-          "id": "sensor.browser_mod_d407d4ae_c3026b27_browser_user",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Browser user",
-          "cSharpName": "BrowserModD407d4aeC3026b27BrowserUser"
-        },
-        {
-          "id": "sensor.browser_mod_d407d4ae_c3026b27_browser_useragent",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Browser userAgent",
-          "cSharpName": "BrowserModD407d4aeC3026b27BrowserUseragent"
-        },
-        {
-          "id": "sensor.browser_mod_d407d4ae_c3026b27_browser_visibility",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Browser visibility",
-          "cSharpName": "BrowserModD407d4aeC3026b27BrowserVisibility"
-        },
-        {
-          "id": "sensor.browser_mod_d407d4ae_c3026b27_panel",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Panel",
-          "cSharpName": "BrowserModD407d4aeC3026b27Panel"
-        },
-        {
           "id": "sensor.budgetbakers_wallet_bpi_currency",
           "friendlyName": "BudgetBakers Wallet BPI Currency",
           "cSharpName": "BudgetbakersWalletBpiCurrency"
@@ -4653,11 +4543,6 @@
           "id": "sensor.cameras",
           "friendlyName": "Home Assistant Cameras",
           "cSharpName": "Cameras"
-        },
-        {
-          "id": "sensor.ceiling_fan_auto_off_at",
-          "friendlyName": "Ceiling Fan Auto-off at",
-          "cSharpName": "CeilingFanAutoOffAt"
         },
         {
           "id": "sensor.climate",
@@ -4830,31 +4715,6 @@
           "cSharpName": "GuestBatteryState"
         },
         {
-          "id": "sensor.guest_browser_id",
-          "friendlyName": "Guest Browser ID",
-          "cSharpName": "GuestBrowserId"
-        },
-        {
-          "id": "sensor.guest_browser_path",
-          "friendlyName": "Guest Browser path",
-          "cSharpName": "GuestBrowserPath"
-        },
-        {
-          "id": "sensor.guest_browser_user",
-          "friendlyName": "Guest Browser user",
-          "cSharpName": "GuestBrowserUser"
-        },
-        {
-          "id": "sensor.guest_browser_useragent",
-          "friendlyName": "Guest Browser userAgent",
-          "cSharpName": "GuestBrowserUseragent"
-        },
-        {
-          "id": "sensor.guest_browser_visibility",
-          "friendlyName": "Guest Browser visibility",
-          "cSharpName": "GuestBrowserVisibility"
-        },
-        {
           "id": "sensor.guest_bssid",
           "friendlyName": "Guest BSSID",
           "cSharpName": "GuestBssid"
@@ -4895,11 +4755,6 @@
           "cSharpName": "GuestLocationPermission"
         },
         {
-          "id": "sensor.guest_panel",
-          "friendlyName": "Guest Panel",
-          "cSharpName": "GuestPanel"
-        },
-        {
           "id": "sensor.guest_pressure",
           "friendlyName": "Guest Pressure",
           "cSharpName": "GuestPressure"
@@ -4913,6 +4768,11 @@
           "id": "sensor.guest_steps",
           "friendlyName": "Guest Steps",
           "cSharpName": "GuestSteps"
+        },
+        {
+          "id": "sensor.ha_mcp_file_yaml_tools_version",
+          "friendlyName": "HA-MCP File \u0026 YAML Tools Version",
+          "cSharpName": "HaMcpFileYamlToolsVersion"
         },
         {
           "id": "sensor.humidifiers",
@@ -5150,6 +5010,11 @@
           "cSharpName": "MeralcoElectricityRatesRateTrend"
         },
         {
+          "id": "sensor.mi_watch_lite_79a6_area",
+          "friendlyName": "bermuda_8c_ce_fd_a9_79_a6 Area",
+          "cSharpName": "MiWatchLite79a6Area"
+        },
+        {
           "id": "sensor.mipad_browser_id",
           "friendlyName": "MiPad Browser ID",
           "cSharpName": "MipadBrowserId"
@@ -5340,41 +5205,6 @@
           "cSharpName": "Persons"
         },
         {
-          "id": "sensor.poco_f4_gt_ble_transmitter",
-          "friendlyName": "POCO F4 GT BLE transmitter",
-          "cSharpName": "PocoF4GtBleTransmitter"
-        },
-        {
-          "id": "sensor.poco_f4_gt_detected_activity",
-          "friendlyName": "POCO F4 GT Detected activity",
-          "cSharpName": "PocoF4GtDetectedActivity"
-        },
-        {
-          "id": "sensor.poco_f4_gt_last_notification",
-          "friendlyName": "POCO F4 GT Last notification",
-          "cSharpName": "PocoF4GtLastNotification"
-        },
-        {
-          "id": "sensor.poco_f4_gt_last_removed_notification",
-          "friendlyName": "POCO F4 GT Last removed notification",
-          "cSharpName": "PocoF4GtLastRemovedNotification"
-        },
-        {
-          "id": "sensor.poco_f4_gt_last_update_trigger",
-          "friendlyName": "POCO F4 GT Last update trigger",
-          "cSharpName": "PocoF4GtLastUpdateTrigger"
-        },
-        {
-          "id": "sensor.poco_f4_gt_public_ip_address",
-          "friendlyName": "POCO F4 GT Public IP address",
-          "cSharpName": "PocoF4GtPublicIpAddress"
-        },
-        {
-          "id": "sensor.poco_f4_gt_screen_brightness",
-          "friendlyName": "POCO F4 GT Screen brightness",
-          "cSharpName": "PocoF4GtScreenBrightness"
-        },
-        {
           "id": "sensor.real_debrid_download_link",
           "friendlyName": "Real Debrid Download Link",
           "cSharpName": "RealDebridDownloadLink"
@@ -5451,7 +5281,7 @@
         },
         {
           "id": "sensor.sonoff_1002352c40_action",
-          "friendlyName": "EWeLink Plug Bedroom 2 Action",
+          "friendlyName": "EWeLink Ceiling Fan Action",
           "cSharpName": "Sonoff1002352c40Action"
         },
         {
@@ -7093,16 +6923,6 @@
           "cSharpName": "BedroomMotionSensorXiaomiMiScaleWeight"
         },
         {
-          "id": "sensor.browser_mod_d407d4ae_c3026b27_browser_height",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Browser height",
-          "cSharpName": "BrowserModD407d4aeC3026b27BrowserHeight"
-        },
-        {
-          "id": "sensor.browser_mod_d407d4ae_c3026b27_browser_width",
-          "friendlyName": "browser_mod_d407d4ae_c3026b27 Browser width",
-          "cSharpName": "BrowserModD407d4aeC3026b27BrowserWidth"
-        },
-        {
           "id": "sensor.budgetbakers_wallet_bpi_balance",
           "friendlyName": "BudgetBakers Wallet BPI Balance",
           "cSharpName": "BudgetbakersWalletBpiBalance"
@@ -7273,8 +7093,13 @@
           "cSharpName": "DeskMotionSensorUptimeSensor"
         },
         {
+          "id": "sensor.energy_ac",
+          "friendlyName": "Energy (AC)",
+          "cSharpName": "EnergyAc"
+        },
+        {
           "id": "sensor.energy_bathroom_lights",
-          "friendlyName": "Energy (Bathroom Lights)",
+          "friendlyName": "Bathroom Lights Energy",
           "cSharpName": "EnergyBathroomLights"
         },
         {
@@ -7293,18 +7118,18 @@
           "cSharpName": "EnergyBedFanCost"
         },
         {
-          "id": "sensor.energy_bedlights",
-          "friendlyName": "Energy (Bedlights)",
-          "cSharpName": "EnergyBedlights"
+          "id": "sensor.energy_bed_lights",
+          "friendlyName": "Bed Lights  Energy",
+          "cSharpName": "EnergyBedLights"
         },
         {
           "id": "sensor.energy_bedlights_cost",
-          "friendlyName": "Energy bedlights cost",
+          "friendlyName": "Bed Lights  Energy cost",
           "cSharpName": "EnergyBedlightsCost"
         },
         {
           "id": "sensor.energy_ceiling_fan",
-          "friendlyName": "Energy (Ceiling Fan)",
+          "friendlyName": "EWeLink Ceiling Fan Energy",
           "cSharpName": "EnergyCeilingFan"
         },
         {
@@ -7313,19 +7138,19 @@
           "cSharpName": "EnergyCeilingFanCost"
         },
         {
-          "id": "sensor.energy_consumption",
-          "friendlyName": "Energy (Fridge)",
-          "cSharpName": "EnergyConsumption"
-        },
-        {
           "id": "sensor.energy_consumption_cost",
-          "friendlyName": "Energy consumption cost",
+          "friendlyName": "S31 Plug 1 (Fridge) Energy cost",
           "cSharpName": "EnergyConsumptionCost"
         },
         {
           "id": "sensor.energy_cost",
           "friendlyName": "Energy Cost",
           "cSharpName": "EnergyCost"
+        },
+        {
+          "id": "sensor.energy_fridge",
+          "friendlyName": "S31 Plug 1 (Fridge) Energy",
+          "cSharpName": "EnergyFridge"
         },
         {
           "id": "sensor.energy_kitchen",
@@ -7353,8 +7178,13 @@
           "cSharpName": "EnergyMeterReading"
         },
         {
+          "id": "sensor.energy_miscellaneous",
+          "friendlyName": "Energy (Miscellaneous)",
+          "cSharpName": "EnergyMiscellaneous"
+        },
+        {
           "id": "sensor.energy_pantry_lights",
-          "friendlyName": "Energy (Pantry Lights)",
+          "friendlyName": "Pantry Lights Energy",
           "cSharpName": "EnergyPantryLights"
         },
         {
@@ -7384,7 +7214,7 @@
         },
         {
           "id": "sensor.energy_rice_cooker",
-          "friendlyName": "Energy (Pressure Cooker)",
+          "friendlyName": "Rice Cooker Energy",
           "cSharpName": "EnergyRiceCooker"
         },
         {
@@ -7393,24 +7223,24 @@
           "cSharpName": "EnergyRiceCookerCost"
         },
         {
-          "id": "sensor.energy_sala_fan",
-          "friendlyName": "Energy (Sala Fan)",
-          "cSharpName": "EnergySalaFan"
-        },
-        {
           "id": "sensor.energy_sala_fan_cost",
-          "friendlyName": "Energy sala fan cost",
+          "friendlyName": "Energy (Stand Fan) cost",
           "cSharpName": "EnergySalaFanCost"
         },
         {
-          "id": "sensor.energy_sala_lights_1",
-          "friendlyName": "Energy (Sala Lights)",
-          "cSharpName": "EnergySalaLights1"
+          "id": "sensor.energy_sala_lights",
+          "friendlyName": "Sala Lights Energy",
+          "cSharpName": "EnergySalaLights"
         },
         {
           "id": "sensor.energy_sala_lights_1_cost",
-          "friendlyName": "Energy sala lights 1 cost",
+          "friendlyName": "Sala Lights Energy cost",
           "cSharpName": "EnergySalaLights1Cost"
+        },
+        {
+          "id": "sensor.energy_stand_fan",
+          "friendlyName": "Energy (Stand Fan)",
+          "cSharpName": "EnergyStandFan"
         },
         {
           "id": "sensor.energy_tcl_tv",
@@ -7428,13 +7258,8 @@
           "cSharpName": "EnergyTotal"
         },
         {
-          "id": "sensor.energy_unaccounted_estimate_3kw",
-          "friendlyName": "Energy (Miscellaneous)",
-          "cSharpName": "EnergyUnaccountedEstimate3kw"
-        },
-        {
           "id": "sensor.energy_unaccounted_estimate_3kw_cost",
-          "friendlyName": "Energy unaccounted estimate 3kw cost",
+          "friendlyName": "Energy (Miscellaneous) cost",
           "cSharpName": "EnergyUnaccountedEstimate3kwCost"
         },
         {
@@ -7444,7 +7269,7 @@
         },
         {
           "id": "sensor.energy_water_dispenser",
-          "friendlyName": "Energy (Water DIspenser)",
+          "friendlyName": "Water Dispenser Energy",
           "cSharpName": "EnergyWaterDispenser"
         },
         {
@@ -7473,6 +7298,16 @@
           "cSharpName": "Fa81a3f91759480c9a239defdca9aa1410040004EstimatedDistance"
         },
         {
+          "id": "sensor.forecasted_monthly_electricity_bill",
+          "friendlyName": "Forecasted Monthly Electricity Bill",
+          "cSharpName": "ForecastedMonthlyElectricityBill"
+        },
+        {
+          "id": "sensor.forecasted_monthly_energy",
+          "friendlyName": "Forecasted Monthly Energy",
+          "cSharpName": "ForecastedMonthlyEnergy"
+        },
+        {
           "id": "sensor.front_door_battery",
           "friendlyName": "Front Door Battery",
           "cSharpName": "FrontDoorBattery"
@@ -7496,16 +7331,6 @@
           "id": "sensor.guest_battery_level",
           "friendlyName": "Guest Battery Level",
           "cSharpName": "GuestBatteryLevel"
-        },
-        {
-          "id": "sensor.guest_browser_height",
-          "friendlyName": "Guest Browser height",
-          "cSharpName": "GuestBrowserHeight"
-        },
-        {
-          "id": "sensor.guest_browser_width",
-          "friendlyName": "Guest Browser width",
-          "cSharpName": "GuestBrowserWidth"
         },
         {
           "id": "sensor.hygrometer_battery",
@@ -7723,6 +7548,11 @@
           "cSharpName": "MiBodyCompositionScaleB3e1MassNonStabilized"
         },
         {
+          "id": "sensor.mi_watch_lite_79a6_distance",
+          "friendlyName": "bermuda_8c_ce_fd_a9_79_a6 Distance",
+          "cSharpName": "MiWatchLite79a6Distance"
+        },
+        {
           "id": "sensor.mipad_browser_height",
           "friendlyName": "MiPad Browser height",
           "cSharpName": "MipadBrowserHeight"
@@ -7903,11 +7733,6 @@
           "cSharpName": "PantryMotionSensorUptimeSensor"
         },
         {
-          "id": "sensor.poco_f4_gt_sleep_confidence",
-          "friendlyName": "POCO F4 GT Sleep confidence",
-          "cSharpName": "PocoF4GtSleepConfidence"
-        },
-        {
           "id": "sensor.real_debrid_remaining_days",
           "friendlyName": "Real Debrid Remaining Days",
           "cSharpName": "RealDebridRemainingDays"
@@ -7931,11 +7756,6 @@
           "id": "sensor.rice_cooker_voltage",
           "friendlyName": "Rice Cooker Voltage",
           "cSharpName": "RiceCookerVoltage"
-        },
-        {
-          "id": "sensor.rice_cooker_wattage",
-          "friendlyName": "Rice Cooker Wattage",
-          "cSharpName": "RiceCookerWattage"
         },
         {
           "id": "sensor.sala_motion_sensor_g0_move_energy",
@@ -8058,13 +7878,8 @@
           "cSharpName": "SmartPlug4SonoffS31Power"
         },
         {
-          "id": "sensor.smart_plug_power_meter",
-          "friendlyName": "Energy (AC)",
-          "cSharpName": "SmartPlugPowerMeter"
-        },
-        {
           "id": "sensor.smart_plug_power_meter_cost",
-          "friendlyName": "Smart plug power meter cost",
+          "friendlyName": "Energy (AC) cost",
           "cSharpName": "SmartPlugPowerMeterCost"
         },
         {
@@ -8203,34 +8018,19 @@
           "cSharpName": "WaterDispenserTotalEnergy"
         },
         {
-          "id": "sensor.water_dispenser_wattage",
-          "friendlyName": "Water Dispenser Wattage",
-          "cSharpName": "WaterDispenserWattage"
+          "id": "sensor.wattage_bathroom_lights",
+          "friendlyName": "Bathroom Lights Wattage",
+          "cSharpName": "WattageBathroomLights"
         },
         {
-          "id": "sensor.wattage",
-          "friendlyName": "Wattage (Sala Lights Group)",
-          "cSharpName": "Wattage"
+          "id": "sensor.wattage_bed_lights",
+          "friendlyName": "Bed Lights  Wattage",
+          "cSharpName": "WattageBedLights"
         },
         {
-          "id": "sensor.wattage_3",
-          "friendlyName": "Wattage (Bedlights)",
-          "cSharpName": "Wattage3"
-        },
-        {
-          "id": "sensor.wattage_4",
-          "friendlyName": "Wattage (Pantry Lights)",
-          "cSharpName": "Wattage4"
-        },
-        {
-          "id": "sensor.wattage_5",
-          "friendlyName": "Wattage (Bathroom Lights)",
-          "cSharpName": "Wattage5"
-        },
-        {
-          "id": "sensor.wattage_6",
-          "friendlyName": "Wattage (Ceiling Fan)",
-          "cSharpName": "Wattage6"
+          "id": "sensor.wattage_ceiling_fan",
+          "friendlyName": "EWeLink Ceiling Fan Wattage",
+          "cSharpName": "WattageCeilingFan"
         },
         {
           "id": "sensor.wattage_lg_tv",
@@ -8238,14 +8038,34 @@
           "cSharpName": "WattageLgTv"
         },
         {
+          "id": "sensor.wattage_miscellaneous",
+          "friendlyName": "Wattage (Miscellaneous)",
+          "cSharpName": "WattageMiscellaneous"
+        },
+        {
+          "id": "sensor.wattage_pantry_lights",
+          "friendlyName": "Pantry Lights Wattage",
+          "cSharpName": "WattagePantryLights"
+        },
+        {
           "id": "sensor.wattage_projector",
           "friendlyName": "Projector Wattage (Projector)",
           "cSharpName": "WattageProjector"
         },
         {
-          "id": "sensor.wattage_sala_fan",
-          "friendlyName": "Wattage (Sala Fan)",
-          "cSharpName": "WattageSalaFan"
+          "id": "sensor.wattage_rice_cooker",
+          "friendlyName": "Rice Cooker Wattage",
+          "cSharpName": "WattageRiceCooker"
+        },
+        {
+          "id": "sensor.wattage_sala_lights",
+          "friendlyName": "Sala Lights Wattage",
+          "cSharpName": "WattageSalaLights"
+        },
+        {
+          "id": "sensor.wattage_stand_fan",
+          "friendlyName": "Wattage (Stand Fan)",
+          "cSharpName": "WattageStandFan"
         },
         {
           "id": "sensor.wattage_tcl_tv",
@@ -8258,9 +8078,9 @@
           "cSharpName": "WattageTotal"
         },
         {
-          "id": "sensor.wattage_unaccounted_estimate",
-          "friendlyName": "Wattage (Unaccounted Estimate)",
-          "cSharpName": "WattageUnaccountedEstimate"
+          "id": "sensor.wattage_water_dispenser",
+          "friendlyName": "Water Dispenser Wattage",
+          "cSharpName": "WattageWaterDispenser"
         },
         {
           "id": "sensor.xiaomi_sg_753990712_cpa4_filter_left_time_p_4_4",
@@ -9130,23 +8950,8 @@
         },
         {
           "id": "switch.ceiling_fan",
-          "friendlyName": "Ceiling Fan",
+          "friendlyName": "EWeLink Ceiling Fan",
           "cSharpName": "CeilingFan"
-        },
-        {
-          "id": "switch.ceiling_fan_auto_off_enabled",
-          "friendlyName": "Ceiling Fan Auto-off enabled",
-          "cSharpName": "CeilingFanAutoOffEnabled"
-        },
-        {
-          "id": "switch.ceiling_fan_auto_update_enabled",
-          "friendlyName": "Ceiling Fan Auto-update enabled",
-          "cSharpName": "CeilingFanAutoUpdateEnabled"
-        },
-        {
-          "id": "switch.ceiling_fan_led",
-          "friendlyName": "Ceiling Fan LED",
-          "cSharpName": "CeilingFanLed"
         },
         {
           "id": "switch.clean_air",
@@ -9504,18 +9309,13 @@
           "cSharpName": "Sonoff1002163cb5Led"
         },
         {
-          "id": "switch.sonoff_1002352c40_1",
-          "friendlyName": "EWeLink Plug Bedroom 2",
-          "cSharpName": "Sonoff1002352c401"
-        },
-        {
           "id": "switch.sonoff_1002352c40_detach",
-          "friendlyName": "EWeLink Plug Bedroom 2 Detach",
+          "friendlyName": "EWeLink Ceiling Fan Detach",
           "cSharpName": "Sonoff1002352c40Detach"
         },
         {
           "id": "switch.sonoff_1002352c40_led",
-          "friendlyName": "EWeLink Plug Bedroom 2 LED",
+          "friendlyName": "EWeLink Ceiling Fan LED",
           "cSharpName": "Sonoff1002352c40Led"
         },
         {
@@ -9567,11 +9367,6 @@
           "id": "switch.sonoff_100238104e_led",
           "friendlyName": "EWeLink Plug Bedroom 1 LED",
           "cSharpName": "Sonoff100238104eLed"
-        },
-        {
-          "id": "switch.tablet_automation",
-          "friendlyName": "Tablet Automation",
-          "cSharpName": "TabletAutomation"
         },
         {
           "id": "switch.tablet_light",
@@ -9817,6 +9612,11 @@
           "cSharpName": "AdguardHomeUpdate"
         },
         {
+          "id": "update.apexcharts_card_update",
+          "friendlyName": "apexcharts-card",
+          "cSharpName": "ApexchartsCardUpdate"
+        },
+        {
           "id": "update.attribute_as_sensor_update",
           "friendlyName": "Attribute as Sensor",
           "cSharpName": "AttributeAsSensorUpdate"
@@ -9905,6 +9705,11 @@
           "id": "update.gree_a_c_update",
           "friendlyName": "Gree A/C",
           "cSharpName": "GreeACUpdate"
+        },
+        {
+          "id": "update.ha_mcp_manage_home_assistant_with_ai",
+          "friendlyName": "HA-MCP \u2014 Manage Home Assistant with AI",
+          "cSharpName": "HaMcpManageHomeAssistantWithAi"
         },
         {
           "id": "update.home_assistant_core_update",
@@ -10583,11 +10388,6 @@
           "id": "notify.oneplus13",
           "friendlyName": "OnePlus13",
           "cSharpName": "Oneplus13"
-        },
-        {
-          "id": "notify.poco_f4_gt",
-          "friendlyName": "POCO F4 GT",
-          "cSharpName": "PocoF4Gt"
         }
       ],
       "attributes": [
@@ -10746,6 +10546,11 @@
           "jsonName": "supported_features",
           "cSharpName": "SupportedFeatures",
           "clrType": "System.Double"
+        },
+        {
+          "jsonName": "restored",
+          "cSharpName": "Restored",
+          "clrType": "System.Boolean"
         }
       ]
     },

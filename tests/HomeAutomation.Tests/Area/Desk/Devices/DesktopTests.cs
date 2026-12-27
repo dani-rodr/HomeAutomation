@@ -179,7 +179,7 @@ public class DesktopTests : HaContextTestBase
     #region Remote PC Button Tests
 
     [Fact]
-    public void RemotePcButton_WithDanielUser_Should_LaunchMoonlightOnPocoF4()
+    public void RemotePcButton_WithDanielUser_Should_LaunchMoonlightOnOnePlus13()
     {
         // Act - Simulate button press from Daniel
         var buttonPress = StateChangeHelpers.CreateStateChange(
@@ -192,9 +192,9 @@ public class DesktopTests : HaContextTestBase
 
         // Assert
         _mockNotificationServices.Verify(
-            x => x.LaunchAppPocoF4("com.limelight"),
+            x => x.LaunchAppOnePlus13("com.limelight"),
             Times.Once,
-            "Should launch Moonlight app on Poco F4 for Daniel user"
+            "Should launch Moonlight app on OnePlus 13 for Daniel user"
         );
         _mockNotificationServices.Verify(
             x => x.LaunchAppMiPad(It.IsAny<string>()),
@@ -222,9 +222,9 @@ public class DesktopTests : HaContextTestBase
             "Should launch Moonlight app on MiPad for MiPad user"
         );
         _mockNotificationServices.Verify(
-            x => x.LaunchAppPocoF4(It.IsAny<string>()),
+            x => x.LaunchAppOnePlus13(It.IsAny<string>()),
             Times.Never,
-            "Should not launch app on Poco F4 for MiPad user"
+            "Should not launch app on OnePlus 13 for MiPad user"
         );
     }
 
@@ -242,9 +242,9 @@ public class DesktopTests : HaContextTestBase
 
         // Assert
         _mockNotificationServices.Verify(
-            x => x.LaunchAppPocoF4(It.IsAny<string>()),
+            x => x.LaunchAppOnePlus13(It.IsAny<string>()),
             Times.Never,
-            "Should not launch app on Poco F4 for unknown user"
+            "Should not launch app on OnePlus 13 for unknown user"
         );
         _mockNotificationServices.Verify(
             x => x.LaunchAppMiPad(It.IsAny<string>()),
@@ -267,7 +267,7 @@ public class DesktopTests : HaContextTestBase
 
         // Assert
         _mockNotificationServices.Verify(
-            x => x.LaunchAppPocoF4(It.IsAny<string>()),
+            x => x.LaunchAppOnePlus13(It.IsAny<string>()),
             Times.Never,
             "Should not launch app for invalid button press"
         );
@@ -295,9 +295,9 @@ public class DesktopTests : HaContextTestBase
 
         // Assert
         _mockNotificationServices.Verify(
-            x => x.LaunchAppPocoF4("com.limelight"),
+            x => x.LaunchAppOnePlus13("com.limelight"),
             Times.Once,
-            "Should launch Moonlight on Poco F4 for Daniel"
+            "Should launch Moonlight on OnePlus 13 for Daniel"
         );
         _mockNotificationServices.Verify(
             x => x.LaunchAppMiPad("com.limelight"),
