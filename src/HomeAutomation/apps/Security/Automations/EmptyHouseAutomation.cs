@@ -4,7 +4,8 @@ using HomeAutomation.apps.Common.Devices;
 namespace HomeAutomation.apps.Security.Automations;
 
 /// <summary>
-/// Turns the room automations back on once nothing has moved in the house for a while.
+/// Once nothing has moved in the house for a while, turns the kitchen light and its automation
+/// off and the other room automations back on.
 /// </summary>
 public class EmptyHouseAutomation(GlobalDevices devices, ILogger<EmptyHouseAutomation> logger)
     : AutomationBase(logger)
@@ -22,7 +23,10 @@ public class EmptyHouseAutomation(GlobalDevices devices, ILogger<EmptyHouseAutom
 
     private void ResetAutomations()
     {
-        Logger.LogInformation("House is empty. Turning room automations back on.");
+        Logger.LogInformation("House is empty. Turning the kitchen off and other automations on.");
+
+        devices.KitchenAutomation.TurnOff();
+        devices.KitchenLight.TurnOff();
 
         foreach (var automation in devices.EmptyHouseResetSwitches)
         {

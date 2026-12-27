@@ -19,18 +19,16 @@ public class GlobalDevices(Entities entities)
     public ButtonEntity AthenaToggle { get; } = entities.Button.ManualTrackerButtonAthena;
     public CounterEntity PeopleCounter { get; } = entities.Counter.People;
 
-    // The HouseOccupancy group does not include the kitchen and desk sensors.
+    // The kitchen sensor is left out because it keeps triggering while the house is empty.
     public IReadOnlyList<BinarySensorEntity> OccupancySensors { get; } =
-    [
-        entities.BinarySensor.HouseOccupancy,
-        entities.BinarySensor.KitchenMotionSensors,
-        entities.BinarySensor.DeskMotionSensorSmartPresence,
-    ];
+    [entities.BinarySensor.HouseOccupancy, entities.BinarySensor.DeskMotionSensorSmartPresence];
+
+    public LightEntity KitchenLight { get; } = entities.Light.RgbLightStrip;
+    public SwitchEntity KitchenAutomation { get; } = entities.Switch.KitchenMotionSensor;
 
     public IReadOnlyList<SwitchEntity> EmptyHouseResetSwitches { get; } =
     [
         entities.Switch.SalaFanAutomation,
-        entities.Switch.KitchenMotionSensor,
         entities.Switch.BedroomFanAutomation,
         entities.Switch.BedroomMotionSensor,
         entities.Switch.PantryMotionSensor,
