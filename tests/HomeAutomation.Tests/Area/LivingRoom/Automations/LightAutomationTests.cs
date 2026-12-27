@@ -313,6 +313,37 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     #endregion
 
 
+    #region Cross-Area Kitchen Master Switch Tests
+
+    [Fact]
+    public void LightTurnedOn_Should_TurnOnKitchenMotionAutomation()
+    {
+        _mockHaContext.SimulateStateChange(_entities.Light.EntityId, "off", "on");
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.KitchenMotionAutomation.EntityId);
+    }
+
+    [Fact]
+    public void LightAlreadyOnAtStartup_Should_NotTurnOnKitchenMotionAutomation()
+    {
+        var context = new MockHaContext();
+        var entities = new TestEntities(context);
+        context.SetEntityState(entities.MasterSwitch.EntityId, "on");
+        context.SetEntityState(entities.Light.EntityId, "on");
+
+        using var automation = new LightAutomation(
+            entities,
+            CreateSettings().Light,
+            _mockDimmingController.Object,
+            _mockLogger.Object
+        );
+        automation.StartAutomation();
+
+        context.ShouldNeverHaveCalledSwitch(entities.KitchenMotionAutomation.EntityId);
+    }
+
+    #endregion
+
     #region Cross-Area Pantry Integration Tests
 
 

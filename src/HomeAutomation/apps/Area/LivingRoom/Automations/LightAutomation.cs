@@ -34,7 +34,9 @@ public class LightAutomation(
     {
         yield return entities.LivingRoomDoor.OnOpened().Subscribe(TurnOnLights);
 
-        yield return Light.OnTurnedOn().Subscribe(_ => entities.KitchenMotionAutomation.TurnOn());
+        yield return Light
+            .OnTurnedOn(new(StartImmediately: false))
+            .Subscribe(_ => entities.KitchenMotionAutomation.TurnOn());
 
         yield return MotionSensor.OnOccupied().Subscribe(TurnOnLights);
 
