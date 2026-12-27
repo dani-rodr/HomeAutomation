@@ -17,6 +17,18 @@ public class NotificationServices(IServices services, ILogger<NotificationServic
         );
     }
 
+    public void NotifyOnePlus13(string message, object data, string? title = null)
+    {
+        _notifyServices.MobileAppOneplus13(
+            new()
+            {
+                Title = title,
+                Message = message,
+                Data = data,
+            }
+        );
+    }
+
     public void NotifyMiPad(string message, object data, string? title = null)
     {
         _notifyServices.MobileAppMipad5(

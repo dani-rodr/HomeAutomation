@@ -59,7 +59,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
         // Assert - Should turn off flytrap and clear notification
         _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Flytrap.EntityId);
         _mockNotificationServices.Verify(
-            x => x.NotifyPocoF4("clear_notification", It.IsAny<object>(), null),
+            x => x.NotifyOnePlus13("clear_notification", It.IsAny<object>(), null),
             Times.Once,
             "Should send clear notification when lock is locked"
         );
@@ -80,7 +80,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
         _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Flytrap.EntityId);
         _mockNotificationServices.Verify(
             x =>
-                x.NotifyPocoF4(
+                x.NotifyOnePlus13(
                     "Door was physically unlocked",
                     It.IsAny<object>(),
                     "Home Assistant"
@@ -157,7 +157,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
 
         // Assert - Should send door opened notification
         _mockNotificationServices.Verify(
-            x => x.NotifyPocoF4("Door is opened", It.IsAny<object>(), "Home Assistant"),
+            x => x.NotifyOnePlus13("Door is opened", It.IsAny<object>(), "Home Assistant"),
             Times.Once,
             "Should send door opened notification when door opens"
         );
@@ -515,7 +515,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
 
         // Assert - Should send door opened notification again
         _mockNotificationServices.Verify(
-            x => x.NotifyPocoF4("Door is opened", It.IsAny<object>(), "Home Assistant"),
+            x => x.NotifyOnePlus13("Door is opened", It.IsAny<object>(), "Home Assistant"),
             Times.Once,
             "Should send door opened notification when door is open for extended time"
         );

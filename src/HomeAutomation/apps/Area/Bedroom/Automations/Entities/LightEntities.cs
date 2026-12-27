@@ -8,7 +8,6 @@ public class LightEntities(BedroomDevices devices) : IBedroomLightEntities
     public BinarySensorEntity MotionSensor => devices.MotionSensor;
     public LightEntity Light => devices.Lights;
     public NumberEntity SensorDelay => devices.SensorDelay;
-    public SwitchEntity RightSideEmptySwitch => devices.RightSideEmptySwitch;
     public SwitchEntity LeftSideFanSwitch => devices.MainFan;
     public ButtonEntity Restart => devices.Restart;
 }

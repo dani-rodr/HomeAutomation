@@ -107,79 +107,6 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     #endregion
 
 
-    #region Right Side Empty Switch Tests
-
-
-    [Fact]
-    public void RightSideEmptySwitch_PhysicalPress_Should_ToggleLightAndDisableMasterSwitch()
-    {
-        // Arrange - Ensure light is off initially
-
-        _mockHaContext.SetEntityState(_entities.Light.EntityId, "off");
-
-        _mockHaContext.ClearServiceCalls();
-
-        // Act - Simulate physical press of right side empty switch (no userId = physical)
-
-        var stateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.RightSideEmptySwitch,
-            "off",
-            "on",
-            userId: null
-        );
-
-        _mockHaContext.EmitStateChange(stateChange);
-
-        // Assert - Should toggle light and disable master switch
-
-        _mockHaContext.ShouldHaveCalledLightToggle(_entities.Light.EntityId);
-
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.MasterSwitch.EntityId);
-
-        _mockHaContext.ShouldHaveServiceCallCount(2);
-    }
-
-    [Fact]
-    public void RightSideEmptySwitch_AutomatedPress_Should_DoNothing()
-    {
-        // Act - Simulate automated press of right side empty switch (with userId = automated)
-
-        var stateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.RightSideEmptySwitch,
-            "off",
-            "on",
-            userId: "supervisor"
-        );
-
-        _mockHaContext.EmitStateChange(stateChange);
-
-        // Assert - Should not perform any actions
-
-        _mockHaContext.ShouldHaveNoServiceCalls();
-    }
-
-    [Fact]
-    public void RightSideEmptySwitch_UserPress_Should_DoNothing()
-    {
-        // Act - Simulate user press of right side empty switch (with known userId)
-
-        var stateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.RightSideEmptySwitch,
-            "off",
-            "on",
-            userId: "7512fc7c361e45879df43f9f0f34fc57"
-        );
-
-        _mockHaContext.EmitStateChange(stateChange);
-
-        // Assert - Should not perform any actions (only physical presses are handled)
-
-        _mockHaContext.ShouldHaveNoServiceCalls();
-    }
-
-    #endregion
-
-
     #region Left Side Fan Switch Double-Click Tests
 
 
@@ -501,16 +428,9 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
 
-        // Then physical switch is pressed (should override and disable master switch)
+        // Then the fan switch is physically double-clicked (should override and disable master switch)
 
-        var switchStateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.RightSideEmptySwitch,
-            "off",
-            "on",
-            userId: null
-        );
-
-        _mockHaContext.EmitStateChange(switchStateChange);
+        DoubleClickLeftSideFanSwitch(userId: null);
 
         // Assert - Verify both actions occurred
 
@@ -575,38 +495,6 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.EntityId);
     }
 
-    [Fact]
-    public void RapidSwitchPresses_Should_HandleEachPress()
-    {
-        // Act - Multiple rapid physical presses of right side switch
-
-        for (int i = 0; i < 3; i++)
-        {
-            var stateChange = StateChangeHelpers.CreateSwitchStateChange(
-                _entities.RightSideEmptySwitch,
-                "off",
-                "on",
-                userId: null
-            );
-
-            _mockHaContext.EmitStateChange(stateChange);
-
-            _mockHaContext.AdvanceTimeByMilliseconds(50); // Brief delay between presses
-        }
-
-        // Assert - Should handle each press independently
-
-        _mockHaContext.ShouldHaveCalledLightExactly(_entities.Light.EntityId, "toggle", 3);
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.MasterSwitch.EntityId,
-            "turn_off",
-            3
-        );
-
-        _mockHaContext.ShouldHaveServiceCallCount(6); // 3 toggles + 3 master switch offs
-    }
-
     #endregion
 
 
@@ -625,15 +513,6 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
             _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
 
             _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
-
-            _mockHaContext.EmitStateChange(
-                StateChangeHelpers.CreateSwitchStateChange(
-                    _entities.RightSideEmptySwitch,
-                    "off",
-                    "on",
-                    userId: null
-                )
-            );
 
             var firstClick = StateChangeHelpers.CreateSwitchStateChange(
                 _entities.LeftSideFanSwitch,
@@ -701,39 +580,11 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     }
 
     [Fact]
-    public void NullUserId_Should_BeConsideredPhysical()
-    {
-        // Act - Simulate switch press with null userId (should be considered physical)
-
-        var stateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.RightSideEmptySwitch,
-            "off",
-            "on",
-            userId: null
-        );
-
-        _mockHaContext.EmitStateChange(stateChange);
-
-        // Assert - Should be treated as physical operation
-
-        _mockHaContext.ShouldHaveCalledLightToggle(_entities.Light.EntityId);
-
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.MasterSwitch.EntityId);
-    }
-
-    [Fact]
     public void EmptyUserId_Should_BeConsideredPhysical()
     {
-        // Act - Simulate switch press with empty userId (should be considered physical)
+        // Act - Simulate double-click with empty userId (should be considered physical)
 
-        var stateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.RightSideEmptySwitch,
-            "off",
-            "on",
-            userId: ""
-        );
-
-        _mockHaContext.EmitStateChange(stateChange);
+        DoubleClickLeftSideFanSwitch(userId: "");
 
         // Assert - Should be treated as physical operation
 
@@ -744,6 +595,27 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
     #endregion
 
+
+    private void DoubleClickLeftSideFanSwitch(string? userId)
+    {
+        _mockHaContext.EmitStateChange(
+            StateChangeHelpers.CreateSwitchStateChange(
+                _entities.LeftSideFanSwitch,
+                "off",
+                "on",
+                userId: userId
+            )
+        );
+
+        _mockHaContext.EmitStateChange(
+            StateChangeHelpers.CreateSwitchStateChange(
+                _entities.LeftSideFanSwitch,
+                "on",
+                "off",
+                userId: userId
+            )
+        );
+    }
 
     protected override void Dispose(bool disposing)
     {
@@ -769,9 +641,6 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         public LightEntity Light => new(haContext, "light.bedroom_lights");
 
         public NumberEntity SensorDelay => new(haContext, "number.z_esp32_c6_1_still_target_delay");
-
-        public SwitchEntity RightSideEmptySwitch =>
-            new(haContext, "switch.right_side_empty_switch");
 
         public SwitchEntity LeftSideFanSwitch => new(haContext, "switch.left_side_fan_switch");
 
