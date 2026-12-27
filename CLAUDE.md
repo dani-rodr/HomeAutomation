@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Agent reference for the HomeAutomation repository — a **NetDaemon v5** (.NET 9 / C# 13) home automation app running on Home Assistant.
+Agent reference for the HomeAutomation repository — a **NetDaemon V7** (.NET 11 / C# 14) home automation app running on Home Assistant.
 
 - [NetDaemon docs](https://netdaemon.xyz/) · [GitHub](https://github.com/net-daemon/netdaemon)
 - **Coding standards & naming conventions →** [CODING_GUIDELINES.md](./CODING_GUIDELINES.md)

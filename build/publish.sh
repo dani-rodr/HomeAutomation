@@ -16,7 +16,7 @@ port=$(jq -r '.HomeAssistant.Port' "$APPSETTINGS")
 token=$(jq -r '.HomeAssistant.Token' "$APPSETTINGS_DEV")
 
 # CHANGE ME
-slug='c6a2317c_netdaemon6'
+slug='c6a2317c_netdaemon7'
 version="${slug##*_}"
 addon_json="{\"addon\": \"$slug\"}"
 
@@ -42,7 +42,7 @@ ha_call() {
 
 # ha_call "light/toggle" "{\"entity_id\": \"light.sala_lights_group\"}"
 dotnet publish -c Release "$PROJECT_PATH"
-publish_dir=$(find "$PROJECT_DIR/bin/Release" -type d -path "*/net*/publish" | head -n 1)
+publish_dir=$(find "$PROJECT_DIR/bin/Release" -type d -path "*/net11.0/publish" | head -n 1)
 
 # Rsync with change detection
 echo "Deploying via rsync..."

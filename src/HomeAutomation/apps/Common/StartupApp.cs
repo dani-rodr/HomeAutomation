@@ -17,14 +17,14 @@ public class StartupApp : AppBase<NoAppSettings>
         services.BrowserMod.Notification(
             new() { Message = "NetDaemonApp started successfully", ActionText = "Dismiss" }
         );
-        logger.LogDebug("NetDaemon V6 has started");
+        logger.LogDebug("NetDaemon V7 has started");
 
         services.PersistentNotification.Create(
             new PersistentNotificationCreateParameters
             {
                 Title = "NetDaemon",
                 Message =
-                    "Automation Started : View [Logs](/hassio/addon/c6a2317c_netdaemon6/logs)",
+                    "Automation Started : View [Logs](/hassio/addon/c6a2317c_netdaemon7/logs)",
                 NotificationId = "netdaemon_start",
             }
         );

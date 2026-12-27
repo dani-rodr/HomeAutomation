@@ -3,17 +3,17 @@
 **A production-oriented, event-driven automation platform for Home Assistant.**
 
 [![Build and test](https://github.com/dani-rodr/HomeAutomation/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/dani-rodr/HomeAutomation/actions/workflows/ci-cd.yml)
-![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4)
+![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4)
 ![C# 14](https://img.shields.io/badge/C%23-14.0-512BD4)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-NetDaemon-41BDF5)
 
-HomeAutomation coordinates lights, media, security, notifications, and connected devices through **.NET 10, C#, NetDaemon, Home Assistant, and reactive streams**. It is built as a long-running service rather than a collection of isolated scripts: live state changes enter reactive pipelines, feature automations apply domain rules, and shared services handle device calls, configuration, logging, and lifecycle management.
+HomeAutomation coordinates lights, media, security, notifications, and connected devices through **.NET 11, C#, NetDaemon, Home Assistant, and reactive streams**. It is built as a long-running service rather than a collection of isolated scripts: live state changes enter reactive pipelines, feature automations apply domain rules, and shared services handle device calls, configuration, logging, and lifecycle management.
 
 ## At A Glance
 
 | | |
 | --- | --- |
-| **Runtime** | .NET 10, ASP.NET Core, NetDaemon |
+| **Runtime** | .NET 11, ASP.NET Core, NetDaemon |
 | **Automation model** | Rx observables, state transitions, schedules, webhooks |
 | **Application surface** | Blazor Server and ASP.NET Core controllers |
 | **Integration** | Generated, strongly typed Home Assistant entities and services |
@@ -170,7 +170,7 @@ Infrastructure setup and operational notes are documented in [`infra/proxmox-lxc
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 - A running Home Assistant instance
 - A Home Assistant token for the configured NetDaemon connection
 - Home Assistant entities matching the application configuration

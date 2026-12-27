@@ -19,10 +19,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup .NET 10
+      - name: Setup .NET 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '11.x'
 
       - name: Cache NuGet packages
         uses: actions/cache@v4
@@ -149,7 +149,7 @@ jobs:
 
       - name: Deploy via rsync
         if: steps.changes.outputs.changed == 'true'
-        run: rsync -az --delete --exclude='apps/Area/*/Config/*.settings.yaml' -e "ssh -o StrictHostKeyChecking=no" publish_output/ root@${{ secrets.HA_IP }}:/config/netdaemon6/
+        run: rsync -az --delete --exclude='apps/Area/*/Config/*.settings.yaml' -e "ssh -o StrictHostKeyChecking=no" publish_output/ root@${{ secrets.HA_IP }}:/config/netdaemon7/
 
       - name: Restart NetDaemon addon
         if: steps.changes.outputs.changed == 'true'
@@ -157,7 +157,7 @@ jobs:
           curl -s -X POST \
             -H "Authorization: Bearer ${{ secrets.HA_TOKEN }}" \
             -H "Content-Type: application/json" \
-            -d '{"addon": "c6a2317c_netdaemon6"}' \
+            -d '{"addon": "c6a2317c_netdaemon7"}' \
             http://${{ secrets.HA_IP }}:${{ secrets.HA_PORT }}/api/services/hassio/addon_restart
 
       - name: Notify mobile app of deployment
