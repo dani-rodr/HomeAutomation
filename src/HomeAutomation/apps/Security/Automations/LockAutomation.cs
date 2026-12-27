@@ -74,7 +74,7 @@ public class LockAutomation(
     }
 
     private void ClearLockNotification(StateChange e) =>
-        services.NotifyPocoF4(message: "clear_notification", data: new { tag = LOCK_TAG });
+        services.NotifyOnePlus13(message: "clear_notification", data: new { tag = LOCK_TAG });
 
     private void SendUnlockedNotification(StateChange e)
     {
@@ -85,7 +85,7 @@ public class LockAutomation(
             message = "Door was physically unlocked";
         }
 
-        services.NotifyPocoF4(
+        services.NotifyOnePlus13(
             message: message,
             data: GetBaseNotificationData(
                 "mdi:lock-open-variant",
@@ -96,7 +96,7 @@ public class LockAutomation(
     }
 
     private void SendDoorOpenedNotification(StateChange e) =>
-        services.NotifyPocoF4(
+        services.NotifyOnePlus13(
             message: "Door is opened",
             data: GetBaseNotificationData("mdi:door-open"),
             title: "Home Assistant"

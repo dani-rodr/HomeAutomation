@@ -36,10 +36,6 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 
         _mockHaContext.SetEntityState(_entities.StandFan.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.ExhaustFan.EntityId, "off");
-
-        _mockHaContext.SetEntityState(_entities.BedroomMotionSensor.EntityId, "off");
-
         // Clear any initialization service calls
 
         _mockHaContext.ClearServiceCalls();
@@ -84,27 +80,13 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
     }
 
     [Fact]
-    public void MotionDetected_WithBedroomMotionOff_Should_TurnOnExhaustFan()
+    public void MotionDetectedFor3Seconds_Should_NotTurnOnStandFan()
     {
-        // Arrange - Set bedroom motion sensor to off
-
-        _mockHaContext.SetEntityState(_entities.BedroomMotionSensor.EntityId, "off");
-
-        _mockHaContext.ClearServiceCalls();
-
-        // Act - Simulate motion detection
-
         _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_on", 0);
 
         _mockHaContext.AdvanceTimeBySeconds(3);
 
-        // Assert
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_on", 1);
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.ExhaustFan.EntityId, "turn_on", 1);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.StandFan.EntityId);
     }
 
     [Fact]
@@ -158,7 +140,7 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 
         _entities
             .Fans.Should()
-            .HaveCount(3, "LivingRoom should have 3 fans: ceiling, stand, and exhaust");
+            .HaveCount(2, "LivingRoom should have 2 fans: ceiling and stand");
 
         var fanIds = _entities.Fans.Select(f => f.EntityId).ToList();
 
@@ -166,15 +148,11 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 
         fanIds.Should().Contain(_entities.StandFan.EntityId);
 
-        fanIds.Should().Contain(_entities.ExhaustFan.EntityId);
-
         // Act & Assert - Verify fan structure is correct
 
         _entities.CeilingFan.EntityId.Should().Be("switch.ceiling_fan");
 
         _entities.StandFan.EntityId.Should().Be("switch.sonoff_10023810231");
-
-        _entities.ExhaustFan.EntityId.Should().Be("switch.cozylife_955f");
     }
 
     [Fact]
@@ -214,8 +192,6 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
         _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.CeilingFan.EntityId);
 
         _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.StandFan.EntityId);
-
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.ExhaustFan.EntityId);
     }
 
     [Fact]
@@ -236,8 +212,6 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
             _mockHaContext.EmitStateChange(
                 StateChangeHelpers.SwitchTurnedOff(_entities.CeilingFan)
             );
-
-            _mockHaContext.EmitMotionDetected(_entities.BedroomMotionSensor);
         };
 
         act.Should().NotThrow();
@@ -305,18 +279,12 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
             [
                 new SwitchEntity(haContext, "switch.ceiling_fan"),
                 new SwitchEntity(haContext, "switch.sonoff_10023810231"),
-                new SwitchEntity(haContext, "switch.cozylife_955f"),
             ];
-
-        public BinarySensorEntity BedroomMotionSensor =>
-            new(haContext, "binary_sensor.bedroom_presence_sensors");
 
         // Convenience properties for accessing specific fans
 
         public SwitchEntity CeilingFan => Fans.First(); // switch.ceiling_fan
 
         public SwitchEntity StandFan => Fans.Skip(1).First(); // switch.sonoff_10023810231
-
-        public SwitchEntity ExhaustFan => Fans.Skip(2).First(); // switch.cozylife_955f (index 2)
     }
 }

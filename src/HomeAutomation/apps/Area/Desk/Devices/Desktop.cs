@@ -31,7 +31,7 @@ public class Desktop(
             {
                 if (e.UserId() == HaIdentity.DANIEL_RODRIGUEZ)
                 {
-                    notificationServices.LaunchAppPocoF4(MOONLIGHT_APP);
+                    notificationServices.LaunchAppOnePlus13(MOONLIGHT_APP);
                     return;
                 }
                 if (e.UserId() == HaIdentity.MIPAD5)

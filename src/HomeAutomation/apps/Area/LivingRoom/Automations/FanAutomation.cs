@@ -10,33 +10,12 @@ public class FanAutomation(
     ILogger<FanAutomation> logger
 ) : FanAutomationBase(entities, logger)
 {
-    private readonly SwitchEntity ExhaustFan = entities.ExhaustFan;
     private LivingRoomFanSettings Settings => settings;
 
     protected override IEnumerable<IDisposable> GetToggleableAutomations() =>
         [.. GetSalaFanAutomations()];
 
-    protected override void TurnOnFans(StateChange e)
-    {
-        Logger.LogDebug(
-            "Motion detected on {MotionSensor}. Evaluating fan activation logic, BedroomMotion: {BedroomState}",
-            e.Entity?.EntityId ?? "unknown",
-            entities.BedroomMotionSensor.State
-        );
-
-        MainFan.TurnOn();
-
-        if (entities.BedroomMotionSensor.IsClear())
-        {
-            Logger.LogDebug(
-                "Bedroom motion sensor {EntityId} is OFF - activating exhaust fan {ExhaustFanId}",
-                entities.BedroomMotionSensor.EntityId,
-                ExhaustFan.EntityId
-            );
-
-            ExhaustFan.TurnOn();
-        }
-    }
+    protected override void TurnOnFans(StateChange e) => MainFan.TurnOn();
 
     private IEnumerable<IDisposable> GetSalaFanAutomations()
     {

@@ -14,5 +14,4 @@ public class BedroomDevices(Entities entities)
     public ClimateEntity AirConditioner { get; } = entities.Climate.Ac;
     public ButtonEntity AcFanModeToggle { get; } = entities.Button.AcFanModeToggle;
     public InputBooleanEntity PowerSavingMode { get; } = entities.InputBoolean.AcPowerSavingMode;
-    public SwitchEntity RightSideEmptySwitch { get; } = entities.Switch.Sonoff1002352c401;
 }

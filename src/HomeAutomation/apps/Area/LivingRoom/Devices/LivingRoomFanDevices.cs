@@ -7,7 +7,4 @@ public class LivingRoomFanDevices(HomeAssistantGenerated.Entities entities)
         entities.BinarySensor.SalaMotionSensorSmartPresence;
     public SwitchEntity CeilingFan { get; } = entities.Switch.CeilingFan;
     public SwitchEntity StandFan { get; } = entities.Switch.Sonoff10023810231;
-    public SwitchEntity ExhaustFan { get; } = entities.Switch.Cozylife955f;
-    public BinarySensorEntity BedroomMotionSensor { get; } =
-        entities.BinarySensor.BedroomPresenceSensors;
 }

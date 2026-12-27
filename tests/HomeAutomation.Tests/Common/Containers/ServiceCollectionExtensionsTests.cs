@@ -70,7 +70,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         lightEntities
             .SensorDelay.EntityId.Should()
             .Be("number.bedroom_motion_sensor_still_target_delay");
-        lightEntities.RightSideEmptySwitch.EntityId.Should().Be("switch.sonoff_1002352c40_1");
         lightEntities.LeftSideFanSwitch.EntityId.Should().Be("switch.sonoff_100238104e_1");
 
         fanEntities.MasterSwitch.EntityId.Should().Be("switch.bedroom_fan_automation");
@@ -176,7 +175,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         lightEntities.MasterSwitch.EntityId.Should().Be("switch.sala_motion_sensor");
         lightEntities.TclTv.EntityId.Should().Be("media_player.tcl65c755");
         fanEntities.MasterSwitch.EntityId.Should().Be("switch.sala_fan_automation");
-        fanEntities.ExhaustFan.EntityId.Should().Be("switch.cozylife_955f");
         airQualityEntities.MasterSwitch.EntityId.Should().Be("switch.clean_air");
         airQualityEntities
             .Pm25Sensor.EntityId.Should()

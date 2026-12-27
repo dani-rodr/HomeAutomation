@@ -10,8 +10,6 @@ public class LightAutomation(
     ILogger<LightAutomation> logger
 ) : LightAutomationBase(entities, logger)
 {
-    private readonly SwitchEntity _rightSideEmptySwitch = entities.RightSideEmptySwitch;
-
     private readonly SwitchEntity _leftSideFanSwitch = entities.LeftSideFanSwitch;
     private readonly BedroomLightSettings _settings = settings;
 
@@ -36,10 +34,6 @@ public class LightAutomation(
             {
                 ToggleLightsViaSwitch(e.First());
             });
-
-        yield return _rightSideEmptySwitch
-            .OnChanges(new(StartImmediately: false))
-            .Subscribe(ToggleLightsViaSwitch);
 
         yield return Light
             .OnTurnedOn(new(StartImmediately: false))

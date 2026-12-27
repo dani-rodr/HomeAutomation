@@ -5,9 +5,9 @@ public class NotificationServices(IServices services, ILogger<NotificationServic
 {
     private readonly NotifyServices _notifyServices = services.Notify;
 
-    public void NotifyPocoF4(string message, object data, string? title = null)
+    public void NotifyOnePlus13(string message, object data, string? title = null)
     {
-        _notifyServices.MobileAppPocoF4Gt(
+        _notifyServices.MobileAppOneplus13(
             new()
             {
                 Title = title,
@@ -29,13 +29,13 @@ public class NotificationServices(IServices services, ILogger<NotificationServic
         );
     }
 
-    public void LaunchAppPocoF4(string packageName)
+    public void LaunchAppOnePlus13(string packageName)
     {
         logger.LogDebug(
-            "Sending 'command_launch_app' to PocoF4 GT for package: {PackageName}",
+            "Sending 'command_launch_app' to OnePlus 13 for package: {PackageName}",
             packageName
         );
-        NotifyPocoF4("command_launch_app", new { package_name = packageName });
+        NotifyOnePlus13("command_launch_app", new { package_name = packageName });
     }
 
     public void LaunchAppMiPad(string packageName)
