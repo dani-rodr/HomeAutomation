@@ -620,18 +620,10 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 }
 ```
 
-### Entity Container Testing Benefits
-- **Simplified Mocking**: Mock one container interface instead of 6+ entities
-- **Clear Dependencies**: Entity requirements are explicit in interface
-- **Type Safety**: Compile-time validation of entity access
-- **Easy Verification**: Simple to verify which entities are used
-- **Test Focus**: Test business logic, not entity wiring
-
 ### Testing Requirements
-- **Use entity containers** for all automation tests
-- **Mock container interfaces** instead of individual entities
+- **Use the real entities class** for all automation tests
 - **Test critical automation paths** and error conditions
-- **Verify entity interactions** through container mocks
+- **Verify entity interactions** through the calls made on the mock context
 - **Test service composition** separately from automation logic
 - **Verify resource disposal** in all tests
 
@@ -784,7 +776,7 @@ private Dictionary<TimeBlock, AcScheduleSetting> GetScheduleSettings() =>
 - [ ] All classes have XML documentation
 - [ ] All subscriptions have error handling
 - [ ] Resources are properly disposed
-- [ ] **Entity containers used** for dependency injection
+- [ ] **Area's entities class injected** into automations
 - [ ] **Composition preferred** over inheritance where appropriate
 - [ ] **Service interfaces defined** for complex behaviors
 - [ ] **Collection patterns follow strategic guidelines** ([] vs yield return vs [..])
@@ -792,26 +784,24 @@ private Dictionary<TimeBlock, AcScheduleSetting> GetScheduleSettings() =>
 - [ ] **Global usings utilized** - no redundant using statements
 - [ ] **Modern C# 13 syntax** leveraged appropriately
 - [ ] Thread safety is considered and documented
-- [ ] Tests use entity container mocking
+- [ ] Tests use `HaContext.CreateEntities<T>()`
 - [ ] Logging follows structured patterns
 - [ ] Performance considerations addressed
-- [ ] No hardcoded entity access (use containers)
+- [ ] No entity access outside the area's entities class
 - [ ] Follows established naming conventions
 - [ ] No async lambdas in Subscribe() without error handling
 
 ### Architecture Review
-- [ ] **Entity container pattern used** for all automation dependencies
-- [ ] **Shared entity containers** used to avoid duplication
+- [ ] **Each entity mapped once**, in the area that owns it
 - [ ] **Composition over inheritance** applied where beneficial
 - [ ] **Service interfaces** defined for testability
 - [ ] Appropriate base class chosen
 - [ ] Single responsibility principle followed
-- [ ] Dependencies injected properly through containers
+- [ ] Dependencies injected properly
 - [ ] Master switch pattern implemented correctly
 - [ ] Reactive patterns used appropriately
 - [ ] **NetDaemon subscription patterns preserved** (yield return for subscriptions)
 - [ ] **Strategic collection usage** balances performance and readability
-- [ ] **Tests use container mocking** instead of individual entity mocks
 
 ## 15. Common Anti-Patterns to Avoid
 
