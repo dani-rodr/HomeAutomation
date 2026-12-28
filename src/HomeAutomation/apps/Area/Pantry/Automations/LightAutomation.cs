@@ -1,6 +1,7 @@
 using System.Linq;
 using HomeAutomation.apps.Area.Pantry.Automations.Entities;
 using HomeAutomation.apps.Area.Pantry.Config;
+using NetDaemon.Extensions.Scheduler;
 
 namespace HomeAutomation.apps.Area.Pantry.Automations;
 
@@ -17,7 +18,7 @@ public class LightAutomation(
     protected override int SensorActiveDelayValue => _settings.SensorActiveDelayValue;
 
     protected override IEnumerable<IDisposable> GetAdditionalPersistentAutomations() =>
-        [.. AutoToggleBathroomMotionSensor()];
+        [.. AutoToggleBathroomMotionSensor(), .. TurnOnMasterSwitchDaily()];
 
     protected override IEnumerable<IDisposable> GetLightAutomations() =>
         [
@@ -44,6 +45,23 @@ public class LightAutomation(
                     entities.MirrorLight.TurnOff();
                 }),
         ];
+
+    private IEnumerable<IDisposable> TurnOnMasterSwitchDaily()
+    {
+        if (!TimeOnly.TryParse(_settings.MasterSwitchTurnOnTime, out var time))
+        {
+            yield break;
+        }
+
+        yield return SchedulerProvider.Current.ScheduleCron(
+            $"{time.Minute} {time.Hour} * * *",
+            () =>
+            {
+                Logger.LogDebug("Daily turn-on time {Time} - enabling master switch", time);
+                MasterSwitch.TurnOn();
+            }
+        );
+    }
 
     private IEnumerable<IDisposable> AutoToggleBathroomMotionSensor()
     {
