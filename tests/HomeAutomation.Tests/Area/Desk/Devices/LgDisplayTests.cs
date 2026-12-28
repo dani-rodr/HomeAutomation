@@ -503,7 +503,7 @@ public class LgDisplayTests : HaContextTestBase
     }
 
     [Fact]
-    public void BrightnessChange_Should_SendCommand_And_ButtonPress()
+    public async Task BrightnessChange_Should_SendCommand_And_ButtonPress()
     {
         // Arrange - Simulate brightness change on the screen light entity
         const int newBrightness = 191;
@@ -515,6 +515,9 @@ public class LgDisplayTests : HaContextTestBase
             "on",
             new LightAttributes { Brightness = newBrightness }
         );
+
+        _mockHaContext.AdvanceTimeByMilliseconds(600);
+        await WaitForServiceCallsAsync(4);
 
         // Assert - Should invoke SetBrightnessAsync with correct value
         _mockHaContext.ShouldHaveServiceCallSequence(
@@ -534,6 +537,33 @@ public class LgDisplayTests : HaContextTestBase
             buttonEnterPressed
         );
         _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId, newBrightness);
+    }
+
+    // The state change handler finishes on another thread after the popup delay
+    private async Task WaitForServiceCallsAsync(int count)
+    {
+        for (var i = 0; i < 200 && _mockHaContext.ServiceCalls.Count < count; i++)
+        {
+            await Task.Delay(10);
+        }
+    }
+
+    [Fact]
+    public async Task SetBrightness_Should_WaitForPopupBeforePressingEnter()
+    {
+        var task = _lgDisplay.SetBrightnessAsync(191);
+
+        _mockHaContext.AdvanceTimeByMilliseconds(599);
+        _mockHaContext.ShouldHaveServiceCallSequence(
+            ("webostv", "command"),
+            ("webostv", "command")
+        );
+        task.IsCompleted.Should().BeFalse();
+
+        _mockHaContext.AdvanceTimeByMilliseconds(1);
+        await task;
+
+        _mockHaContext.ShouldHaveCalledWebostvButtonContaining(_entities.Display.EntityId, "ENTER");
     }
 
     [Fact]

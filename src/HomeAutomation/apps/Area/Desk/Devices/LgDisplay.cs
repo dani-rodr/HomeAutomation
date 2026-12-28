@@ -13,6 +13,8 @@ public class LgDisplay(DeskEntities entities, IServices services, ILogger<LgDisp
     : MediaPlayerBase(entities.Display, logger),
         ILgDisplay
 {
+    // The TV misses the button press when it arrives before the popup is on screen
+    private static readonly TimeSpan PopupDelay = TimeSpan.FromMilliseconds(600);
     private const string MAC_ADDRESS = "D4:8D:26:B8:C4:AA";
     private readonly WebostvServices _webosServices = services.Webostv;
     private readonly WakeOnLanServices _wolServices = services.WakeOnLan;
@@ -49,6 +51,7 @@ public class LgDisplay(DeskEntities entities, IServices services, ILogger<LgDisp
                 "system.notifications/createAlert",
                 CreateBrightnessPayload(value)
             );
+            await Observable.Timer(PopupDelay, SchedulerProvider.Current);
             SendButtonCommand("ENTER");
             Logger.LogDebug("Brightness is set to {Value}.", value);
         }
