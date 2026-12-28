@@ -50,6 +50,10 @@ public class AreaSettingsDefaultsTests
 
             AreaSettingsValidator.Validate(settings).Should().BeEmpty();
             File.Exists(area.SettingsFilePath).Should().BeTrue();
+            store
+                .GetSettings(areaKey, area.SettingsType)
+                .Should()
+                .BeEquivalentTo(settings, "saved settings must read back unchanged");
         }
         finally
         {

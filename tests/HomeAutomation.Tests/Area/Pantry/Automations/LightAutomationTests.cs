@@ -1,6 +1,7 @@
 using HomeAutomation.apps.Area.Pantry.Automations;
 using HomeAutomation.apps.Area.Pantry.Automations.Entities;
 using HomeAutomation.apps.Area.Pantry.Config;
+using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.Tests.Area.Pantry.Automations;
 
@@ -29,7 +30,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         StartAutomation(_automation, _entities.MasterSwitch.EntityId);
     }
 
-    private static PantrySettings CreateSettings() =>
+    private static PantrySettings CreateSettings(string turnOnTime = "") =>
         new()
         {
             Light = new PantryLightSettings
@@ -37,6 +38,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
                 SensorWaitSeconds = 5,
                 SensorActiveDelayValue = 5,
                 BathroomAutomationTurnOffDelaySeconds = 60,
+                MasterSwitchTurnOnTime = turnOnTime,
             },
         };
 
@@ -859,6 +861,64 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
     #endregion
 
+
+    [Fact]
+    public void MasterSwitchTurnOnTime_Should_TurnOnMasterSwitchDaily()
+    {
+        AdvanceToNextLocalTime(new TimeOnly(8, 59));
+        using var automation = CreateAutomation(turnOnTime: "09:00");
+        StartAutomation(automation);
+
+        _mockHaContext.AdvanceTimeBySeconds(59);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.MasterSwitch.EntityId);
+
+        _mockHaContext.AdvanceTimeBySeconds(1);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.MasterSwitch.EntityId, "turn_on", 1);
+
+        _mockHaContext.AdvanceTimeByHours(24);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.MasterSwitch.EntityId, "turn_on", 2);
+    }
+
+    [Fact]
+    public void EmptyMasterSwitchTurnOnTime_Should_NotTurnOnMasterSwitch()
+    {
+        AdvanceToNextLocalTime(new TimeOnly(8, 59));
+        using var automation = CreateAutomation(turnOnTime: "");
+        StartAutomation(automation);
+
+        _mockHaContext.AdvanceTimeByHours(24);
+
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.MasterSwitch.EntityId);
+    }
+
+    [Theory]
+    [InlineData("", true)]
+    [InlineData("09:00", true)]
+    [InlineData("23:59", true)]
+    [InlineData("9:00", false)]
+    [InlineData("24:00", false)]
+    [InlineData("9am", false)]
+    public void MasterSwitchTurnOnTime_Should_BeValidated(string time, bool isValid)
+    {
+        var errors = AreaSettingsValidator.Validate(CreateSettings(time));
+
+        errors.ContainsKey("light.masterSwitchTurnOnTime").Should().Be(!isValid);
+    }
+
+    private LightAutomation CreateAutomation(string turnOnTime) =>
+        new(_entities, CreateSettings(turnOnTime).Light, _mockLogger.Object);
+
+    /// <summary>
+    /// The test clock starts in year 1, so move past day one to avoid time zone underflow.
+    /// </summary>
+    private void AdvanceToNextLocalTime(TimeOnly time)
+    {
+        _mockHaContext.AdvanceTimeByHours(48);
+
+        var now = _mockHaContext.Scheduler.Now.LocalDateTime;
+        var next = now.Date.AddDays(1) + time.ToTimeSpan();
+        _mockHaContext.AdvanceTimeBy(next - now);
+    }
 
     protected override void Dispose(bool disposing)
     {
