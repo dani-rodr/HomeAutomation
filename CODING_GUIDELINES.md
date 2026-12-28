@@ -28,62 +28,33 @@ This document establishes coding standards and best practices for the HomeAutoma
 - **Helper Classes**: Descriptive names (e.g., `HaIdentity`, `TimeRange`)
 - **Constants**: `Ha{Category}` (e.g., `HaEntityStates`)
 
-## 2. Entity Container Architecture
+## 2. Entity Mapping
 
-### Entity Container Pattern
-The codebase uses entity containers to group related Home Assistant entities and simplify dependency injection for testing:
+Each room has one `XxxDevices` class, the only place that names its Home Assistant entities. Pantry follows this pattern; other rooms are being converted one at a time.
 
 ```csharp
-/// <summary>
-/// Container for motion automation entities.
-/// Simplifies constructor dependencies and enables easy testing.
-/// </summary>
-public interface IMotionAutomationEntities
+public class PantryDevices(Entities entities, BathroomDevices bathroom)
 {
-    SwitchEntity MasterSwitch { get; }
-    BinarySensorEntity MotionSensor { get; }
-    LightEntity Light { get; }
-    NumberEntity SensorDelay { get; }
-}
+    public MotionLight Light { get; } =
+        new(
+            MasterSwitch: entities.Switch.PantryMotionSensor,
+            Sensor: new(
+                Presence: entities.BinarySensor.PantryMotionSensors,
+                Delay: entities.Number.PantryMotionSensorStillTargetDelay,
+                Restart: entities.Button.PantryMotionSensorRestartEsp32
+            ),
+            Light: entities.Light.PantryLights
+        );
 
-public class BathroomMotionEntities(Entities entities) : IMotionAutomationEntities
-{
-    public SwitchEntity MasterSwitch => entities.Switch.BathroomAutomation;
-    public BinarySensorEntity MotionSensor => entities.BinarySensor.BathroomMotion;
-    public LightEntity Light => entities.Light.BathroomLights;
-    public NumberEntity SensorDelay => entities.Number.BathroomMotionSensorActiveDelayValue;
+    // Owned by the bathroom, so it is read from there instead of mapped again.
+    public BinarySensorEntity BathroomMotionSensor { get; } = bathroom.MotionSensor;
 }
 ```
 
-### Shared Entity Containers
-For entities used across multiple automations, create shared container interfaces:
-
-```csharp
-/// <summary>
-/// Shared entities used by multiple LivingRoom automations.
-/// Prevents duplication of entity declarations across containers.
-/// </summary>
-public interface ILivingRoomSharedEntities
-{
-    SwitchEntity StandFan { get; }
-    BinarySensorEntity MotionSensor { get; }
-    SwitchEntity MotionSensorSwitch { get; }
-}
-
-// Multiple automations can depend on shared entities
-public interface ILivingRoomFanEntities : ILivingRoomSharedEntities
-{
-    SwitchEntity FanMasterSwitch { get; }
-    NumericSensorEntity Pm25Sensor { get; }
-}
-```
-
-### Entity Container Benefits
-- **Simplified Testing**: Mock one container instead of 6+ individual entities
-- **Clear Dependencies**: Explicit declaration of entity dependencies
-- **Type Safety**: Compile-time validation of entity access
-- **Maintainability**: Centralized entity mapping per area
-- **Shared Entities**: Avoid duplication across multiple automations
+- **One mapping per entity**: map it in the room that owns it; other rooms inject that room's devices class.
+- **Group related entities** with the shared records `MotionLight` and `MotionSensorDevice`.
+- **No pass-through layers**: automations take the devices class directly.
+- **Testing**: build the real devices class from `new Entities(haContext)`.
 
 ## 3. Composition-Based Services
 

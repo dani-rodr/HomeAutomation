@@ -40,9 +40,16 @@ dotnet test --settings ./build/coverlet.runsettings --collect:"XPlat Code Covera
   /Helpers       ← Constants (HaIdentity, HaEntityStates), TimeRange
 ```
 
-### Feature-Local Entity Contracts
+### Entity Mapping
 
-Keep feature-specific entity contracts and mappers beside the consuming automation or device. Only keep truly cross-cutting contracts in `Common`.
+Rooms are moving, one at a time, to a single `XxxDevices` class that is the only place naming that room's Home Assistant entities. **Pantry** is converted; copy `Area/Pantry/Devices/PantryDevices.cs` when converting another room.
+
+- Automations take the room's `XxxDevices` directly. No per-automation interface or mapper class.
+- Group entities that belong together with the shared records in `Common/Contracts/MotionLight.cs`.
+- Map each entity once, in the room that owns it. Another room injects the owner's `XxxDevices` and exposes only what it needs.
+- Tests build the real `XxxDevices` from `new Entities(haContext)`.
+
+Rooms not converted yet still keep contracts and mappers beside the consuming automation or device:
 
 ```
 Area/Bathroom/Automations/IBathroomLightEntities.cs
@@ -55,7 +62,7 @@ Common/Devices/GlobalDevices.cs                  # shared whole-home entities
 
 - Prefer explicit device facades like `BathroomDevices`, `KitchenDevices`, `LivingRoomDevices`, `BedroomDevices`, `DeskDevices`, `SecurityDevices`, and `GlobalDevices`.
 - Avoid reintroducing generic `Common/Containers` catch-all files or nullable area capability bags.
-- Cross-area reads should use small collaborator contracts or explicit facade properties, not a global house graph.
+- Cross-area reads go through the owning room's devices class, not a global house graph. Avoid circular references between rooms.
 
 ### Composition over Inheritance
 
