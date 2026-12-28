@@ -1,16 +1,13 @@
-using HomeAutomation.apps.Area.Bathroom.Devices;
+using HomeAutomation.apps.Area.Bathroom;
+using HomeAutomation.apps.Area.Pantry.Devices;
 
 namespace HomeAutomation.apps.Area.Pantry;
 
-public class PantryEntities(
-    Entities entities,
-    Devices.MotionSensor motionSensor,
-    BathroomDevices bathroom
-)
+public class PantryEntities(Entities entities, MotionSensor motionSensor, BathroomEntities bathroom)
 {
-    public Devices.MotionSensor MotionSensor { get; } = motionSensor;
+    public MotionSensor MotionSensor => motionSensor;
 
-    public MotionLight Light { get; } =
+    public MotionLight Light =>
         new(
             MasterSwitch: entities.Switch.PantryMotionSensor,
             Presence: entities.BinarySensor.PantryMotionSensors,
@@ -18,10 +15,9 @@ public class PantryEntities(
             Light: entities.Light.PantryLights
         );
 
-    public LightEntity MirrorLight { get; } = entities.Light.ControllerRgbDf1c0d;
-    public BinarySensorEntity MiScalePresenceSensor { get; } =
+    public LightEntity MirrorLight => entities.Light.ControllerRgbDf1c0d;
+    public BinarySensorEntity MiScalePresenceSensor =>
         entities.BinarySensor.BedroomMotionSensorMiScalePresence;
 
-    public SwitchEntity BathroomMotionAutomation { get; } = bathroom.LightAutomation;
-    public BinarySensorEntity BathroomMotionSensor { get; } = bathroom.MotionSensor;
+    public MotionLight Bathroom => bathroom.Light;
 }

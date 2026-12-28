@@ -1,11 +1,7 @@
-using HomeAutomation.apps.Area.Bathroom.Devices;
 using HomeAutomation.apps.Area.Pantry;
 using HomeAutomation.apps.Area.Pantry.Automations;
 using HomeAutomation.apps.Area.Pantry.Config;
-using HomeAutomation.apps.Common.Interface;
-using HomeAutomation.apps.Common.Services.Factories;
 using HomeAutomation.apps.Common.Settings;
-using MotionSensor = HomeAutomation.apps.Area.Pantry.Devices.MotionSensor;
 
 namespace HomeAutomation.Tests.Area.Pantry.Automations;
 
@@ -25,13 +21,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
     public LightAutomationTests()
     {
-        var allEntities = new Entities(_mockHaContext);
-        var motionSensor = new MotionSensor(
-            new EntityFactory(_mockHaContext, Mock.Of<ILogger<EntityFactory>>()),
-            Mock.Of<IMotionSensorRestartScheduler>(),
-            Mock.Of<ILogger<MotionSensor>>()
-        );
-        _entities = new PantryEntities(allEntities, motionSensor, new BathroomDevices(allEntities));
+        _entities = _mockHaContext.CreateEntities<PantryEntities>();
 
         _automation = new LightAutomation(_entities, CreateSettings().Light, _mockLogger.Object);
 
@@ -146,7 +136,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.MirrorLight.EntityId);
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Bathroom.MasterSwitch.EntityId);
 
         _mockHaContext.ShouldHaveServiceCallCount(3);
     }
@@ -166,7 +156,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Set bathroom sensor to off initially so CombineLatest will trigger turn_off
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
         // Act - Motion on, off, on again
 
@@ -175,7 +165,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Trigger bathroom sensor state change to activate CombineLatest when both are off
 
-        _mockHaContext.EmitMotionCleared(_entities.BathroomMotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Bathroom.Presence);
 
         _mockHaContext.AdvanceTimeBySeconds(60);
 
@@ -192,13 +182,13 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveCalledLightExactly(_entities.MirrorLight.EntityId, "turn_off", 1);
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_on",
             2
         );
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             1
         );
@@ -273,7 +263,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - Should turn on bathroom automation
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Bathroom.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -285,7 +275,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -295,12 +285,12 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Also trigger bathroom sensor state change to ensure CombineLatest works
 
-        _mockHaContext.EmitMotionCleared(_entities.BathroomMotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Bathroom.Presence);
 
         // Assert - Should NOT turn off immediately (30 seconds delay)
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -309,7 +299,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - Should turn off bathroom automation after delay
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Bathroom.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -319,7 +309,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "on");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -327,12 +317,12 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.EmitMotionCleared(_entities.Light.Presence);
 
-        _mockHaContext.EmitMotionDetected(_entities.BathroomMotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Bathroom.Presence);
 
         // Assert - Should NOT turn off bathroom automation (bathroom sensor still on)
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -345,7 +335,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "on");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -353,12 +343,12 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
 
-        _mockHaContext.EmitMotionCleared(_entities.BathroomMotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Bathroom.Presence);
 
         // Assert - Should NOT turn off bathroom automation (pantry sensor still on)
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -371,7 +361,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "on");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "on");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -381,10 +371,10 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - Should turn on bathroom automation (motion detected) but never turn off (both sensors on)
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Bathroom.MasterSwitch.EntityId);
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -399,7 +389,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.EmitMotionCleared(_entities.Light.Presence);
 
-        _mockHaContext.EmitMotionDetected(_entities.BathroomMotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Bathroom.Presence);
 
         // Clear calls to focus on final state
 
@@ -409,14 +399,14 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
-        _mockHaContext.EmitMotionCleared(_entities.BathroomMotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Bathroom.Presence);
 
         // Assert - Should NOT turn off immediately (30 seconds delay)
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -425,7 +415,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - Should turn off bathroom automation after delay
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Bathroom.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -439,12 +429,12 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "on", "off");
 
-        _mockHaContext.SimulateStateChange(_entities.BathroomMotionSensor.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.Bathroom.Presence.EntityId, "on", "off");
 
         // Assert - Should NOT turn off immediately (30 seconds delay)
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -453,7 +443,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - Should turn off bathroom automation after delay
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Bathroom.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -487,7 +477,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - Should turn on bathroom automation due to motion sensor state
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Bathroom.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -501,13 +491,13 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Verify pantry motion turns on bathroom automation
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Bathroom.MasterSwitch.EntityId);
 
         _mockHaContext.ClearServiceCalls();
 
         // User moves to bathroom (brief overlap period)
 
-        _mockHaContext.EmitMotionDetected(_entities.BathroomMotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Bathroom.Presence);
 
         // Pantry clears but bathroom still active - automation should stay on
 
@@ -516,7 +506,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         // Verify automation doesn't turn off yet (bathroom still active)
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -527,14 +517,14 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
-        _mockHaContext.EmitMotionCleared(_entities.BathroomMotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Bathroom.Presence);
 
         // Assert - Should NOT turn off immediately (30 seconds delay)
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -543,7 +533,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - Now bathroom automation should turn off after delay
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Bathroom.MasterSwitch.EntityId);
 
         // Verify that the specific bathroom automation turn_off occurred (service call count may include sensor delay adjustments)
     }
@@ -559,7 +549,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -586,7 +576,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         // Assert - Timer was cancelled, should NOT have turned off
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -603,7 +593,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -617,9 +607,9 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Bathroom becomes occupied (update state before timer fires)
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "on");
 
-        _mockHaContext.EmitMotionDetected(_entities.BathroomMotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Bathroom.Presence);
 
         _mockHaContext.ClearServiceCalls();
 
@@ -630,7 +620,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         // Assert - .Where() filter should prevent turn-off because bathroom is occupied
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -646,7 +636,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -661,7 +651,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         // Assert - Timer should NOT have fired yet
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -695,7 +685,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         // Assert - Should have called TurnOn 3 times (redundant but harmless)
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_on",
             3
         );
@@ -716,7 +706,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "on"); // Stuck sensor
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "on"); // Stuck sensor
 
         _mockHaContext.ClearServiceCalls();
 
@@ -731,7 +721,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         // Assert - Should NOT turn off because bathroom sensor is still "on"
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -749,9 +739,9 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionAutomation.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.MasterSwitch.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -765,7 +755,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - Should call TurnOff even though already off (redundant but harmless)
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Bathroom.MasterSwitch.EntityId);
 
         // This is expected behavior - the automation doesn't check current state before calling TurnOff
     }
@@ -781,7 +771,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -808,7 +798,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         // Assert - Should NOT turn off yet (only 40s since second clear)
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.BathroomMotionAutomation.EntityId,
+            _entities.Bathroom.MasterSwitch.EntityId,
             "turn_off",
             0
         );
@@ -819,7 +809,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - NOW should turn off (60s since second clear)
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Bathroom.MasterSwitch.EntityId);
     }
 
     /// <summary>
@@ -834,7 +824,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.BathroomMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Bathroom.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -844,7 +834,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Verify TurnOn was called
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Bathroom.MasterSwitch.EntityId);
 
         // Clear calls
 
@@ -860,7 +850,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Assert - Should turn off because we had a complete occupied -> clear transition
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.BathroomMotionAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Bathroom.MasterSwitch.EntityId);
 
         // This test verifies that OnCleared() observables require state transitions,
 

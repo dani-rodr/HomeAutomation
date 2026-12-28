@@ -1,14 +1,13 @@
 using System.Reactive.Disposables;
-using HomeAutomation.apps.Area.LivingRoom.Automations.Entities;
 using HomeAutomation.apps.Area.LivingRoom.Config;
 
 namespace HomeAutomation.apps.Area.LivingRoom.Automations;
 
 public class FanAutomation(
-    ILivingRoomFanEntities entities,
+    LivingRoomEntities entities,
     LivingRoomFanSettings settings,
     ILogger<FanAutomation> logger
-) : FanAutomationBase(entities, logger)
+) : FanAutomationBase(entities.Fan, logger)
 {
     private LivingRoomFanSettings Settings => settings;
 

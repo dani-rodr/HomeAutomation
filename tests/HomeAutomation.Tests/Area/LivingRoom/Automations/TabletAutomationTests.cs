@@ -1,23 +1,18 @@
+using HomeAutomation.apps.Area.LivingRoom;
 using HomeAutomation.apps.Area.LivingRoom.Automations;
-using HomeAutomation.apps.Area.LivingRoom.Automations.Entities;
-using HomeAutomation.apps.Area.LivingRoom.Devices;
 using HomeAutomation.apps.Common.Interface;
 
 namespace HomeAutomation.Tests.Area.LivingRoom.Automations;
 
 public class TabletAutomationTests : AutomationTestBase<TabletAutomation>
 {
-    private readonly TabletEntities _entities;
+    private readonly LivingRoomEntities _entities;
     private readonly TabletAutomation _automation;
     private readonly Mock<INotificationServices> _notifications = new();
 
     public TabletAutomationTests()
     {
-        var entities = new Entities(HaContext);
-        _entities = new TabletEntities(
-            new LivingRoomLightDevices(entities),
-            new LivingRoomMediaDevices(entities)
-        );
+        _entities = HaContext.CreateEntities<LivingRoomEntities>();
         _automation = new TabletAutomation(_entities, _notifications.Object, Logger.Object);
 
         StartAutomation(_automation);
@@ -29,9 +24,9 @@ public class TabletAutomationTests : AutomationTestBase<TabletAutomation>
     [InlineData("95")]
     public void HighBattery_Should_TurnOffCharger(string level)
     {
-        HaContext.SimulateStateChange(_entities.BatteryLevel.EntityId, "79", level);
+        HaContext.SimulateStateChange(_entities.TabletBatteryLevel.EntityId, "79", level);
 
-        HaContext.ShouldHaveCalledSwitchTurnOff(_entities.Charger.EntityId);
+        HaContext.ShouldHaveCalledSwitchTurnOff(_entities.TabletCharger.EntityId);
     }
 
     [Theory]
@@ -39,9 +34,9 @@ public class TabletAutomationTests : AutomationTestBase<TabletAutomation>
     [InlineData("5")]
     public void LowBattery_Should_TurnOnCharger(string level)
     {
-        HaContext.SimulateStateChange(_entities.BatteryLevel.EntityId, "31", level);
+        HaContext.SimulateStateChange(_entities.TabletBatteryLevel.EntityId, "31", level);
 
-        HaContext.ShouldHaveCalledSwitchTurnOn(_entities.Charger.EntityId);
+        HaContext.ShouldHaveCalledSwitchTurnOn(_entities.TabletCharger.EntityId);
     }
 
     [Theory]
@@ -50,7 +45,7 @@ public class TabletAutomationTests : AutomationTestBase<TabletAutomation>
     [InlineData("unavailable")]
     public void OtherBatteryLevels_Should_LeaveChargerAlone(string level)
     {
-        HaContext.SimulateStateChange(_entities.BatteryLevel.EntityId, "50", level);
+        HaContext.SimulateStateChange(_entities.TabletBatteryLevel.EntityId, "50", level);
 
         HaContext.ShouldHaveNoServiceCalls();
     }
@@ -64,7 +59,7 @@ public class TabletAutomationTests : AutomationTestBase<TabletAutomation>
         int brightness
     )
     {
-        HaContext.SimulateStateChange(_entities.RoomLights.EntityId, oldState, newState);
+        HaContext.SimulateStateChange(_entities.Light.Light.EntityId, oldState, newState);
 
         _notifications.Verify(
             n =>

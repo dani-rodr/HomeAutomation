@@ -1,14 +1,13 @@
-using HomeAutomation.apps.Area.LivingRoom.Automations.Entities;
 using HomeAutomation.apps.Area.LivingRoom.Config;
 
 namespace HomeAutomation.apps.Area.LivingRoom.Automations;
 
 public class LightAutomation(
-    ILivingRoomLightEntities entities,
+    LivingRoomEntities entities,
     LivingRoomLightSettings settings,
     IDimmingLightController dimmingController,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities, logger)
+) : LightAutomationBase(entities.Light, logger)
 {
     private LivingRoomLightSettings Settings => settings;
 
@@ -32,11 +31,11 @@ public class LightAutomation(
 
     protected override IEnumerable<IDisposable> GetLightAutomations()
     {
-        yield return entities.LivingRoomDoor.OnOpened().Subscribe(TurnOnLights);
+        yield return entities.FrontDoor.OnOpened().Subscribe(TurnOnLights);
 
         yield return Light
             .OnTurnedOn(new(StartImmediately: false))
-            .Subscribe(_ => entities.KitchenMotionAutomation.TurnOn());
+            .Subscribe(_ => entities.Kitchen.MasterSwitch.TurnOn());
 
         yield return MotionSensor.OnOccupied().Subscribe(TurnOnLights);
 
@@ -63,14 +62,14 @@ public class LightAutomation(
     {
         return MotionSensor
             .OnCleared(new(Minutes: Settings.TvOffMasterSwitchReenableMinutes))
-            .Where(_ => entities.TclTv.IsOff())
+            .Where(_ => entities.Tv.IsOff())
             .Subscribe(_ => MasterSwitch.TurnOn());
     }
 
     private IDisposable SetSensorDelayOnKitchenOccupancy()
     {
         return entities
-            .KitchenMotionSensor.OnOccupied(new(Seconds: Settings.KitchenOccupancyDelaySeconds))
+            .Kitchen.Presence.OnOccupied(new(Seconds: Settings.KitchenOccupancyDelaySeconds))
             .Subscribe(_ => SensorDelay?.SetNumericValue(SensorActiveDelayValue));
     }
 
@@ -79,11 +78,11 @@ public class LightAutomation(
         return Light
             .OnTurnedOff()
             .Where(_ => PantryUnoccupied())
-            .Subscribe(_ => entities.PantryLights.TurnOff());
+            .Subscribe(_ => entities.Pantry.Light.TurnOff());
     }
 
     private bool PantryUnoccupied() =>
-        entities.PantryMotionAutomation.IsOn() && entities.PantryMotionSensor.IsOff();
+        entities.Pantry.MasterSwitch.IsOn() && entities.Pantry.Presence.IsOff();
 
     public override void Dispose()
     {

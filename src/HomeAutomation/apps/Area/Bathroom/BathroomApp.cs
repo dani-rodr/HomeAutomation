@@ -1,14 +1,11 @@
 using HomeAutomation.apps.Area.Bathroom.Automations;
-using HomeAutomation.apps.Area.Bathroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bathroom.Config;
-using HomeAutomation.apps.Area.Bathroom.Devices;
 using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.apps.Area.Bathroom;
 
 public class BathroomApp(
-    IBathroomLightEntities motionEntities,
-    MotionSensor motionSensor,
+    BathroomEntities entities,
     ILiveAppConfig<BathroomSettings> settings,
     IDimmingLightControllerFactory dimmingLightControllerFactory,
     IAutomationFactory automationFactory
@@ -16,12 +13,12 @@ public class BathroomApp(
 {
     protected override IEnumerable<IAutomation> CreateAutomations()
     {
-        yield return motionSensor;
+        yield return entities.MotionSensor;
 
         yield return automationFactory.Create<LightAutomation>(
-            motionEntities,
+            entities,
             Settings.Light,
-            dimmingLightControllerFactory.Create(motionEntities.SensorDelay)
+            dimmingLightControllerFactory.Create(entities.Light.Sensor.SensorDelay)
         );
     }
 }

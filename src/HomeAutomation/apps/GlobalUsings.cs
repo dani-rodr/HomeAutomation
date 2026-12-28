@@ -9,7 +9,6 @@ global using HomeAssistantGenerated;
 global using HomeAutomation.apps.Common.Base;
 global using HomeAutomation.apps.Common.Contracts;
 global using HomeAutomation.apps.Common.Interface;
-global using HomeAutomation.apps.Common.Security.People;
 global using HomeAutomation.apps.Common.Services;
 global using HomeAutomation.apps.Common.Services.Factories;
 global using HomeAutomation.apps.Common.Services.Schedulers;

@@ -2,13 +2,13 @@ namespace HomeAutomation.apps.Common.Services.Factories;
 
 public interface IPersonControllerFactory
 {
-    IPersonController Create(IPersonEntities entities);
+    IPersonController Create(TrackedPerson person);
 }
 
 public class PersonControllerFactory(ILogger<PersonController> logger) : IPersonControllerFactory
 {
-    public IPersonController Create(IPersonEntities entities)
+    public IPersonController Create(TrackedPerson person)
     {
-        return new PersonController(entities, logger);
+        return new PersonController(person, logger);
     }
 }

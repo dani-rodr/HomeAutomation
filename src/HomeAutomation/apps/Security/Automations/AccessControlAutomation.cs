@@ -1,10 +1,8 @@
-using HomeAutomation.apps.Security.Automations.Entities;
-
 namespace HomeAutomation.apps.Security.Automations;
 
 public class AccessControlAutomation(
     IEnumerable<IPersonController> personControllers,
-    IAccessControlAutomationEntities entities,
+    SecurityEntities entities,
     ILogger<AccessControlAutomation> logger
 ) : AutomationBase(logger)
 {
@@ -16,7 +14,7 @@ public class AccessControlAutomation(
     }
 
     private readonly IEnumerable<IPersonController> _personControllers = personControllers;
-    private readonly BinarySensorEntity _door = entities.Door;
+    private readonly BinarySensorEntity _door = entities.FrontDoor;
     private readonly LockEntity _lock = entities.Lock;
 
     private const int DOOR_CLOSED_STABILITY_DELAY_SECONDS = 3;

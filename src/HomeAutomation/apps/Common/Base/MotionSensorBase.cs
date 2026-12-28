@@ -26,17 +26,17 @@ public abstract class MotionSensorBase(
     );
     public NumberEntity SensorDelay { get; } =
         factory.Create<NumberEntity>(deviceName, "still_target_delay");
-    public ButtonEntity Restart { get; } =
-        factory.Create<ButtonEntity>(deviceName, "restart_esp32");
+    private readonly ButtonEntity Restart = factory.Create<ButtonEntity>(
+        deviceName,
+        "restart_esp32"
+    );
     private readonly ButtonEntity Clear = factory.Create<ButtonEntity>(deviceName, "manual_clear");
     private readonly IReadOnlyList<Ld2410ZoneData> Zones =
     [
         .. InitializeZoneEntities(deviceName, factory),
     ];
 
-    // TODO: remove motion related entities from other class
-    // use this class instead
-    // implement sensor delay logic here
+    // TODO: implement sensor delay logic here
 
     protected override IEnumerable<IDisposable> GetPersistentAutomations() =>
         [

@@ -9,10 +9,4 @@ public record MotionLight(
     BinarySensorEntity Presence,
     MotionSensorBase Sensor,
     LightEntity Light
-) : ILightAutomationEntities
-{
-    // Lets LightAutomationBase accept this record while other rooms still use interfaces.
-    BinarySensorEntity IMotionBase.MotionSensor => Presence;
-    NumberEntity ILightAutomationEntities.SensorDelay => Sensor.SensorDelay;
-    ButtonEntity ILightAutomationEntities.Restart => Sensor.Restart;
-}
+);

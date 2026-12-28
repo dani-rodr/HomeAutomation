@@ -25,12 +25,12 @@ public partial class ClimateAutomationTests
         SetupSchedulerMock(timeBlock, testSetting);
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, occupied ? "on" : "off");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, occupied ? "on" : "off");
         _mockHaContext.SetEntityState(_entities.Door.EntityId, doorOpen ? "on" : "off");
         _mockHaContext.SetEntityState(_entities.AirConditioner.EntityId, "cool");
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         _mockHaContext.ShouldHaveNoServiceCallsForDomain("climate");
 
@@ -83,12 +83,12 @@ public partial class ClimateAutomationTests
         SetupSchedulerMock(timeBlock, testSetting);
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "off");
         _mockHaContext.SetEntityState(_entities.AirConditioner.EntityId, mode);
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         _mockHaContext.ShouldHaveNoServiceCallsForDomain("climate");
 

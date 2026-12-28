@@ -1,10 +1,9 @@
 using System.Reactive.Disposables;
-using HomeAutomation.apps.Area.Bedroom.Automations.Entities;
 
 namespace HomeAutomation.apps.Area.Bedroom.Automations;
 
-public class FanAutomation(IBedroomFanEntities entities, ILogger<FanAutomation> logger)
-    : FanAutomationBase(entities, logger)
+public class FanAutomation(BedroomEntities entities, ILogger<FanAutomation> logger)
+    : FanAutomationBase(entities.Fan, logger)
 {
     protected override IDisposable GetIdleOperationAutomations() => Disposable.Empty;
 

@@ -1,20 +1,19 @@
 using System.Linq;
-using HomeAutomation.apps.Area.Bedroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bedroom.Config;
 using HomeAutomation.apps.Area.Bedroom.Services.Schedulers;
 
 namespace HomeAutomation.apps.Area.Bedroom.Automations;
 
 public class ClimateAutomation(
-    IClimateEntities entities,
+    BedroomEntities entities,
     IClimateAutomationScheduler climateAutomationScheduler,
     ILogger<ClimateAutomation> logger
-) : ToggleableAutomation(entities.MasterSwitch, logger)
+) : ToggleableAutomation(entities.ClimateAutomation, logger)
 {
     private readonly ClimateEntity _ac = entities.AirConditioner;
-    private readonly SwitchEntity _fanAutomation = entities.FanAutomation;
+    private readonly SwitchEntity _fanAutomation = entities.Fan.MasterSwitch;
 
-    private readonly BinarySensorEntity _motionSensor = entities.MotionSensor;
+    private readonly BinarySensorEntity _motionSensor = entities.Presence;
 
     private readonly BinarySensorEntity _doorSensor = entities.Door;
 
@@ -120,7 +119,7 @@ public class ClimateAutomation(
     private IEnumerable<IDisposable> GetHousePresenceAutomations()
     {
         var automationSettings = climateAutomationScheduler.GetCurrentSettings().Automation;
-        var houseOccupancy = entities.HouseMotionSensor;
+        var houseOccupancy = entities.House;
 
         yield return houseOccupancy
             .OnCleared(new(Minutes: automationSettings.HouseVacantTurnOffMinutes))

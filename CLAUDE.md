@@ -31,40 +31,31 @@ dotnet test --settings ./build/coverlet.runsettings --collect:"XPlat Code Covera
   /Area          ← Room automations (Bathroom, Bedroom, Kitchen, …)
   /Common
     /Base        ← AutomationBase → MotionAutomationBase, FanAutomationBase
-    /Contracts   ← Truly shared contracts only
-    /Devices     ← Shared explicit facades like GlobalDevices
+    /Contracts   ← Shared records: MotionLight, MotionFan, TrackedPerson
     /Interface   ← IAutomation
     /Services    ← DimmingLightController, HaEventHandler (composition)
-    /Security    ← Shared people / security contracts
   /Security      ← Locks, location, notifications
   /Helpers       ← Constants (HaIdentity, HaEntityStates), TimeRange
 ```
 
 ### Entity Mapping
 
-Rooms are moving, one at a time, to a single `XxxEntities` class that is the only place naming that room's Home Assistant entities. **Pantry** is converted; copy `Area/Pantry/PantryEntities.cs` when converting another room.
-
-- It sits beside the room's app. The name `Devices` is kept for single physical devices such as `Devices/MotionSensor.cs`.
-- Automations take the room's `XxxEntities` directly. No per-automation interface or mapper class.
-- Group entities that belong together with the shared record in `Common/Contracts/MotionLight.cs`.
-- `XxxEntities` holds the room's `MotionSensor`, which supplies its own delay and restart entities. It also runs automations, so only that room's app may start it; a room reading another room's entities must not.
-- Map each entity once, in the room that owns it. Another room injects the owner's class and exposes only what it needs.
-- Tests build the real `XxxEntities` from `new Entities(haContext)`.
-
-Rooms not converted yet still keep contracts and mappers beside the consuming automation or device:
+Each area has one `XxxEntities` class beside its app. It is the only place that names that area's Home Assistant entities.
 
 ```
-Area/Bathroom/Automations/IBathroomLightEntities.cs
-Area/Bathroom/Automations/BathroomLightEntities.cs
-Area/LivingRoom/Devices/ITclDisplayEntities.cs
-Area/LivingRoom/Devices/TclDisplayEntities.cs
-Common/Contracts/AutomationEntityInterfaces.cs   # IMotionBase, ILightAutomationEntities, IFanAutomationEntities
-Common/Devices/GlobalDevices.cs                  # shared whole-home entities
+Area/Pantry/PantryEntities.cs        # one per room
+Area/Pantry/Devices/MotionSensor.cs  # Devices/ holds single physical devices only
+Security/SecurityEntities.cs
+Common/GlobalEntities.cs             # whole-house entities used by more than one area
 ```
 
-- Until then, their entities live in device facades like `BathroomDevices`, `KitchenDevices`, `LivingRoomDevices`, `BedroomDevices`, `DeskDevices`, `SecurityDevices`, and `GlobalDevices`.
-- Avoid reintroducing generic `Common/Containers` catch-all files or nullable area capability bags.
-- Cross-area reads go through the owning room's entities class, not a global house graph. Avoid circular references between rooms.
+- Automations take the area's `XxxEntities` directly. No per-automation interface or mapper class.
+- Group entities that belong together with the shared records `MotionLight` and `MotionFan`.
+- Map each entity once, in the area that owns it. Another area injects the owner's class and exposes only what it needs, e.g. `public MotionLight Bathroom => bathroom.Light;`.
+- `XxxEntities` holds the room's `MotionSensor`. It also runs automations, so only that room's app may start it; an area reading another room's entities must not.
+- Dependencies go one way: Pantry → Bathroom, LivingRoom → Kitchen and Pantry, Desk → LivingRoom, Security → rooms. If two areas need each other, move the shared entity to `GlobalEntities`.
+- Remove an entity when no automation reads it.
+- Tests build the real class with `HaContext.CreateEntities<PantryEntities>()`. Entity IDs are checked in `ServiceCollectionExtensionsTests`.
 
 ### Composition over Inheritance
 

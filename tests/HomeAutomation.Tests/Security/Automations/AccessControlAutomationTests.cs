@@ -1,6 +1,6 @@
 using HomeAutomation.apps.Common.Services;
+using HomeAutomation.apps.Security;
 using HomeAutomation.apps.Security.Automations;
-using HomeAutomation.apps.Security.Automations.Entities;
 
 namespace HomeAutomation.Tests.Security.Automations;
 
@@ -12,7 +12,8 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
 {
     private MockHaContext _mockHaContext => HaContext;
     private Mock<ILogger<AccessControlAutomation>> _mockLogger => Logger;
-    private readonly TestEntities _entities;
+    private readonly SecurityEntities _entities;
+    private readonly TestTriggers _triggers;
     private readonly Mock<IPersonController> _mockPerson1Controller;
     private readonly Mock<IPersonController> _mockPerson2Controller;
     private readonly AccessControlAutomation _automation;
@@ -26,8 +27,8 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
 
     public AccessControlAutomationTests()
     {
-        // Create test entities wrapper
-        _entities = new TestEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<SecurityEntities>();
+        _triggers = new TestTriggers(_mockHaContext);
 
         // Create mock person controllers
         _mockPerson1Controller = CreateMockPersonController(1);
@@ -50,7 +51,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     public void HomeTrigger_PersonNotHome_ShouldSetPersonHome()
     {
         // Act - Trigger Person 1's arrived home via person controller observable
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
 
         // Assert - Should call SetHome for Person 1
         _mockPerson1Controller.Verify(
@@ -72,15 +73,15 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.ClearServiceCalls();
 
         // Act - Person 1 comes home via person controller observable
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
 
         // Assert - Should unlock door and set Person 1 home
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
         _mockPerson1Controller.Verify(p => p.SetHome(), Times.Once);
 
         _mockHaContext.ClearServiceCalls();
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "off", "on");
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "on", "off");
         _mockHaContext.AdvanceTimeBySeconds(3);
         _mockHaContext.ShouldHaveCalledLockLock(_entities.Lock.EntityId);
     }
@@ -99,7 +100,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
             .Setup(p => p.ShouldUnlockOnArrival(It.IsAny<string>()))
             .Returns(false);
 
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         _mockPerson2Controller.Verify(p => p.SetHome(), Times.Once);
         _mockHaContext.ShouldNeverHaveCalledLock(_entities.Lock.EntityId);
@@ -112,11 +113,11 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockPerson2Controller
             .Setup(p => p.ShouldUnlockOnArrival(It.IsAny<string>()))
             .Returns(false);
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
         _mockHaContext.SimulateStateChange(_entities.House.EntityId, "off", "on");
         _mockHaContext.ClearServiceCalls();
 
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
 
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
     }
@@ -128,15 +129,15 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.SetEntityState(_entities.House.EntityId, "on"); // House occupied
 
         // Act - Person 1 comes home via person controller observable
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
 
         // Assert - Should unlock door and set Person 1 home
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
         _mockPerson1Controller.Verify(p => p.SetHome(), Times.Once);
 
         _mockHaContext.ClearServiceCalls();
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "off", "on");
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "on", "off");
         _mockHaContext.AdvanceTimeBySeconds(3);
         _mockHaContext.ShouldHaveCalledLockLock(_entities.Lock.EntityId);
     }
@@ -146,11 +147,11 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     {
         _mockHaContext.SetEntityState(_entities.House.EntityId, "on");
 
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
 
         _mockHaContext.ClearServiceCalls();
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "on", "off");
         _mockHaContext.AdvanceTimeBySeconds(3);
 
         _mockHaContext.ShouldNeverHaveCalledLock(_entities.Lock.EntityId);
@@ -161,17 +162,17 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     {
         _mockHaContext.SetEntityState(_entities.House.EntityId, "on");
 
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
 
         _mockHaContext.ClearServiceCalls();
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "off", "on");
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "on", "off");
         _mockHaContext.AdvanceTimeBySeconds(3);
         _mockHaContext.ShouldHaveCalledLockLock(_entities.Lock.EntityId);
 
         _mockHaContext.ClearServiceCalls();
-        _person1LeftHome.OnNext(_entities.Person1AwayTrigger.EntityId);
+        _person1LeftHome.OnNext(_triggers.Person1AwayTrigger.EntityId);
 
         _mockHaContext.ShouldHaveNoServiceCalls();
         _mockPerson1Controller.Verify(p => p.SetAway(), Times.Never);
@@ -188,13 +189,13 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.EmitStateChange(houseEmptyChange);
 
         // Person 1 comes home first (should unlock and create suppression)
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
         _mockHaContext.ClearServiceCalls();
         _mockHaContext.SimulateStateChange(_entities.House.EntityId, "off", "on"); // House occupied on 1st arrival
 
         // Act - Person 2 comes home during suppression window via person controller observable
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         // Assert - Should set Person 2 home but NOT unlock door (suppression active)
         _mockPerson2Controller.Verify(p => p.SetHome(), Times.Once);
@@ -213,13 +214,17 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         // Testing the actual delay would require a test scheduler
 
         // Simulate door being closed recently
-        var doorClosedChange = StateChangeHelpers.CreateStateChange(_entities.Door, "on", "off");
+        var doorClosedChange = StateChangeHelpers.CreateStateChange(
+            _entities.FrontDoor,
+            "on",
+            "off"
+        );
         _mockHaContext.EmitStateChange(doorClosedChange);
         _mockHaContext.ClearServiceCalls();
 
         // Act - Person 1 away trigger turns off (should be processed by subscription)
         var awayTriggerChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1AwayTrigger,
+            _triggers.Person1AwayTrigger,
             "on",
             "off"
         );
@@ -238,7 +243,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
 
         // Act - Person 1 away trigger state changes
         var awayTriggerChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1AwayTrigger,
+            _triggers.Person1AwayTrigger,
             "on",
             "off"
         );
@@ -256,7 +261,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
 
         // Act - Person 1 away trigger state changes
         var awayTriggerChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1AwayTrigger,
+            _triggers.Person1AwayTrigger,
             "on",
             "off"
         );
@@ -273,13 +278,17 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     [Fact]
     public void AwayTrigger_BeforeDelay_ShouldNotTrigger()
     {
-        var doorClosedChange = StateChangeHelpers.CreateStateChange(_entities.Door, "on", "off");
+        var doorClosedChange = StateChangeHelpers.CreateStateChange(
+            _entities.FrontDoor,
+            "on",
+            "off"
+        );
         _mockHaContext.EmitStateChange(doorClosedChange);
         _mockHaContext.ClearServiceCalls();
 
         // Act - Person 1 away trigger turns off (starts 60-second delay)
         var awayTriggerChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1AwayTrigger,
+            _triggers.Person1AwayTrigger,
             "on",
             "off"
         );
@@ -296,16 +305,16 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     [Fact]
     public void AwayTrigger_AfterDelay_ShouldLockAndSetAway()
     {
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "off", "on");
         _mockHaContext.ClearServiceCalls();
 
         // Act - Person 1 left home via person controller observable (after delay logic in PersonController)
-        _person1LeftHome.OnNext(_entities.Person1AwayTrigger.EntityId);
+        _person1LeftHome.OnNext(_triggers.Person1AwayTrigger.EntityId);
 
         _mockPerson1Controller.Verify(p => p.SetAway(), Times.Once);
         _mockHaContext.ShouldHaveNoServiceCalls();
 
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "on", "off");
         _mockHaContext.AdvanceTimeBySeconds(3);
 
         // Assert - Should now lock door and set person away
@@ -315,13 +324,17 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     [Fact]
     public void AwayTrigger_CancelledByHomeReturn_ShouldNotTrigger()
     {
-        var doorClosedChange = StateChangeHelpers.CreateStateChange(_entities.Door, "on", "off");
+        var doorClosedChange = StateChangeHelpers.CreateStateChange(
+            _entities.FrontDoor,
+            "on",
+            "off"
+        );
         _mockHaContext.EmitStateChange(doorClosedChange);
         _mockHaContext.ClearServiceCalls();
 
         // Act - Person 1 away trigger turns off (starts 60-second delay)
         var awayTriggerChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1AwayTrigger,
+            _triggers.Person1AwayTrigger,
             "on",
             "off"
         );
@@ -330,7 +343,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         // After 30 seconds, person 1 comes back (trigger turns on again - cancelling delay)
         _mockHaContext.AdvanceTimeBySeconds(30);
         var homeCancelChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1AwayTrigger,
+            _triggers.Person1AwayTrigger,
             "off",
             "on"
         );
@@ -355,10 +368,14 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         // This test verifies the door closed subscription is working
 
         // Arrange - Door is open
-        _mockHaContext.SetEntityState(_entities.Door.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.FrontDoor.EntityId, "on");
 
         // Act - Door closes
-        var doorClosedChange = StateChangeHelpers.CreateStateChange(_entities.Door, "on", "off");
+        var doorClosedChange = StateChangeHelpers.CreateStateChange(
+            _entities.FrontDoor,
+            "on",
+            "off"
+        );
         _mockHaContext.EmitStateChange(doorClosedChange);
 
         // Assert - Door state change is processed (internal flag set)
@@ -372,15 +389,15 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     public void DoorInteraction_After5Minutes_ShouldClearRecentlyOpenedFlag()
     {
         _mockHaContext.EmitStateChange(
-            StateChangeHelpers.CreateStateChange(_entities.Door, "off", "on")
+            StateChangeHelpers.CreateStateChange(_entities.FrontDoor, "off", "on")
         );
         _mockHaContext.ClearServiceCalls();
 
         // Verify flag is set by triggering away logic while the door is open.
-        _person1LeftHome.OnNext(_entities.Person1AwayTrigger.EntityId);
+        _person1LeftHome.OnNext(_triggers.Person1AwayTrigger.EntityId);
 
         _mockHaContext.EmitStateChange(
-            StateChangeHelpers.CreateStateChange(_entities.Door, "on", "off")
+            StateChangeHelpers.CreateStateChange(_entities.FrontDoor, "on", "off")
         );
         _mockHaContext.AdvanceTimeBySeconds(3);
 
@@ -393,7 +410,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.AdvanceTimeByMinutes(5);
 
         // Trigger away logic again without a fresh door-open interaction.
-        _person1LeftHome.OnNext(_entities.Person1AwayTrigger.EntityId);
+        _person1LeftHome.OnNext(_triggers.Person1AwayTrigger.EntityId);
 
         // Assert - Should not trigger because the door-open window was cleared.
         // Verify that SetAway was called exactly once (from the first trigger, not the second)
@@ -405,7 +422,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     public void AwayTrigger_AfterDoorWindowExpires_ShouldIgnore()
     {
         _mockHaContext.EmitStateChange(
-            StateChangeHelpers.CreateStateChange(_entities.Door, "off", "on")
+            StateChangeHelpers.CreateStateChange(_entities.FrontDoor, "off", "on")
         );
 
         // Advance time past door window (5 minutes)
@@ -415,7 +432,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
 
         // Act - Person 1 away trigger turns off after door window expired
         var awayTriggerChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1AwayTrigger,
+            _triggers.Person1AwayTrigger,
             "on",
             "off"
         );
@@ -440,7 +457,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         var houseEmptyChange = StateChangeHelpers.CreateStateChange(_entities.House, "on", "off");
         _mockHaContext.EmitStateChange(houseEmptyChange);
 
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
 
         // Assert - Should unlock door (proving _wasHouseEmpty was set to true)
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
@@ -456,7 +473,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         var houseEmptyChange = StateChangeHelpers.CreateStateChange(_entities.House, "on", "off");
         _mockHaContext.EmitStateChange(houseEmptyChange);
 
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.ClearServiceCalls();
 
         // Act - House becomes empty again (should clear suppression)
@@ -464,7 +481,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.EmitStateChange(houseEmptyAgain);
 
         // Now Person 2 comes home (should unlock since suppression was cleared)
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         // Assert - Should unlock door (proving suppression was cleared)
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
@@ -484,12 +501,12 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         var houseEmptyChange = StateChangeHelpers.CreateStateChange(_entities.House, "on", "off");
         _mockHaContext.EmitStateChange(houseEmptyChange);
 
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.ClearServiceCalls();
         _mockHaContext.SimulateStateChange(_entities.House.EntityId, "off", "on"); // House occupied on 1st arrival
 
         // Act - Person 2 comes home during suppression window (before 10 minutes)
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         // Test at various points during suppression window
         _mockHaContext.AdvanceTimeByMinutes(1);
@@ -510,14 +527,14 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         var houseEmptyChange = StateChangeHelpers.CreateStateChange(_entities.House, "on", "off");
         _mockHaContext.EmitStateChange(houseEmptyChange);
 
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.ClearServiceCalls();
 
         // Act - Advance time by exactly 10 minutes (suppression timer expires)
         _mockHaContext.AdvanceTimeByMinutes(10);
 
         // Person 2 comes home after suppression expired
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         // Assert - Should unlock door (suppression expired)
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
@@ -533,7 +550,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         var houseEmptyChange = StateChangeHelpers.CreateStateChange(_entities.House, "on", "off");
         _mockHaContext.EmitStateChange(houseEmptyChange);
 
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.ClearServiceCalls();
 
         // Act - House becomes empty again after 5 minutes (should clear suppression)
@@ -543,7 +560,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.EmitStateChange(houseEmptyAgain);
 
         // Person 2 comes home immediately after house empty (suppression should be cleared)
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         // Assert - Should unlock door (suppression was cleared by house empty)
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
@@ -566,13 +583,13 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         var houseEmptyChange = StateChangeHelpers.CreateStateChange(_entities.House, "on", "off");
         _mockHaContext.EmitStateChange(houseEmptyChange);
 
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.ClearServiceCalls();
 
         _mockHaContext.AdvanceTimeByMinutes(10);
 
         // Act - Person 2 comes home after suppression cleared
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         // Assert - Should unlock door since suppression was cleared
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
@@ -589,13 +606,17 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         // Note: Away triggers use IsOffForSeconds(60) which makes testing complex
         // This test verifies both people's away triggers have subscriptions
 
-        var doorClosedChange = StateChangeHelpers.CreateStateChange(_entities.Door, "on", "off");
+        var doorClosedChange = StateChangeHelpers.CreateStateChange(
+            _entities.FrontDoor,
+            "on",
+            "off"
+        );
         _mockHaContext.EmitStateChange(doorClosedChange);
         _mockHaContext.ClearServiceCalls();
 
         // Act - Both people leave home via person controller observables (after delay logic in PersonController)
-        _person1LeftHome.OnNext(_entities.Person1AwayTrigger.EntityId);
-        _person2LeftHome.OnNext(_entities.Person2AwayTrigger.EntityId);
+        _person1LeftHome.OnNext(_triggers.Person1AwayTrigger.EntityId);
+        _person2LeftHome.OnNext(_triggers.Person2AwayTrigger.EntityId);
 
         // Assert - Should not trigger because there was no recent door-open interaction.
         _mockHaContext.ShouldHaveNoServiceCalls();
@@ -606,12 +627,12 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     [Fact]
     public void MultiplePeople_SameDoorInteraction_ShouldSetBothAway()
     {
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "off", "on");
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "on", "off");
         _mockHaContext.ClearServiceCalls();
 
-        _person1LeftHome.OnNext(_entities.Person1AwayTrigger.EntityId);
-        _person2LeftHome.OnNext(_entities.Person2AwayTrigger.EntityId);
+        _person1LeftHome.OnNext(_triggers.Person1AwayTrigger.EntityId);
+        _person2LeftHome.OnNext(_triggers.Person2AwayTrigger.EntityId);
 
         _mockHaContext.AdvanceTimeBySeconds(3);
 
@@ -623,15 +644,15 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     [Fact]
     public void AwayTrigger_BeforeObservedDoorClose_ShouldLockOnlyOnClose()
     {
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "off", "on");
         _mockHaContext.ClearServiceCalls();
 
-        _person1LeftHome.OnNext(_entities.Person1AwayTrigger.EntityId);
+        _person1LeftHome.OnNext(_triggers.Person1AwayTrigger.EntityId);
 
         _mockPerson1Controller.Verify(p => p.SetAway(), Times.Once);
         _mockHaContext.ShouldHaveNoServiceCalls();
 
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "on", "off");
 
         _mockHaContext.ShouldHaveNoServiceCalls();
 
@@ -651,7 +672,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.ClearServiceCalls();
 
         // Act - Person 1 comes home first
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.SimulateStateChange(_entities.House.EntityId, "off", "on"); // House occupied on 1st arrival
 
         // Clear calls from Person 1's unlock
@@ -659,7 +680,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.ClearServiceCalls();
 
         // Person 2 comes home shortly after (during suppression)
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         // Assert - Person 1 should have unlocked, Person 2 should be suppressed
         _mockPerson1Controller.Verify(p => p.SetHome(), Times.Once);
@@ -680,7 +701,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.ClearServiceCalls();
 
         // Act - Trigger home arrived (automation should be active)
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
 
         // Assert - Should process automation (no master switch to disable it)
         _mockPerson1Controller.Verify(p => p.SetHome(), Times.Once);
@@ -727,22 +748,22 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.ClearServiceCalls();
 
         // Person 1 comes home (should unlock and start suppression)
-        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+        _person1ArrivedHome.OnNext(_triggers.Person1HomeTrigger.EntityId);
         _mockHaContext.SimulateStateChange(_entities.House.EntityId, "off", "on"); // House occupied on 1st arrival
 
         _mockPerson1Controller.Verify(p => p.SetHome(), Times.Once);
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
 
         // Complete person 1's entry cycle so later door activity is not consumed by a stale arrival relock.
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "off", "on");
-        _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.FrontDoor.EntityId, "on", "off");
         _mockHaContext.AdvanceTimeBySeconds(3);
         _mockHaContext.ClearServiceCalls();
 
         // Person 2 comes home 3 minutes later (during suppression)
         _mockHaContext.AdvanceTimeByMinutes(3);
 
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         // Should be suppressed
         _mockPerson2Controller.Verify(p => p.SetHome(), Times.Once);
@@ -754,19 +775,19 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
 
         // Now person 2 leaves (door closes, away trigger after delay)
         _mockHaContext.EmitStateChange(
-            StateChangeHelpers.CreateStateChange(_entities.Door, "off", "on")
+            StateChangeHelpers.CreateStateChange(_entities.FrontDoor, "off", "on")
         );
         _mockHaContext.EmitStateChange(
-            StateChangeHelpers.CreateStateChange(_entities.Door, "on", "off")
+            StateChangeHelpers.CreateStateChange(_entities.FrontDoor, "on", "off")
         );
 
-        _person2LeftHome.OnNext(_entities.Person2AwayTrigger.EntityId);
+        _person2LeftHome.OnNext(_triggers.Person2AwayTrigger.EntityId);
         _mockPerson2Controller.Verify(p => p.SetAway(), Times.Once);
         _mockHaContext.AdvanceTimeBySeconds(3);
         _mockHaContext.ShouldHaveCalledLockLock(_entities.Lock.EntityId);
         _mockHaContext.ClearServiceCalls();
 
-        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _person2ArrivedHome.OnNext(_triggers.Person2HomeTrigger.EntityId);
 
         // Assert - Should unlock (no suppression active)
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
@@ -778,7 +799,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         // Test edge case: away trigger delay completes after door window expires
 
         _mockHaContext.EmitStateChange(
-            StateChangeHelpers.CreateStateChange(_entities.Door, "off", "on")
+            StateChangeHelpers.CreateStateChange(_entities.FrontDoor, "off", "on")
         );
         _mockHaContext.ClearServiceCalls();
 
@@ -786,7 +807,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.AdvanceTimeBy(TimeSpan.FromMinutes(4).Add(TimeSpan.FromSeconds(59)));
 
         var awayTriggerChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1AwayTrigger,
+            _triggers.Person1AwayTrigger,
             "on",
             "off"
         );
@@ -813,7 +834,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     {
         // Act - Trigger turning OFF (should be ignored by IsOn() filter)
         var stateChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1HomeTrigger,
+            _triggers.Person1HomeTrigger,
             "on",
             "off"
         );
@@ -827,13 +848,17 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     [Fact]
     public void AwayTrigger_TurnedOn_ShouldIgnore()
     {
-        var doorClosedChange = StateChangeHelpers.CreateStateChange(_entities.Door, "on", "off");
+        var doorClosedChange = StateChangeHelpers.CreateStateChange(
+            _entities.FrontDoor,
+            "on",
+            "off"
+        );
         _mockHaContext.EmitStateChange(doorClosedChange);
         _mockHaContext.ClearServiceCalls();
 
         // Act - Away trigger turning ON (should be ignored by IsOffForSeconds filter)
         var stateChange = StateChangeHelpers.CreateStateChange(
-            _entities.Person1AwayTrigger,
+            _triggers.Person1AwayTrigger,
             "off",
             "on"
         );
@@ -850,7 +875,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     public void DirectUnlockTriggers_ShouldUnlockDoor()
     {
         // Act - Trigger direct unlock via person controller observable
-        _person1DirectUnlock.OnNext(_entities.Person1DirectUnlockTrigger.EntityId);
+        _person1DirectUnlock.OnNext(_triggers.Person1DirectUnlockTrigger.EntityId);
 
         // Assert - Should unlock door immediately
         _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
@@ -892,13 +917,8 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
 
     #region Test Entity Container Implementation
 
-    private class TestEntities(IHaContext haContext) : IAccessControlAutomationEntities
+    private class TestTriggers(IHaContext haContext)
     {
-        public BinarySensorEntity Door => new(haContext, "binary_sensor.front_door_contact");
-        public BinarySensorEntity House => new(haContext, "binary_sensor.house_occupied");
-        public LockEntity Lock => new(haContext, "lock.front_door");
-
-        // Test trigger entities for testing person controllers
         public BinarySensorEntity Person1HomeTrigger =>
             new(haContext, "binary_sensor.person1_home_trigger");
         public BinarySensorEntity Person1AwayTrigger =>

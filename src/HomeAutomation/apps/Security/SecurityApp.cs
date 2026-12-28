@@ -1,16 +1,11 @@
 using HomeAutomation.apps.Security.Automations;
-using HomeAutomation.apps.Security.Automations.Entities;
-using HomeAutomation.apps.Security.People;
 
 namespace HomeAutomation.apps.Security;
 
 public class SecurityApp(
-    ILockingEntities lockEntities,
-    IAccessControlAutomationEntities locationEntities,
+    SecurityEntities entities,
     INotificationServices notificationServices,
     IEventHandler eventHandler,
-    DanielEntities danielEntities,
-    AthenaEntities athenaEntities,
     IPersonControllerFactory personControllerFactory,
     IAppConfig<NoAppSettings> settings,
     IAutomationFactory automationFactory
@@ -18,20 +13,20 @@ public class SecurityApp(
 {
     protected override IEnumerable<IAutomation> CreateAutomations()
     {
-        var danielController = personControllerFactory.Create(danielEntities);
-        var athenaController = personControllerFactory.Create(athenaEntities);
+        var danielController = personControllerFactory.Create(entities.Daniel);
+        var athenaController = personControllerFactory.Create(entities.Athena);
 
         yield return danielController;
         yield return athenaController;
         yield return automationFactory.Create<AccessControlAutomation>(
             new IPersonController[] { danielController, athenaController },
-            locationEntities
+            entities
         );
         yield return automationFactory.Create<LockAutomation>(
-            lockEntities,
+            entities,
             notificationServices,
             eventHandler
         );
-        yield return automationFactory.Create<EmptyHouseAutomation>();
+        yield return automationFactory.Create<EmptyHouseAutomation>(entities);
     }
 }

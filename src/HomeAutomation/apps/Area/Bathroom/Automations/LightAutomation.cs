@@ -1,14 +1,13 @@
-using HomeAutomation.apps.Area.Bathroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bathroom.Config;
 
 namespace HomeAutomation.apps.Area.Bathroom.Automations;
 
 public class LightAutomation(
-    IBathroomLightEntities entities,
+    BathroomEntities entities,
     BathroomLightSettings settings,
     IDimmingLightController dimmingController,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities, logger)
+) : LightAutomationBase(entities.Light, logger)
 {
     private bool masterSwitchEnabledByPantry = true;
 

@@ -1,6 +1,6 @@
 using HomeAutomation.apps.Common.Interface;
+using HomeAutomation.apps.Security;
 using HomeAutomation.apps.Security.Automations;
-using HomeAutomation.apps.Security.Automations.Entities;
 
 namespace HomeAutomation.Tests.Security.Automations;
 
@@ -14,7 +14,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
     private Mock<ILogger<LockAutomation>> _mockLogger => Logger;
     private readonly Mock<INotificationServices> _mockNotificationServices;
     private readonly Mock<IEventHandler> _mockEventHandler;
-    private readonly TestEntities _entities;
+    private readonly SecurityEntities _entities;
     private readonly LockAutomation _automation;
 
     public LockAutomationTests()
@@ -30,8 +30,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
             .Setup(x => x.OnNfcScan(It.IsAny<string>()))
             .Returns(Observable.Never<string>());
 
-        // Create test entities wrapper
-        _entities = new TestEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<SecurityEntities>();
 
         _automation = new LockAutomation(
             _entities,
@@ -40,7 +39,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
             _mockLogger.Object
         );
 
-        StartAutomation(_automation, _entities.MasterSwitch.EntityId);
+        StartAutomation(_automation, _entities.LockAutomation.EntityId);
     }
 
     #region Lock State Changes Tests
@@ -94,7 +93,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
     public void LockStateChanged_UnlockedByPhysicalOperation_Should_NotSetImmediateRelock()
     {
         // Arrange - Set door to be closed; LockAutomation should not relock on door close anymore.
-        _mockHaContext.SetEntityState(_entities.Door.EntityId, "off"); // closed
+        _mockHaContext.SetEntityState(_entities.FrontDoor.EntityId, "off"); // closed
 
         // Act - Simulate lock being unlocked by physical operation (no user ID)
         var stateChange = StateChangeHelpers.CreateStateChange(
@@ -109,7 +108,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
         _mockHaContext.ClearServiceCalls();
 
         // Act - Now simulate door closing (should not trigger immediate relock)
-        var doorClosedChange = StateChangeHelpers.DoorClosed(_entities.Door);
+        var doorClosedChange = StateChangeHelpers.DoorClosed(_entities.FrontDoor);
         _mockHaContext.EmitStateChange(doorClosedChange);
 
         // Assert - Should NOT call lock service (no immediate relock)
@@ -120,7 +119,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
     public void LockStateChanged_UnlockedByAutomation_Should_NotRelockOnDoorCycle()
     {
         // Arrange - Arrival relock is now handled by AccessControlAutomation, not here.
-        _mockHaContext.SetEntityState(_entities.Door.EntityId, "off"); // closed
+        _mockHaContext.SetEntityState(_entities.FrontDoor.EntityId, "off"); // closed
         _mockHaContext.SetEntityState(_entities.Lock.EntityId, HaEntityStates.UNLOCKED);
 
         // Act - Simulate lock being unlocked by automation (with user ID)
@@ -136,8 +135,8 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate a real open-close cycle after the automation unlock.
-        _mockHaContext.EmitStateChange(StateChangeHelpers.DoorOpened(_entities.Door));
-        var doorClosedChange = StateChangeHelpers.DoorClosed(_entities.Door);
+        _mockHaContext.EmitStateChange(StateChangeHelpers.DoorOpened(_entities.FrontDoor));
+        var doorClosedChange = StateChangeHelpers.DoorClosed(_entities.FrontDoor);
         _mockHaContext.EmitStateChange(doorClosedChange);
 
         // Assert - LockAutomation should not relock on this path anymore.
@@ -152,7 +151,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
     public void DoorStateChanged_Opened_Should_SendDoorOpenedNotification()
     {
         // Act - Simulate door opening
-        var stateChange = StateChangeHelpers.DoorOpened(_entities.Door);
+        var stateChange = StateChangeHelpers.DoorOpened(_entities.FrontDoor);
         _mockHaContext.EmitStateChange(stateChange);
 
         // Assert - Should send door opened notification
@@ -180,7 +179,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate door closing.
-        var stateChange = StateChangeHelpers.DoorClosed(_entities.Door);
+        var stateChange = StateChangeHelpers.DoorClosed(_entities.FrontDoor);
         _mockHaContext.EmitStateChange(stateChange);
 
         // Assert - Door close should not lock anymore.
@@ -194,12 +193,11 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
     [Fact(
         Skip = "Quarantined: lock automation edge case needs investigation | issue HA-TEST-2008 | expires 2026-06-30"
     )]
-    public void AutoLock_UnlockedFor5Minutes_WithDoorClosedAndMotionOn_Should_LockDoor()
+    public void AutoLock_UnlockedFor5Minutes_WithDoorClosedAndHouseEmpty_Should_LockDoor()
     {
-        // Arrange - Set conditions for auto-lock: door closed, motion on, house status off, lock unlocked
-        _mockHaContext.SetEntityState(_entities.Door.EntityId, "off"); // closed
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on"); // motion detected
-        _mockHaContext.SetEntityState(_entities.HouseStatus.EntityId, "off"); // house empty
+        // Arrange - Set conditions for auto-lock: door closed, house empty, lock unlocked
+        _mockHaContext.SetEntityState(_entities.FrontDoor.EntityId, "off"); // closed
+        _mockHaContext.SetEntityState(_entities.House.EntityId, "off"); // house empty
         _mockHaContext.SetEntityState(_entities.Lock.EntityId, HaEntityStates.UNLOCKED);
 
         // Act - Simulate lock being unlocked for 5 minutes
@@ -227,9 +225,8 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
     public void AutoLock_UnlockedFor5Minutes_WithDoorOpen_Should_NotLockDoor()
     {
         // Arrange - Set door to be open (should prevent auto-lock)
-        _mockHaContext.SetEntityState(_entities.Door.EntityId, "on"); // open
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on"); // motion detected
-        _mockHaContext.SetEntityState(_entities.HouseStatus.EntityId, "off"); // house empty
+        _mockHaContext.SetEntityState(_entities.FrontDoor.EntityId, "on"); // open
+        _mockHaContext.SetEntityState(_entities.House.EntityId, "off"); // house empty
         _mockHaContext.SetEntityState(_entities.Lock.EntityId, HaEntityStates.UNLOCKED);
 
         // Act - Simulate auto-lock condition trigger
@@ -244,25 +241,30 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
         _mockHaContext.ShouldNeverHaveCalledLock(_entities.Lock.EntityId);
     }
 
-    [Fact]
-    public void AutoLock_UnlockedFor5Minutes_WithNoMotionAndHouseOccupied_Should_NotLockDoor()
+    [Theory]
+    [InlineData("on", 1)]
+    [InlineData("off", 1)]
+    [InlineData("unavailable", 0)]
+    public void AutoLock_UnlockedFor5Minutes_WithDoorClosed_Should_LockUnlessHouseStateIsUnavailable(
+        string houseState,
+        int expectedLocks
+    )
     {
-        // Arrange - Set conditions that should prevent auto-lock: no motion and house occupied
-        _mockHaContext.SetEntityState(_entities.Door.EntityId, "off"); // closed
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "off"); // no motion
-        _mockHaContext.SetEntityState(_entities.HouseStatus.EntityId, "on"); // house occupied
-        _mockHaContext.SetEntityState(_entities.Lock.EntityId, HaEntityStates.UNLOCKED);
+        _mockHaContext.SetEntityState(_entities.FrontDoor.EntityId, "off"); // closed
+        _mockHaContext.SetEntityState(_entities.House.EntityId, houseState);
 
-        // Act - Simulate auto-lock condition trigger
-        var stateChange = StateChangeHelpers.CreateStateChange(
-            _entities.Lock,
+        _mockHaContext.SimulateStateChange(
+            _entities.Lock.EntityId,
             HaEntityStates.LOCKED,
             HaEntityStates.UNLOCKED
         );
-        _mockHaContext.EmitStateChange(stateChange);
+        _mockHaContext.AdvanceTimeByMinutes(5);
 
-        // Assert - Should NOT lock the door when conditions are not met
-        _mockHaContext.ShouldNeverHaveCalledLock(_entities.Lock.EntityId);
+        _mockHaContext.ShouldHaveCalledServiceExactly(
+            _entities.Lock.EntityId,
+            "lock",
+            expectedLocks
+        );
     }
 
     #endregion
@@ -289,7 +291,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
             _mockLogger.Object
         );
         automation.StartAutomation();
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.LockAutomation.EntityId, "off", "on");
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate NFC scan with user ID (not physically operated)
@@ -319,7 +321,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
             _mockLogger.Object
         );
         automation.StartAutomation();
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.LockAutomation.EntityId, "off", "on");
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate NFC scan with user ID (not physically operated)
@@ -349,7 +351,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
             _mockLogger.Object
         );
         automation.StartAutomation();
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.LockAutomation.EntityId, "off", "on");
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate NFC scan with no user ID (physically operated)
@@ -380,7 +382,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
             _mockLogger.Object
         );
         automation.StartAutomation();
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.LockAutomation.EntityId, "off", "on");
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate mobile event
@@ -402,7 +404,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate master switch being turned off
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.LockAutomation.EntityId, "on", "off");
 
         // Try to trigger lock state change
         var stateChange = StateChangeHelpers.CreateStateChange(
@@ -420,11 +422,11 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
     public void MasterSwitchEnabled_Should_EnableAllAutomations()
     {
         // Arrange - Start with master switch off
-        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.LockAutomation.EntityId, "off");
         _mockHaContext.ClearServiceCalls();
 
         // Act - Enable master switch
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.LockAutomation.EntityId, "off", "on");
 
         // Trigger lock state change
         var stateChange = StateChangeHelpers.CreateStateChange(
@@ -488,7 +490,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
             _mockLogger.Object
         );
         automation.StartAutomation();
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.LockAutomation.EntityId, "off", "on");
         _mockHaContext.ClearServiceCalls();
 
         // Act - Trigger NFC scan which calls ToggleLock
@@ -504,7 +506,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
         // This tests the door open for extended time notification feature
 
         // Act - Simulate door being open for 5 minutes (reactive stream condition)
-        var stateChange = StateChangeHelpers.DoorOpened(_entities.Door);
+        var stateChange = StateChangeHelpers.DoorOpened(_entities.FrontDoor);
         _mockHaContext.EmitStateChange(stateChange);
 
         // Clear first notification
@@ -523,19 +525,6 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
 
     #endregion
 
-    #region Test Entity Container Implementation
-
-    private class TestEntities(IHaContext haContext) : ILockingEntities
-    {
-        public SwitchEntity MasterSwitch => new(haContext, "switch.security_automation_master");
-        public BinarySensorEntity MotionSensor => new(haContext, "binary_sensor.front_door_motion");
-        public LockEntity Lock => new(haContext, "lock.front_door_2");
-        public BinarySensorEntity Door => new(haContext, "binary_sensor.front_door_contact");
-        public BinarySensorEntity HouseStatus => new(haContext, "binary_sensor.house_occupied");
-        public SwitchEntity Flytrap => new(haContext, "switch.flytrap_outlet");
-    }
-
-    #endregion
 
     protected override void Dispose(bool disposing)
     {

@@ -1,9 +1,7 @@
-using HomeAutomation.apps.Area.Desk.Devices.Entities;
-
 namespace HomeAutomation.apps.Area.Desk.Devices;
 
 public class Desktop(
-    IDesktopEntities entities,
+    DeskEntities entities,
     IEventHandler eventHandler,
     INotificationServices notificationServices,
     ILogger<Desktop> logger
@@ -11,7 +9,7 @@ public class Desktop(
 {
     protected override string ShowEvent { get; } = "show_pc";
     protected override string HideEvent { get; } = "hide_pc";
-    private readonly SwitchEntity power = entities.Power;
+    private readonly SwitchEntity power = entities.DesktopPower;
     private const string MOONLIGHT_APP = "com.limelight";
 
     public override bool IsOn() => power.IsOn();

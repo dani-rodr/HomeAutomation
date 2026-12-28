@@ -70,15 +70,15 @@ public class LightAutomation(
             {
                 Logger.LogDebug(
                     "Pantry motion detected - activating bathroom automation {EntityId}",
-                    entities.BathroomMotionAutomation.EntityId
+                    entities.Bathroom.MasterSwitch.EntityId
                 );
 
-                entities.BathroomMotionAutomation.TurnOn();
+                entities.Bathroom.MasterSwitch.TurnOn();
             });
 
-        yield return DeactivateWhenBothSensorsClear(MotionSensor, entities.BathroomMotionSensor);
+        yield return DeactivateWhenBothSensorsClear(MotionSensor, entities.Bathroom.Presence);
 
-        yield return DeactivateWhenBothSensorsClear(entities.BathroomMotionSensor, MotionSensor);
+        yield return DeactivateWhenBothSensorsClear(entities.Bathroom.Presence, MotionSensor);
     }
 
     IDisposable DeactivateWhenBothSensorsClear(
@@ -98,9 +98,9 @@ public class LightAutomation(
                     triggerSensor.EntityId,
                     turnOffDelay ?? _settings.BathroomAutomationTurnOffDelaySeconds,
                     otherSensor.EntityId,
-                    entities.BathroomMotionAutomation.EntityId
+                    entities.Bathroom.MasterSwitch.EntityId
                 );
 
-                entities.BathroomMotionAutomation.TurnOff();
+                entities.Bathroom.MasterSwitch.TurnOff();
             });
 }
