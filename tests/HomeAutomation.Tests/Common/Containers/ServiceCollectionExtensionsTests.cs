@@ -253,6 +253,9 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             .DirectUnlockTriggers.Select(trigger => trigger.EntityId)
             .Should()
             .ContainSingle("binary_sensor.baseus_tag_ble");
+
+        danielEntities.UnlockOnHomeTrigger.Should().BeTrue();
+        athenaEntities.UnlockOnHomeTrigger.Should().BeFalse();
     }
 
     [Fact]

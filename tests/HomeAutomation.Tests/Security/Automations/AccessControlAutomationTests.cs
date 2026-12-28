@@ -85,6 +85,42 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         _mockHaContext.ShouldHaveCalledLockLock(_entities.Lock.EntityId);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void HomeTrigger_WhenNotAllowedToUnlock_ShouldOnlySetHome(bool houseWasEmpty)
+    {
+        if (houseWasEmpty)
+        {
+            _mockHaContext.SimulateStateChange(_entities.House.EntityId, "on", "off");
+            _mockHaContext.ClearServiceCalls();
+        }
+        _mockPerson2Controller
+            .Setup(p => p.ShouldUnlockOnArrival(It.IsAny<string>()))
+            .Returns(false);
+
+        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+
+        _mockPerson2Controller.Verify(p => p.SetHome(), Times.Once);
+        _mockHaContext.ShouldNeverHaveCalledLock(_entities.Lock.EntityId);
+    }
+
+    [Fact]
+    public void HomeTrigger_AfterArrivalWithoutUnlock_ShouldStillUnlockForNextPerson()
+    {
+        _mockHaContext.SimulateStateChange(_entities.House.EntityId, "on", "off");
+        _mockPerson2Controller
+            .Setup(p => p.ShouldUnlockOnArrival(It.IsAny<string>()))
+            .Returns(false);
+        _person2ArrivedHome.OnNext(_entities.Person2HomeTrigger.EntityId);
+        _mockHaContext.SimulateStateChange(_entities.House.EntityId, "off", "on");
+        _mockHaContext.ClearServiceCalls();
+
+        _person1ArrivedHome.OnNext(_entities.Person1HomeTrigger.EntityId);
+
+        _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
+    }
+
     [Fact]
     public void HomeTrigger_HouseOccupied_ShouldUnlockDoor()
     {
@@ -831,6 +867,7 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     {
         var mock = new Mock<IPersonController>();
         mock.SetupGet(p => p.Name).Returns($"Person{index}");
+        mock.Setup(p => p.ShouldUnlockOnArrival(It.IsAny<string>())).Returns(true);
 
         // Setup observables based on person number
         if (index == 1)

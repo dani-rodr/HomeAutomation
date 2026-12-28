@@ -9,4 +9,5 @@ public class DanielEntities(SecurityDevices devices) : IPersonEntities
     public IEnumerable<BinarySensorEntity> HomeTriggers => devices.DanielHomeTriggers;
     public IEnumerable<BinarySensorEntity> AwayTriggers => devices.DanielAwayTriggers;
     public IEnumerable<BinarySensorEntity> DirectUnlockTriggers => [];
+    public bool UnlockOnHomeTrigger => true;
 }

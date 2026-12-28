@@ -10,4 +10,7 @@ public class AthenaEntities(SecurityDevices devices) : IPersonEntities
     public IEnumerable<BinarySensorEntity> AwayTriggers => devices.AthenaAwayTriggers;
     public IEnumerable<BinarySensorEntity> DirectUnlockTriggers =>
         devices.AthenaDirectUnlockTriggers;
+
+    // Wi-Fi presence is too slow to unlock on; it only marks home and away
+    public bool UnlockOnHomeTrigger => false;
 }

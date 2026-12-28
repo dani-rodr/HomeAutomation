@@ -113,6 +113,16 @@ public class AccessControlAutomation(
         person.SetHome();
         Logger.LogDebug("{PersonName} is now home", person.Name);
 
+        if (!person.ShouldUnlockOnArrival(triggerEntityId))
+        {
+            Logger.LogDebug(
+                "{TriggerEntity} does not unlock the door for {PersonName}",
+                triggerEntityId,
+                person.Name
+            );
+            return;
+        }
+
         if (_wasHouseEmpty)
         {
             UnlockForArrival(person, wasHouseEmpty: true);
