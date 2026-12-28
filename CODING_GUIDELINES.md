@@ -33,16 +33,19 @@ This document establishes coding standards and best practices for the HomeAutoma
 Each room has one `XxxDevices` class, the only place that names its Home Assistant entities. Pantry follows this pattern; other rooms are being converted one at a time.
 
 ```csharp
-public class PantryDevices(Entities entities, BathroomDevices bathroom)
+public class PantryDevices(
+    Entities entities,
+    MotionSensor motionSensor,
+    BathroomDevices bathroom
+)
 {
+    public MotionSensor MotionSensor { get; } = motionSensor;
+
     public MotionLight Light { get; } =
         new(
             MasterSwitch: entities.Switch.PantryMotionSensor,
-            Sensor: new(
-                Presence: entities.BinarySensor.PantryMotionSensors,
-                Delay: entities.Number.PantryMotionSensorStillTargetDelay,
-                Restart: entities.Button.PantryMotionSensorRestartEsp32
-            ),
+            Presence: entities.BinarySensor.PantryMotionSensors,
+            Sensor: motionSensor,
             Light: entities.Light.PantryLights
         );
 
@@ -52,7 +55,8 @@ public class PantryDevices(Entities entities, BathroomDevices bathroom)
 ```
 
 - **One mapping per entity**: map it in the room that owns it; other rooms inject that room's devices class.
-- **Group related entities** with the shared records `MotionLight` and `MotionSensorDevice`.
+- **Group related entities**: use the shared `MotionLight` record. The room's `MotionSensor` class supplies its own delay and restart entities, so do not map them again.
+- **Sensor lifecycle**: `MotionSensor` also runs automations. Only the room's own app starts it.
 - **No pass-through layers**: automations take the devices class directly.
 - **Testing**: build the real devices class from `new Entities(haContext)`.
 

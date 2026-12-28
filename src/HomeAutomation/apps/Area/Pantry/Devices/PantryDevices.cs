@@ -2,16 +2,15 @@ using HomeAutomation.apps.Area.Bathroom.Devices;
 
 namespace HomeAutomation.apps.Area.Pantry.Devices;
 
-public class PantryDevices(Entities entities, BathroomDevices bathroom)
+public class PantryDevices(Entities entities, MotionSensor motionSensor, BathroomDevices bathroom)
 {
+    public MotionSensor MotionSensor { get; } = motionSensor;
+
     public MotionLight Light { get; } =
         new(
             MasterSwitch: entities.Switch.PantryMotionSensor,
-            Sensor: new(
-                Presence: entities.BinarySensor.PantryMotionSensors,
-                Delay: entities.Number.PantryMotionSensorStillTargetDelay,
-                Restart: entities.Button.PantryMotionSensorRestartEsp32
-            ),
+            Presence: entities.BinarySensor.PantryMotionSensors,
+            Sensor: motionSensor,
             Light: entities.Light.PantryLights
         );
 

@@ -7,14 +7,13 @@ namespace HomeAutomation.apps.Area.Pantry;
 
 public class PantryApp(
     PantryDevices devices,
-    MotionSensor motionSensor,
     ILiveAppConfig<PantrySettings> settings,
     IAutomationFactory automationFactory
 ) : AppBase<PantrySettings>(settings)
 {
     protected override IEnumerable<IAutomation> CreateAutomations()
     {
-        yield return motionSensor;
+        yield return devices.MotionSensor;
 
         yield return automationFactory.Create<LightAutomation>(devices, Settings.Light);
     }

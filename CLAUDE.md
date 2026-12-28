@@ -45,7 +45,8 @@ dotnet test --settings ./build/coverlet.runsettings --collect:"XPlat Code Covera
 Rooms are moving, one at a time, to a single `XxxDevices` class that is the only place naming that room's Home Assistant entities. **Pantry** is converted; copy `Area/Pantry/Devices/PantryDevices.cs` when converting another room.
 
 - Automations take the room's `XxxDevices` directly. No per-automation interface or mapper class.
-- Group entities that belong together with the shared records in `Common/Contracts/MotionLight.cs`.
+- Group entities that belong together with the shared record in `Common/Contracts/MotionLight.cs`.
+- `XxxDevices` holds the room's `MotionSensor`, which supplies its own delay and restart entities. It also runs automations, so only that room's app may start it; a room reading another room's devices must not.
 - Map each entity once, in the room that owns it. Another room injects the owner's `XxxDevices` and exposes only what it needs.
 - Tests build the real `XxxDevices` from `new Entities(haContext)`.
 

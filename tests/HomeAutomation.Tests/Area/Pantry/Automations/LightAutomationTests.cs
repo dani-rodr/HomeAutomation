@@ -2,7 +2,10 @@ using HomeAutomation.apps.Area.Bathroom.Devices;
 using HomeAutomation.apps.Area.Pantry.Automations;
 using HomeAutomation.apps.Area.Pantry.Config;
 using HomeAutomation.apps.Area.Pantry.Devices;
+using HomeAutomation.apps.Common.Interface;
+using HomeAutomation.apps.Common.Services.Factories;
 using HomeAutomation.apps.Common.Settings;
+using MotionSensor = HomeAutomation.apps.Area.Pantry.Devices.MotionSensor;
 
 namespace HomeAutomation.Tests.Area.Pantry.Automations;
 
@@ -23,7 +26,12 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     public LightAutomationTests()
     {
         var entities = new Entities(_mockHaContext);
-        _devices = new PantryDevices(entities, new BathroomDevices(entities));
+        var motionSensor = new MotionSensor(
+            new EntityFactory(_mockHaContext, Mock.Of<ILogger<EntityFactory>>()),
+            Mock.Of<IMotionSensorRestartScheduler>(),
+            Mock.Of<ILogger<MotionSensor>>()
+        );
+        _devices = new PantryDevices(entities, motionSensor, new BathroomDevices(entities));
 
         _automation = new LightAutomation(_devices, CreateSettings().Light, _mockLogger.Object);
 
@@ -47,7 +55,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Act - Simulate motion sensor turning on
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
         // Assert - Clean, one-line assertion using entity ID
 
@@ -59,7 +67,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Act - Simulate motion sensor turning off
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Assert - Clean helper for common pattern using entity IDs
 
@@ -72,7 +80,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     [Fact]
     public void MiScalePresenceDetected_Should_TurnOnMirrorLight()
     {
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "on");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "on");
 
         // Act - Simulate MiScale presence sensor turning on
 
@@ -92,7 +100,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Set motion sensor to be "on" already
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "on");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "on");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -110,7 +118,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Set motion sensor to be "off"
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
@@ -128,7 +136,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Act - First motion is detected, then MiScale presence
 
-        _mockHaContext.SimulateStateChange(_devices.Light.Sensor.Presence.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_devices.Light.Presence.EntityId, "off", "on");
 
         _mockHaContext.SimulateStateChange(_devices.MiScalePresenceSensor.EntityId, "off", "on");
 
@@ -162,8 +170,8 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Motion on, off, on again
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Trigger bathroom sensor state change to activate CombineLatest when both are off
 
@@ -173,7 +181,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Continue with final motion detection
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
         // Assert - Verify exact call counts for complex scenarios using entity IDs
 
@@ -205,28 +213,28 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Arrange - Set initial state
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         // Verify initial state
 
-        var initialState = _mockHaContext.GetState(_devices.Light.Sensor.Presence.EntityId);
+        var initialState = _mockHaContext.GetState(_devices.Light.Presence.EntityId);
 
         initialState?.State.Should().Be("off");
 
         // Act - Simulate state change
 
-        _mockHaContext.SimulateStateChange(_devices.Light.Sensor.Presence.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_devices.Light.Presence.EntityId, "off", "on");
 
         // Assert - State should be updated
 
-        var newState = _mockHaContext.GetState(_devices.Light.Sensor.Presence.EntityId);
+        var newState = _mockHaContext.GetState(_devices.Light.Presence.EntityId);
 
         newState?.State.Should().Be("on");
 
         // Verify entity IsOn() works correctly
 
         _devices
-            .Light.Sensor.Presence.IsOccupied()
+            .Light.Presence.IsOccupied()
             .Should()
             .BeTrue("motion sensor should report occupied after state change");
     }
@@ -240,8 +248,8 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         var act = () =>
         {
-            _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
-            _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+            _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
+            _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
             _mockHaContext.EmitStateChange(
                 StateChangeHelpers.PresenceDetected(_devices.MiScalePresenceSensor)
@@ -261,7 +269,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SimulateStateChange(_devices.Light.MasterSwitch.EntityId, "on", "off");
 
-        _mockHaContext.SimulateStateChange(_devices.Light.Sensor.Presence.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_devices.Light.Presence.EntityId, "off", "on");
 
         // Assert - Should turn on bathroom automation
 
@@ -275,7 +283,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.SetEntityState(_devices.Light.MasterSwitch.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -283,7 +291,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Trigger state change for pantry sensor (both are now off)
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Also trigger bathroom sensor state change to ensure CombineLatest works
 
@@ -309,7 +317,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Set pantry off, bathroom on
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "on");
 
@@ -317,7 +325,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Trigger state changes
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         _mockHaContext.EmitMotionDetected(_devices.BathroomMotionSensor);
 
@@ -335,7 +343,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Set pantry on, bathroom off
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "on");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -343,7 +351,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Trigger state changes
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
         _mockHaContext.EmitMotionCleared(_devices.BathroomMotionSensor);
 
@@ -361,7 +369,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Set both sensors to on initially
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "on");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "on");
 
@@ -369,7 +377,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Trigger any state change to activate CombineLatest logic
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
         // Assert - Should turn on bathroom automation (motion detected) but never turn off (both sensors on)
 
@@ -387,9 +395,9 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Act - Rapid sequence: pantry on, off, bathroom on, both off
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         _mockHaContext.EmitMotionDetected(_devices.BathroomMotionSensor);
 
@@ -399,7 +407,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Final state: both sensors off
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -429,7 +437,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Simulate both sensors turning off "simultaneously"
 
-        _mockHaContext.SimulateStateChange(_devices.Light.Sensor.Presence.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_devices.Light.Presence.EntityId, "on", "off");
 
         _mockHaContext.SimulateStateChange(_devices.BathroomMotionSensor.EntityId, "on", "off");
 
@@ -455,7 +463,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Arrange - Set pantry sensor to on before starting automation
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "on");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "on");
 
         // Create new automation to test initialization
 
@@ -475,7 +483,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Trigger a slight state change to activate StateChangesWithCurrent logic
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
         // Assert - Should turn on bathroom automation due to motion sensor state
 
@@ -489,7 +497,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - User enters pantry
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
         // Verify pantry motion turns on bathroom automation
 
@@ -503,7 +511,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Pantry clears but bathroom still active - automation should stay on
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Verify automation doesn't turn off yet (bathroom still active)
 
@@ -517,7 +525,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Finally, bathroom clears too - now both are off
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -549,7 +557,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Both sensors start as off
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -557,7 +565,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Pantry clears (starts 60s timer)
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Advance 55 seconds (before timer expires)
 
@@ -565,7 +573,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Pantry motion detected again (should cancel timer)
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
         // Clear the TurnOn call from motion detection
 
@@ -593,7 +601,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Both sensors start as off
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -601,7 +609,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Pantry clears (starts 60s timer)
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Advance 30 seconds (halfway through timer)
 
@@ -636,7 +644,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Both sensors start as off
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -644,7 +652,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Pantry clears (starts 60s timer)
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Advance exactly 59 seconds (one second before timer should fire)
 
@@ -668,21 +676,21 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Start with sensors off
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate rapid flickering: off -> on -> off -> on -> off -> on (5 occupancy triggers)
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
         // Assert - Should have called TurnOn 3 times (redundant but harmless)
 
@@ -706,7 +714,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Pantry off, bathroom stuck at "on"
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "on"); // Stuck sensor
 
@@ -714,7 +722,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Pantry clears (starts 60s timer)
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Advance full 60 seconds (timer fires)
 
@@ -739,7 +747,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Both sensors off, automation already off
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -749,7 +757,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Pantry clears (starts 60s timer)
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Advance 60 seconds (timer fires)
 
@@ -771,7 +779,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Both sensors start as off
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -779,7 +787,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Cycle 1: Pantry clears (timer 1 starts)
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Advance 40 seconds
 
@@ -787,9 +795,9 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Pantry occupied again, then clears (timer 2 starts, timer 1 cancelled)
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         _mockHaContext.ClearServiceCalls();
 
@@ -824,7 +832,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Sensors start in "clear" state (simulating sensors that were off before automation started)
 
-        _mockHaContext.SetEntityState(_devices.Light.Sensor.Presence.EntityId, "off");
+        _mockHaContext.SetEntityState(_devices.Light.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_devices.BathroomMotionSensor.EntityId, "off");
 
@@ -832,7 +840,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Trigger occupied state first (this is required for OnCleared to fire later)
 
-        _mockHaContext.EmitMotionDetected(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionDetected(_devices.Light.Presence);
 
         // Verify TurnOn was called
 
@@ -844,7 +852,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Now trigger the clear transition (occupied -> clear)
 
-        _mockHaContext.EmitMotionCleared(_devices.Light.Sensor.Presence);
+        _mockHaContext.EmitMotionCleared(_devices.Light.Presence);
 
         // Advance 60 seconds
 

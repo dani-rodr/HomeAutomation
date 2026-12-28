@@ -203,9 +203,9 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         var devices = provider.GetRequiredService<PantryDevices>();
 
         devices.Light.MasterSwitch.EntityId.Should().Be("switch.pantry_motion_sensor");
-        devices.Light.Sensor.Presence.EntityId.Should().Be("binary_sensor.pantry_motion_sensors");
+        devices.Light.Presence.EntityId.Should().Be("binary_sensor.pantry_motion_sensors");
         devices
-            .Light.Sensor.Delay.EntityId.Should()
+            .Light.Sensor.SensorDelay.EntityId.Should()
             .Be("number.pantry_motion_sensor_still_target_delay");
         devices
             .Light.Sensor.Restart.EntityId.Should()

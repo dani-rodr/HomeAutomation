@@ -24,14 +24,10 @@ public abstract class MotionSensorBase(
         deviceName,
         "engineering_mode"
     );
-    private readonly NumberEntity SensorDelay = factory.Create<NumberEntity>(
-        deviceName,
-        "still_target_delay"
-    );
-    private readonly ButtonEntity Restart = factory.Create<ButtonEntity>(
-        deviceName,
-        "restart_esp32"
-    );
+    public NumberEntity SensorDelay { get; } =
+        factory.Create<NumberEntity>(deviceName, "still_target_delay");
+    public ButtonEntity Restart { get; } =
+        factory.Create<ButtonEntity>(deviceName, "restart_esp32");
     private readonly ButtonEntity Clear = factory.Create<ButtonEntity>(deviceName, "manual_clear");
     private readonly IReadOnlyList<Ld2410ZoneData> Zones =
     [
