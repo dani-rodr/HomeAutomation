@@ -4,6 +4,5 @@ namespace HomeAutomation.apps.Common;
 public class GlobalEntities(Entities entities)
 {
     public BinarySensorEntity House => entities.BinarySensor.House;
-    public BinarySensorEntity FrontDoor => entities.BinarySensor.DoorWrapper;
     public WeatherEntity Weather => entities.Weather.Home;
 }

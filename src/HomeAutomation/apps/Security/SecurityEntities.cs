@@ -21,7 +21,7 @@ public class SecurityEntities(
     public LockEntity Lock => entities.Lock.LockWrapper;
     public SwitchEntity Flytrap => entities.Switch.Flytrap;
 
-    public BinarySensorEntity FrontDoor => global.FrontDoor;
+    public BinarySensorEntity FrontDoor => livingRoom.FrontDoor;
     public BinarySensorEntity House => global.House;
 
     public TrackedPerson Daniel =>

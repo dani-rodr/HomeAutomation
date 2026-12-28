@@ -1,7 +1,6 @@
 using HomeAutomation.apps.Area.Kitchen;
 using HomeAutomation.apps.Area.LivingRoom.Devices;
 using HomeAutomation.apps.Area.Pantry;
-using HomeAutomation.apps.Common;
 
 namespace HomeAutomation.apps.Area.LivingRoom;
 
@@ -9,12 +8,12 @@ public class LivingRoomEntities(
     Entities entities,
     MotionSensor motionSensor,
     KitchenEntities kitchen,
-    PantryEntities pantry,
-    GlobalEntities global
+    PantryEntities pantry
 )
 {
     public MotionSensor MotionSensor => motionSensor;
     public BinarySensorEntity Presence => entities.BinarySensor.LivingRoomPresenceSensors;
+    public BinarySensorEntity FrontDoor => entities.BinarySensor.DoorWrapper;
 
     public MotionLight Light =>
         new(
@@ -49,5 +48,4 @@ public class LivingRoomEntities(
 
     public MotionLight Kitchen => kitchen.Light;
     public MotionLight Pantry => pantry.Light;
-    public BinarySensorEntity FrontDoor => global.FrontDoor;
 }
