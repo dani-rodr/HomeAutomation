@@ -9,4 +9,9 @@ public interface IPersonEntities
     IEnumerable<BinarySensorEntity> HomeTriggers { get; }
     IEnumerable<BinarySensorEntity> AwayTriggers { get; }
     IEnumerable<BinarySensorEntity> DirectUnlockTriggers { get; }
+
+    /// <summary>
+    /// When false, home triggers only mark the person as home and never unlock the door.
+    /// </summary>
+    bool UnlockOnHomeTrigger { get; }
 }

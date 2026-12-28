@@ -28,6 +28,30 @@ public class PersonControllerTests : HaContextTestBase
         _controller.OnUnlocked().Subscribe(_directUnlockEvents.Add);
     }
 
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(false, false)]
+    public void ShouldUnlockOnArrival_ForHomeTrigger_Should_FollowSetting(
+        bool unlockOnHomeTrigger,
+        bool expected
+    )
+    {
+        _entities.UnlockOnHomeTrigger = unlockOnHomeTrigger;
+
+        _controller
+            .ShouldUnlockOnArrival(_entities.HomeTrigger1.EntityId)
+            .Should()
+            .Be(expected);
+    }
+
+    [Fact]
+    public void ShouldUnlockOnArrival_ForManualToggle_Should_AlwaysBeTrue()
+    {
+        _entities.UnlockOnHomeTrigger = false;
+
+        _controller.ShouldUnlockOnArrival(_entities.Presence.EntityId).Should().BeTrue();
+    }
+
     [Fact]
     public void SetHome_Should_SetLocationToHome_And_IncrementCounter()
     {
@@ -612,5 +636,6 @@ public class PersonControllerTests : HaContextTestBase
         public IEnumerable<BinarySensorEntity> AwayTriggers => [AwayTrigger1, AwayTrigger2];
         public IEnumerable<BinarySensorEntity> DirectUnlockTriggers =>
             [DirectUnlockTrigger1, DirectUnlockTrigger2];
+        public bool UnlockOnHomeTrigger { get; set; } = true;
     }
 }

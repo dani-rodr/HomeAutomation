@@ -11,6 +11,11 @@ public interface IPersonController : IAutomation
     IObservable<string> OnArrived(BinaryDuration? duration = null);
     IObservable<string> OnDeparted(BinaryDuration? duration = null);
     IObservable<string> OnUnlocked(BinaryDuration? duration = null);
+
+    /// <summary>
+    /// Whether an arrival reported by <see cref="OnArrived"/> may unlock the door.
+    /// </summary>
+    bool ShouldUnlockOnArrival(string triggerEntityId);
 }
 
 public class PersonController(IPersonEntities entities, ILogger logger)
@@ -41,6 +46,10 @@ public class PersonController(IPersonEntities entities, ILogger logger)
         entities
             .DirectUnlockTriggers.OnTurnedOn(duration)
             .Select(trigger => trigger.Entity.EntityId);
+
+    // The manual toggle reports the presence entity and always unlocks
+    public bool ShouldUnlockOnArrival(string triggerEntityId) =>
+        entities.UnlockOnHomeTrigger || triggerEntityId == _presence.EntityId;
 
     public string Name => entities.Name;
 
