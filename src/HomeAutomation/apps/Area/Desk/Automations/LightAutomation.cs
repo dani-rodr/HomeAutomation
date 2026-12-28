@@ -64,6 +64,6 @@ public class LightAutomation(
                     brightness
                 );
 
-                Light.TurnOn(brightnessPct: brightness);
+                Light.TurnOn(brightness: brightness);
             });
 }

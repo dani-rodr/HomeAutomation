@@ -93,7 +93,7 @@ public class LgDisplay(DeskEntities entities, IServices services, ILogger<LgDisp
 
     private void UpdateLightValues(int value)
     {
-        _lightDisplay.TurnOn(brightnessPct: value);
+        _lightDisplay.TurnOn(brightness: value);
         _brightness = value;
     }
 

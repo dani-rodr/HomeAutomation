@@ -14,35 +14,36 @@ public static class MockHaContextExtensions
     public static void ShouldHaveCalledLightTurnOn(
         this MockHaContext mock,
         string entityId,
-        double? expectedBrightness = null
+        double? expectedBrightness = null,
+        double? expectedBrightnessPct = null
     )
     {
-        var turnOnCall = AssertCalled(mock, "light", "turn_on", entityId);
+        var data = AssertCalled(mock, "light", "turn_on", entityId).Data;
 
-        if (!expectedBrightness.HasValue)
+        // Brightness is 0-255 and BrightnessPct is 0-100, so they are checked separately
+        AssertDataValue(data, entityId, expectedBrightness, "Brightness", "brightness");
+        AssertDataValue(data, entityId, expectedBrightnessPct, "BrightnessPct", "brightness_pct");
+    }
+
+    private static void AssertDataValue(
+        object? data,
+        string entityId,
+        double? expected,
+        params string[] names
+    )
+    {
+        if (!expected.HasValue)
         {
             return;
         }
 
-        TryGetDataValue<double>(
-                turnOnCall.Data,
-                out var actualBrightness,
-                "Brightness",
-                "brightness",
-                "BrightnessPct",
-                "brightness_pct"
-            )
+        TryGetDataValue<double>(data, out var actual, names)
             .Should()
-            .BeTrue(
-                $"Expected Brightness to be set for entity '{entityId}', but no brightness value was found"
-            );
+            .BeTrue($"Expected {names[0]} to be set for entity '{entityId}'");
 
-        actualBrightness
+        actual
             .Should()
-            .Be(
-                expectedBrightness.Value,
-                $"Expected Brightness to be set to {expectedBrightness.Value} for entity '{entityId}'"
-            );
+            .Be(expected.Value, $"Expected {names[0]} {expected.Value} for entity '{entityId}'");
     }
 
     public static void ShouldHaveCalledLightTurnOff(this MockHaContext mock, string entityId) =>

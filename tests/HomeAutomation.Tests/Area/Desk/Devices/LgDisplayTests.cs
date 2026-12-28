@@ -533,6 +533,7 @@ public class LgDisplayTests : HaContextTestBase
             _entities.Display.EntityId,
             buttonEnterPressed
         );
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId, newBrightness);
     }
 
     [Fact]
