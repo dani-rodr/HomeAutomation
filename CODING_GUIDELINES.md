@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document establishes coding standards and best practices for the HomeAutomation NetDaemon v5 project. These guidelines ensure consistency, maintainability, and reliability across all automation implementations.
+This document establishes coding standards and best practices for the HomeAutomation NetDaemon project. These guidelines ensure consistency, maintainability, and reliability across all automation implementations.
 
 ## 1. Project Structure & Organization
 
@@ -15,7 +15,7 @@ This document establishes coding standards and best practices for the HomeAutoma
 │   └── ...
 ├── /Common                 # Shared base classes and interfaces
 │   ├── /Base               # Abstract base classes
-│   ├── /Containers         # Entity container interfaces
+│   ├── /Contracts          # Shared records (MotionLight, MotionFan)
 │   ├── /Interface          # Service interfaces
 │   └── /Services           # Composition-based services
 ├── /Helpers                # Utility functions and constants
@@ -28,62 +28,37 @@ This document establishes coding standards and best practices for the HomeAutoma
 - **Helper Classes**: Descriptive names (e.g., `HaIdentity`, `TimeRange`)
 - **Constants**: `Ha{Category}` (e.g., `HaEntityStates`)
 
-## 2. Entity Container Architecture
+## 2. Entity Mapping
 
-### Entity Container Pattern
-The codebase uses entity containers to group related Home Assistant entities and simplify dependency injection for testing:
+Each area has one `XxxEntities` class, the only place that names its Home Assistant entities.
 
 ```csharp
-/// <summary>
-/// Container for motion automation entities.
-/// Simplifies constructor dependencies and enables easy testing.
-/// </summary>
-public interface IMotionAutomationEntities
+public class PantryEntities(
+    Entities entities,
+    MotionSensor motionSensor,
+    BathroomEntities bathroom
+)
 {
-    SwitchEntity MasterSwitch { get; }
-    BinarySensorEntity MotionSensor { get; }
-    LightEntity Light { get; }
-    NumberEntity SensorDelay { get; }
-}
+    public MotionSensor MotionSensor => motionSensor;
 
-public class BathroomMotionEntities(Entities entities) : IMotionAutomationEntities
-{
-    public SwitchEntity MasterSwitch => entities.Switch.BathroomAutomation;
-    public BinarySensorEntity MotionSensor => entities.BinarySensor.BathroomMotion;
-    public LightEntity Light => entities.Light.BathroomLights;
-    public NumberEntity SensorDelay => entities.Number.BathroomMotionSensorActiveDelayValue;
+    public MotionLight Light =>
+        new(
+            MasterSwitch: entities.Switch.PantryMotionSensor,
+            Presence: entities.BinarySensor.PantryMotionSensors,
+            Sensor: motionSensor,
+            Light: entities.Light.PantryLights
+        );
+
+    // Owned by the bathroom, so it is read from there instead of mapped again.
+    public MotionLight Bathroom => bathroom.Light;
 }
 ```
 
-### Shared Entity Containers
-For entities used across multiple automations, create shared container interfaces:
-
-```csharp
-/// <summary>
-/// Shared entities used by multiple LivingRoom automations.
-/// Prevents duplication of entity declarations across containers.
-/// </summary>
-public interface ILivingRoomSharedEntities
-{
-    SwitchEntity StandFan { get; }
-    BinarySensorEntity MotionSensor { get; }
-    SwitchEntity MotionSensorSwitch { get; }
-}
-
-// Multiple automations can depend on shared entities
-public interface ILivingRoomFanEntities : ILivingRoomSharedEntities
-{
-    SwitchEntity FanMasterSwitch { get; }
-    NumericSensorEntity Pm25Sensor { get; }
-}
-```
-
-### Entity Container Benefits
-- **Simplified Testing**: Mock one container instead of 6+ individual entities
-- **Clear Dependencies**: Explicit declaration of entity dependencies
-- **Type Safety**: Compile-time validation of entity access
-- **Maintainability**: Centralized entity mapping per area
-- **Shared Entities**: Avoid duplication across multiple automations
+- **One mapping per entity**: map it in the area that owns it; other areas inject that class.
+- **Whole-house entities** used by more than one area go in `GlobalEntities`.
+- **Group related entities** with the shared `MotionLight` and `MotionFan` records.
+- **Sensor lifecycle**: `MotionSensor` also runs automations. Only the room's own app starts it.
+- **No pass-through layers**: automations take the entities class directly.
 
 ## 3. Composition-Based Services
 
@@ -131,19 +106,19 @@ public class DimmingLightController(
 ### Using Composition in Automations
 ```csharp
 public class DimmingMotionAutomation(
-    IMotionAutomationEntities entities,
-    ILogger<DimmingMotionAutomation> logger) : MotionAutomationBase(entities, logger)
+    BathroomEntities entities,
+    ILogger<DimmingMotionAutomation> logger) : LightAutomationBase(entities.Light, logger)
 {
     private readonly DimmingLightController _dimmingController = new(
         sensorActiveDelayValue: 5,
-        entities.SensorDelay,
+        entities.Light.Sensor.SensorDelay,
         dimBrightnessPct: 80,
         dimDelaySeconds: 5);
 
     protected override void OnMotionDetected(StateChange evt)
     {
         base.OnMotionDetected(evt);
-        _dimmingController.StartDimming(entities.Light, Logger);
+        _dimmingController.StartDimming(Light, Logger);
     }
 
     public override void Dispose()
@@ -160,25 +135,24 @@ public class DimmingMotionAutomation(
 ```csharp
 /// <summary>
 /// Handles automation logic for [specific area/purpose].
-/// Uses entity container pattern for improved testability.
 /// </summary>
 [NetDaemonApp]
 public class ExampleAutomation(
-    IExampleEntities entities,
+    ExampleEntities entities,
     ILogger<ExampleAutomation> logger,
     INetDaemonScheduler scheduler) : AutomationBase(logger)
 {
-    private readonly IExampleEntities _entities = entities;
+    private readonly ExampleEntities _entities = entities;
     private readonly INetDaemonScheduler _scheduler = scheduler;
 
     // Service composition for complex behaviors
     private readonly DimmingLightController _dimmingController = new(
         sensorActiveDelayValue: 5,
-        entities.SensorDelay);
+        entities.Light.Sensor.SensorDelay);
 
-    // Properties: direct access to container entities
-    protected BinarySensorEntity MotionSensor => _entities.MotionSensor;
-    protected LightEntity Light => _entities.Light;
+    // Properties: direct access to mapped entities
+    protected BinarySensorEntity MotionSensor => _entities.Light.Presence;
+    protected LightEntity Light => _entities.Light.Light;
 
     /// <summary>
     /// Returns all switchable automations managed by the master switch.
@@ -620,83 +594,36 @@ public class LoggingExampleAutomation : AutomationBase
 
 ## 11. Testing Standards
 
-### Entity Container Testing Pattern
+### Testing With Real Entities
+Build the area's real entities class on the mock context. No fake entity classes or entity mocks.
+
 ```csharp
-[TestFixture]
-public class MotionAutomationTests
+public class LightAutomationTests : AutomationTestBase<LightAutomation>
 {
-    private Mock<IMotionAutomationEntities> _mockEntities;
-    private Mock<ILogger<MotionAutomation>> _mockLogger;
-    private Mock<BinarySensorEntity> _mockMotionSensor;
-    private Mock<LightEntity> _mockLight;
-    private MotionAutomation _automation;
+    private readonly PantryEntities _entities;
 
-    [SetUp]
-    public void Setup()
+    public LightAutomationTests()
     {
-        // Mock the entity container instead of individual entities
-        _mockEntities = new Mock<IMotionAutomationEntities>();
-        _mockLogger = new Mock<ILogger<MotionAutomation>>();
-        
-        // Setup entity mocks
-        _mockMotionSensor = new Mock<BinarySensorEntity>();
-        _mockLight = new Mock<LightEntity>();
-        
-        // Configure container to return mocked entities
-        _mockEntities.Setup(x => x.MotionSensor).Returns(_mockMotionSensor.Object);
-        _mockEntities.Setup(x => x.Light).Returns(_mockLight.Object);
-        
-        _automation = new MotionAutomation(_mockEntities.Object, _mockLogger.Object);
+        _entities = HaContext.CreateEntities<PantryEntities>();
+        var automation = new LightAutomation(_entities, settings, Logger.Object);
+
+        StartAutomation(automation, _entities.Light.MasterSwitch.EntityId);
     }
 
-    [Test]
-    public void Constructor_Should_UseEntityContainer_Successfully()
+    [Fact]
+    public void MotionDetected_Should_TurnOnLight()
     {
-        // Act - This tests that the container pattern works
-        var automation = new MotionAutomation(_mockEntities.Object, _mockLogger.Object);
+        HaContext.EmitMotionDetected(_entities.Light.Presence);
 
-        // Assert
-        automation.Should().NotBeNull();
-        
-        // Verify container was accessed during construction
-        _mockEntities.Verify(x => x.MotionSensor, Times.AtLeastOnce);
-        _mockEntities.Verify(x => x.Light, Times.AtLeastOnce);
-    }
-    
-    [Test]
-    public void EntityContainer_Should_SimplifyTesting()
-    {
-        // Before: Would need to mock 6+ individual entity parameters
-        // After: Only need to mock 1 container interface
-        
-        // Arrange & Act
-        var automation = new MotionAutomation(_mockEntities.Object, _mockLogger.Object);
-        
-        // Assert - Easy to verify which entities are used
-        automation.Should().NotBeNull();
-        _mockEntities.VerifyGet(x => x.MotionSensor, Times.AtLeastOnce);
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _automation?.Dispose();
+        HaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId);
     }
 }
 ```
 
-### Entity Container Testing Benefits
-- **Simplified Mocking**: Mock one container interface instead of 6+ entities
-- **Clear Dependencies**: Entity requirements are explicit in interface
-- **Type Safety**: Compile-time validation of entity access
-- **Easy Verification**: Simple to verify which entities are used
-- **Test Focus**: Test business logic, not entity wiring
-
 ### Testing Requirements
-- **Use entity containers** for all automation tests
-- **Mock container interfaces** instead of individual entities
+- **Use the real entities class** for all automation tests
 - **Test critical automation paths** and error conditions
-- **Verify entity interactions** through container mocks
+- **Verify entity interactions** through the calls made on the mock context
 - **Test service composition** separately from automation logic
 - **Verify resource disposal** in all tests
 
@@ -849,7 +776,7 @@ private Dictionary<TimeBlock, AcScheduleSetting> GetScheduleSettings() =>
 - [ ] All classes have XML documentation
 - [ ] All subscriptions have error handling
 - [ ] Resources are properly disposed
-- [ ] **Entity containers used** for dependency injection
+- [ ] **Area's entities class injected** into automations
 - [ ] **Composition preferred** over inheritance where appropriate
 - [ ] **Service interfaces defined** for complex behaviors
 - [ ] **Collection patterns follow strategic guidelines** ([] vs yield return vs [..])
@@ -857,26 +784,24 @@ private Dictionary<TimeBlock, AcScheduleSetting> GetScheduleSettings() =>
 - [ ] **Global usings utilized** - no redundant using statements
 - [ ] **Modern C# 13 syntax** leveraged appropriately
 - [ ] Thread safety is considered and documented
-- [ ] Tests use entity container mocking
+- [ ] Tests use `HaContext.CreateEntities<T>()`
 - [ ] Logging follows structured patterns
 - [ ] Performance considerations addressed
-- [ ] No hardcoded entity access (use containers)
+- [ ] No entity access outside the area's entities class
 - [ ] Follows established naming conventions
 - [ ] No async lambdas in Subscribe() without error handling
 
 ### Architecture Review
-- [ ] **Entity container pattern used** for all automation dependencies
-- [ ] **Shared entity containers** used to avoid duplication
+- [ ] **Each entity mapped once**, in the area that owns it
 - [ ] **Composition over inheritance** applied where beneficial
 - [ ] **Service interfaces** defined for testability
 - [ ] Appropriate base class chosen
 - [ ] Single responsibility principle followed
-- [ ] Dependencies injected properly through containers
+- [ ] Dependencies injected properly
 - [ ] Master switch pattern implemented correctly
 - [ ] Reactive patterns used appropriately
 - [ ] **NetDaemon subscription patterns preserved** (yield return for subscriptions)
 - [ ] **Strategic collection usage** balances performance and readability
-- [ ] **Tests use container mocking** instead of individual entity mocks
 
 ## 15. Common Anti-Patterns to Avoid
 
@@ -929,34 +854,26 @@ public ClimateAutomation(
 
 ### ❌ Hardcoded Entity Access
 ```csharp
-// WRONG: Direct entity access breaks container pattern
-public MotionAutomation(IMotionEntities entities)
+// WRONG: Entities are named only in the area's entities class
+public LightAutomation(KitchenEntities entities)
 {
     var powerPlug = new Entities(ha).BinarySensor.SmartPlug3; // Breaks pattern!
 }
 ```
 
-### ❌ Duplicated Entity Declarations
+### ❌ Mapping an Entity Twice
 ```csharp
-// WRONG: Same entities declared in multiple containers
-public interface IFanEntities
+// WRONG: the kitchen already maps this switch
+public class LivingRoomEntities(Entities entities)
 {
-    SwitchEntity StandFan { get; } // Duplicated!
+    public SwitchEntity KitchenAutomation => entities.Switch.KitchenMotionSensor;
 }
 
-public interface IMotionEntities  
+// CORRECT: read it from the room that owns it
+public class LivingRoomEntities(Entities entities, KitchenEntities kitchen)
 {
-    SwitchEntity StandFan { get; } // Duplicated!
+    public MotionLight Kitchen => kitchen.Light;
 }
-
-// CORRECT: Use shared entity containers
-public interface ISharedEntities
-{
-    SwitchEntity StandFan { get; }
-}
-
-public interface IFanEntities : ISharedEntities { }
-public interface IMotionEntities : ISharedEntities { }
 ```
 
 ## Conclusion

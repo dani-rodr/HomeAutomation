@@ -1,5 +1,5 @@
+using HomeAutomation.apps.Area.Kitchen;
 using HomeAutomation.apps.Area.Kitchen.Automations;
-using HomeAutomation.apps.Area.Kitchen.Automations.Entities;
 using HomeAutomation.apps.Area.Kitchen.Config;
 
 namespace HomeAutomation.Tests.Area.Kitchen.Automations;
@@ -16,15 +16,13 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
 
     private Mock<ILogger<CookingAutomation>> _mockLogger => Logger;
 
-    private readonly TestCookingEntities _entities;
+    private readonly KitchenEntities _entities;
 
     private readonly CookingAutomation _automation;
 
     public CookingAutomationTests()
     {
-        // Create test entities wrapper
-
-        _entities = new TestCookingEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<KitchenEntities>();
 
         var kitchenSettings = new KitchenSettings
         {
@@ -44,70 +42,6 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
     }
 
     #region Timing Tests
-
-    [Fact]
-    public void RiceCooker_ShouldNotTurnOff_WhenDoneCooking()
-    {
-        _mockHaContext.SimulateStateChange(_entities.RiceCookerSwitch.EntityId, "off", "on");
-
-        _mockHaContext.SimulateStateChange(_entities.RiceCookerPower.EntityId, "500", "5");
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.RiceCookerSwitch.EntityId,
-            "turn_off",
-            0
-        );
-
-        _mockHaContext.AdvanceTimeByMinutes(10);
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.RiceCookerSwitch.EntityId,
-            "turn_off",
-            0
-        );
-    }
-
-    [Fact]
-    public void RiceCooker_ShouldNotTurnOff_WhenDoneCooking10MinutesStraight()
-    {
-        _mockHaContext.SimulateStateChange(_entities.RiceCookerSwitch.EntityId, "off", "on");
-
-        _mockHaContext.SimulateStateChange(_entities.RiceCookerPower.EntityId, "500", "5");
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.RiceCookerSwitch.EntityId,
-            "turn_off",
-            0
-        );
-
-        _mockHaContext.AdvanceTimeByMinutes(5);
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.RiceCookerSwitch.EntityId,
-            "turn_off",
-            0
-        );
-
-        _mockHaContext.SimulateStateChange(_entities.RiceCookerPower.EntityId, "5", "200");
-
-        _mockHaContext.AdvanceTimeByMinutes(5);
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.RiceCookerSwitch.EntityId,
-            "turn_off",
-            0
-        );
-
-        _mockHaContext.SimulateStateChange(_entities.RiceCookerPower.EntityId, "200", "5");
-
-        _mockHaContext.AdvanceTimeByMinutes(10);
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.RiceCookerSwitch.EntityId,
-            "turn_off",
-            0
-        );
-    }
 
     [Fact]
     public void InductionCooker_ShouldTurnOff_WhenBoilingFor12Minutes()
@@ -192,7 +126,7 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
     #endregion
 
 
-    #region Rice Cooker Safety Tests
+    #region Induction Cooker Safety Tests
 
 
     [Fact]
@@ -316,22 +250,18 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
 
         _automation.Should().NotBeNull("Automation should be created successfully");
 
-        // Both rice cooker and induction cooker monitoring should be active immediately
+        // Induction cooker monitoring should be active immediately
 
-        // (they are persistent automations, not toggleable)
-
-        var riceCookerStateChange = CreatePowerStateChange(_entities.RiceCookerPower, 50);
+        // (it is a persistent automation, not toggleable)
 
         var inductionStateChange = CreatePowerStateChange(_entities.InductionPower, 1600);
 
         var act = () =>
         {
-            _mockHaContext.EmitStateChange(riceCookerStateChange);
-
             _mockHaContext.EmitStateChange(inductionStateChange);
         };
 
-        act.Should().NotThrow("Both persistent automations should be active immediately");
+        act.Should().NotThrow("The persistent automation should be active immediately");
     }
 
     [Fact]
@@ -345,11 +275,7 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
         {
             for (int i = 0; i < 10; i++)
             {
-                var riceCookerChange = CreatePowerStateChange(_entities.RiceCookerPower, 50 + i);
-
                 var inductionChange = CreatePowerStateChange(_entities.InductionPower, 1600 + i);
-
-                _mockHaContext.EmitStateChange(riceCookerChange);
 
                 _mockHaContext.EmitStateChange(inductionChange);
             }
@@ -370,14 +296,6 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
         var act = () =>
         {
             // Simulate state changes with invalid values
-
-            _mockHaContext.SimulateStateChange(_entities.RiceCookerPower.EntityId, "50", "unknown");
-
-            _mockHaContext.SimulateStateChange(
-                _entities.RiceCookerPower.EntityId,
-                "unknown",
-                "unavailable"
-            );
 
             _mockHaContext.SimulateStateChange(
                 _entities.InductionPower.EntityId,
@@ -404,8 +322,6 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
 
         var act = () =>
         {
-            var riceCookerChange = CreatePowerStateChange(_entities.RiceCookerPower, 30);
-
             var inductionChange = CreatePowerStateChange(_entities.InductionPower, 1700);
 
             var airFryerChange = new StateChange(
@@ -415,8 +331,6 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
             );
 
             // Trigger all changes simultaneously
-
-            _mockHaContext.EmitStateChange(riceCookerChange);
 
             _mockHaContext.EmitStateChange(inductionChange);
 
@@ -435,18 +349,6 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
     public void Entities_Should_HaveCorrectConfiguration()
     {
         // This test verifies that all required entities are properly configured
-
-        // Verify rice cooker entities
-
-        _entities
-            .RiceCookerPower.Should()
-            .NotBeNull("Rice cooker power sensor should be configured");
-
-        _entities.RiceCookerSwitch.Should().NotBeNull("Rice cooker switch should be configured");
-
-        _entities.RiceCookerPower.EntityId.Should().Be("sensor.rice_cooker_power");
-
-        _entities.RiceCookerSwitch.EntityId.Should().Be("switch.rice_cooker_socket_1");
 
         // Verify induction cooker entities
 
@@ -470,7 +372,7 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
 
         _entities
             .AirFryerStatus.EntityId.Should()
-            .Be("sensor.careli_sg593061393_maf05a_status_p21");
+            .Be("sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_status");
     }
 
     #endregion
@@ -484,7 +386,7 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
     {
         // Test that automation can handle the same state change multiple times
 
-        var riceCookerChange = CreatePowerStateChange(_entities.RiceCookerPower, 30);
+        var inductionChange = CreatePowerStateChange(_entities.InductionPower, 1600);
 
         // Act - Trigger the same state change multiple times
 
@@ -492,7 +394,7 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
         {
             for (int i = 0; i < 5; i++)
             {
-                _mockHaContext.EmitStateChange(riceCookerChange);
+                _mockHaContext.EmitStateChange(inductionChange);
             }
         };
 
@@ -510,19 +412,13 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
         {
             // Valid state changes
 
-            _mockHaContext.EmitStateChange(CreatePowerStateChange(_entities.RiceCookerPower, 50));
-
             _mockHaContext.EmitStateChange(CreatePowerStateChange(_entities.InductionPower, 1600));
 
             // Invalid state changes
 
-            _mockHaContext.SimulateStateChange(_entities.RiceCookerPower.EntityId, "50", "invalid");
-
             _mockHaContext.SimulateStateChange(_entities.InductionPower.EntityId, "1600", "null");
 
             // More valid state changes
-
-            _mockHaContext.EmitStateChange(CreatePowerStateChange(_entities.RiceCookerPower, 80));
 
             _mockHaContext.EmitStateChange(CreatePowerStateChange(_entities.InductionPower, 1700));
         };
@@ -558,32 +454,5 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
             new EntityState { State = "0" },
             new EntityState { State = powerValue.ToString() }
         );
-    }
-
-    /// <summary>
-    /// Test wrapper that implements ICookingEntities interface
-    /// Creates entities internally with the appropriate entity IDs for Kitchen cooking automation
-    /// </summary>
-    private class TestCookingEntities(IHaContext haContext) : ICookingEntities
-    {
-        public NumericSensorEntity RiceCookerPower { get; } =
-            new NumericSensorEntity(haContext, "sensor.rice_cooker_power");
-
-        public SwitchEntity RiceCookerSwitch { get; } =
-            new SwitchEntity(haContext, "switch.rice_cooker_socket_1");
-
-        public SensorEntity AirFryerStatus { get; } =
-            new SensorEntity(haContext, "sensor.careli_sg593061393_maf05a_status_p21");
-
-        public ButtonEntity InductionTurnOff { get; } =
-            new ButtonEntity(haContext, "button.induction_cooker_power");
-
-        public NumericSensorEntity InductionPower { get; } =
-            new NumericSensorEntity(haContext, "sensor.smart_plug_3_sonoff_s31_power");
-
-        public SwitchEntity MasterSwitch { get; } =
-            new SwitchEntity(haContext, "binary_sensor.master_switch");
-
-        public TimerEntity AirFryerTimer { get; } = new TimerEntity(haContext, "timer.air_fryer");
     }
 }

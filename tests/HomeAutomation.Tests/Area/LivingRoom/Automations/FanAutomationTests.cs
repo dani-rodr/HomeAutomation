@@ -1,5 +1,5 @@
+using HomeAutomation.apps.Area.LivingRoom;
 using HomeAutomation.apps.Area.LivingRoom.Automations;
-using HomeAutomation.apps.Area.LivingRoom.Automations.Entities;
 using HomeAutomation.apps.Area.LivingRoom.Config;
 
 namespace HomeAutomation.Tests.Area.LivingRoom.Automations;
@@ -12,15 +12,13 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 {
     private MockHaContext _mockHaContext => HaContext;
 
-    private readonly TestEntities _entities;
+    private readonly LivingRoomEntities _entities;
 
     private readonly FanAutomation _automation;
 
     public FanAutomationTests()
     {
-        // Create test entities wrapper
-
-        _entities = new TestEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<LivingRoomEntities>();
 
         _automation = new FanAutomation(_entities, CreateSettings().Fan, Logger.Object);
 
@@ -28,11 +26,11 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 
         // Set initial states
 
-        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Fan.MasterSwitch.EntityId, "on");
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Fan.Presence.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.CeilingFan.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Fan.Fans[0].EntityId, "off");
 
         _mockHaContext.SetEntityState(_entities.StandFan.EntityId, "off");
 
@@ -46,7 +44,7 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
     {
         // Assert - ShouldActivateFan should start as false (verified through behavior)
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Fan.Presence);
 
         // Need to wait 3 seconds for motion trigger - simulate time-based trigger
 
@@ -56,7 +54,7 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 
         // The automation only responds to motion after 3 seconds, so direct motion won't trigger immediately
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.CeilingFan.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.Fans[0].EntityId);
     }
 
     [Fact]
@@ -68,21 +66,21 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 
         // Act - Simulate motion detection
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Fan.Presence);
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_on", 0);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_on", 0);
 
         _mockHaContext.AdvanceTimeBySeconds(3);
 
         // Assert
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_on", 1);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_on", 1);
     }
 
     [Fact]
     public void MotionDetectedFor3Seconds_Should_NotTurnOnStandFan()
     {
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Fan.Presence);
 
         _mockHaContext.AdvanceTimeBySeconds(3);
 
@@ -94,41 +92,41 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
     {
         // Act - Test motion cleared event processing
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.Fan.Presence.EntityId, "on", "off");
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_off", 0);
-
-        _mockHaContext.AdvanceTimeBySeconds(15);
-
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_off", 0);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_off", 0);
 
         _mockHaContext.AdvanceTimeBySeconds(15);
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_off", 0);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_off", 0);
 
         _mockHaContext.AdvanceTimeBySeconds(15);
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_off", 0);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_off", 0);
 
         _mockHaContext.AdvanceTimeBySeconds(15);
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_off", 1);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_off", 0);
+
+        _mockHaContext.AdvanceTimeBySeconds(15);
+
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_off", 1);
 
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Fan.Presence.EntityId, "off", "on");
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_on", 0);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_on", 0);
 
         _mockHaContext.AdvanceTimeBySeconds(3);
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_on", 1);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_on", 1);
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.Fan.Presence.EntityId, "on", "off");
 
         _mockHaContext.AdvanceTimeByMinutes(1);
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.CeilingFan.EntityId, "turn_off", 1);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fan.Fans[0].EntityId, "turn_off", 1);
     }
 
     [Fact]
@@ -139,20 +137,20 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
         // Arrange - Verify all fans exist
 
         _entities
-            .Fans.Should()
+            .Fan.Fans.Should()
             .HaveCount(2, "LivingRoom should have 2 fans: ceiling and stand");
 
-        var fanIds = _entities.Fans.Select(f => f.EntityId).ToList();
+        var fanIds = _entities.Fan.Fans.Select(f => f.EntityId).ToList();
 
-        fanIds.Should().Contain(_entities.CeilingFan.EntityId);
+        fanIds.Should().Contain(_entities.Fan.Fans[0].EntityId);
 
         fanIds.Should().Contain(_entities.StandFan.EntityId);
 
         // Act & Assert - Verify fan structure is correct
 
-        _entities.CeilingFan.EntityId.Should().Be("switch.ceiling_fan");
+        _entities.Fan.Fans[0].EntityId.Should().Be("switch.ceiling_fan");
 
-        _entities.StandFan.EntityId.Should().Be("switch.sonoff_10023810231");
+        _entities.StandFan.EntityId.Should().Be("switch.sonoff_1002381023_1");
     }
 
     [Fact]
@@ -161,7 +159,7 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
         // Act - Simulate automated fan operation (automation turning fan on/off)
 
         var automatedStateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.CeilingFan,
+            _entities.Fan.Fans[0],
             "off",
             "on",
             null // No user ID indicates automation
@@ -179,17 +177,17 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
     {
         // Arrange - Disable master switch
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.Fan.MasterSwitch.EntityId, "on", "off");
 
         _mockHaContext.ClearServiceCalls();
 
         // Act - Try motion detection while automation is disabled
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Fan.Presence);
 
         // Assert - No fan operations should occur when master switch is off
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.CeilingFan.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.Fans[0].EntityId);
 
         _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.StandFan.EntityId);
     }
@@ -203,14 +201,16 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 
         var act = () =>
         {
-            _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+            _mockHaContext.EmitMotionDetected(_entities.Fan.Presence);
 
-            _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
-
-            _mockHaContext.EmitStateChange(StateChangeHelpers.SwitchTurnedOn(_entities.CeilingFan));
+            _mockHaContext.EmitMotionCleared(_entities.Fan.Presence);
 
             _mockHaContext.EmitStateChange(
-                StateChangeHelpers.SwitchTurnedOff(_entities.CeilingFan)
+                StateChangeHelpers.SwitchTurnedOn(_entities.Fan.Fans[0])
+            );
+
+            _mockHaContext.EmitStateChange(
+                StateChangeHelpers.SwitchTurnedOff(_entities.Fan.Fans[0])
             );
         };
 
@@ -224,13 +224,13 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 
         // Verify base class properties are accessible
 
-        _entities.Fans.Should().NotBeEmpty();
+        _entities.Fan.Fans.Should().NotBeEmpty();
 
-        _entities.CeilingFan.Should().NotBeNull();
+        _entities.Fan.Fans[0].Should().NotBeNull();
 
-        _entities.MotionSensor.Should().NotBeNull();
+        _entities.Fan.Presence.Should().NotBeNull();
 
-        _entities.MasterSwitch.Should().NotBeNull();
+        _entities.Fan.MasterSwitch.Should().NotBeNull();
 
         // Verify the automation can handle base class patterns
 
@@ -238,9 +238,9 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
         {
             // Test typical fan automation patterns
 
-            _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+            _mockHaContext.EmitMotionDetected(_entities.Fan.Presence);
 
-            _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
+            _mockHaContext.EmitMotionCleared(_entities.Fan.Presence);
         };
 
         act.Should().NotThrow();
@@ -263,28 +263,4 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
             Light = TestAreaSettings.LivingRoomLight,
             Fan = TestAreaSettings.LivingRoomFan,
         };
-
-    /// <summary>
-    /// Test wrapper that implements ILivingRoomFanEntities interface
-    /// Creates entities internally with the appropriate entity IDs for LivingRoom Fan Automation
-    /// </summary>
-    private class TestEntities(IHaContext haContext) : ILivingRoomFanEntities
-    {
-        public SwitchEntity MasterSwitch => new(haContext, "switch.sala_motion_sensor");
-
-        public BinarySensorEntity MotionSensor =>
-            new(haContext, "binary_sensor.living_room_presence_sensors");
-
-        public IEnumerable<SwitchEntity> Fans =>
-            [
-                new SwitchEntity(haContext, "switch.ceiling_fan"),
-                new SwitchEntity(haContext, "switch.sonoff_10023810231"),
-            ];
-
-        // Convenience properties for accessing specific fans
-
-        public SwitchEntity CeilingFan => Fans.First(); // switch.ceiling_fan
-
-        public SwitchEntity StandFan => Fans.Skip(1).First(); // switch.sonoff_10023810231
-    }
 }

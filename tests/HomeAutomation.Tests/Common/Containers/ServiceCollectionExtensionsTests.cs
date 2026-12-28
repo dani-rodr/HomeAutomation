@@ -1,28 +1,19 @@
 using HomeAutomation.apps.Area.Bathroom;
-using HomeAutomation.apps.Area.Bathroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bathroom.Config;
 using HomeAutomation.apps.Area.Bedroom;
-using HomeAutomation.apps.Area.Bedroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bedroom.Config;
 using HomeAutomation.apps.Area.Desk;
-using HomeAutomation.apps.Area.Desk.Automations.Entities;
 using HomeAutomation.apps.Area.Desk.Config;
-using HomeAutomation.apps.Area.Desk.Devices.Entities;
 using HomeAutomation.apps.Area.Kitchen;
-using HomeAutomation.apps.Area.Kitchen.Automations.Entities;
 using HomeAutomation.apps.Area.Kitchen.Config;
 using HomeAutomation.apps.Area.LivingRoom;
-using HomeAutomation.apps.Area.LivingRoom.Automations.Entities;
 using HomeAutomation.apps.Area.LivingRoom.Config;
-using HomeAutomation.apps.Area.LivingRoom.Devices.Entities;
 using HomeAutomation.apps.Area.Pantry;
-using HomeAutomation.apps.Area.Pantry.Automations.Entities;
 using HomeAutomation.apps.Area.Pantry.Config;
 using HomeAutomation.apps.Common.Base;
+using HomeAutomation.apps.Common.Contracts;
 using HomeAutomation.apps.Common.Services.Logging;
 using HomeAutomation.apps.Security;
-using HomeAutomation.apps.Security.Automations.Entities;
-using HomeAutomation.apps.Security.People;
 using Microsoft.Extensions.DependencyInjection;
 using NetDaemon.AppModel;
 
@@ -31,18 +22,201 @@ namespace HomeAutomation.Tests.Common.Containers;
 public class ServiceCollectionExtensionsTests : HaContextTestBase
 {
     [Fact]
-    public void AddHomeEntitiesAndServices_ShouldResolveBathroomLightEntities()
+    public void BathroomEntities_ShouldMapToHomeAssistant()
     {
-        using var provider = CreateServiceProvider();
+        var bathroom = Resolve<BathroomEntities>();
 
-        var entities = provider.GetRequiredService<IBathroomLightEntities>();
+        ShouldBe(
+            bathroom.Light,
+            "switch.bathroom_motion_sensor",
+            "binary_sensor.bathroom_presence_sensors",
+            "number.bathroom_motion_sensor_still_target_delay",
+            "light.bathroom_lights"
+        );
+    }
 
-        entities.MasterSwitch.EntityId.Should().Be("switch.bathroom_motion_sensor");
-        entities.MotionSensor.EntityId.Should().Be("binary_sensor.bathroom_presence_sensors");
-        entities.Light.EntityId.Should().Be("light.bathroom_lights");
-        entities
-            .SensorDelay.EntityId.Should()
-            .Be("number.bathroom_motion_sensor_still_target_delay");
+    [Fact]
+    public void PantryEntities_ShouldMapToHomeAssistant()
+    {
+        var pantry = Resolve<PantryEntities>();
+
+        ShouldBe(
+            pantry.Light,
+            "switch.pantry_motion_sensor",
+            "binary_sensor.pantry_motion_sensors",
+            "number.pantry_motion_sensor_still_target_delay",
+            "light.pantry_lights"
+        );
+        ShouldBe(pantry.MirrorLight, "light.controller_rgb_df1c0d");
+        ShouldBe(
+            pantry.MiScalePresenceSensor,
+            "binary_sensor.bedroom_motion_sensor_mi_scale_presence"
+        );
+        ShouldBe(pantry.Bathroom.MasterSwitch, "switch.bathroom_motion_sensor");
+        ShouldBe(pantry.Bathroom.Presence, "binary_sensor.bathroom_presence_sensors");
+    }
+
+    [Fact]
+    public void KitchenEntities_ShouldMapToHomeAssistant()
+    {
+        var kitchen = Resolve<KitchenEntities>();
+
+        ShouldBe(
+            kitchen.Light,
+            "switch.kitchen_motion_sensor",
+            "binary_sensor.kitchen_motion_sensors",
+            "number.kitchen_motion_sensor_still_target_delay",
+            "light.rgb_light_strip"
+        );
+        ShouldBe(kitchen.PowerPlug, "binary_sensor.smart_plug_3_power_exceeds_threshold");
+        ShouldBe(kitchen.CookingAutomation, "switch.cooking_automation");
+        ShouldBe(kitchen.InductionPower, "sensor.smart_plug_3_sonoff_s31_power");
+        ShouldBe(kitchen.InductionTurnOff, "button.induction_cooker_power");
+        ShouldBe(
+            kitchen.AirFryerStatus,
+            "sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_status"
+        );
+    }
+
+    [Fact]
+    public void BedroomEntities_ShouldMapToHomeAssistant()
+    {
+        var bedroom = Resolve<BedroomEntities>();
+
+        ShouldBe(
+            bedroom.Light,
+            "switch.bedroom_motion_sensor",
+            "binary_sensor.bedroom_presence_sensors",
+            "number.bedroom_motion_sensor_still_target_delay",
+            "light.bed_lights"
+        );
+        ShouldBe(
+            bedroom.Fan,
+            "switch.bedroom_fan_automation",
+            "binary_sensor.bedroom_presence_sensors",
+            "switch.sonoff_100238104e_1"
+        );
+        ShouldBe(bedroom.MainFan, "switch.sonoff_100238104e_1");
+        ShouldBe(bedroom.Presence, "binary_sensor.bedroom_presence_sensors");
+        ShouldBe(bedroom.Door, "binary_sensor.contact_sensor_door");
+        ShouldBe(bedroom.ClimateAutomation, "switch.ac_automation");
+        ShouldBe(bedroom.AirConditioner, "climate.ac");
+        ShouldBe(bedroom.AcFanModeToggle, "button.ac_fan_mode_toggle");
+        ShouldBe(bedroom.PowerSavingMode, "input_boolean.ac_power_saving_mode");
+        ShouldBe(bedroom.House, "binary_sensor.house");
+        ShouldBe(bedroom.Weather, "weather.home");
+    }
+
+    [Fact]
+    public void LivingRoomEntities_ShouldMapToHomeAssistant()
+    {
+        var livingRoom = Resolve<LivingRoomEntities>();
+
+        ShouldBe(
+            livingRoom.Light,
+            "switch.sala_motion_sensor",
+            "binary_sensor.living_room_presence_sensors",
+            "number.sala_motion_sensor_still_target_delay",
+            "light.sala_lights_group"
+        );
+        ShouldBe(
+            livingRoom.Fan,
+            "switch.sala_fan_automation",
+            "binary_sensor.sala_motion_sensor_smart_presence",
+            "switch.ceiling_fan",
+            "switch.sonoff_1002381023_1"
+        );
+        ShouldBe(
+            livingRoom.AirPurifier,
+            "switch.clean_air",
+            "binary_sensor.living_room_presence_sensors",
+            "switch.xiaomi_smart_air_purifier_4_compact_air_purifier_fan_switch",
+            "switch.sonoff_1002381023_1"
+        );
+        ShouldBe(livingRoom.StandFan, "switch.sonoff_1002381023_1");
+        ShouldBe(
+            livingRoom.AirPurifierLed,
+            "switch.xiaomi_smart_air_purifier_4_compact_air_purifier_led_status"
+        );
+        ShouldBe(livingRoom.Pm25Sensor, "sensor.xiaomi_sg_753990712_cpa4_pm2_5_density_p_3_4");
+        ShouldBe(livingRoom.Tv, "media_player.tcl65c755");
+        ShouldBe(livingRoom.TabletBatteryLevel, "sensor.mipad5_battery_level");
+        ShouldBe(livingRoom.TabletCharger, "switch.mipad_charger_socket_1");
+        ShouldBe(livingRoom.FrontDoor, "binary_sensor.door_wrapper");
+        ShouldBe(livingRoom.Kitchen.MasterSwitch, "switch.kitchen_motion_sensor");
+        ShouldBe(livingRoom.Kitchen.Presence, "binary_sensor.kitchen_motion_sensors");
+        ShouldBe(livingRoom.Pantry.Light, "light.pantry_lights");
+        ShouldBe(livingRoom.Pantry.MasterSwitch, "switch.pantry_motion_sensor");
+        ShouldBe(livingRoom.Pantry.Presence, "binary_sensor.pantry_motion_sensors");
+    }
+
+    [Fact]
+    public void DeskEntities_ShouldMapToHomeAssistant()
+    {
+        var desk = Resolve<DeskEntities>();
+
+        ShouldBe(
+            desk.Light,
+            "switch.lg_tv_motion_sensor",
+            "binary_sensor.desk_motion_sensor_smart_presence",
+            "number.desk_motion_sensor_still_target_delay",
+            "light.lg_display"
+        );
+        ShouldBe(desk.Display, "media_player.lg_webos_smart_tv");
+        ShouldBe(desk.DesktopPower, "switch.daniel_pc");
+        ShouldBe(desk.RemotePcButton, "input_button.remote_pc");
+        ShouldBe(desk.SalaLights, "light.sala_lights");
+    }
+
+    [Fact]
+    public void SecurityEntities_ShouldMapToHomeAssistant()
+    {
+        var security = Resolve<SecurityEntities>();
+
+        ShouldBe(security.LockAutomation, "switch.lock_automation");
+        ShouldBe(security.Lock, "lock.lock_wrapper");
+        ShouldBe(security.Flytrap, "switch.flytrap");
+        ShouldBe(security.FrontDoor, "binary_sensor.door_wrapper");
+        ShouldBe(security.House, "binary_sensor.house");
+
+        ShouldBe(security.Kitchen.MasterSwitch, "switch.kitchen_motion_sensor");
+        ShouldBe(security.Kitchen.Light, "light.rgb_light_strip");
+        ShouldBe(
+            security.OccupancySensors,
+            "binary_sensor.house_occupancy",
+            "binary_sensor.desk_motion_sensor_smart_presence"
+        );
+        ShouldBe(
+            security.EmptyHouseResetSwitches,
+            "switch.sala_fan_automation",
+            "switch.bedroom_fan_automation",
+            "switch.bedroom_motion_sensor",
+            "switch.pantry_motion_sensor"
+        );
+    }
+
+    [Fact]
+    public void SecurityEntities_ShouldMapPeopleToHomeAssistant()
+    {
+        var security = Resolve<SecurityEntities>();
+        var daniel = security.Daniel;
+        var athena = security.Athena;
+
+        ShouldBe(daniel.Presence, "input_boolean.daniel_home");
+        ShouldBe(daniel.ToggleLocation, "button.manual_tracker_button_daniel");
+        ShouldBe(daniel.Counter, "counter.people");
+        ShouldBe(daniel.HomeTriggers, "binary_sensor.oneplus_13_ble");
+        ShouldBe(daniel.AwayTriggers, "binary_sensor.oneplus_13_ble");
+        daniel.DirectUnlockTriggers.Should().BeEmpty();
+        daniel.UnlockOnHomeTrigger.Should().BeTrue();
+
+        ShouldBe(athena.Presence, "input_boolean.athena_home");
+        ShouldBe(athena.ToggleLocation, "button.manual_tracker_button_athena");
+        ShouldBe(athena.Counter, "counter.people");
+        ShouldBe(athena.HomeTriggers, "binary_sensor.iphone");
+        ShouldBe(athena.AwayTriggers, "binary_sensor.iphone");
+        ShouldBe(athena.DirectUnlockTriggers, "binary_sensor.baseus_tag_ble");
+        athena.UnlockOnHomeTrigger.Should().BeFalse();
     }
 
     [Fact]
@@ -56,37 +230,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     }
 
     [Fact]
-    public void AddHomeEntitiesAndServices_ShouldResolveBedroomEntities()
-    {
-        using var provider = CreateServiceProvider();
-
-        var lightEntities = provider.GetRequiredService<IBedroomLightEntities>();
-        var fanEntities = provider.GetRequiredService<IBedroomFanEntities>();
-        var climateEntities = provider.GetRequiredService<IClimateEntities>();
-
-        lightEntities.MasterSwitch.EntityId.Should().Be("switch.bedroom_motion_sensor");
-        lightEntities.MotionSensor.EntityId.Should().Be("binary_sensor.bedroom_presence_sensors");
-        lightEntities.Light.EntityId.Should().Be("light.bed_lights");
-        lightEntities
-            .SensorDelay.EntityId.Should()
-            .Be("number.bedroom_motion_sensor_still_target_delay");
-        lightEntities.LeftSideFanSwitch.EntityId.Should().Be("switch.sonoff_100238104e_1");
-
-        fanEntities.MasterSwitch.EntityId.Should().Be("switch.bedroom_fan_automation");
-        fanEntities
-            .Fans.Select(fan => fan.EntityId)
-            .Should()
-            .ContainSingle("switch.sonoff_100238104e_1");
-
-        climateEntities.MasterSwitch.EntityId.Should().Be("switch.ac_automation");
-        climateEntities.AirConditioner.EntityId.Should().Be("climate.ac");
-        climateEntities.Door.EntityId.Should().Be("binary_sensor.contact_sensor_door");
-        climateEntities.HouseMotionSensor.EntityId.Should().Be("binary_sensor.house");
-        climateEntities.AcFanModeToggle.EntityId.Should().Be("button.ac_fan_mode_toggle");
-        climateEntities.PowerSavingMode.EntityId.Should().Be("input_boolean.ac_power_saving_mode");
-    }
-
-    [Fact]
     public void AddHomeEntitiesAndServices_ShouldResolveBedroomApp()
     {
         using var provider = CreateServiceProvider();
@@ -94,21 +237,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         var app = provider.GetRequiredService<BedroomApp>();
 
         app.Should().NotBeNull();
-    }
-
-    [Fact]
-    public void AddHomeEntitiesAndServices_ShouldResolveKitchenCookingEntities()
-    {
-        using var provider = CreateServiceProvider();
-
-        var entities = provider.GetRequiredService<ICookingEntities>();
-
-        entities.MasterSwitch.EntityId.Should().Be("switch.cooking_automation");
-        entities.InductionPower.EntityId.Should().Be("sensor.smart_plug_3_sonoff_s31_power");
-        entities.InductionTurnOff.EntityId.Should().Be("button.induction_cooker_power");
-        entities
-            .AirFryerStatus.EntityId.Should()
-            .Be("sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_status");
     }
 
     [Fact]
@@ -122,36 +250,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     }
 
     [Fact]
-    public void AddHomeEntitiesAndServices_ShouldResolveDeskLightEntities()
-    {
-        using var provider = CreateServiceProvider();
-
-        var entities = provider.GetRequiredService<IDeskLightEntities>();
-
-        entities.MasterSwitch.EntityId.Should().Be("switch.lg_tv_motion_sensor");
-        entities
-            .MotionSensor.EntityId.Should()
-            .Be("binary_sensor.desk_motion_sensor_smart_presence");
-        entities.Light.EntityId.Should().Be("light.lg_display");
-        entities.SensorDelay.EntityId.Should().Be("number.desk_motion_sensor_still_target_delay");
-        entities.SalaLights.EntityId.Should().Be("light.sala_lights");
-    }
-
-    [Fact]
-    public void AddHomeEntitiesAndServices_ShouldResolveDeskDeviceEntities()
-    {
-        using var provider = CreateServiceProvider();
-
-        var desktop = provider.GetRequiredService<IDesktopEntities>();
-        var display = provider.GetRequiredService<ILgDisplayEntities>();
-
-        desktop.Power.EntityId.Should().Be("switch.daniel_pc");
-        desktop.RemotePcButton.EntityId.Should().Be("input_button.remote_pc");
-        display.MediaPlayer.EntityId.Should().Be("media_player.lg_webos_smart_tv");
-        display.Display.EntityId.Should().Be("light.lg_display");
-    }
-
-    [Fact]
     public void AddHomeEntitiesAndServices_ShouldResolveDeskApp()
     {
         using var provider = CreateServiceProvider();
@@ -159,30 +257,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         var app = provider.GetRequiredService<DeskApp>();
 
         app.Should().NotBeNull();
-    }
-
-    [Fact]
-    public void AddHomeEntitiesAndServices_ShouldResolveLivingRoomEntities()
-    {
-        using var provider = CreateServiceProvider();
-
-        var lightEntities = provider.GetRequiredService<ILivingRoomLightEntities>();
-        var fanEntities = provider.GetRequiredService<ILivingRoomFanEntities>();
-        var airQualityEntities = provider.GetRequiredService<IAirQualityEntities>();
-        var tabletEntities = provider.GetRequiredService<ITabletEntities>();
-        var tclDisplayEntities = provider.GetRequiredService<ITclDisplayEntities>();
-
-        lightEntities.MasterSwitch.EntityId.Should().Be("switch.sala_motion_sensor");
-        lightEntities.TclTv.EntityId.Should().Be("media_player.tcl65c755");
-        fanEntities.MasterSwitch.EntityId.Should().Be("switch.sala_fan_automation");
-        airQualityEntities.MasterSwitch.EntityId.Should().Be("switch.clean_air");
-        airQualityEntities
-            .Pm25Sensor.EntityId.Should()
-            .Be("sensor.xiaomi_sg_753990712_cpa4_pm2_5_density_p_3_4");
-        tabletEntities.Light.EntityId.Should().Be("light.mipad_screen");
-        tabletEntities.TabletActive.EntityId.Should().Be("binary_sensor.mipad");
-        tclDisplayEntities.MasterSwitch.EntityId.Should().Be("switch.tv_automation");
-        tclDisplayEntities.Light.EntityId.Should().Be("light.tv_backlight_3_lite");
     }
 
     [Fact]
@@ -196,21 +270,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     }
 
     [Fact]
-    public void AddHomeEntitiesAndServices_ShouldResolvePantryLightEntities()
-    {
-        using var provider = CreateServiceProvider();
-
-        var entities = provider.GetRequiredService<IPantryLightEntities>();
-
-        entities.MasterSwitch.EntityId.Should().Be("switch.pantry_motion_sensor");
-        entities
-            .MiScalePresenceSensor.EntityId.Should()
-            .Be("binary_sensor.bedroom_motion_sensor_mi_scale_presence");
-        entities.MirrorLight.EntityId.Should().Be("light.controller_rgb_df1c0d");
-        entities.BathroomMotionAutomation.EntityId.Should().Be("switch.bathroom_motion_sensor");
-    }
-
-    [Fact]
     public void AddHomeEntitiesAndServices_ShouldResolvePantryApp()
     {
         using var provider = CreateServiceProvider();
@@ -218,44 +277,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         var app = provider.GetRequiredService<PantryApp>();
 
         app.Should().NotBeNull();
-    }
-
-    [Fact]
-    public void AddHomeEntitiesAndServices_ShouldResolveSecurityEntities()
-    {
-        using var provider = CreateServiceProvider();
-
-        var lockEntities = provider.GetRequiredService<ILockingEntities>();
-        var accessControlEntities = provider.GetRequiredService<IAccessControlAutomationEntities>();
-        var danielEntities = provider.GetRequiredService<DanielEntities>();
-        var athenaEntities = provider.GetRequiredService<AthenaEntities>();
-
-        lockEntities.MasterSwitch.EntityId.Should().Be("switch.lock_automation");
-        lockEntities.Lock.EntityId.Should().Be("lock.lock_wrapper");
-        lockEntities.Door.EntityId.Should().Be("binary_sensor.door_wrapper");
-        lockEntities.HouseStatus.EntityId.Should().Be("binary_sensor.house");
-        lockEntities.MotionSensor.EntityId.Should().Be("binary_sensor.house");
-
-        accessControlEntities.Door.EntityId.Should().Be("binary_sensor.door_wrapper");
-        accessControlEntities.Lock.EntityId.Should().Be("lock.lock_wrapper");
-        accessControlEntities.House.EntityId.Should().Be("binary_sensor.house");
-
-        danielEntities.Presence.EntityId.Should().Be("input_boolean.daniel_home");
-        danielEntities.ToggleLocation.EntityId.Should().Be("button.manual_tracker_button_daniel");
-        danielEntities
-            .HomeTriggers.Select(trigger => trigger.EntityId)
-            .Should()
-            .ContainSingle("binary_sensor.oneplus_13_ble");
-
-        athenaEntities.Presence.EntityId.Should().Be("input_boolean.athena_home");
-        athenaEntities.ToggleLocation.EntityId.Should().Be("button.manual_tracker_button_athena");
-        athenaEntities
-            .DirectUnlockTriggers.Select(trigger => trigger.EntityId)
-            .Should()
-            .ContainSingle("binary_sensor.baseus_tag_ble");
-
-        danielEntities.UnlockOnHomeTrigger.Should().BeTrue();
-        athenaEntities.UnlockOnHomeTrigger.Should().BeFalse();
     }
 
     [Fact]
@@ -288,6 +309,41 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
 
         policy.Should().BeOfType<AutomationLogPolicy>();
         sink.Should().BeOfType<LogbookSink>();
+    }
+
+    private T Resolve<T>()
+        where T : class => HaContext.CreateEntities<T>();
+
+    private static void ShouldBe(Entity entity, string entityId) =>
+        entity.EntityId.Should().Be(entityId);
+
+    private static void ShouldBe(IEnumerable<Entity> entities, params string[] entityIds) =>
+        entities.Select(entity => entity.EntityId).Should().Equal(entityIds);
+
+    private static void ShouldBe(
+        MotionLight light,
+        string masterSwitch,
+        string presence,
+        string sensorDelay,
+        string lightId
+    )
+    {
+        ShouldBe(light.MasterSwitch, masterSwitch);
+        ShouldBe(light.Presence, presence);
+        ShouldBe(light.Sensor.SensorDelay, sensorDelay);
+        ShouldBe(light.Light, lightId);
+    }
+
+    private static void ShouldBe(
+        MotionFan fan,
+        string masterSwitch,
+        string presence,
+        params string[] fans
+    )
+    {
+        ShouldBe(fan.MasterSwitch, masterSwitch);
+        ShouldBe(fan.Presence, presence);
+        ShouldBe(fan.Fans, fans);
     }
 
     private ServiceProvider CreateServiceProvider()

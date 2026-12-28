@@ -4,7 +4,7 @@ using HomeAutomation.apps.Area.Desk;
 using HomeAutomation.apps.Area.Kitchen;
 using HomeAutomation.apps.Area.LivingRoom;
 using HomeAutomation.apps.Area.Pantry;
-using HomeAutomation.apps.Common.Devices;
+using HomeAutomation.apps.Common;
 using HomeAutomation.apps.Common.Services.Logging;
 using HomeAutomation.apps.Common.Settings;
 using HomeAutomation.apps.Security;
@@ -19,7 +19,7 @@ public static class ServiceCollectionExtensions
         return services
             .AddAreaSettingsEngine()
             .AddTransient<IEventHandler, HaEventHandler>()
-            .AddTransient<GlobalDevices>()
+            .AddTransient<GlobalEntities>()
             .AddTransient<ITypedEntityFactory, EntityFactory>()
             .AddTransient<IAutomationFactory, AutomationFactory>()
             .AddTransient<IServices, Services>()
@@ -40,18 +40,6 @@ public static class ServiceCollectionExtensions
             .AddBathroomServices()
             .AddKitchenServices()
             .AddLivingRoomServices()
-            .AddPantryServices()
-            .AddMotionSensors();
-    }
-
-    private static IServiceCollection AddMotionSensors(this IServiceCollection services)
-    {
-        return services
-            .AddTransient<Area.Bathroom.Devices.MotionSensor>()
-            .AddTransient<Area.Bedroom.Devices.MotionSensor>()
-            .AddTransient<Area.LivingRoom.Devices.MotionSensor>()
-            .AddTransient<Area.Kitchen.Devices.MotionSensor>()
-            .AddTransient<Area.Desk.Devices.MotionSensor>()
-            .AddTransient<Area.Pantry.Devices.MotionSensor>();
+            .AddPantryServices();
     }
 }

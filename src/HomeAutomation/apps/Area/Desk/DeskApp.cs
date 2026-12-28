@@ -1,17 +1,14 @@
 using HomeAutomation.apps.Area.Desk.Automations;
-using HomeAutomation.apps.Area.Desk.Automations.Entities;
 using HomeAutomation.apps.Area.Desk.Config;
-using HomeAutomation.apps.Area.Desk.Devices;
 using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.apps.Area.Desk;
 
 public class DeskApp(
-    IDeskLightEntities deskMotionEntities,
+    DeskEntities entities,
     ILiveAppConfig<DeskSettings> settings,
     ILgDisplay lgDisplay,
     IDesktop desktop,
-    MotionSensor motionSensor,
     IAutomationFactory automationFactory
 ) : AppBase<DeskSettings>(settings)
 {
@@ -21,18 +18,14 @@ public class DeskApp(
 
         yield return lgDisplay;
 
-        yield return motionSensor;
+        yield return entities.MotionSensor;
 
-        yield return automationFactory.Create<LightAutomation>(
-            deskMotionEntities,
-            Settings.Light,
-            lgDisplay
-        );
+        yield return automationFactory.Create<LightAutomation>(entities, Settings.Light, lgDisplay);
 
         yield return automationFactory.Create<DisplayAutomation>(
             lgDisplay,
             desktop,
-            deskMotionEntities.MasterSwitch
+            entities.Light.MasterSwitch
         );
     }
 }

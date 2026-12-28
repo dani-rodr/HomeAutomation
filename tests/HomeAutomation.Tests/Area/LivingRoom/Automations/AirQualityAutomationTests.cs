@@ -1,5 +1,5 @@
+using HomeAutomation.apps.Area.LivingRoom;
 using HomeAutomation.apps.Area.LivingRoom.Automations;
-using HomeAutomation.apps.Area.LivingRoom.Automations.Entities;
 using HomeAutomation.apps.Area.LivingRoom.Config;
 
 namespace HomeAutomation.Tests.Area.LivingRoom.Automations;
@@ -14,16 +14,14 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
     private Mock<ILogger<AirQualityAutomation>> _mockLogger => Logger;
 
-    private readonly TestEntities _entities;
+    private readonly LivingRoomEntities _entities;
     private readonly LivingRoomSettings _settings;
 
     private readonly AirQualityAutomation _automation;
 
     public AirQualityAutomationTests()
     {
-        // Create test entities wrapper
-
-        _entities = new TestEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<LivingRoomEntities>();
 
         _settings = new LivingRoomSettings
         {
@@ -41,17 +39,21 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         StartAutomation(_automation);
 
-        _mockHaContext.SetEntityState(_entities.Fans.First().EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.AirPurifier.Fans.First().EntityId, "off");
 
         _mockHaContext.ShouldHaveCalledSwitchExactly(
-            _entities.MasterSwitch.EntityId,
+            _entities.AirPurifier.MasterSwitch.EntityId,
             "turn_off",
             0
         );
 
         // Simulate master switch being ON to enable automation logic
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(
+            _entities.AirPurifier.MasterSwitch.EntityId,
+            "off",
+            "on"
+        );
 
         // Clear any initialization service calls
 
@@ -77,11 +79,15 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         automation.StartAutomation();
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(
+            _entities.AirPurifier.MasterSwitch.EntityId,
+            "off",
+            "on"
+        );
 
         // Assert: Fan should be turned off without waiting for state changes
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Fans.First().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.AirPurifier.Fans.First().EntityId);
     }
 
     [Fact]
@@ -101,11 +107,15 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         automation.StartAutomation();
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(
+            _entities.AirPurifier.MasterSwitch.EntityId,
+            "off",
+            "on"
+        );
 
         // Assert: Supporting fan should turn on immediately due to poor air quality
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.SupportingFan.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.StandFan.EntityId);
     }
 
     [Fact(
@@ -129,7 +139,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Assert - Main fan should turn off when air quality is excellent
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Fans.First().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.AirPurifier.Fans.First().EntityId);
     }
 
     [Fact(
@@ -163,9 +173,9 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Assert - Main fan should turn on and supporting fan should turn off when transitioning from cleaning state
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.First().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.AirPurifier.Fans.First().EntityId);
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Fans.Last().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.AirPurifier.Fans.Last().EntityId);
     }
 
     [Fact(
@@ -189,7 +199,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Assert - Supporting fan should turn on for poor air quality
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.Last().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.AirPurifier.Fans.Last().EntityId);
     }
 
     [Fact]
@@ -198,7 +208,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
         // Arrange - First manually operate supporting fan to set ShouldActivateFan to true
 
         var manualStateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.Fans.Last(),
+            _entities.AirPurifier.Fans.Last(),
             "off",
             "on",
             HaIdentity.DANIEL_RODRIGUEZ // Manual operation sets ShouldActivateFan to true
@@ -222,7 +232,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Assert - Supporting fan should not be activated again when manually controlled
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fans.Last().EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.AirPurifier.Fans.Last().EntityId);
     }
 
     #endregion
@@ -238,13 +248,15 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
     {
         // Act - Simulate main fan turning on
 
-        var fanOnStateChange = StateChangeHelpers.SwitchTurnedOn(_entities.Fans.First());
+        var fanOnStateChange = StateChangeHelpers.SwitchTurnedOn(
+            _entities.AirPurifier.Fans.First()
+        );
 
         _mockHaContext.EmitStateChange(fanOnStateChange);
 
         // Assert - LED should turn on when fan turns on
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.LedStatus.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.AirPurifierLed.EntityId);
 
         // Clear calls for next test
 
@@ -252,13 +264,15 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Act - Simulate main fan turning off
 
-        var fanOffStateChange = StateChangeHelpers.SwitchTurnedOff(_entities.Fans.First());
+        var fanOffStateChange = StateChangeHelpers.SwitchTurnedOff(
+            _entities.AirPurifier.Fans.First()
+        );
 
         _mockHaContext.EmitStateChange(fanOffStateChange);
 
         // Assert - LED should turn off when fan turns off
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.LedStatus.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.AirPurifierLed.EntityId);
     }
 
     [Fact]
@@ -267,7 +281,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
         // Act - Simulate manual operation of supporting fan
 
         var manualStateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.Fans.Last(),
+            _entities.AirPurifier.Fans.Last(),
             "off",
             "on",
             HaIdentity.DANIEL_RODRIGUEZ // Manual operation
@@ -289,7 +303,11 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Supporting fan should not be turned on again since it's manually controlled
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.Fans.Last().EntityId, "turn_on", 0);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(
+            _entities.AirPurifier.Fans.Last().EntityId,
+            "turn_on",
+            0
+        );
     }
 
     [Theory(
@@ -319,19 +337,25 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
         {
             case "excellent":
 
-                _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Fans.First().EntityId);
+                _mockHaContext.ShouldHaveCalledSwitchTurnOff(
+                    _entities.AirPurifier.Fans.First().EntityId
+                );
 
                 break;
 
             case "moderate":
 
-                _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.First().EntityId);
+                _mockHaContext.ShouldHaveCalledSwitchTurnOn(
+                    _entities.AirPurifier.Fans.First().EntityId
+                );
 
                 break;
 
             case "poor":
 
-                _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.Last().EntityId);
+                _mockHaContext.ShouldHaveCalledSwitchTurnOn(
+                    _entities.AirPurifier.Fans.Last().EntityId
+                );
 
                 break;
         }
@@ -350,17 +374,17 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
     {
         // Arrange - Set master switch to off
 
-        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.AirPurifier.MasterSwitch.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate motion sensor being off for 15 minutes
 
-        _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Presence);
 
         // Assert - Master switch should turn on when motion is off for 15 minutes and master switch is off
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.AirPurifier.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -370,11 +394,11 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Act - Simulate motion sensor being off for 15 minutes
 
-        _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Presence);
 
         // Assert - Master switch should not be affected since it's already on
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.AirPurifier.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -382,14 +406,14 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
     {
         // Arrange - Set master switch to off
 
-        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.AirPurifier.MasterSwitch.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate manual turn on of air purifier fan
 
         var manualFanOnStateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.Fans.First(),
+            _entities.AirPurifier.Fans.First(),
             "off",
             "on",
             HaIdentity.DANIEL_RODRIGUEZ
@@ -399,7 +423,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Assert - Master switch should turn on when fan is manually turned on
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.AirPurifier.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -408,7 +432,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
         // Act - Simulate manual turn off of air purifier fan
 
         var manualFanOffStateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.Fans.First(),
+            _entities.AirPurifier.Fans.First(),
             "on",
             "off",
             HaIdentity.DANIEL_RODRIGUEZ
@@ -418,7 +442,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Assert - Master switch should turn off when fan is manually turned off
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.AirPurifier.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -427,7 +451,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
         // Act - Simulate automated turn on of air purifier fan
 
         var automatedFanStateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.Fans.First(),
+            _entities.AirPurifier.Fans.First(),
             "off",
             "on",
             HaIdentity.SUPERVISOR // Automated operation
@@ -437,7 +461,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Assert - Master switch should not be affected by automated operations
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.AirPurifier.MasterSwitch.EntityId);
     }
 
     #endregion
@@ -451,7 +475,11 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
     {
         // Arrange - Turn off master switch
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(
+            _entities.AirPurifier.MasterSwitch.EntityId,
+            "on",
+            "off"
+        );
 
         _mockHaContext.ClearServiceCalls();
 
@@ -467,9 +495,9 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Assert - No fan operations should occur when master switch is off
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fans.First().EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.AirPurifier.Fans.First().EntityId);
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fans.Last().EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.AirPurifier.Fans.Last().EntityId);
     }
 
     #endregion
@@ -495,7 +523,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         _mockHaContext.EmitStateChange(excellentAir);
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Fans.First().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.AirPurifier.Fans.First().EntityId);
 
         _mockHaContext.ClearServiceCalls();
 
@@ -509,7 +537,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         _mockHaContext.EmitStateChange(poorAir);
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.Last().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.AirPurifier.Fans.Last().EntityId);
 
         _mockHaContext.ClearServiceCalls();
 
@@ -523,9 +551,9 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         _mockHaContext.EmitStateChange(moderateAir);
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.First().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.AirPurifier.Fans.First().EntityId);
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Fans.Last().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.AirPurifier.Fans.Last().EntityId);
 
         _mockHaContext.ClearServiceCalls();
 
@@ -539,7 +567,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         _mockHaContext.EmitStateChange(excellentAirAgain);
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Fans.First().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.AirPurifier.Fans.First().EntityId);
     }
 
     [Fact(
@@ -550,7 +578,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
         // Arrange - First manually operate supporting fan to set ShouldActivateFan to true
 
         var manualOnStateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.Fans.Last(),
+            _entities.AirPurifier.Fans.Last(),
             "off",
             "on",
             HaIdentity.DANIEL_RODRIGUEZ
@@ -560,7 +588,9 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Act - Simulate supporting fan being off for 10 minutes (resets ShouldActivateFan)
 
-        var fanOffStateChange = StateChangeHelpers.SwitchTurnedOff(_entities.Fans.Last());
+        var fanOffStateChange = StateChangeHelpers.SwitchTurnedOff(
+            _entities.AirPurifier.Fans.Last()
+        );
 
         _mockHaContext.EmitStateChange(fanOffStateChange);
 
@@ -578,7 +608,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
         // Assert - Supporting fan should turn on again, indicating ShouldActivateFan was reset
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.Last().EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.AirPurifier.Fans.Last().EntityId);
     }
 
     #endregion
@@ -723,7 +753,7 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
             );
 
             _mockHaContext.EmitStateChange(
-                StateChangeHelpers.SwitchTurnedOn(_entities.Fans.First())
+                StateChangeHelpers.SwitchTurnedOn(_entities.AirPurifier.Fans.First())
             );
         };
 
@@ -763,7 +793,9 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
                 // At threshold (7.0), should not trigger excellent air quality response
 
-                _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fans.First().EntityId);
+                _mockHaContext.ShouldNeverHaveCalledSwitch(
+                    _entities.AirPurifier.Fans.First().EntityId
+                );
 
                 break;
 
@@ -771,7 +803,9 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
                 // Should trigger moderate air quality response
 
-                _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.First().EntityId);
+                _mockHaContext.ShouldHaveCalledSwitchTurnOn(
+                    _entities.AirPurifier.Fans.First().EntityId
+                );
 
                 break;
 
@@ -779,7 +813,9 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
                 // At dirty threshold, should still be moderate
 
-                _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.First().EntityId);
+                _mockHaContext.ShouldHaveCalledSwitchTurnOn(
+                    _entities.AirPurifier.Fans.First().EntityId
+                );
 
                 break;
 
@@ -787,7 +823,9 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
 
                 // Should trigger poor air quality response
 
-                _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fans.Last().EntityId);
+                _mockHaContext.ShouldHaveCalledSwitchTurnOn(
+                    _entities.AirPurifier.Fans.Last().EntityId
+                );
 
                 break;
         }
@@ -835,31 +873,5 @@ public class AirQualityAutomationTests : AutomationTestBase<AirQualityAutomation
         }
 
         base.Dispose(disposing);
-    }
-
-    /// <summary>
-    /// Test wrapper that implements IAirQualityEntities interface
-    /// Creates entities internally with the appropriate entity IDs for LivingRoom air quality automation
-    /// </summary>
-    private class TestEntities(IHaContext haContext) : IAirQualityEntities
-    {
-        public SwitchEntity MasterSwitch => new(haContext, "switch.living_room_air_quality_master");
-
-        public BinarySensorEntity MotionSensor =>
-            new(haContext, "binary_sensor.living_room_presence_sensors");
-
-        public NumericSensorEntity Pm25Sensor => new(haContext, "sensor.air_quality_pm2_5");
-
-        public SwitchEntity LedStatus => new(haContext, "switch.air_purifier_led");
-
-        public SwitchEntity LivingRoomFanAutomation => new(haContext, "switch.sala_fan_automation");
-
-        public IEnumerable<SwitchEntity> Fans =>
-            [
-                new SwitchEntity(haContext, "switch.air_purifier"),
-                new SwitchEntity(haContext, "switch.living_room_ceiling_fan"),
-            ];
-
-        public SwitchEntity SupportingFan => new(haContext, "switch.sonoff_10023810231");
     }
 }

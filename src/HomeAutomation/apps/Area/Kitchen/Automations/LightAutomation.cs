@@ -1,13 +1,12 @@
-using HomeAutomation.apps.Area.Kitchen.Automations.Entities;
 using HomeAutomation.apps.Area.Kitchen.Config;
 
 namespace HomeAutomation.apps.Area.Kitchen.Automations;
 
 public class LightAutomation(
-    IKitchenLightEntities entities,
+    KitchenEntities entities,
     KitchenLightSettings settings,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities, logger)
+) : LightAutomationBase(entities.Light, logger)
 {
     private readonly BinarySensorEntity _powerPlug = entities.PowerPlug;
     private readonly KitchenLightSettings _settings = settings;

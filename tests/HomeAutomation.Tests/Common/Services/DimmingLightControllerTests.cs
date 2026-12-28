@@ -29,7 +29,7 @@ public class DimmingLightControllerTests : HaContextTestBase
         _controller.OnMotionDetected(_light);
 
         // Assert - Should turn on light at 100% brightness
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, 100);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, expectedBrightnessPct: 100);
     }
 
     [Fact]
@@ -86,7 +86,7 @@ public class DimmingLightControllerTests : HaContextTestBase
 
         await task;
 
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, 60);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, expectedBrightnessPct: 60);
         _mockHaContext.ShouldHaveCalledLightTurnOff(_light.EntityId);
     }
 
@@ -105,7 +105,7 @@ public class DimmingLightControllerTests : HaContextTestBase
 
         await task;
 
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, 75);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, expectedBrightnessPct: 75);
     }
 
     [Fact]
@@ -122,7 +122,7 @@ public class DimmingLightControllerTests : HaContextTestBase
 
         await task;
 
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, 80);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, expectedBrightnessPct: 80);
     }
 
     [Fact]
@@ -195,7 +195,7 @@ public class DimmingLightControllerTests : HaContextTestBase
 
         await task;
 
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, 80);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_light.EntityId, expectedBrightnessPct: 80);
     }
 
     protected override void Dispose(bool disposing)

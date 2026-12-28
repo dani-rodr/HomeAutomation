@@ -1,5 +1,5 @@
+using HomeAutomation.apps.Area.Bathroom;
 using HomeAutomation.apps.Area.Bathroom.Automations;
-using HomeAutomation.apps.Area.Bathroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bathroom.Config;
 using HomeAutomation.apps.Common.Interface;
 
@@ -17,7 +17,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
     private readonly Mock<IDimmingLightController> _mockDimmingController;
 
-    private readonly TestEntities _entities;
+    private readonly BathroomEntities _entities;
 
     private readonly LightAutomation _automation;
 
@@ -25,9 +25,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         _mockDimmingController = new Mock<IDimmingLightController>();
 
-        // Create test entities wrapper - much simpler!
-
-        _entities = new TestEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<BathroomEntities>();
 
         _automation = new LightAutomation(
             _entities,
@@ -38,7 +36,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Start the automation to set up subscriptions
 
-        StartAutomation(_automation, _entities.MasterSwitch.EntityId);
+        StartAutomation(_automation, _entities.Light.MasterSwitch.EntityId);
     }
 
     private static BathroomSettings CreateSettings() =>
@@ -56,12 +54,12 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Act - Simulate motion sensor turning on
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
 
         // Assert - Should call dimming controller with light entity
 
         _mockDimmingController.Verify(
-            x => x.OnMotionDetected(_entities.Light),
+            x => x.OnMotionDetected(_entities.Light.Light),
             Times.Once,
             "Should call OnMotionDetected on dimming controller when motion is detected"
         );
@@ -72,12 +70,12 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Act - Simulate motion sensor turning off
 
-        _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Light.Presence);
 
         // Assert - Should call dimming controller async method
 
         _mockDimmingController.Verify(
-            x => x.OnMotionStoppedAsync(_entities.Light),
+            x => x.OnMotionStoppedAsync(_entities.Light.Light),
             Times.Once,
             "Should call OnMotionStoppedAsync on dimming controller when motion is cleared"
         );
@@ -88,17 +86,17 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Set motion sensor to be "on" already
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "on");
 
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate master switch being turned on (should trigger ControlLightOnMotionChange)
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Light.MasterSwitch.EntityId, "off", "on");
 
         // Assert - Should turn on light because motion sensor is already on
 
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.EntityId);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId);
     }
 
     [Fact]
@@ -106,17 +104,17 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Set motion sensor to be "off"
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
         // Act - Simulate master switch being turned on
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Light.MasterSwitch.EntityId, "off", "on");
 
         // Assert - Should turn off light because motion sensor is off
 
-        _mockHaContext.ShouldHaveCalledLightTurnOff(_entities.Light.EntityId);
+        _mockHaContext.ShouldHaveCalledLightTurnOff(_entities.Light.Light.EntityId);
     }
 
     [Fact]
@@ -124,22 +122,22 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Act - Motion on, off, on again
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
 
-        _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Light.Presence);
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
 
         // Assert - Verify dimming controller calls in sequence
 
         _mockDimmingController.Verify(
-            x => x.OnMotionDetected(_entities.Light),
+            x => x.OnMotionDetected(_entities.Light.Light),
             Times.Exactly(2),
             "Should call OnMotionDetected twice for two motion detected events"
         );
 
         _mockDimmingController.Verify(
-            x => x.OnMotionStoppedAsync(_entities.Light),
+            x => x.OnMotionStoppedAsync(_entities.Light.Light),
             Times.Once,
             "Should call OnMotionStoppedAsync once for motion cleared event"
         );
@@ -172,28 +170,28 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Arrange - Set initial state
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
 
         // Verify initial state
 
-        var initialState = _mockHaContext.GetState(_entities.MotionSensor.EntityId);
+        var initialState = _mockHaContext.GetState(_entities.Light.Presence.EntityId);
 
         initialState?.State.Should().Be("off");
 
         // Act - Simulate state change
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "off", "on");
 
         // Assert - State should be updated
 
-        var newState = _mockHaContext.GetState(_entities.MotionSensor.EntityId);
+        var newState = _mockHaContext.GetState(_entities.Light.Presence.EntityId);
 
         newState?.State.Should().Be("on");
 
         // Verify entity IsOn() works correctly
 
         _entities
-            .MotionSensor.IsOccupied()
+            .Light.Presence.IsOccupied()
             .Should()
             .BeTrue("motion sensor should report occupied after state change");
     }
@@ -207,12 +205,12 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act - Simulate motion cleared (sensor delay behavior is handled by dimming controller)
 
-        _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Light.Presence);
 
         // Assert - Should delegate to dimming controller
 
         _mockDimmingController.Verify(
-            x => x.OnMotionStoppedAsync(_entities.Light),
+            x => x.OnMotionStoppedAsync(_entities.Light.Light),
             Times.Once,
             "Should delegate motion stopped handling to dimming controller which handles sensor delay logic"
         );
@@ -223,18 +221,18 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - simulate motion sensor going on
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
 
         // Act - simulate motion sensor going on -> unavailable -> off
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "on", "unavailable");
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "on", "unavailable");
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "unavailable", "off");
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "unavailable", "off");
 
         // Assert - The motion sensor off should still trigger OnMotionStoppedAsync
 
         _mockDimmingController.Verify(
-            x => x.OnMotionStoppedAsync(_entities.Light),
+            x => x.OnMotionStoppedAsync(_entities.Light.Light),
             Times.Once,
             "Should still respond to unavailable → off transition when ignorePreviousUnavailable is false"
         );
@@ -249,9 +247,9 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         var act = () =>
         {
-            _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+            _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
 
-            _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
+            _mockHaContext.EmitMotionCleared(_entities.Light.Presence);
         };
 
         act.Should().NotThrow();
@@ -262,45 +260,49 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - Set master switch to be off for 5 minutes
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.Light.MasterSwitch.EntityId, "on", "off");
 
         _mockHaContext.AdvanceTimeByMinutes(5);
 
         // Act - Simulate motion sensor turning on for 2 seconds
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
 
         _mockHaContext.AdvanceTimeBySeconds(2);
 
         // Assert
 
         _mockDimmingController.Verify(
-            x => x.OnMotionDetected(_entities.Light),
+            x => x.OnMotionDetected(_entities.Light.Light),
             Times.Never,
             "Light shouldn't turn on when it wasn't turn on by pantry motion sensor"
         );
 
-        _mockHaContext.ShouldHaveCalledSwitchExactly(_entities.MasterSwitch.EntityId, "turn_on", 0);
+        _mockHaContext.ShouldHaveCalledSwitchExactly(
+            _entities.Light.MasterSwitch.EntityId,
+            "turn_on",
+            0
+        );
     }
 
     [Fact]
     public void MasterSwitch_Should_Enable_WhenMotionDetected_For2Seconds_AndMasterSwitch_WasOn()
     {
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Light.MasterSwitch.EntityId, "off", "on");
 
         // Arrange - Set master switch to be off for 4 minutes only
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.Light.MasterSwitch.EntityId, "on", "off");
 
         _mockHaContext.AdvanceTimeByMinutes(4);
 
         // Act - Simulate motion sensor turning on for 2 seconds
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
 
         _mockHaContext.AdvanceTimeBySeconds(2);
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Light.MasterSwitch.EntityId);
     }
 
     protected override void Dispose(bool disposing)
@@ -312,23 +314,5 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         }
 
         base.Dispose(disposing);
-    }
-
-    /// <summary>
-    /// Test wrapper that implements IMotionAutomationEntities interface
-    /// Creates entities internally with the appropriate entity IDs for Bathroom
-    /// </summary>
-    private class TestEntities(IHaContext haContext) : IBathroomLightEntities
-    {
-        public SwitchEntity MasterSwitch => new(haContext, "switch.bathroom_motion_sensor");
-
-        public BinarySensorEntity MotionSensor =>
-            new(haContext, "binary_sensor.bathroom_presence_sensors");
-
-        public LightEntity Light => new(haContext, "light.bathroom_lights");
-
-        public NumberEntity SensorDelay => new(haContext, "number.z_esp32_c6_2_still_target_delay");
-
-        public ButtonEntity Restart => new(haContext, "button.restart");
     }
 }

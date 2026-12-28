@@ -1,13 +1,11 @@
-using HomeAutomation.apps.Security.Automations.Entities;
-
 namespace HomeAutomation.apps.Security.Automations;
 
 public class LockAutomation(
-    ILockingEntities entities,
+    SecurityEntities entities,
     INotificationServices services,
     IEventHandler eventHandler,
     ILogger<LockAutomation> logger
-) : ToggleableAutomation(entities.MasterSwitch, logger)
+) : ToggleableAutomation(entities.LockAutomation, logger)
 {
     private const string LOCK_TAG = "lock";
     private const string LOCK_ACTION = "LOCK_ACTION";
@@ -18,7 +16,7 @@ public class LockAutomation(
     protected override IEnumerable<IDisposable> GetToggleableAutomations()
     {
         var @lock = entities.Lock;
-        var door = entities.Door;
+        var door = entities.FrontDoor;
 
         yield return @lock.OnLocked().Subscribe(HandleDoorLocked);
         yield return @lock.OnUnlocked().Subscribe(HandleDoorUnlocked);
@@ -57,9 +55,9 @@ public class LockAutomation(
         }
     }
 
+    // Locks whether or not anyone is home, but not while the house state is unavailable
     private bool ShouldAutoLockUnlockedDoor =>
-        (entities.MotionSensor.IsOn() || entities.HouseStatus.IsOff())
-        && entities.Lock.IsUnlocked();
+        (entities.House.IsOn() || entities.House.IsOff()) && entities.Lock.IsUnlocked();
 
     private void HandleDoorLocked(StateChange e)
     {

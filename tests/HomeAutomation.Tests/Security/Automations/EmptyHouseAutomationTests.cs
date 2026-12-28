@@ -1,4 +1,4 @@
-using HomeAutomation.apps.Common.Devices;
+using HomeAutomation.apps.Security;
 using HomeAutomation.apps.Security.Automations;
 
 namespace HomeAutomation.Tests.Security.Automations;
@@ -18,7 +18,7 @@ public class EmptyHouseAutomationTests : AutomationTestBase<EmptyHouseAutomation
         HaContext.SetEntityState(DESK, "off");
 
         _automation = new EmptyHouseAutomation(
-            new GlobalDevices(new Entities(HaContext)),
+            HaContext.CreateEntities<SecurityEntities>(),
             Logger.Object
         );
 

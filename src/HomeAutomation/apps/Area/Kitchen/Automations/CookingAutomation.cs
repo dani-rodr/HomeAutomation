@@ -1,13 +1,12 @@
-using HomeAutomation.apps.Area.Kitchen.Automations.Entities;
 using HomeAutomation.apps.Area.Kitchen.Config;
 
 namespace HomeAutomation.apps.Area.Kitchen.Automations;
 
 public class CookingAutomation(
-    ICookingEntities entities,
+    KitchenEntities entities,
     KitchenCookingSettings cookingSettings,
     ILogger<CookingAutomation> logger
-) : ToggleableAutomation(entities.MasterSwitch, logger)
+) : ToggleableAutomation(entities.CookingAutomation, logger)
 {
     private readonly ButtonEntity _inductionTurnOff = entities.InductionTurnOff;
 

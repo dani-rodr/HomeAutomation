@@ -1,6 +1,6 @@
 using System.Reflection;
+using HomeAutomation.apps.Area.Desk;
 using HomeAutomation.apps.Area.Desk.Devices;
-using HomeAutomation.apps.Area.Desk.Devices.Entities;
 using HomeAutomation.apps.Common.Interface;
 
 namespace HomeAutomation.Tests.Area.Desk.Devices;
@@ -15,7 +15,7 @@ public class DesktopTests : HaContextTestBase
     private readonly Mock<ILogger<Desktop>> _mockLogger;
     private readonly Mock<IEventHandler> _mockEventHandler;
     private readonly Mock<INotificationServices> _mockNotificationServices;
-    private readonly TestDesktopEntities _entities;
+    private readonly DeskEntities _entities;
     private readonly Desktop _desktop;
     private readonly List<bool> _stateChanges = [];
 
@@ -25,7 +25,7 @@ public class DesktopTests : HaContextTestBase
         _mockEventHandler = new Mock<IEventHandler>();
         _mockNotificationServices = new Mock<INotificationServices>();
 
-        _entities = new TestDesktopEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<DeskEntities>();
 
         _desktop = new Desktop(
             _entities,
@@ -38,7 +38,7 @@ public class DesktopTests : HaContextTestBase
         _desktop.StateChanges().Subscribe(state => _stateChanges.Add(state));
 
         // Set default states
-        _mockHaContext.SetEntityState(_entities.Power.EntityId, HaEntityStates.OFF);
+        _mockHaContext.SetEntityState(_entities.DesktopPower.EntityId, HaEntityStates.OFF);
         _mockHaContext.ClearServiceCalls();
     }
 
@@ -50,7 +50,7 @@ public class DesktopTests : HaContextTestBase
     public void IsOn_Should_CalculatePowerStateCorrectly(string powerState, bool expectedIsOn)
     {
         // Arrange
-        _mockHaContext.SetEntityState(_entities.Power.EntityId, powerState);
+        _mockHaContext.SetEntityState(_entities.DesktopPower.EntityId, powerState);
 
         // Act
         var isOn = _desktop.IsOn();
@@ -71,7 +71,7 @@ public class DesktopTests : HaContextTestBase
     public void StateChanges_Should_StartWithCurrentState()
     {
         // Arrange
-        _mockHaContext.SetEntityState(_entities.Power.EntityId, HaEntityStates.ON);
+        _mockHaContext.SetEntityState(_entities.DesktopPower.EntityId, HaEntityStates.ON);
         _stateChanges.Clear();
 
         // Act - Create new subscription to test StartWith behavior
@@ -86,14 +86,14 @@ public class DesktopTests : HaContextTestBase
     public void StateChanges_Should_ReceiveStateChanges_AfterSetup()
     {
         // Arrange
-        _mockHaContext.SetEntityState(_entities.Power.EntityId, HaEntityStates.ON);
+        _mockHaContext.SetEntityState(_entities.DesktopPower.EntityId, HaEntityStates.ON);
         _stateChanges.Clear();
 
         // Act - Create new subscription to test StartWith behavior
         var stateChanges = new List<bool>();
         _desktop.StateChanges().Subscribe(state => stateChanges.Add(state));
         _mockHaContext.SimulateStateChange(
-            _entities.Power.EntityId,
+            _entities.DesktopPower.EntityId,
             HaEntityStates.ON,
             HaEntityStates.OFF
         );
@@ -101,7 +101,7 @@ public class DesktopTests : HaContextTestBase
         _mockHaContext.AdvanceTimeBySeconds(1);
 
         _mockHaContext.SimulateStateChange(
-            _entities.Power.EntityId,
+            _entities.DesktopPower.EntityId,
             HaEntityStates.OFF,
             HaEntityStates.ON
         );
@@ -118,7 +118,7 @@ public class DesktopTests : HaContextTestBase
 
         // Act - Simulate both sensors changing rapidly
         _mockHaContext.SimulateStateChange(
-            _entities.Power.EntityId,
+            _entities.DesktopPower.EntityId,
             HaEntityStates.OFF,
             HaEntityStates.ON
         );
@@ -138,7 +138,7 @@ public class DesktopTests : HaContextTestBase
 
         // Act - Simulate both sensors changing rapidly
         _mockHaContext.SimulateStateChange(
-            _entities.Power.EntityId,
+            _entities.DesktopPower.EntityId,
             HaEntityStates.ON,
             HaEntityStates.OFF
         );
@@ -161,7 +161,7 @@ public class DesktopTests : HaContextTestBase
         _desktop.TurnOn();
 
         // Assert
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Power.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.DesktopPower.EntityId);
     }
 
     [Fact]
@@ -171,7 +171,7 @@ public class DesktopTests : HaContextTestBase
         _desktop.TurnOff();
 
         // Assert
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Power.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.DesktopPower.EntityId);
     }
 
     #endregion
@@ -387,7 +387,7 @@ public class DesktopTests : HaContextTestBase
 
         // Simulate state changes after disposal
         _mockHaContext.SimulateStateChange(
-            _entities.Power.EntityId,
+            _entities.DesktopPower.EntityId,
             HaEntityStates.OFF,
             HaEntityStates.ON
         );
@@ -425,17 +425,5 @@ public class DesktopTests : HaContextTestBase
         }
 
         base.Dispose(disposing);
-    }
-
-    /// <summary>
-    /// Test implementation of IDesktopEntities for Desktop device testing
-    /// Creates entities with realistic entity IDs matching the actual Desktop configuration
-    /// </summary>
-    private class TestDesktopEntities(IHaContext haContext) : IDesktopEntities
-    {
-        public InputButtonEntity RemotePcButton { get; } =
-            new InputButtonEntity(haContext, "input_button.remote_pc");
-
-        public SwitchEntity Power => new SwitchEntity(haContext, "switch.danielpc");
     }
 }

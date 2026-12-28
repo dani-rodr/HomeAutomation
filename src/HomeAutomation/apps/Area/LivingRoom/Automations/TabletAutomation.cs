@@ -1,9 +1,7 @@
-using HomeAutomation.apps.Area.LivingRoom.Automations.Entities;
-
 namespace HomeAutomation.apps.Area.LivingRoom.Automations;
 
 public class TabletAutomation(
-    ITabletEntities entities,
+    LivingRoomEntities entities,
     INotificationServices notificationServices,
     ILogger<TabletAutomation> logger
 ) : AutomationBase(logger)
@@ -15,20 +13,20 @@ public class TabletAutomation(
 
     protected override IEnumerable<IDisposable> GetAutomations() =>
         [
-            entities.BatteryLevel.OnChanges().Subscribe(_ => ApplyChargingLogic()),
-            entities.RoomLights.OnTurnedOn().Subscribe(_ => SetBrightness(BRIGHT_SCREEN)),
-            entities.RoomLights.OnTurnedOff().Subscribe(_ => SetBrightness(DIM_SCREEN)),
+            entities.TabletBatteryLevel.OnChanges().Subscribe(_ => ApplyChargingLogic()),
+            entities.Light.Light.OnTurnedOn().Subscribe(_ => SetBrightness(BRIGHT_SCREEN)),
+            entities.Light.Light.OnTurnedOff().Subscribe(_ => SetBrightness(DIM_SCREEN)),
         ];
 
     private void ApplyChargingLogic()
     {
-        if (entities.BatteryLevel.State >= HIGH_BATTERY)
+        if (entities.TabletBatteryLevel.State >= HIGH_BATTERY)
         {
-            entities.Charger.TurnOff();
+            entities.TabletCharger.TurnOff();
         }
-        else if (entities.BatteryLevel.State <= LOW_BATTERY)
+        else if (entities.TabletBatteryLevel.State <= LOW_BATTERY)
         {
-            entities.Charger.TurnOn();
+            entities.TabletCharger.TurnOn();
         }
     }
 

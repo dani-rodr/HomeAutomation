@@ -1,5 +1,5 @@
+using HomeAutomation.apps.Area.Desk;
 using HomeAutomation.apps.Area.Desk.Automations;
-using HomeAutomation.apps.Area.Desk.Automations.Entities;
 using HomeAutomation.apps.Area.Desk.Config;
 using HomeAutomation.apps.Common.Interface;
 
@@ -18,7 +18,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
     private readonly Mock<ILgDisplay> _mockLgDisplay;
 
-    private readonly TestEntities _entities;
+    private readonly DeskEntities _entities;
 
     private readonly LightAutomation _automation;
 
@@ -34,9 +34,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockLgDisplay.Setup(m => m.OnSourceChange()).Returns(_sourceChangeSubject.AsObservable());
 
-        // Create test entities wrapper for desk-specific entities
-
-        _entities = new TestEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<DeskEntities>();
 
         _automation = new LightAutomation(
             _entities,
@@ -45,7 +43,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
             _mockLogger.Object
         );
 
-        StartAutomation(_automation, _entities.MasterSwitch.EntityId);
+        StartAutomation(_automation, _entities.Light.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -53,15 +51,15 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - motion ON
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "off", "on");
 
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.EntityId);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId);
 
         _mockHaContext.ClearServiceCalls();
 
         // Act - simulate motion sensor becoming unavailable
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "on", "unavailable");
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "on", "unavailable");
 
         // Assert
 
@@ -73,55 +71,55 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     {
         // Arrange - simulate motion detected
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "off", "on");
 
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.EntityId);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId);
 
         _mockHaContext.ClearServiceCalls();
 
         // Act - simulate motion stops
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "on", "off");
 
         // Assert
 
-        _mockHaContext.ShouldHaveCalledLightTurnOff(_entities.Light.EntityId);
+        _mockHaContext.ShouldHaveCalledLightTurnOff(_entities.Light.Light.EntityId);
     }
 
     [Fact]
     public void SalaLights_On_ShouldTurnOnLightWithHighBrightness()
     {
-        _mockHaContext.SetEntityState(_entities.Light.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, "on");
 
         // Act
 
         _mockHaContext.SimulateStateChange(_entities.SalaLights.EntityId, "off", "on");
 
-        _mockHaContext.ShouldNeverHaveCalledLight(_entities.Light.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledLight(_entities.Light.Light.EntityId);
 
         _mockHaContext.AdvanceTimeByMilliseconds(1);
 
         // Assert
 
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.EntityId, 230);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId, 230);
     }
 
     [Fact]
     public void SalaLights_Off_ShouldTurnOnLightWithLowBrightness()
     {
-        _mockHaContext.SetEntityState(_entities.Light.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, "on");
 
         // Act
 
         _mockHaContext.SimulateStateChange(_entities.SalaLights.EntityId, "on", "off");
 
-        _mockHaContext.ShouldNeverHaveCalledLight(_entities.Light.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledLight(_entities.Light.Light.EntityId);
 
         _mockHaContext.AdvanceTimeByMilliseconds(1);
 
         // Assert
 
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.EntityId, 125);
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId, 125);
     }
 
     [Fact]
@@ -131,7 +129,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Act
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "off", "on");
 
         // Assert
 
@@ -146,28 +144,6 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         }
 
         base.Dispose(disposing);
-    }
-
-    /// <summary>
-    /// Test wrapper that implements IDeskMotionEntities interface
-    /// Creates entities internally with the appropriate entity IDs for Desk area
-    /// Uses desk-specific entity IDs based on Home Assistant configuration
-    /// </summary>
-    private class TestEntities(IHaContext haContext) : IDeskLightEntities
-    {
-        public SwitchEntity MasterSwitch => new(haContext, "switch.LgTvMotionSensor");
-
-        public BinarySensorEntity MotionSensor =>
-            new(haContext, "binary_sensor.desk_smart_presence");
-
-        public LightEntity Light => new(haContext, "light.lg_display");
-
-        public NumberEntity SensorDelay =>
-            new(haContext, "number.z_esp32_c6_1_still_target_delay_2");
-
-        public LightEntity SalaLights => new(haContext, "light.sala_lights");
-
-        public ButtonEntity Restart => new(haContext, "button.restart");
     }
 
     private static DeskSettings CreateSettings() => new() { Light = TestAreaSettings.DeskLight };

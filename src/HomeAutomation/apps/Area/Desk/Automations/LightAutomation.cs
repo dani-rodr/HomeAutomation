@@ -1,14 +1,13 @@
-using HomeAutomation.apps.Area.Desk.Automations.Entities;
 using HomeAutomation.apps.Area.Desk.Config;
 
 namespace HomeAutomation.apps.Area.Desk.Automations;
 
 public class LightAutomation(
-    IDeskLightEntities entities,
+    DeskEntities entities,
     DeskLightSettings settings,
     ILgDisplay monitor,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities, logger)
+) : LightAutomationBase(entities.Light, logger)
 {
     private DeskLightSettings Settings => settings;
 
@@ -65,6 +64,6 @@ public class LightAutomation(
                     brightness
                 );
 
-                Light.TurnOn(brightnessPct: brightness);
+                Light.TurnOn(brightness: brightness);
             });
 }

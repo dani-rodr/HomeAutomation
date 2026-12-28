@@ -1,20 +1,19 @@
 using System.Reactive.Disposables;
-using HomeAutomation.apps.Area.LivingRoom.Automations.Entities;
 using HomeAutomation.apps.Area.LivingRoom.Config;
 
 namespace HomeAutomation.apps.Area.LivingRoom.Automations;
 
 public class AirQualityAutomation(
-    IAirQualityEntities entities,
+    LivingRoomEntities entities,
     LivingRoomAirQualitySettings settings,
     ILogger<AirQualityAutomation> logger
-) : FanAutomationBase(entities, logger)
+) : FanAutomationBase(entities.AirPurifier, logger)
 {
     private readonly NumericSensorEntity _airQuality = entities.Pm25Sensor;
 
-    private readonly SwitchEntity _ledStatus = entities.LedStatus;
+    private readonly SwitchEntity _ledStatus = entities.AirPurifierLed;
 
-    private readonly SwitchEntity _supportingFan = entities.SupportingFan;
+    private readonly SwitchEntity _supportingFan = entities.StandFan;
 
     private bool _activateSupportingFan = false;
 
@@ -94,7 +93,7 @@ public class AirQualityAutomation(
 
             if (_wasSalaFanAutomationTurnedOff)
             {
-                entities.LivingRoomFanAutomation.TurnOn();
+                entities.Fan.MasterSwitch.TurnOn();
 
                 _wasSalaFanAutomationTurnedOff = false;
             }
@@ -120,11 +119,11 @@ public class AirQualityAutomation(
 
         _activateSupportingFan = false;
 
-        if (entities.LivingRoomFanAutomation.IsOn())
+        if (entities.Fan.MasterSwitch.IsOn())
         {
             _wasSalaFanAutomationTurnedOff = true;
 
-            entities.LivingRoomFanAutomation.TurnOff();
+            entities.Fan.MasterSwitch.TurnOff();
         }
     }
 

@@ -9,18 +9,15 @@ public class FanAutomationBaseTests : HaContextTestBase
     public void Constructor_WhenFanCollectionIsEmpty_ShouldThrowClearConfigurationException()
     {
         // Arrange
-        var entities = new Mock<IFanAutomationEntities>();
-        entities
-            .SetupGet(x => x.MasterSwitch)
-            .Returns(new SwitchEntity(HaContext, "switch.fan_master"));
-        entities
-            .SetupGet(x => x.MotionSensor)
-            .Returns(new BinarySensorEntity(HaContext, "binary_sensor.fan_motion"));
-        entities.SetupGet(x => x.Fans).Returns([]);
+        var fan = new MotionFan(
+            new SwitchEntity(HaContext, "switch.fan_master"),
+            new BinarySensorEntity(HaContext, "binary_sensor.fan_motion"),
+            Fans: []
+        );
         var logger = new Mock<ILogger>();
 
         // Act
-        var act = () => _ = new TestFanAutomation(entities.Object, logger.Object);
+        var act = () => _ = new TestFanAutomation(fan, logger.Object);
 
         // Assert
         act.Should()
@@ -28,8 +25,8 @@ public class FanAutomationBaseTests : HaContextTestBase
             .WithMessage("At least one fan must be configured*");
     }
 
-    private sealed class TestFanAutomation(IFanAutomationEntities entities, ILogger logger)
-        : FanAutomationBase(entities, logger)
+    private sealed class TestFanAutomation(MotionFan fan, ILogger logger)
+        : FanAutomationBase(fan, logger)
     {
         protected override IEnumerable<IDisposable> GetToggleableAutomations() => [];
     }

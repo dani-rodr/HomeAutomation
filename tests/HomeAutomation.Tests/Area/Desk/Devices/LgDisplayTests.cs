@@ -1,5 +1,5 @@
+using HomeAutomation.apps.Area.Desk;
 using HomeAutomation.apps.Area.Desk.Devices;
-using HomeAutomation.apps.Area.Desk.Devices.Entities;
 
 namespace HomeAutomation.Tests.Area.Desk.Devices;
 
@@ -12,18 +12,18 @@ public class LgDisplayTests : HaContextTestBase
 {
     private MockHaContext _mockHaContext => HaContext;
     private readonly Mock<ILogger<LgDisplay>> _mockLogger;
-    private readonly TestLgDisplayEntities _entities;
+    private readonly DeskEntities _entities;
     private readonly LgDisplay _lgDisplay;
     private static readonly string[] attributes = ["HDMI 1", "HDMI 2", "HDMI 3", "Always Ready"];
 
     public LgDisplayTests()
     {
         _mockLogger = new Mock<ILogger<LgDisplay>>();
-        _entities = new TestLgDisplayEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<DeskEntities>();
 
         // Set up initial attributes with source list for the media player
         _mockHaContext.SetEntityAttributes(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             new { source_list = attributes, source = "HDMI 1" }
         );
 
@@ -34,14 +34,14 @@ public class LgDisplayTests : HaContextTestBase
             "com.webos.service.tvpower/power/getPowerState",
             new Dictionary<string, object>
             {
-                [_entities.MediaPlayer.EntityId] = new { state = "Active" },
+                [_entities.Display.EntityId] = new { state = "Active" },
             }
         );
 
         _lgDisplay = new LgDisplay(_entities, new Services(_mockHaContext), _mockLogger.Object);
         _lgDisplay.StartAutomation();
         // Set initial state
-        _mockHaContext.SetEntityState(_entities.MediaPlayer.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "on");
         _mockHaContext.ClearServiceCalls();
     }
 
@@ -55,7 +55,7 @@ public class LgDisplayTests : HaContextTestBase
 
         // Assert - Verify the source was mapped correctly
         _mockHaContext.ShouldHaveCalledMediaPlayerSelectSource(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             "HDMI 1"
         );
     }
@@ -70,7 +70,7 @@ public class LgDisplayTests : HaContextTestBase
     )
     {
         // Arrange
-        _mockHaContext.SetEntityState(_entities.MediaPlayer.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "on");
 
         // Act
         switch (sourceKey)
@@ -88,7 +88,7 @@ public class LgDisplayTests : HaContextTestBase
 
         // Assert
         _mockHaContext.ShouldHaveCalledMediaPlayerSelectSource(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             expectedHdmiSource
         );
     }
@@ -97,7 +97,7 @@ public class LgDisplayTests : HaContextTestBase
     public void ShowPC_WhenDisplayOff_Should_TurnOnFirstThenSelectSource()
     {
         // Arrange
-        _mockHaContext.SetEntityState(_entities.MediaPlayer.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "off");
 
         // Act
         _lgDisplay.ShowPC();
@@ -114,7 +114,7 @@ public class LgDisplayTests : HaContextTestBase
 
         // Assert
         _mockHaContext.ShouldHaveCalledMediaPlayerSelectSource(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             "HDMI 3"
         );
     }
@@ -127,7 +127,7 @@ public class LgDisplayTests : HaContextTestBase
 
         // Assert
         _mockHaContext.ShouldHaveCalledMediaPlayerSelectSource(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             "Always Ready"
         );
     }
@@ -142,10 +142,7 @@ public class LgDisplayTests : HaContextTestBase
     public void IsShowingPc_WhenCurrentSourceIsHdmi1_Should_ReturnTrue()
     {
         // Arrange
-        _mockHaContext.SetEntityAttributes(
-            _entities.MediaPlayer.EntityId,
-            new { source = "HDMI 1" }
-        );
+        _mockHaContext.SetEntityAttributes(_entities.Display.EntityId, new { source = "HDMI 1" });
 
         // Act
         var result = _lgDisplay.IsShowingPc;
@@ -158,10 +155,7 @@ public class LgDisplayTests : HaContextTestBase
     public void IsShowingPc_WhenCurrentSourceIsNotHdmi1_Should_ReturnFalse()
     {
         // Arrange
-        _mockHaContext.SetEntityAttributes(
-            _entities.MediaPlayer.EntityId,
-            new { source = "HDMI 3" }
-        );
+        _mockHaContext.SetEntityAttributes(_entities.Display.EntityId, new { source = "HDMI 3" });
 
         // Act
         var result = _lgDisplay.IsShowingPc;
@@ -178,10 +172,7 @@ public class LgDisplayTests : HaContextTestBase
     public void IsShowingLaptop_WhenCurrentSourceIsHdmi3_Should_ReturnTrue()
     {
         // Arrange
-        _mockHaContext.SetEntityAttributes(
-            _entities.MediaPlayer.EntityId,
-            new { source = "HDMI 3" }
-        );
+        _mockHaContext.SetEntityAttributes(_entities.Display.EntityId, new { source = "HDMI 3" });
 
         // Act
         var result = _lgDisplay.IsShowingLaptop;
@@ -194,10 +185,7 @@ public class LgDisplayTests : HaContextTestBase
     public void IsShowingLaptop_WhenCurrentSourceIsNotHdmi3_Should_ReturnFalse()
     {
         // Arrange
-        _mockHaContext.SetEntityAttributes(
-            _entities.MediaPlayer.EntityId,
-            new { source = "HDMI 1" }
-        );
+        _mockHaContext.SetEntityAttributes(_entities.Display.EntityId, new { source = "HDMI 1" });
 
         // Act
         var result = _lgDisplay.IsShowingLaptop;
@@ -212,7 +200,7 @@ public class LgDisplayTests : HaContextTestBase
     public void ShowPC_WhenDisplayOff_ShouldQueueSource_ThenSelectOnPowerOn()
     {
         // Arrange: Turn off the media player
-        _mockHaContext.SetEntityState(_entities.MediaPlayer.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "off");
 
         // Act: Attempt to show PC (should queue the source instead of selecting it)
         _lgDisplay.ShowPC();
@@ -221,15 +209,15 @@ public class LgDisplayTests : HaContextTestBase
         _mockHaContext.ShouldNotHaveCalledService(
             "media_player",
             "select_source",
-            _entities.MediaPlayer.EntityId
+            _entities.Display.EntityId
         );
 
         // Act: Turn the display on (this should trigger queued source selection)
-        _mockHaContext.SimulateStateChange(_entities.MediaPlayer.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Display.EntityId, "off", "on");
 
         // Assert: Now the queued source should be selected
         _mockHaContext.ShouldHaveCalledMediaPlayerSelectSource(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             "HDMI 1"
         );
     }
@@ -238,7 +226,7 @@ public class LgDisplayTests : HaContextTestBase
     public void ShowLaptop_WhenDisplayUnavailable_ShouldQueueSource_ThenSelectOnPowerOn()
     {
         // Arrange: Set media player state to unavailable
-        _mockHaContext.SetEntityState(_entities.MediaPlayer.EntityId, HaEntityStates.UNAVAILABLE);
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, HaEntityStates.UNAVAILABLE);
 
         // Act: Attempt to show Laptop (should queue the source instead of selecting it)
         _lgDisplay.ShowLaptop();
@@ -250,19 +238,19 @@ public class LgDisplayTests : HaContextTestBase
         _mockHaContext.ShouldNotHaveCalledService(
             "media_player",
             "select_source",
-            _entities.MediaPlayer.EntityId
+            _entities.Display.EntityId
         );
 
         // Act: Simulate display becoming available (unavailable -> on transition)
         _mockHaContext.SimulateStateChange(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             HaEntityStates.UNAVAILABLE,
             "on"
         );
 
         // Assert: Now the queued source should be selected
         _mockHaContext.ShouldHaveCalledMediaPlayerSelectSource(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             "HDMI 3"
         );
     }
@@ -279,7 +267,7 @@ public class LgDisplayTests : HaContextTestBase
 
         // Assert
         _mockHaContext.ShouldHaveCalledWebostvCommand(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             "system.notifications/createToast"
         );
     }
@@ -292,7 +280,7 @@ public class LgDisplayTests : HaContextTestBase
 
         // Assert
         _mockHaContext.ShouldHaveCalledWebostvCommandContaining(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             "payload"
         );
     }
@@ -308,7 +296,7 @@ public class LgDisplayTests : HaContextTestBase
         _lgDisplay.ShowToast(message);
 
         // Assert
-        _mockHaContext.ShouldHaveCalledWebostvService("command", _entities.MediaPlayer.EntityId);
+        _mockHaContext.ShouldHaveCalledWebostvService("command", _entities.Display.EntityId);
     }
 
     #endregion
@@ -365,7 +353,7 @@ public class LgDisplayTests : HaContextTestBase
         _lgDisplay.StateChanges().Subscribe(stateChanges.Add);
 
         // Simulate state change
-        _mockHaContext.SimulateStateChange(_entities.MediaPlayer.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.Display.EntityId, "off", "on");
 
         // Assert
         stateChanges.Should().HaveCount(1, "Should receive state change from media player entity");
@@ -376,7 +364,7 @@ public class LgDisplayTests : HaContextTestBase
     public void IsOn_Should_ReturnMediaPlayerState()
     {
         // Arrange
-        _mockHaContext.SetEntityState(_entities.MediaPlayer.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "on");
 
         // Act
         var isOn = _lgDisplay.IsOn();
@@ -389,7 +377,7 @@ public class LgDisplayTests : HaContextTestBase
     public void IsOff_Should_ReturnCorrectState()
     {
         // Arrange
-        _mockHaContext.SetEntityState(_entities.MediaPlayer.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "off");
 
         // Act
         var isOff = _lgDisplay.IsOff();
@@ -408,7 +396,7 @@ public class LgDisplayTests : HaContextTestBase
         _mockHaContext.ShouldHaveCalledService(
             "media_player",
             "volume_set",
-            _entities.MediaPlayer.EntityId
+            _entities.Display.EntityId
         );
     }
 
@@ -443,7 +431,7 @@ public class LgDisplayTests : HaContextTestBase
     public void ShowSource_WhenDisplayOff_Should_HandleTurnOnSequence()
     {
         // Arrange
-        _mockHaContext.SetEntityState(_entities.MediaPlayer.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "off");
 
         // Act
         _lgDisplay.ShowPC();
@@ -464,7 +452,7 @@ public class LgDisplayTests : HaContextTestBase
 
         // Assert - Should handle all operations
         _mockHaContext.ShouldHaveCalledWebostvCommandExactly(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             "system.notifications/createToast",
             2
         );
@@ -472,7 +460,7 @@ public class LgDisplayTests : HaContextTestBase
         _mockHaContext.ShouldHaveCalledService(
             "media_player",
             "select_source",
-            _entities.MediaPlayer.EntityId
+            _entities.Display.EntityId
         );
     }
 
@@ -484,7 +472,7 @@ public class LgDisplayTests : HaContextTestBase
     {
         // Act - Simulate LG screen entity turning on
         _mockHaContext.SimulateStateChange(
-            _entities.Display.EntityId,
+            _entities.Light.Light.EntityId,
             HaEntityStates.OFF,
             HaEntityStates.ON
         );
@@ -492,7 +480,7 @@ public class LgDisplayTests : HaContextTestBase
         // Assert - Monitor screen should be turned on
         // This would be verified through the webostv service calls in a real implementation
         // For now, we verify the state change was processed
-        var newState = _mockHaContext.GetState(_entities.Display.EntityId);
+        var newState = _mockHaContext.GetState(_entities.Light.Light.EntityId);
         newState?.State.Should().Be(HaEntityStates.ON);
     }
 
@@ -500,33 +488,36 @@ public class LgDisplayTests : HaContextTestBase
     public void LgScreenStateChange_WhenTurnsOff_Should_TurnOffMonitorScreen()
     {
         // Arrange - Screen initially on
-        _mockHaContext.SetEntityState(_entities.Display.EntityId, HaEntityStates.ON);
+        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, HaEntityStates.ON);
 
         // Act - Simulate LG screen entity turning off
         _mockHaContext.SimulateStateChange(
-            _entities.Display.EntityId,
+            _entities.Light.Light.EntityId,
             HaEntityStates.ON,
             HaEntityStates.OFF
         );
 
         // Assert - Monitor screen should be turned off
-        var newState = _mockHaContext.GetState(_entities.Display.EntityId);
+        var newState = _mockHaContext.GetState(_entities.Light.Light.EntityId);
         newState?.State.Should().Be(HaEntityStates.OFF);
     }
 
     [Fact]
-    public void BrightnessChange_Should_SendCommand_And_ButtonPress()
+    public async Task BrightnessChange_Should_SendCommand_And_ButtonPress()
     {
         // Arrange - Simulate brightness change on the screen light entity
         const int newBrightness = 191;
         const int newBrightnessPct = 74;
         const string buttonEnterPressed = "ENTER";
         _mockHaContext.SimulateStateChange(
-            _entities.Display.EntityId,
+            _entities.Light.Light.EntityId,
             "on",
             "on",
             new LightAttributes { Brightness = newBrightness }
         );
+
+        _mockHaContext.AdvanceTimeByMilliseconds(600);
+        await WaitForServiceCallsAsync(4);
 
         // Assert - Should invoke SetBrightnessAsync with correct value
         _mockHaContext.ShouldHaveServiceCallSequence(
@@ -537,24 +528,52 @@ public class LgDisplayTests : HaContextTestBase
         );
 
         _mockHaContext.ShouldHaveCalledWebostvCommandContaining(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             $"{newBrightnessPct}"
         );
-        _mockHaContext.ShouldHaveCalledWebostvService("button", _entities.MediaPlayer.EntityId);
+        _mockHaContext.ShouldHaveCalledWebostvService("button", _entities.Display.EntityId);
         _mockHaContext.ShouldHaveCalledWebostvButtonContaining(
-            _entities.MediaPlayer.EntityId,
+            _entities.Display.EntityId,
             buttonEnterPressed
         );
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId, newBrightness);
+    }
+
+    // The state change handler finishes on another thread after the popup delay
+    private async Task WaitForServiceCallsAsync(int count)
+    {
+        for (var i = 0; i < 200 && _mockHaContext.ServiceCalls.Count < count; i++)
+        {
+            await Task.Delay(10);
+        }
+    }
+
+    [Fact]
+    public async Task SetBrightness_Should_WaitForPopupBeforePressingEnter()
+    {
+        var task = _lgDisplay.SetBrightnessAsync(191);
+
+        _mockHaContext.AdvanceTimeByMilliseconds(599);
+        _mockHaContext.ShouldHaveServiceCallSequence(
+            ("webostv", "command"),
+            ("webostv", "command")
+        );
+        task.IsCompleted.Should().BeFalse();
+
+        _mockHaContext.AdvanceTimeByMilliseconds(1);
+        await task;
+
+        _mockHaContext.ShouldHaveCalledWebostvButtonContaining(_entities.Display.EntityId, "ENTER");
     }
 
     [Fact]
     public void BrightnessChange_Should_SetMonitorBrightness()
     {
         // Act - Simulate brightness change
-        _mockHaContext.SimulateStateChange(_entities.Display.EntityId, "90", "75");
+        _mockHaContext.SimulateStateChange(_entities.Light.Light.EntityId, "90", "75");
 
         // Assert - Brightness state should be updated (verify through mock context)
-        var newState = _mockHaContext.GetState(_entities.Display.EntityId);
+        var newState = _mockHaContext.GetState(_entities.Light.Light.EntityId);
         newState?.State.Should().Be("75");
     }
 
@@ -569,7 +588,7 @@ public class LgDisplayTests : HaContextTestBase
         _lgDisplay.ShowToast("Test");
 
         // Assert
-        _mockHaContext.ShouldHaveCalledWebostvService("command", _entities.MediaPlayer.EntityId);
+        _mockHaContext.ShouldHaveCalledWebostvService("command", _entities.Display.EntityId);
     }
 
     [Fact]
@@ -587,15 +606,5 @@ public class LgDisplayTests : HaContextTestBase
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
-    }
-
-    /// <summary>
-    /// Test implementation of ILgDisplayEntities for LgDisplay device testing
-    /// Creates a media player entity with the correct entity ID for LG WebOS Smart TV
-    /// </summary>
-    private class TestLgDisplayEntities(IHaContext haContext) : ILgDisplayEntities
-    {
-        public MediaPlayerEntity MediaPlayer => new(haContext, "media_player.lg_webos_smart_tv");
-        public LightEntity Display => new(haContext, "light.lgdisplay");
     }
 }

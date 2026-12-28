@@ -1,5 +1,5 @@
+using HomeAutomation.apps.Area.Bedroom;
 using HomeAutomation.apps.Area.Bedroom.Automations;
-using HomeAutomation.apps.Area.Bedroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bedroom.Config;
 
 namespace HomeAutomation.Tests.Area.Bedroom.Automations;
@@ -14,7 +14,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
     private readonly Mock<HomeAutomation.apps.Area.Bedroom.Services.Schedulers.IClimateAutomationScheduler> _mockClimateAutomationScheduler;
 
-    private readonly TestEntities _entities;
+    private readonly BedroomEntities _entities;
 
     private readonly ClimateAutomation _automation;
 
@@ -25,7 +25,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         _mockClimateAutomationScheduler =
             new Mock<HomeAutomation.apps.Area.Bedroom.Services.Schedulers.IClimateAutomationScheduler>();
 
-        _entities = new TestEntities(_mockHaContext);
+        _entities = _mockHaContext.CreateEntities<BedroomEntities>();
 
         SetupDefaultEntityStates();
 
@@ -37,7 +37,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
             _mockLogger.Object
         );
 
-        StartAutomation(_automation, _entities.MasterSwitch.EntityId);
+        StartAutomation(_automation, _entities.ClimateAutomation.EntityId);
     }
 
     private void SetupDefaultEntityStates()
@@ -56,25 +56,21 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
             }
         );
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "off");
 
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.FanAutomation.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Fan.MasterSwitch.EntityId, "off");
 
-        _mockHaContext.SetEntityState(_entities.HouseMotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.House.EntityId, "on");
 
-        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.ClimateAutomation.EntityId, "on");
 
         _mockHaContext.SetEntityState(_entities.Weather.EntityId, "cloudy");
 
         _mockHaContext.SetEntityAttributes(
             _entities.Weather.EntityId,
-            new
-            {
-                temperature = 28.0,
-                temperature_unit = "°C",
-            }
+            new { temperature = 28.0, temperature_unit = "°C" }
         );
     }
 
@@ -249,7 +245,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     [Fact]
     public void SettingsChange_WhenMasterSwitchIsOff_Should_NotReapplyScheduledSettings()
     {
-        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.ClimateAutomation.EntityId, "off");
         _mockClimateAutomationScheduler.Invocations.Clear();
 
         _settingsChanges.OnNext(new ClimateSettings());
@@ -267,13 +263,13 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     [Fact]
     public void GetTemperature_OccupiedClosedDoor_Should_ReturnComfortTemp()
     {
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         _mockHaContext.ShouldHaveNoServiceCallsForDomain("climate");
 
@@ -290,13 +286,13 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     [Fact]
     public void GetTemperature_OccupiedOpenDoor_Should_ReturnDoorOpenTemp()
     {
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "on");
 
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         _mockHaContext.ShouldHaveNoServiceCallsForDomain("climate");
 
@@ -316,7 +312,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         var drySetting = new ClimateSetting(24, 23, 25, HaEntityStates.DRY, 18, 0);
         SetupSchedulerMock(TimeBlock.Sunset, drySetting);
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "off");
         _mockHaContext.SetEntityState(_entities.AirConditioner.EntityId, HaEntityStates.COOL);
         _mockHaContext.SetEntityAttributes(
@@ -392,11 +388,11 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     [Fact]
     public void FanAssist_WhenRoomUnoccupied_Should_NotTurnOnFanAutomation()
     {
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "off"); // unoccupied
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "off"); // unoccupied
 
-        _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Presence);
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -405,16 +401,16 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         var thresholdSetting = new ClimateSetting(25, 25, 25, "cool", 5, 18);
         SetupSchedulerMock(TimeBlock.Sunrise, thresholdSetting);
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.MasterSwitch.EntityId);
 
         AdvanceMotionOccupiedDelay();
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fan.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -423,17 +419,17 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         var lowTargetSetting = new ClimateSetting(24, 23, 24, "cool", 18, 0);
         SetupSchedulerMock(TimeBlock.Sunset, lowTargetSetting);
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
 
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.MasterSwitch.EntityId);
 
         AdvanceMotionOccupiedDelay();
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -442,13 +438,13 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         var thresholdSetting = new ClimateSetting(25, 25, 25, "cool", 5, 18);
         SetupSchedulerMock(TimeBlock.Sunrise, thresholdSetting);
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
-        _mockHaContext.SetEntityState(_entities.FanAutomation.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Fan.MasterSwitch.EntityId, "off");
         _mockHaContext.ClearServiceCalls();
 
         _mockHaContext.SimulateStateChange(_entities.PowerSavingMode.EntityId, "off", "on");
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -457,19 +453,19 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         var thresholdSetting = new ClimateSetting(25, 25, 25, "cool", 5, 18);
         SetupSchedulerMock(TimeBlock.Sunrise, thresholdSetting);
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "off");
-        _mockHaContext.SetEntityState(_entities.FanAutomation.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Fan.MasterSwitch.EntityId, "off");
         _mockHaContext.ClearServiceCalls();
 
         _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "off", "on");
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.MasterSwitch.EntityId);
 
         _mockHaContext.AdvanceTimeByMinutes(5);
 
         _mockHaContext.ShouldHaveCalledClimateSetTemperature(_entities.AirConditioner.EntityId);
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -478,15 +474,15 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         var thresholdSetting = new ClimateSetting(25, 25, 25, "cool", 5, 18);
         SetupSchedulerMock(TimeBlock.Sunrise, thresholdSetting);
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "on");
-        _mockHaContext.SetEntityState(_entities.FanAutomation.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Fan.MasterSwitch.EntityId, "off");
         _mockHaContext.ClearServiceCalls();
 
         _mockHaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
 
         _mockHaContext.ShouldHaveCalledClimateSetTemperature(_entities.AirConditioner.EntityId);
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.Fan.MasterSwitch.EntityId);
     }
 
     [Fact]
@@ -495,12 +491,12 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         var thresholdSetting = new ClimateSetting(25, 25, 25, "cool", 5, 18);
         SetupSchedulerMock(TimeBlock.Sunrise, thresholdSetting);
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.ClimateAutomation.EntityId, "off", "on");
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.FanAutomation.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Fan.MasterSwitch.EntityId);
     }
 
     #endregion
@@ -514,11 +510,11 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     {
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.ClimateAutomation.EntityId, "on", "off");
 
         _mockHaContext.ShouldHaveNoServiceCalls();
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.ClimateAutomation.EntityId, "off", "on");
 
         // Assert - Should apply time-based AC settings
 
@@ -532,8 +528,8 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "unavailable");
 
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "on", "off");
-        _mockHaContext.SimulateStateChange(_entities.MasterSwitch.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.ClimateAutomation.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.ClimateAutomation.EntityId, "off", "on");
 
         _mockHaContext.ShouldHaveNoServiceCallsForDomain("climate");
     }
@@ -545,7 +541,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "unknown");
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         _mockHaContext.ShouldHaveNoServiceCallsForDomain("climate");
 
@@ -581,7 +577,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         // Act - Simulate motion detected
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         _mockHaContext.ShouldHaveNoServiceCallsForDomain("climate");
 
@@ -595,10 +591,10 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     [Fact]
     public void MotionDetected_Should_ReapplyAcSettingsOnlyAfterConfiguredDelay()
     {
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         _mockHaContext.ShouldHaveNoServiceCallsForDomain("climate");
 
@@ -620,7 +616,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         // Act - Simulate motion cleared for extended period
 
-        _mockHaContext.EmitMotionCleared(_entities.MotionSensor);
+        _mockHaContext.EmitMotionCleared(_entities.Presence);
 
         // Assert - Should apply time-based AC settings
 
@@ -637,7 +633,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     public void WeatherLowTemp_WhenPowerSavingOn_Should_NotIncreaseSetpoint()
     {
         _mockHaContext.SetEntityState(_entities.PowerSavingMode.EntityId, "on");
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityAttributes(
             _entities.AirConditioner.EntityId,
@@ -685,7 +681,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     public void WeatherHighTemp_WhenPowerSavingOn_Should_ApplySetpointOffset()
     {
         _mockHaContext.SetEntityState(_entities.PowerSavingMode.EntityId, "on");
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityAttributes(
             _entities.AirConditioner.EntityId,
@@ -733,7 +729,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     public void WeatherHighTemp_WhenPowerSavingOff_Should_NotApplyOffset()
     {
         _mockHaContext.SetEntityState(_entities.PowerSavingMode.EntityId, "off");
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityAttributes(
             _entities.AirConditioner.EntityId,
@@ -781,7 +777,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     public void WeatherBelowTriggerThreshold_WhenPowerSavingOn_Should_NotApplyOffset()
     {
         _mockHaContext.SetEntityState(_entities.PowerSavingMode.EntityId, "on");
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityAttributes(
             _entities.AirConditioner.EntityId,
@@ -829,7 +825,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     public void WeatherTriggerThenMidBandThenRecovery_WhenPowerSavingOn_Should_TrackHysteresis()
     {
         _mockHaContext.SetEntityState(_entities.PowerSavingMode.EntityId, "on");
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityAttributes(
             _entities.AirConditioner.EntityId,
@@ -888,7 +884,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     public void WeatherRecoveryWhileAcOff_Should_UpdateLatchForLaterApplication()
     {
         _mockHaContext.SetEntityState(_entities.PowerSavingMode.EntityId, "on");
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
         _mockHaContext.SetEntityState(_entities.AirConditioner.EntityId, "off");
 
         _mockHaContext.SetEntityAttributes(
@@ -948,7 +944,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     public void WeatherInvalidTemperatureValue_Should_NotBreakSubsequentUpdates()
     {
         _mockHaContext.SetEntityState(_entities.PowerSavingMode.EntityId, "on");
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on");
 
         _mockHaContext.SetEntityAttributes(
             _entities.AirConditioner.EntityId,
@@ -1013,11 +1009,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         // Act - Simulate house empty for extended period
 
-        var stateChange = StateChangeHelpers.CreateStateChange(
-            _entities.HouseMotionSensor,
-            "on",
-            "off"
-        );
+        var stateChange = StateChangeHelpers.CreateStateChange(_entities.House, "on", "off");
 
         _mockHaContext.EmitStateChange(stateChange);
 
@@ -1033,7 +1025,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     {
         // Arrange - Setup house as previously empty
 
-        _mockHaContext.SetEntityState(_entities.HouseMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.House.EntityId, "off");
 
         // Act - Simulate house becoming occupied after long absence
 
@@ -1041,11 +1033,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         // For this test, we're simulating the behavior when the time threshold is met
 
-        var stateChange = StateChangeHelpers.CreateStateChange(
-            _entities.HouseMotionSensor,
-            "off",
-            "on"
-        );
+        var stateChange = StateChangeHelpers.CreateStateChange(_entities.House, "off", "on");
 
         _mockHaContext.EmitStateChange(stateChange);
 
@@ -1063,7 +1051,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     {
         // Arrange - Setup house as previously empty for short time
 
-        _mockHaContext.SetEntityState(_entities.HouseMotionSensor.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.House.EntityId, "off");
 
         // Act - Simulate house becoming occupied after short absence
 
@@ -1071,11 +1059,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         // For testing, we simulate the short absence scenario
 
-        var stateChange = StateChangeHelpers.CreateStateChange(
-            _entities.HouseMotionSensor,
-            "off",
-            "on"
-        );
+        var stateChange = StateChangeHelpers.CreateStateChange(_entities.House, "off", "on");
 
         // Clear any previous calls to isolate this test
 
@@ -1125,7 +1109,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         _mockHaContext.EmitStateChange(stateChange);
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.ClimateAutomation.EntityId);
     }
 
     [Fact]
@@ -1142,7 +1126,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         _mockHaContext.EmitStateChange(stateChange);
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.ClimateAutomation.EntityId);
     }
 
     [Fact]
@@ -1160,7 +1144,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         );
 
         _mockHaContext.EmitStateChange(stateChange);
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.ClimateAutomation.EntityId);
     }
 
     [Fact]
@@ -1191,7 +1175,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         _mockHaContext.EmitStateChange(stateChange);
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.ClimateAutomation.EntityId);
     }
 
     [Fact]
@@ -1199,19 +1183,19 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     {
         // Arrange - Set master switch to off
 
-        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.ClimateAutomation.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
-        _mockHaContext.SimulateStateChange(_entities.MotionSensor.EntityId, "on", "off");
+        _mockHaContext.SimulateStateChange(_entities.Presence.EntityId, "on", "off");
 
-        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldNeverHaveCalledSwitch(_entities.ClimateAutomation.EntityId);
 
         _mockHaContext.AdvanceTimeByHours(1);
 
         // Assert - Should turn on master switch
 
-        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.MasterSwitch.EntityId);
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.ClimateAutomation.EntityId);
     }
 
     #endregion
@@ -1289,7 +1273,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         // Act - Trigger AC setting application
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         AdvanceMotionOccupiedDelay();
 
@@ -1309,7 +1293,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     {
         // Arrange - Set AC to need updates
 
-        _mockHaContext.SetEntityState(_entities.MotionSensor.EntityId, "on"); // occupied
+        _mockHaContext.SetEntityState(_entities.Presence.EntityId, "on"); // occupied
 
         _mockHaContext.SetEntityState(_entities.Door.EntityId, "off"); // closed
 
@@ -1325,7 +1309,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         // Act - Trigger motion detected
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         _mockHaContext.ShouldHaveNoServiceCallsForDomain("climate");
 
@@ -1444,7 +1428,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
 
         // Act - Trigger AC setting application
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         AdvanceMotionOccupiedDelay();
 
@@ -1459,7 +1443,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         // Act - Simulate state change with null values
 
         var stateChange = new StateChange(
-            _entities.MotionSensor,
+            _entities.Presence,
             null,
             new EntityState { State = "on" }
         );
@@ -1476,13 +1460,13 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
     {
         // Arrange - Disable master switch
 
-        _mockHaContext.SetEntityState(_entities.MasterSwitch.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.ClimateAutomation.EntityId, "off");
 
         _mockHaContext.ClearServiceCalls();
 
         // Act - Try to trigger switchable automations
 
-        _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+        _mockHaContext.EmitMotionDetected(_entities.Presence);
 
         // Assert - Some automations may still work (motion detection) but temperature management should be limited
 
@@ -1507,7 +1491,7 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
             tasks.Add(
                 Task.Run(() =>
                 {
-                    _mockHaContext.EmitMotionDetected(_entities.MotionSensor);
+                    _mockHaContext.EmitMotionDetected(_entities.Presence);
                 })
             );
 
@@ -1539,33 +1523,5 @@ public partial class ClimateAutomationTests : AutomationTestBase<ClimateAutomati
         }
 
         base.Dispose(disposing);
-    }
-
-    /// <summary>
-    /// Test wrapper that implements IClimateEntities interface
-    /// Creates entities internally with the appropriate entity IDs for Bedroom Climate
-    /// </summary>
-    private class TestEntities(IHaContext haContext) : IClimateEntities
-    {
-        public SwitchEntity MasterSwitch => new(haContext, "switch.bedroom_climate_master");
-
-        public BinarySensorEntity MotionSensor =>
-            new(haContext, "binary_sensor.bedroom_motion_sensors");
-
-        public ClimateEntity AirConditioner => new(haContext, "climate.bedroom_ac");
-
-        public WeatherEntity Weather => new(haContext, "weather.home");
-
-        public BinarySensorEntity Door => new(haContext, "binary_sensor.bedroom_door");
-
-        public SwitchEntity FanAutomation => new(haContext, "switch.bedroom_fan_automation");
-
-        public BinarySensorEntity HouseMotionSensor =>
-            new(haContext, "binary_sensor.house_motion_sensors");
-
-        public ButtonEntity AcFanModeToggle => new(haContext, "button.bedroom_ac_fan_mode_toggle");
-
-        public InputBooleanEntity PowerSavingMode =>
-            new(haContext, "input_boolean.power_saving_mode");
     }
 }

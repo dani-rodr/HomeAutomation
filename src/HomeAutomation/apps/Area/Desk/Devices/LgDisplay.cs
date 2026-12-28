@@ -1,5 +1,4 @@
 using System.Text.Json;
-using HomeAutomation.apps.Area.Desk.Devices.Entities;
 
 namespace HomeAutomation.apps.Area.Desk.Devices;
 
@@ -10,14 +9,16 @@ public enum DisplaySource
     ScreenSaver,
 }
 
-public class LgDisplay(ILgDisplayEntities entities, IServices services, ILogger<LgDisplay> logger)
-    : MediaPlayerBase(entities.MediaPlayer, logger),
+public class LgDisplay(DeskEntities entities, IServices services, ILogger<LgDisplay> logger)
+    : MediaPlayerBase(entities.Display, logger),
         ILgDisplay
 {
+    // The TV misses the button press when it arrives before the popup is on screen
+    private static readonly TimeSpan PopupDelay = TimeSpan.FromMilliseconds(600);
     private const string MAC_ADDRESS = "D4:8D:26:B8:C4:AA";
     private readonly WebostvServices _webosServices = services.Webostv;
     private readonly WakeOnLanServices _wolServices = services.WakeOnLan;
-    private readonly LightEntity _lightDisplay = entities.Display;
+    private readonly LightEntity _lightDisplay = entities.Light.Light;
     private int _brightness = 230;
     public bool IsShowingPc => CurrentSource == Sources[DisplaySource.PC.ToString()];
     public bool IsShowingLaptop => CurrentSource == Sources[DisplaySource.Laptop.ToString()];
@@ -50,6 +51,7 @@ public class LgDisplay(ILgDisplayEntities entities, IServices services, ILogger<
                 "system.notifications/createAlert",
                 CreateBrightnessPayload(value)
             );
+            await Observable.Timer(PopupDelay, SchedulerProvider.Current);
             SendButtonCommand("ENTER");
             Logger.LogDebug("Brightness is set to {Value}.", value);
         }
@@ -94,7 +96,7 @@ public class LgDisplay(ILgDisplayEntities entities, IServices services, ILogger<
 
     private void UpdateLightValues(int value)
     {
-        _lightDisplay.TurnOn(brightnessPct: value);
+        _lightDisplay.TurnOn(brightness: value);
         _brightness = value;
     }
 

@@ -1,12 +1,11 @@
 namespace HomeAutomation.apps.Common.Base;
 
-public abstract class LightAutomationBase(ILightAutomationEntities entities, ILogger logger)
-    : ToggleableAutomation(entities.MasterSwitch, logger)
+public abstract class LightAutomationBase(MotionLight light, ILogger logger)
+    : ToggleableAutomation(light.MasterSwitch, logger)
 {
-    protected readonly BinarySensorEntity MotionSensor = entities.MotionSensor;
-    protected readonly NumberEntity? SensorDelay = entities.SensorDelay;
-    protected readonly LightEntity Light = entities.Light;
-    protected readonly ButtonEntity Restart = entities.Restart;
+    protected readonly BinarySensorEntity MotionSensor = light.Presence;
+    protected readonly NumberEntity? SensorDelay = light.Sensor.SensorDelay;
+    protected readonly LightEntity Light = light.Light;
     protected virtual int SensorWaitTime => 15;
     protected virtual int SensorActiveDelayValue => 5;
     protected virtual int SensorInactiveDelayValue => 1;

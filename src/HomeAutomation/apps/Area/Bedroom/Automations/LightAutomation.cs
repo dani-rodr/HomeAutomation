@@ -1,16 +1,15 @@
 using System.Linq;
-using HomeAutomation.apps.Area.Bedroom.Automations.Entities;
 using HomeAutomation.apps.Area.Bedroom.Config;
 
 namespace HomeAutomation.apps.Area.Bedroom.Automations;
 
 public class LightAutomation(
-    IBedroomLightEntities entities,
+    BedroomEntities entities,
     BedroomLightSettings settings,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities, logger)
+) : LightAutomationBase(entities.Light, logger)
 {
-    private readonly SwitchEntity _leftSideFanSwitch = entities.LeftSideFanSwitch;
+    private readonly SwitchEntity _leftSideFanSwitch = entities.MainFan;
     private readonly BedroomLightSettings _settings = settings;
 
     protected override int SensorActiveDelayValue => _settings.SensorActiveDelayValue;

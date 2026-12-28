@@ -1,4 +1,4 @@
-using HomeAutomation.apps.Common.Security.People;
+using HomeAutomation.apps.Common.Contracts;
 using HomeAutomation.apps.Common.Services;
 
 namespace HomeAutomation.Tests.Common.Services;
@@ -19,7 +19,7 @@ public class PersonControllerTests : HaContextTestBase
 
         _entities = new TestEntities(_mockHaContext);
 
-        _controller = new PersonController(_entities, _mockLogger.Object);
+        _controller = new PersonController(_entities.ToPerson(), _mockLogger.Object);
         _controller.StartAutomation();
 
         // Subscribe to observables to collect events for testing
@@ -27,6 +27,15 @@ public class PersonControllerTests : HaContextTestBase
         _controller.OnDeparted().Subscribe(_leftHomeEvents.Add);
         _controller.OnUnlocked().Subscribe(_directUnlockEvents.Add);
     }
+
+    private PersonController CreateController(bool unlockOnHomeTrigger) =>
+        new(
+            _entities.ToPerson() with
+            {
+                UnlockOnHomeTrigger = unlockOnHomeTrigger,
+            },
+            _mockLogger.Object
+        );
 
     [Theory]
     [InlineData(true, true)]
@@ -36,20 +45,17 @@ public class PersonControllerTests : HaContextTestBase
         bool expected
     )
     {
-        _entities.UnlockOnHomeTrigger = unlockOnHomeTrigger;
+        using var controller = CreateController(unlockOnHomeTrigger);
 
-        _controller
-            .ShouldUnlockOnArrival(_entities.HomeTrigger1.EntityId)
-            .Should()
-            .Be(expected);
+        controller.ShouldUnlockOnArrival(_entities.HomeTrigger1.EntityId).Should().Be(expected);
     }
 
     [Fact]
     public void ShouldUnlockOnArrival_ForManualToggle_Should_AlwaysBeTrue()
     {
-        _entities.UnlockOnHomeTrigger = false;
+        using var controller = CreateController(unlockOnHomeTrigger: false);
 
-        _controller.ShouldUnlockOnArrival(_entities.Presence.EntityId).Should().BeTrue();
+        controller.ShouldUnlockOnArrival(_entities.Presence.EntityId).Should().BeTrue();
     }
 
     [Fact]
@@ -537,7 +543,10 @@ public class PersonControllerTests : HaContextTestBase
         // Assert - Should have alternating events
         Assert.Equal(2, _arrivedHomeEvents.Count); // Two arrivals (button 1 and 3)
         Assert.Single(_leftHomeEvents); // One departure (button 2)
-        Assert.All(_arrivedHomeEvents, eventId => Assert.Equal(_entities.Presence.EntityId, eventId));
+        Assert.All(
+            _arrivedHomeEvents,
+            eventId => Assert.Equal(_entities.Presence.EntityId, eventId)
+        );
         Assert.All(_leftHomeEvents, eventId => Assert.Equal(_entities.Presence.EntityId, eventId));
     }
 
@@ -615,9 +624,8 @@ public class PersonControllerTests : HaContextTestBase
         base.Dispose(disposing);
     }
 
-    private class TestEntities(IHaContext context) : IPersonEntities
+    private class TestEntities(IHaContext context)
     {
-        public string Name => "Test Person";
         public InputBooleanEntity Presence => new(context, "input_boolean.test_presence");
         public CounterEntity Counter => new(context, "counter.test_home_counter");
         public ButtonEntity ToggleLocation => new(context, "button.test_toggle");
@@ -632,10 +640,17 @@ public class PersonControllerTests : HaContextTestBase
         public BinarySensorEntity DirectUnlockTrigger2 =>
             new(context, "binary_sensor.direct_unlock_2");
 
-        public IEnumerable<BinarySensorEntity> HomeTriggers => [HomeTrigger1, HomeTrigger2];
-        public IEnumerable<BinarySensorEntity> AwayTriggers => [AwayTrigger1, AwayTrigger2];
-        public IEnumerable<BinarySensorEntity> DirectUnlockTriggers =>
-            [DirectUnlockTrigger1, DirectUnlockTrigger2];
-        public bool UnlockOnHomeTrigger { get; set; } = true;
+        public TrackedPerson ToPerson() =>
+            new()
+            {
+                Name = "Test Person",
+                Presence = Presence,
+                Counter = Counter,
+                ToggleLocation = ToggleLocation,
+                HomeTriggers = [HomeTrigger1, HomeTrigger2],
+                AwayTriggers = [AwayTrigger1, AwayTrigger2],
+                DirectUnlockTriggers = [DirectUnlockTrigger1, DirectUnlockTrigger2],
+                UnlockOnHomeTrigger = true,
+            };
     }
 }

@@ -18,40 +18,38 @@ public interface IPersonController : IAutomation
     bool ShouldUnlockOnArrival(string triggerEntityId);
 }
 
-public class PersonController(IPersonEntities entities, ILogger logger)
+public class PersonController(TrackedPerson person, ILogger logger)
     : AutomationBase(logger),
         IPersonController
 {
-    private readonly InputBooleanEntity _presence = entities.Presence;
-    private readonly CounterEntity _counter = entities.Counter;
-    private readonly ButtonEntity _toggle = entities.ToggleLocation;
+    private readonly InputBooleanEntity _presence = person.Presence;
+    private readonly CounterEntity _counter = person.Counter;
+    private readonly ButtonEntity _toggle = person.ToggleLocation;
     private readonly Subject<string> _arrivedHomeSubject = new();
     private readonly Subject<string> _leftHomeSubject = new();
 
     public IObservable<string> OnArrived(BinaryDuration? duration = null) =>
-        entities
+        person
             .HomeTriggers.OnTurnedOn(duration)
             .Where(_ => _presence.IsOff())
             .Select(trigger => trigger.Entity.EntityId)
             .Merge(_arrivedHomeSubject);
 
     public IObservable<string> OnDeparted(BinaryDuration? duration = null) =>
-        entities
+        person
             .AwayTriggers.OnTurnedOff(duration)
             .Where(_ => _presence.IsOn())
             .Select(trigger => trigger.Entity.EntityId)
             .Merge(_leftHomeSubject);
 
     public IObservable<string> OnUnlocked(BinaryDuration? duration = null) =>
-        entities
-            .DirectUnlockTriggers.OnTurnedOn(duration)
-            .Select(trigger => trigger.Entity.EntityId);
+        person.DirectUnlockTriggers.OnTurnedOn(duration).Select(trigger => trigger.Entity.EntityId);
 
     // The manual toggle reports the presence entity and always unlocks
     public bool ShouldUnlockOnArrival(string triggerEntityId) =>
-        entities.UnlockOnHomeTrigger || triggerEntityId == _presence.EntityId;
+        person.UnlockOnHomeTrigger || triggerEntityId == _presence.EntityId;
 
-    public string Name => entities.Name;
+    public string Name => person.Name;
 
     public void SetHome()
     {

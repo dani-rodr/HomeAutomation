@@ -34,7 +34,7 @@ public class EntityFactory(IHaContext haContext, ILogger<EntityFactory> logger)
                 $"No suitable constructor found for {typeof(T).Name}"
             );
         var entity = (T)ctor.Invoke([haContext, fullEntityId]);
-        logger.LogDebug("Created entity {EntityId}", entity.EntityId);
+        logger.LogTrace("Created entity {EntityId}", entity.EntityId);
         return entity;
     }
 

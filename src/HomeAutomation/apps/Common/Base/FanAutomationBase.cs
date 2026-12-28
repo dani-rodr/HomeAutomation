@@ -8,11 +8,11 @@ public abstract class FanAutomationBase : ToggleableAutomation
     protected readonly IEnumerable<SwitchEntity> Fans;
     protected readonly SwitchEntity MainFan;
 
-    protected FanAutomationBase(IFanAutomationEntities entities, ILogger logger)
-        : base(entities.MasterSwitch, logger)
+    protected FanAutomationBase(MotionFan fan, ILogger logger)
+        : base(fan.MasterSwitch, logger)
     {
-        MotionSensor = entities.MotionSensor;
-        Fans = entities.Fans;
+        MotionSensor = fan.Presence;
+        Fans = fan.Fans;
         if (!Fans.Any())
         {
             throw new InvalidOperationException("At least one fan must be configured.");
