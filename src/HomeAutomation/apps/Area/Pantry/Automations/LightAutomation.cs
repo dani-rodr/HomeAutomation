@@ -1,15 +1,14 @@
 using System.Linq;
 using HomeAutomation.apps.Area.Pantry.Config;
-using HomeAutomation.apps.Area.Pantry.Devices;
 using NetDaemon.Extensions.Scheduler;
 
 namespace HomeAutomation.apps.Area.Pantry.Automations;
 
 public class LightAutomation(
-    PantryDevices devices,
+    PantryEntities entities,
     PantryLightSettings settings,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(devices.Light, logger)
+) : LightAutomationBase(entities.Light, logger)
 {
     private readonly PantryLightSettings _settings = settings;
 
@@ -34,15 +33,15 @@ public class LightAutomation(
 
     private IEnumerable<IDisposable> GetMirrorLightAutomations() =>
         [
-            devices
+            entities
                 .MiScalePresenceSensor.OnOccupied()
                 .Where(_ => MotionSensor.IsOccupied())
-                .Subscribe(_ => devices.MirrorLight.TurnOn()),
+                .Subscribe(_ => entities.MirrorLight.TurnOn()),
             MotionSensor
                 .OnCleared()
                 .Subscribe(_ =>
                 {
-                    devices.MirrorLight.TurnOff();
+                    entities.MirrorLight.TurnOff();
                 }),
         ];
 
@@ -71,15 +70,15 @@ public class LightAutomation(
             {
                 Logger.LogDebug(
                     "Pantry motion detected - activating bathroom automation {EntityId}",
-                    devices.BathroomMotionAutomation.EntityId
+                    entities.BathroomMotionAutomation.EntityId
                 );
 
-                devices.BathroomMotionAutomation.TurnOn();
+                entities.BathroomMotionAutomation.TurnOn();
             });
 
-        yield return DeactivateWhenBothSensorsClear(MotionSensor, devices.BathroomMotionSensor);
+        yield return DeactivateWhenBothSensorsClear(MotionSensor, entities.BathroomMotionSensor);
 
-        yield return DeactivateWhenBothSensorsClear(devices.BathroomMotionSensor, MotionSensor);
+        yield return DeactivateWhenBothSensorsClear(entities.BathroomMotionSensor, MotionSensor);
     }
 
     IDisposable DeactivateWhenBothSensorsClear(
@@ -99,9 +98,9 @@ public class LightAutomation(
                     triggerSensor.EntityId,
                     turnOffDelay ?? _settings.BathroomAutomationTurnOffDelaySeconds,
                     otherSensor.EntityId,
-                    devices.BathroomMotionAutomation.EntityId
+                    entities.BathroomMotionAutomation.EntityId
                 );
 
-                devices.BathroomMotionAutomation.TurnOff();
+                entities.BathroomMotionAutomation.TurnOff();
             });
 }

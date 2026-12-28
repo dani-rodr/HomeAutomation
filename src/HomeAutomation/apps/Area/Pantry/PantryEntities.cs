@@ -1,10 +1,14 @@
 using HomeAutomation.apps.Area.Bathroom.Devices;
 
-namespace HomeAutomation.apps.Area.Pantry.Devices;
+namespace HomeAutomation.apps.Area.Pantry;
 
-public class PantryDevices(Entities entities, MotionSensor motionSensor, BathroomDevices bathroom)
+public class PantryEntities(
+    Entities entities,
+    Devices.MotionSensor motionSensor,
+    BathroomDevices bathroom
+)
 {
-    public MotionSensor MotionSensor { get; } = motionSensor;
+    public Devices.MotionSensor MotionSensor { get; } = motionSensor;
 
     public MotionLight Light { get; } =
         new(

@@ -17,7 +17,6 @@ using HomeAutomation.apps.Area.LivingRoom.Config;
 using HomeAutomation.apps.Area.LivingRoom.Devices.Entities;
 using HomeAutomation.apps.Area.Pantry;
 using HomeAutomation.apps.Area.Pantry.Config;
-using HomeAutomation.apps.Area.Pantry.Devices;
 using HomeAutomation.apps.Common.Base;
 using HomeAutomation.apps.Common.Services.Logging;
 using HomeAutomation.apps.Security;
@@ -196,27 +195,27 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     }
 
     [Fact]
-    public void AddHomeEntitiesAndServices_ShouldResolvePantryDevices()
+    public void AddHomeEntitiesAndServices_ShouldResolvePantryEntities()
     {
         using var provider = CreateServiceProvider();
 
-        var devices = provider.GetRequiredService<PantryDevices>();
+        var entities = provider.GetRequiredService<PantryEntities>();
 
-        devices.Light.MasterSwitch.EntityId.Should().Be("switch.pantry_motion_sensor");
-        devices.Light.Presence.EntityId.Should().Be("binary_sensor.pantry_motion_sensors");
-        devices
+        entities.Light.MasterSwitch.EntityId.Should().Be("switch.pantry_motion_sensor");
+        entities.Light.Presence.EntityId.Should().Be("binary_sensor.pantry_motion_sensors");
+        entities
             .Light.Sensor.SensorDelay.EntityId.Should()
             .Be("number.pantry_motion_sensor_still_target_delay");
-        devices
+        entities
             .Light.Sensor.Restart.EntityId.Should()
             .Be("button.pantry_motion_sensor_restart_esp32");
-        devices.Light.Light.EntityId.Should().Be("light.pantry_lights");
-        devices
+        entities.Light.Light.EntityId.Should().Be("light.pantry_lights");
+        entities
             .MiScalePresenceSensor.EntityId.Should()
             .Be("binary_sensor.bedroom_motion_sensor_mi_scale_presence");
-        devices.MirrorLight.EntityId.Should().Be("light.controller_rgb_df1c0d");
-        devices.BathroomMotionAutomation.EntityId.Should().Be("switch.bathroom_motion_sensor");
-        devices
+        entities.MirrorLight.EntityId.Should().Be("light.controller_rgb_df1c0d");
+        entities.BathroomMotionAutomation.EntityId.Should().Be("switch.bathroom_motion_sensor");
+        entities
             .BathroomMotionSensor.EntityId.Should()
             .Be("binary_sensor.bathroom_presence_sensors");
     }
