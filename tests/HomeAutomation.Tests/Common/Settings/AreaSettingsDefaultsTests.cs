@@ -49,11 +49,11 @@ public class AreaSettingsDefaultsTests
             var settings = store.GetSettings(areaKey, area.SettingsType);
 
             AreaSettingsValidator.Validate(settings).Should().BeEmpty();
-            File.Exists(area.SettingsFilePath).Should().BeTrue();
-            store
-                .GetSettings(areaKey, area.SettingsType)
+
+            store.SaveSettings(areaKey, store.GetSettings(areaKey)).Should().BeEmpty();
+            File.Exists(area.SettingsFilePath)
                 .Should()
-                .BeEquivalentTo(settings, "saved settings must read back unchanged");
+                .BeFalse("saving unchanged defaults must not store anything");
         }
         finally
         {

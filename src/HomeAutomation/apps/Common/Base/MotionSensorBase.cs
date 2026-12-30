@@ -10,7 +10,7 @@ public abstract class MotionSensorBase(
     ILogger logger
 ) : ToggleableAutomation(factory.Create<SwitchEntity>(deviceName, "auto_calibrate"), logger)
 {
-    private readonly SerialDisposable _pendingRestartOnClearSubscription = new();
+    private SerialDisposable _pendingRestartOnClearSubscription = new();
 
     private readonly BinarySensorEntity SmartPresence = factory.Create<BinarySensorEntity>(
         deviceName,
@@ -40,7 +40,7 @@ public abstract class MotionSensorBase(
 
     protected override IEnumerable<IDisposable> GetPersistentAutomations() =>
         [
-            _pendingRestartOnClearSubscription,
+            _pendingRestartOnClearSubscription = new(),
             .. HandleAutoCalibrateStateChange(),
             .. HandlePresenceRecoveryToClear(),
             .. HandleDailyRestart(),

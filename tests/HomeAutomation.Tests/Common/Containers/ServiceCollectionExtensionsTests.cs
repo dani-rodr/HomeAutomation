@@ -1,18 +1,14 @@
 using HomeAutomation.apps.Area.Bathroom;
-using HomeAutomation.apps.Area.Bathroom.Config;
 using HomeAutomation.apps.Area.Bedroom;
 using HomeAutomation.apps.Area.Bedroom.Config;
 using HomeAutomation.apps.Area.Desk;
-using HomeAutomation.apps.Area.Desk.Config;
 using HomeAutomation.apps.Area.Kitchen;
-using HomeAutomation.apps.Area.Kitchen.Config;
 using HomeAutomation.apps.Area.LivingRoom;
-using HomeAutomation.apps.Area.LivingRoom.Config;
 using HomeAutomation.apps.Area.Pantry;
-using HomeAutomation.apps.Area.Pantry.Config;
 using HomeAutomation.apps.Common.Base;
 using HomeAutomation.apps.Common.Contracts;
 using HomeAutomation.apps.Common.Services.Logging;
+using HomeAutomation.apps.Common.Settings;
 using HomeAutomation.apps.Security;
 using Microsoft.Extensions.DependencyInjection;
 using NetDaemon.AppModel;
@@ -220,11 +216,28 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     }
 
     [Fact]
+    public void LiveSettings_ShouldBeSharedWithinAnApp()
+    {
+        using var provider = CreateServiceProvider();
+        using var firstApp = provider.CreateScope();
+        using var secondApp = provider.CreateScope();
+
+        var settings = GetSettings(firstApp);
+
+        settings.Should().BeSameAs(GetSettings(firstApp));
+        settings.Should().NotBeSameAs(GetSettings(secondApp));
+
+        static ILiveAppConfig<BedroomSettings> GetSettings(IServiceScope app) =>
+            app.ServiceProvider.GetRequiredService<ILiveAppConfig<BedroomSettings>>();
+    }
+
+    [Fact]
     public void AddHomeEntitiesAndServices_ShouldResolveBathroomApp()
     {
         using var provider = CreateServiceProvider();
+        using var scope = provider.CreateScope();
 
-        var app = provider.GetRequiredService<BathroomApp>();
+        var app = scope.ServiceProvider.GetRequiredService<BathroomApp>();
 
         app.Should().NotBeNull();
     }
@@ -233,8 +246,9 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     public void AddHomeEntitiesAndServices_ShouldResolveBedroomApp()
     {
         using var provider = CreateServiceProvider();
+        using var scope = provider.CreateScope();
 
-        var app = provider.GetRequiredService<BedroomApp>();
+        var app = scope.ServiceProvider.GetRequiredService<BedroomApp>();
 
         app.Should().NotBeNull();
     }
@@ -243,8 +257,9 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     public void AddHomeEntitiesAndServices_ShouldResolveKitchenApp()
     {
         using var provider = CreateServiceProvider();
+        using var scope = provider.CreateScope();
 
-        var app = provider.GetRequiredService<KitchenApp>();
+        var app = scope.ServiceProvider.GetRequiredService<KitchenApp>();
 
         app.Should().NotBeNull();
     }
@@ -253,8 +268,9 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     public void AddHomeEntitiesAndServices_ShouldResolveDeskApp()
     {
         using var provider = CreateServiceProvider();
+        using var scope = provider.CreateScope();
 
-        var app = provider.GetRequiredService<DeskApp>();
+        var app = scope.ServiceProvider.GetRequiredService<DeskApp>();
 
         app.Should().NotBeNull();
     }
@@ -263,8 +279,9 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     public void AddHomeEntitiesAndServices_ShouldResolveLivingRoomApp()
     {
         using var provider = CreateServiceProvider();
+        using var scope = provider.CreateScope();
 
-        var app = provider.GetRequiredService<LivingRoomApp>();
+        var app = scope.ServiceProvider.GetRequiredService<LivingRoomApp>();
 
         app.Should().NotBeNull();
     }
@@ -273,8 +290,9 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     public void AddHomeEntitiesAndServices_ShouldResolvePantryApp()
     {
         using var provider = CreateServiceProvider();
+        using var scope = provider.CreateScope();
 
-        var app = provider.GetRequiredService<PantryApp>();
+        var app = scope.ServiceProvider.GetRequiredService<PantryApp>();
 
         app.Should().NotBeNull();
     }
@@ -353,20 +371,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         services.AddLogging();
         services.AddSingleton<IHaContext>(HaContext);
         services.AddSingleton<IScheduler>(HaContext.Scheduler);
-        services.AddSingleton<IAppConfig<BathroomSettings>>(
-            new TestAppConfig<BathroomSettings>(new())
-        );
-        services.AddSingleton<IAppConfig<BedroomSettings>>(
-            new TestAppConfig<BedroomSettings>(new())
-        );
-        services.AddSingleton<IAppConfig<DeskSettings>>(new TestAppConfig<DeskSettings>(new()));
-        services.AddSingleton<IAppConfig<KitchenSettings>>(
-            new TestAppConfig<KitchenSettings>(new())
-        );
-        services.AddSingleton<IAppConfig<LivingRoomSettings>>(
-            new TestAppConfig<LivingRoomSettings>(new())
-        );
-        services.AddSingleton<IAppConfig<PantrySettings>>(new TestAppConfig<PantrySettings>(new()));
         services.AddSingleton<IAppConfig<NoAppSettings>>(new TestAppConfig<NoAppSettings>(new()));
         services.AddHomeAssistantGenerated();
         services.AddHomeEntitiesAndServices();
