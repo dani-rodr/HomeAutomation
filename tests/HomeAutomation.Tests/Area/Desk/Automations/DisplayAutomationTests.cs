@@ -1,90 +1,159 @@
+using HomeAutomation.apps.Area.Desk;
 using HomeAutomation.apps.Area.Desk.Automations;
 using HomeAutomation.apps.Common.Interface;
 
 namespace HomeAutomation.Tests.Area.Desk.Automations;
 
-public class DisplayAutomationTests : HaContextTestBase
+public class DisplayAutomationTests : AutomationTestBase<DisplayAutomation>
 {
-    private readonly Mock<ILgDisplay> _monitor = new();
-    private readonly Mock<IComputer> _desktop = new();
-    private readonly Mock<ILogger<DisplayAutomation>> _logger = new();
-
+    private readonly Mock<IDesktop> _desktop = new();
     private readonly Subject<bool> _desktopStateChanges = new();
     private readonly Subject<bool> _showRequests = new();
     private readonly Subject<bool> _hideRequests = new();
-
+    private readonly DeskEntities _entities;
     private readonly DisplayAutomation _automation;
-    private bool _desktopIsOn;
 
     public DisplayAutomationTests()
     {
         _desktop.Setup(x => x.StateChanges()).Returns(_desktopStateChanges);
         _desktop.Setup(x => x.OnShowRequested()).Returns(_showRequests);
         _desktop.Setup(x => x.OnHideRequested()).Returns(_hideRequests);
-        _desktop.Setup(x => x.IsOn()).Returns(() => _desktopIsOn);
 
-        var masterSwitch = new SwitchEntity(HaContext, "switch.master_switch");
-        HaContext.SetEntityState(masterSwitch.EntityId, HaEntityStates.ON);
+        _entities = HaContext.CreateEntities<DeskEntities>();
+        HaContext.SetEntityState(_entities.Display.EntityId, HaEntityStates.OFF);
 
-        _automation = new DisplayAutomation(
-            _monitor.Object,
-            _desktop.Object,
-            masterSwitch,
-            _logger.Object
-        );
-        _automation.StartAutomation();
+        _automation = new DisplayAutomation(_entities, _desktop.Object, Logger.Object);
+        StartAutomation(_automation, _entities.Light.MasterSwitch.EntityId);
     }
 
     [Fact]
-    public void DesktopStateChange_WhenTurnsOn_Should_ShowPcOnMonitor()
+    public void DesktopTurnsOn_ShouldShowPc()
     {
-        EmitDesktopState(true);
+        _desktopStateChanges.OnNext(true);
 
-        _monitor.Verify(x => x.ShowPC(), Times.Once);
+        ShouldHaveShownPc();
     }
 
     [Fact]
-    public void DesktopStateChange_WhenTurnsOff_Should_TurnOffMonitor()
-    {
-        EmitDesktopState(true);
-        _monitor.Invocations.Clear();
-
-        EmitDesktopState(false);
-
-        _monitor.Verify(x => x.TurnOff(), Times.Once);
-    }
-
-    [Fact]
-    public void ShowPcEvent_Should_ShowPcOnMonitor()
+    public void ShowPcEvent_ShouldShowPc()
     {
         _showRequests.OnNext(true);
 
-        _monitor.Verify(x => x.ShowPC(), Times.Once);
+        ShouldHaveShownPc();
     }
 
     [Fact]
-    public void HidePcEvent_Should_TurnOffMonitor_AndDesktop()
+    public void DesktopTurnsOff_ShouldTurnOffDisplay()
+    {
+        _desktopStateChanges.OnNext(false);
+
+        HaContext.ShouldHaveCalledMediaPlayerTurnOff(_entities.Display.EntityId);
+    }
+
+    [Fact]
+    public void HidePcEvent_ShouldTurnOffDisplay_AndDesktop()
     {
         _hideRequests.OnNext(true);
 
-        _monitor.Verify(x => x.TurnOff(), Times.Once);
+        HaContext.ShouldHaveCalledMediaPlayerTurnOff(_entities.Display.EntityId);
         _desktop.Verify(x => x.TurnOff(), Times.Once);
     }
 
     [Fact]
-    public void Automation_WhenDisposed_Should_NotReactToDesktopChanges()
+    public void DesktopStartsTv_AtEmptyDesk_ShouldTurnOffScreenAfterSourceSwitch()
+    {
+        HaContext.SetEntityState(_entities.Light.Presence.EntityId, HaEntityStates.OFF);
+
+        StartTvWithDesktop(tvDelaySeconds: 10);
+
+        HaContext.AdvanceTimeByMilliseconds(2999);
+        HaContext.ShouldHaveNoServiceCalls();
+        HaContext.AdvanceTimeByMilliseconds(1);
+        HaContext.ShouldHaveCalledLightTurnOff(_entities.Light.Light.EntityId);
+    }
+
+    [Fact]
+    public void DesktopStartsTv_WhileSomeoneIsThere_ShouldKeepScreenOn()
+    {
+        HaContext.SetEntityState(_entities.Light.Presence.EntityId, HaEntityStates.OFF);
+        StartTvWithDesktop(tvDelaySeconds: 10);
+
+        // Sat down while the TV was starting
+        HaContext.SetEntityState(_entities.Light.Presence.EntityId, HaEntityStates.ON);
+        HaContext.AdvanceTimeBySeconds(10);
+
+        HaContext.ShouldHaveNoServiceCalls();
+    }
+
+    [Fact]
+    public void DesktopStartsTv_WithMotionAutomationOff_ShouldKeepScreenOn()
+    {
+        HaContext.SetEntityState(_entities.Light.Presence.EntityId, HaEntityStates.OFF);
+        HaContext.SimulateStateChange(_entities.Light.MasterSwitch.EntityId, "on", "off");
+
+        StartTvWithDesktop(tvDelaySeconds: 10);
+        HaContext.AdvanceTimeBySeconds(10);
+
+        HaContext.ShouldHaveNoServiceCalls();
+    }
+
+    [Fact]
+    public void TvTurnedOnWithoutDesktop_ShouldKeepScreenOn()
+    {
+        HaContext.SetEntityState(_entities.Light.Presence.EntityId, HaEntityStates.OFF);
+
+        HaContext.SimulateStateChange(_entities.Display.EntityId, "off", "on");
+        HaContext.AdvanceTimeBySeconds(10);
+
+        HaContext.ShouldHaveNoServiceCalls();
+    }
+
+    [Fact]
+    public void TvTurnedOnLongAfterDesktop_ShouldKeepScreenOn()
+    {
+        HaContext.SetEntityState(_entities.Light.Presence.EntityId, HaEntityStates.OFF);
+
+        StartTvWithDesktop(tvDelaySeconds: 61);
+        HaContext.AdvanceTimeBySeconds(10);
+
+        HaContext.ShouldHaveNoServiceCalls();
+    }
+
+    [Fact]
+    public void DesktopTurnsOffAgain_ShouldForgetTheScreen()
+    {
+        HaContext.SetEntityState(_entities.Light.Presence.EntityId, HaEntityStates.OFF);
+        StartTvWithDesktop(tvDelaySeconds: 10);
+
+        _desktopStateChanges.OnNext(false);
+        HaContext.ClearServiceCalls();
+        HaContext.AdvanceTimeBySeconds(10);
+
+        HaContext.ShouldHaveNoServiceCalls();
+    }
+
+    [Fact]
+    public void Disposed_ShouldNotReactToDesktop()
     {
         _automation.Dispose();
-        _monitor.Invocations.Clear();
-        _desktop.Invocations.Clear();
 
-        EmitDesktopState(true);
+        _desktopStateChanges.OnNext(true);
         _showRequests.OnNext(true);
         _hideRequests.OnNext(true);
 
-        _monitor.Verify(x => x.ShowPC(), Times.Never);
-        _monitor.Verify(x => x.TurnOff(), Times.Never);
+        HaContext.ShouldHaveNoServiceCalls();
         _desktop.Verify(x => x.TurnOff(), Times.Never);
+    }
+
+    private void ShouldHaveShownPc() =>
+        HaContext.ShouldHaveCalledMediaPlayerSelectSource(_entities.Display.EntityId, "HDMI 1");
+
+    private void StartTvWithDesktop(int tvDelaySeconds)
+    {
+        _desktopStateChanges.OnNext(true);
+        HaContext.AdvanceTimeBySeconds(tvDelaySeconds);
+        HaContext.ClearServiceCalls();
+        HaContext.SimulateStateChange(_entities.Display.EntityId, "off", "on");
     }
 
     protected override void Dispose(bool disposing)
@@ -98,11 +167,5 @@ public class DisplayAutomationTests : HaContextTestBase
         }
 
         base.Dispose(disposing);
-    }
-
-    private void EmitDesktopState(bool isOn)
-    {
-        _desktopIsOn = isOn;
-        _desktopStateChanges.OnNext(isOn);
     }
 }

@@ -158,7 +158,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             "number.desk_motion_sensor_still_target_delay",
             "light.lg_display"
         );
-        ShouldBe(desk.Display, "media_player.lg_webos_smart_tv");
+        ShouldBe(desk.Display, "media_player.lg_tv");
         ShouldBe(desk.DesktopPower, "switch.daniel_pc");
         ShouldBe(desk.RemotePcButton, "input_button.remote_pc");
         ShouldBe(desk.SalaLights, "light.sala_lights");

@@ -20,6 +20,11 @@ public abstract class LightAutomationBase(MotionLight light, ILogger logger)
     /// </summary>
     protected virtual bool DisableOnManualOn => false;
 
+    /// <summary>
+    /// Override when the light can also change on its own. Such a change must not enable or disable the automation.
+    /// </summary>
+    protected virtual bool IsChangedByHand(StateChange change) => true;
+
     protected override IEnumerable<IDisposable> GetPersistentAutomations() =>
         [
             Light
@@ -31,6 +36,7 @@ public abstract class LightAutomationBase(MotionLight light, ILogger logger)
                     )
                 )
                 .IsManuallyOperated()
+                .Where(IsChangedByHand)
                 .Subscribe(ControlMasterSwitchOnLightChange),
             MasterSwitch
                 .OnTurnedOn(new(StartImmediately: false))

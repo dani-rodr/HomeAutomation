@@ -75,6 +75,11 @@ public class MockHaContext : IHaContext
     private readonly Dictionary<string, JsonElement> _entityAttributes = [];
 
     /// <summary>
+    /// Dictionary to track when entities last changed
+    /// </summary>
+    private readonly Dictionary<string, DateTime> _entityLastChanged = [];
+
+    /// <summary>
     /// Dictionary to track custom service responses for CallServiceWithResponseAsync
     /// </summary>
     private readonly Dictionary<string, JsonElement?> _serviceResponses = [];
@@ -102,7 +107,13 @@ public class MockHaContext : IHaContext
         var state = _entityStates.GetValueOrDefault(entityId, "unknown");
         var attributesJson = _entityAttributes.GetValueOrDefault(entityId, EmptyAttributes);
 
-        var entityState = new EntityState { State = state };
+        var entityState = new EntityState
+        {
+            State = state,
+            LastChanged = _entityLastChanged.TryGetValue(entityId, out var changed)
+                ? changed
+                : null,
+        };
 
         // Keep compatibility with model versions where computed Attributes needs explicit set.
         var attributesProperty = typeof(EntityState).GetProperty("Attributes");
@@ -243,6 +254,14 @@ public class MockHaContext : IHaContext
     public void SetEntityState(string entityId, string state)
     {
         _entityStates[entityId] = state;
+    }
+
+    /// <summary>
+    /// Helper method to set when an entity last changed
+    /// </summary>
+    public void SetEntityLastChanged(string entityId, DateTime lastChanged)
+    {
+        _entityLastChanged[entityId] = lastChanged;
     }
 
     /// <summary>

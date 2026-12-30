@@ -5,24 +5,34 @@ namespace HomeAutomation.apps.Area.Desk.Automations;
 public class LightAutomation(
     DeskEntities entities,
     DeskLightSettings settings,
-    ILgDisplay monitor,
     ILogger<LightAutomation> logger
 ) : LightAutomationBase(entities.Light, logger)
 {
+    // The screen also goes on and off with the TV itself
+    private static readonly TimeSpan TvPowerChange = TimeSpan.FromSeconds(2);
     private DeskLightSettings Settings => settings;
+
+    protected override bool IsChangedByHand(StateChange change) =>
+        !(
+            change.New?.LastChanged - entities.Display.EntityState?.LastChanged is { } sinceTv
+            && sinceTv.Duration() < TvPowerChange
+        );
 
     protected override IEnumerable<IDisposable> GetLightAutomations() =>
         [GetLightMotionAutomation(), GetSalaLightsAutomation()];
 
     protected override IEnumerable<IDisposable> GetSensorDelayAutomations()
     {
-        yield return monitor
-            .OnSourceChange()
+        yield return entities
+            .Display.StateAllChangesWithCurrent()
+            .Select(e => e.New?.Attributes?.Source)
+            .DistinctUntilChanged()
             .Subscribe(source =>
             {
-                var delay = monitor.IsShowingPc
-                    ? Settings.LongSensorDelaySeconds
-                    : Settings.ShortSensorDelaySeconds;
+                var delay =
+                    source == DisplayAutomation.PcSource
+                        ? Settings.LongSensorDelaySeconds
+                        : Settings.ShortSensorDelaySeconds;
 
                 SensorDelay?.SetNumericValue(delay);
             });
@@ -33,7 +43,7 @@ public class LightAutomation(
             .OnChanges()
             .Subscribe(e =>
             {
-                if (monitor.IsOff())
+                if (entities.Display.IsOff())
                 {
                     return;
                 }

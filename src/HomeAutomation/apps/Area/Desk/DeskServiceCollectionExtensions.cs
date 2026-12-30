@@ -10,7 +10,6 @@ public static class DeskServiceCollectionExtensions
         return services
             .AddTransient<MotionSensor>()
             .AddTransient<DeskEntities>()
-            .AddTransient<ILgDisplay, LgDisplay>()
             .AddTransient<IDesktop, Desktop>();
     }
 }

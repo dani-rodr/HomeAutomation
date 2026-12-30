@@ -7,15 +7,12 @@ namespace HomeAutomation.apps.Area.LivingRoom;
 public class LivingRoomApp(
     LivingRoomEntities entities,
     ILiveAppConfig<LivingRoomSettings> settings,
-    ITclDisplay tclDisplay,
     IDimmingLightControllerFactory dimmingLightControllerFactory,
     IAutomationFactory automationFactory
 ) : AppBase<LivingRoomSettings>(settings)
 {
     protected override IEnumerable<IAutomation> CreateAutomations()
     {
-        yield return tclDisplay;
-
         yield return automationFactory.Create<FanAutomation>(entities, Settings.Fan);
 
         yield return automationFactory.Create<AirQualityAutomation>(entities, Settings.AirQuality);

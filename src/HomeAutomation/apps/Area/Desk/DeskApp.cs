@@ -7,7 +7,6 @@ namespace HomeAutomation.apps.Area.Desk;
 public class DeskApp(
     DeskEntities entities,
     ILiveAppConfig<DeskSettings> settings,
-    ILgDisplay lgDisplay,
     IDesktop desktop,
     IAutomationFactory automationFactory
 ) : AppBase<DeskSettings>(settings)
@@ -16,16 +15,10 @@ public class DeskApp(
     {
         yield return desktop;
 
-        yield return lgDisplay;
-
         yield return entities.MotionSensor;
 
-        yield return automationFactory.Create<LightAutomation>(entities, Settings.Light, lgDisplay);
+        yield return automationFactory.Create<LightAutomation>(entities, Settings.Light);
 
-        yield return automationFactory.Create<DisplayAutomation>(
-            lgDisplay,
-            desktop,
-            entities.Light.MasterSwitch
-        );
+        yield return automationFactory.Create<DisplayAutomation>(entities, desktop);
     }
 }

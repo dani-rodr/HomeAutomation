@@ -7,9 +7,6 @@ public static class LivingRoomServiceCollectionExtensions
 {
     public static IServiceCollection AddLivingRoomServices(this IServiceCollection services)
     {
-        return services
-            .AddTransient<MotionSensor>()
-            .AddTransient<LivingRoomEntities>()
-            .AddTransient<ITclDisplay, TclDisplay>();
+        return services.AddTransient<MotionSensor>().AddTransient<LivingRoomEntities>();
     }
 }

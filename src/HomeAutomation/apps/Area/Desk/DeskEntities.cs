@@ -19,7 +19,11 @@ public class DeskEntities(
             Light: entities.Light.LgDisplay
         );
 
-    public MediaPlayerEntity Display => entities.MediaPlayer.LgWebosSmartTv;
+    /// <summary>
+    /// The LG TV used as the monitor. Its helpers in Home Assistant wake it, wait for it before they pick an input and
+    /// set its brightness, so the automations here only say when.
+    /// </summary>
+    public MediaPlayerEntity Display => entities.MediaPlayer.LgTv;
     public SwitchEntity DesktopPower => entities.Switch.DanielPc;
     public InputButtonEntity RemotePcButton => entities.InputButton.RemotePc;
 

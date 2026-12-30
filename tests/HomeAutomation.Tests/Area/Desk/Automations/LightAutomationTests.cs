@@ -1,7 +1,6 @@
 using HomeAutomation.apps.Area.Desk;
 using HomeAutomation.apps.Area.Desk.Automations;
 using HomeAutomation.apps.Area.Desk.Config;
-using HomeAutomation.apps.Common.Interface;
 
 namespace HomeAutomation.Tests.Area.Desk.Automations;
 
@@ -16,32 +15,17 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
     private Mock<ILogger<LightAutomation>> _mockLogger => Logger;
 
-    private readonly Mock<ILgDisplay> _mockLgDisplay;
-
     private readonly DeskEntities _entities;
 
     private readonly LightAutomation _automation;
 
-    private Subject<string> _sourceChangeSubject = new();
-
     public LightAutomationTests()
     {
-        _mockLgDisplay = new Mock<ILgDisplay>();
-
-        _mockLgDisplay.Setup(m => m.IsShowingPc).Returns(true);
-
-        _mockLgDisplay.Setup(m => m.IsOff()).Returns(false);
-
-        _mockLgDisplay.Setup(m => m.OnSourceChange()).Returns(_sourceChangeSubject.AsObservable());
-
         _entities = _mockHaContext.CreateEntities<DeskEntities>();
 
-        _automation = new LightAutomation(
-            _entities,
-            CreateSettings().Light,
-            _mockLgDisplay.Object,
-            _mockLogger.Object
-        );
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "on");
+
+        _automation = new LightAutomation(_entities, CreateSettings().Light, _mockLogger.Object);
 
         StartAutomation(_automation, _entities.Light.MasterSwitch.EntityId);
     }
@@ -125,7 +109,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     [Fact]
     public void MotionSensor_ShouldNotToggleLight_WhenMonitorIsOff()
     {
-        _mockLgDisplay.Setup(m => m.IsOff()).Returns(true);
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "off");
 
         // Act
 
@@ -136,37 +120,71 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveNoServiceCalls();
     }
 
-    [Fact]
-    public void ScreenOff_ByHand_ShouldDisableAutomation()
+    [Theory]
+    [InlineData("HDMI 1", 60)]
+    [InlineData("HDMI 3", 20)]
+    public void MonitorSource_ShouldSetSensorDelay(string source, int delay)
+    {
+        _mockHaContext.SimulateStateChange(_entities.Display.EntityId, "on", "on", new { source });
+
+        _mockHaContext
+            .GetServiceCalls("number")
+            .Should()
+            .ContainSingle()
+            .Which.Data!.ToString()
+            .Should()
+            .Contain($"{delay}");
+    }
+
+    [Theory]
+    [InlineData("on", "off", HaIdentity.DANIEL_RODRIGUEZ)]
+    [InlineData("on", "off", HaIdentity.MANUAL)]
+    public void ScreenOff_ByHand_ShouldDisableAutomation(string from, string to, string userId)
     {
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "on");
 
-        _mockHaContext.SimulateStateChange(
-            _entities.Light.Light.EntityId,
-            "on",
-            "off",
-            HaIdentity.DANIEL_RODRIGUEZ
-        );
+        ChangeScreen(from, to, userId, afterTvPower: TimeSpan.FromMinutes(5));
 
         _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Light.MasterSwitch.EntityId);
     }
 
     [Theory]
-    [InlineData("on", "unavailable", HaIdentity.DANIEL_RODRIGUEZ)]
-    [InlineData("unavailable", "on", HaIdentity.MANUAL)]
-    public void TvPowerChange_ShouldNotCountAsScreenChangeByHand(
+    [InlineData("on", "off", HaIdentity.DANIEL_RODRIGUEZ, "on")]
+    [InlineData("on", "off", HaIdentity.MANUAL, "on")]
+    [InlineData("off", "on", HaIdentity.MANUAL, "off")]
+    [InlineData("off", "on", HaIdentity.MANUAL, "on")]
+    public void ScreenChange_WithTheTvPower_ShouldLeaveAutomationAlone(
         string from,
         string to,
-        string userId
+        string userId,
+        string presence
     )
     {
-        // The light is unavailable while the TV is off
-        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
-        _mockHaContext.ClearServiceCalls();
+        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, presence);
 
-        _mockHaContext.SimulateStateChange(_entities.Light.Light.EntityId, from, to, userId);
+        ChangeScreen(from, to, userId, afterTvPower: TimeSpan.FromMilliseconds(8));
 
         _mockHaContext.ShouldHaveNoServiceCalls();
+    }
+
+    private void ChangeScreen(string from, string to, string userId, TimeSpan afterTvPower)
+    {
+        var tvChanged = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, to);
+        _mockHaContext.SetEntityLastChanged(_entities.Display.EntityId, tvChanged);
+        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, to);
+        _mockHaContext.EmitStateChange(
+            new StateChange(
+                _entities.Light.Light,
+                new EntityState { State = from },
+                new EntityState
+                {
+                    State = to,
+                    LastChanged = tvChanged + afterTvPower,
+                    Context = new Context { UserId = userId },
+                }
+            )
+        );
     }
 
     protected override void Dispose(bool disposing)
