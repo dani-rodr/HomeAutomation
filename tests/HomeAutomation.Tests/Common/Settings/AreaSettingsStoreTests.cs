@@ -74,6 +74,51 @@ public sealed class AreaSettingsStoreTests : IDisposable
     }
 
     [Fact]
+    public void SaveSettings_ShouldOnlyStoreSettingsThatDifferFromDefaults()
+    {
+        var settings = _store.GetSettings("bathroom");
+        settings["light"]!["motionOnDelaySeconds"] = 7;
+
+        _store.SaveSettings("bathroom", settings);
+
+        File.ReadAllText(_descriptor.SettingsFilePath)
+            .Should()
+            .Contain("motionOnDelaySeconds: 7")
+            .And.NotContain("masterSwitchDisableDelayMinutes");
+    }
+
+    [Fact]
+    public void SaveSettings_WhenEverythingMatchesDefaults_ShouldRemoveFile()
+    {
+        var settings = _store.GetSettings("bathroom");
+        settings["light"]!["motionOnDelaySeconds"] = DefaultValue("motionOnDelaySeconds");
+        settings["light"]!["masterSwitchDisableDelayMinutes"] = DefaultValue(
+            "masterSwitchDisableDelayMinutes"
+        );
+
+        _store.SaveSettings("bathroom", settings);
+
+        File.Exists(_descriptor.SettingsFilePath).Should().BeFalse();
+    }
+
+    [Fact]
+    public void SaveSettings_WhenFieldsMissing_ShouldUseTheirDefaults()
+    {
+        var partial = new JsonObject
+        {
+            ["light"] = new JsonObject { ["motionOnDelaySeconds"] = 7 },
+        };
+
+        _store.SaveSettings("bathroom", partial).Should().BeEmpty();
+
+        _store
+            .GetSettings("bathroom")["light"]
+            ?["masterSwitchDisableDelayMinutes"]?.GetValue<int>()
+            .Should()
+            .Be(DefaultValue("masterSwitchDisableDelayMinutes"));
+    }
+
+    [Fact]
     public void SaveSettings_WhenInvalid_ShouldReturnErrorsAndNotPublish()
     {
         var settings = _store.GetSettings("bathroom");
@@ -126,6 +171,7 @@ public sealed class AreaSettingsStoreTests : IDisposable
             ?["motionOnDelaySeconds"]?.GetValue<int>()
             .Should()
             .Be(DefaultValue("motionOnDelaySeconds"));
+        File.Exists(_descriptor.SettingsFilePath).Should().BeFalse();
 
         _changeNotifier.Verify(
             x =>
@@ -160,7 +206,7 @@ public sealed class AreaSettingsStoreTests : IDisposable
     }
 
     [Fact]
-    public void GetSettings_WhenYamlMissing_ShouldCreateFileFromDefaults()
+    public void GetSettings_WhenYamlMissing_ShouldUseDefaultsWithoutCreatingFile()
     {
         File.Delete(_descriptor.SettingsFilePath);
 
@@ -168,7 +214,7 @@ public sealed class AreaSettingsStoreTests : IDisposable
 
         var settings = store.GetSettings("bathroom");
 
-        File.Exists(_descriptor.SettingsFilePath).Should().BeTrue();
+        File.Exists(_descriptor.SettingsFilePath).Should().BeFalse();
         settings["light"]
             ?["motionOnDelaySeconds"]?.GetValue<int>()
             .Should()

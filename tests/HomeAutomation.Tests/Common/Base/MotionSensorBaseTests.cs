@@ -297,6 +297,34 @@ public class MotionSensorBaseTests
         );
     }
 
+    [Fact]
+    public void DailyRestart_AfterStartingAgain_ShouldStillWaitForMotionToClear()
+    {
+        Action? scheduledAction = null;
+        _scheduler
+            .Setup(s => s.GetSchedules(It.IsAny<Action>()))
+            .Returns<Action>(action =>
+            {
+                scheduledAction = action;
+                return [];
+            });
+        _mockHaContext.SetEntityState(_smartPresence.EntityId, "on");
+        _sut.StartAutomation();
+        _sut.Dispose();
+        _sut.StartAutomation();
+        _mockHaContext.ClearServiceCalls();
+
+        scheduledAction!.Invoke();
+        _mockHaContext.SimulateStateChange(_smartPresence.EntityId, "on", "off");
+
+        _mockHaContext.ShouldHaveCalledDomainServiceExactly(
+            "button",
+            "press",
+            1,
+            _restart.EntityId
+        );
+    }
+
     private void SetupZoneTestData()
     {
         // Set up zone test data - make zone 0 trigger LogMotionTrigger

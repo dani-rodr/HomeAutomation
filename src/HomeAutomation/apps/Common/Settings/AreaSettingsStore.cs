@@ -63,10 +63,14 @@ public sealed class AreaSettingsStore(
         ArgumentNullException.ThrowIfNull(settings);
         var descriptor = ResolveDescriptor(areaKey);
 
+        var defaults = LoadDefaults(descriptor);
         object typed;
         try
         {
-            typed = DeserializeToType(settings, descriptor.SettingsType);
+            typed = DeserializeToType(
+                Merge(defaults.DeepClone().AsObject(), settings),
+                descriptor.SettingsType
+            );
         }
         catch (Exception ex)
         {
@@ -83,7 +87,7 @@ public sealed class AreaSettingsStore(
             return errors;
         }
 
-        SaveSectionToFile(descriptor, settings);
+        SaveOverrides(descriptor, defaults, typed);
 
         changeNotifier.Publish(
             new AreaSettingsChangedEvent(
@@ -99,9 +103,7 @@ public sealed class AreaSettingsStore(
     public JsonObject ResetSettings(string areaKey)
     {
         var descriptor = ResolveDescriptor(areaKey);
-        var defaultSettings = LoadDefaults(descriptor);
-
-        SaveSectionToFile(descriptor, defaultSettings);
+        DeleteFile(descriptor);
 
         changeNotifier.Publish(
             new AreaSettingsChangedEvent(
@@ -111,21 +113,59 @@ public sealed class AreaSettingsStore(
             )
         );
 
-        return defaultSettings;
+        return GetSettings(areaKey);
     }
 
     private object GetSettingsObject(AreaSettingsDescriptor descriptor)
     {
-        if (!File.Exists(descriptor.SettingsFilePath))
+        var settings = LoadDefaults(descriptor);
+
+        // The file only holds the settings that differ from the defaults
+        if (File.Exists(descriptor.SettingsFilePath))
         {
-            var defaultSettings = LoadDefaults(descriptor);
-            SaveSectionToFile(descriptor, defaultSettings);
-            return DeserializeToType(defaultSettings, descriptor.SettingsType);
+            settings = Merge(settings, LoadSectionFromFile(descriptor));
         }
 
-        // Settings missing from the file, such as newly added ones, come from the defaults
-        var settings = Merge(LoadDefaults(descriptor), LoadSectionFromFile(descriptor));
         return DeserializeToType(settings, descriptor.SettingsType);
+    }
+
+    private static void SaveOverrides(
+        AreaSettingsDescriptor descriptor,
+        JsonObject defaults,
+        object settings
+    )
+    {
+        var overrides = GetOverrides(
+            SerializeToJsonObject(DeserializeToType(defaults, descriptor.SettingsType)),
+            SerializeToJsonObject(settings)
+        );
+
+        if (overrides.Count == 0)
+        {
+            DeleteFile(descriptor);
+            return;
+        }
+
+        SaveSectionToFile(descriptor, overrides);
+    }
+
+    private static JsonObject GetOverrides(JsonObject defaults, JsonObject settings)
+    {
+        var overrides = new JsonObject();
+        foreach (var (key, value) in settings)
+        {
+            if (JsonNode.DeepEquals(defaults[key], value))
+            {
+                continue;
+            }
+
+            overrides[key] =
+                defaults[key] is JsonObject section && value is JsonObject sectionSettings
+                    ? GetOverrides(section, sectionSettings)
+                    : value?.DeepClone();
+        }
+
+        return overrides;
     }
 
     private AreaSettingsDescriptor ResolveDescriptor(string areaKey)
@@ -140,14 +180,6 @@ public sealed class AreaSettingsStore(
 
     private static JsonObject LoadSectionFromFile(AreaSettingsDescriptor descriptor)
     {
-        if (!File.Exists(descriptor.SettingsFilePath))
-        {
-            throw new FileNotFoundException(
-                $"Settings file not found: '{descriptor.SettingsFilePath}'.",
-                descriptor.SettingsFilePath
-            );
-        }
-
         return ParseSection(
             File.ReadAllText(descriptor.SettingsFilePath),
             descriptor,
@@ -203,6 +235,14 @@ public sealed class AreaSettingsStore(
             ?? (root[ToCamelCase(descriptor.SettingsSectionKey)] as JsonObject)!;
 
         return section.DeepClone().AsObject();
+    }
+
+    private static void DeleteFile(AreaSettingsDescriptor descriptor)
+    {
+        if (File.Exists(descriptor.SettingsFilePath))
+        {
+            File.Delete(descriptor.SettingsFilePath);
+        }
     }
 
     private static void SaveSectionToFile(AreaSettingsDescriptor descriptor, JsonObject settings)

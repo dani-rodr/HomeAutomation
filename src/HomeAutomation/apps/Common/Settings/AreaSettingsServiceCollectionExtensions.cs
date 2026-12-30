@@ -14,6 +14,7 @@ public static class AreaSettingsServiceCollectionExtensions
             )
             .AddSingleton<IAreaSettingsChangeNotifier, AreaSettingsChangeNotifier>()
             .AddSingleton<IAreaSettingsStore, AreaSettingsStore>()
-            .AddTransient(typeof(ILiveAppConfig<>), typeof(LiveAreaAppConfig<>));
+            // Shared within an app, so all its services see new settings before it restarts
+            .AddScoped(typeof(ILiveAppConfig<>), typeof(LiveAreaAppConfig<>));
     }
 }
