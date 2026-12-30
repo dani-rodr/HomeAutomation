@@ -65,7 +65,7 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
     }
 
     [Fact]
-    public void LockStateChanged_Unlocked_Should_TurnOnFlytrapAndSendNotification()
+    public void LockStateChanged_Unlocked_Should_TurnOnFlytrapNowAndNotifyAfter5Seconds()
     {
         // Act - Simulate lock being unlocked
         var stateChange = StateChangeHelpers.CreateStateChange(
@@ -75,18 +75,80 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
         );
         _mockHaContext.EmitStateChange(stateChange);
 
-        // Assert - Should turn on flytrap and send unlock notification
+        // Assert - The flytrap doesn't wait, the notification does
         _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Flytrap.EntityId);
-        _mockNotificationServices.Verify(
-            x =>
-                x.NotifyOnePlus13(
-                    "Door was physically unlocked",
-                    It.IsAny<object>(),
-                    "Home Assistant"
-                ),
-            Times.Once,
-            "Should send unlock notification when lock is unlocked"
+        VerifyNotified("Door was physically unlocked", Times.Never());
+
+        _mockHaContext.AdvanceTimeBySeconds(5);
+
+        VerifyNotified("Door was physically unlocked", Times.Once());
+    }
+
+    [Theory]
+    [InlineData(null, "Door opened, physically unlocked")]
+    [InlineData(HaIdentity.DANIEL_RODRIGUEZ, "Door opened, unlocked by Daniel")]
+    public void Unlocked_ThenOpenedWithin5Seconds_Should_SendOneNotification(
+        string? userId,
+        string message
+    )
+    {
+        Unlock(userId);
+        _mockHaContext.AdvanceTimeBySeconds(1);
+        _mockHaContext.EmitStateChange(StateChangeHelpers.DoorOpened(_entities.FrontDoor));
+        _mockHaContext.EmitStateChange(StateChangeHelpers.DoorClosed(_entities.FrontDoor));
+        _mockHaContext.AdvanceTimeBySeconds(10);
+
+        VerifyNotified(message, Times.Once());
+        _mockNotificationServices.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public void Unlocked_ThenOpenedAfter5Seconds_Should_SendBothNotifications()
+    {
+        Unlock();
+        _mockHaContext.AdvanceTimeBySeconds(6);
+        _mockHaContext.EmitStateChange(StateChangeHelpers.DoorOpened(_entities.FrontDoor));
+
+        VerifyNotified("Door was physically unlocked", Times.Once());
+        VerifyNotified("Door is opened", Times.Once());
+        _mockNotificationServices.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public void Unlocked_ThenLockedWithin5Seconds_Should_NotSendUnlockNotification()
+    {
+        Unlock();
+        _mockHaContext.AdvanceTimeBySeconds(2);
+        _mockHaContext.EmitStateChange(
+            StateChangeHelpers.CreateStateChange(
+                _entities.Lock,
+                HaEntityStates.UNLOCKED,
+                HaEntityStates.LOCKED
+            )
         );
+        _mockHaContext.AdvanceTimeBySeconds(10);
+
+        _mockNotificationServices.Verify(
+            x => x.NotifyOnePlus13("clear_notification", It.IsAny<object>(), null),
+            Times.Once
+        );
+        _mockNotificationServices.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public void Unlocked_ThenLockedAndOpened_Should_NotMentionTheEarlierUnlock()
+    {
+        Unlock();
+        _mockHaContext.EmitStateChange(
+            StateChangeHelpers.CreateStateChange(
+                _entities.Lock,
+                HaEntityStates.UNLOCKED,
+                HaEntityStates.LOCKED
+            )
+        );
+        _mockHaContext.EmitStateChange(StateChangeHelpers.DoorOpened(_entities.FrontDoor));
+
+        VerifyNotified("Door is opened", Times.Once());
     }
 
     [Fact]
@@ -530,6 +592,22 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
 
     #endregion
 
+
+    private void Unlock(string? userId = null) =>
+        _mockHaContext.EmitStateChange(
+            StateChangeHelpers.CreateStateChange(
+                _entities.Lock,
+                HaEntityStates.LOCKED,
+                HaEntityStates.UNLOCKED,
+                userId
+            )
+        );
+
+    private void VerifyNotified(string message, Times times) =>
+        _mockNotificationServices.Verify(
+            x => x.NotifyOnePlus13(message, It.IsAny<object>(), "Home Assistant"),
+            times
+        );
 
     protected override void Dispose(bool disposing)
     {

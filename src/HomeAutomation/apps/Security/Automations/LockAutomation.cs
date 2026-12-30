@@ -10,6 +10,10 @@ public class LockAutomation(
     private const string LOCK_TAG = "lock";
     private const string LOCK_ACTION = "LOCK_ACTION";
     private const int AUTO_LOCK_IN_MINUTES = 5;
+    private const int WAIT_FOR_DOOR_IN_SECONDS = 5;
+
+    // An unlock that hasn't been notified yet, because the door may be about to open
+    private StateChange? _pendingUnlock;
 
     protected override IEnumerable<IDisposable> GetPersistentAutomations() => [];
 
@@ -20,6 +24,9 @@ public class LockAutomation(
 
         yield return @lock.OnLocked().Subscribe(HandleDoorLocked);
         yield return @lock.OnUnlocked().Subscribe(HandleDoorUnlocked);
+        yield return @lock
+            .OnUnlocked(new(Seconds: WAIT_FOR_DOOR_IN_SECONDS))
+            .Subscribe(_ => SendPendingUnlockNotification());
         yield return @lock
             .OnUnlocked(new(Minutes: AUTO_LOCK_IN_MINUTES))
             .Where(_ => door.IsClosed() && ShouldAutoLockUnlockedDoor)
@@ -62,29 +69,28 @@ public class LockAutomation(
     private void HandleDoorLocked(StateChange e)
     {
         entities.Flytrap.TurnOff();
+        _pendingUnlock = null;
         ClearLockNotification(e);
     }
 
     private void HandleDoorUnlocked(StateChange e)
     {
         entities.Flytrap.TurnOn();
-        SendUnlockedNotification(e);
+        _pendingUnlock = e;
     }
 
     private void ClearLockNotification(StateChange e) =>
         services.NotifyOnePlus13(message: "clear_notification", data: new { tag = LOCK_TAG });
 
-    private void SendUnlockedNotification(StateChange e)
+    private void SendPendingUnlockNotification()
     {
-        var message = $"Door was unlocked by {e.Username()}";
-
-        if (e.IsPhysicallyOperated())
+        if (TakePendingUnlock() is not { } unlock)
         {
-            message = "Door was physically unlocked";
+            return;
         }
 
         services.NotifyOnePlus13(
-            message: message,
+            message: $"Door was {DescribeUnlock(unlock)}",
             data: GetBaseNotificationData(
                 "mdi:lock-open-variant",
                 new[] { new { action = LOCK_ACTION, title = "Lock" } }
@@ -95,10 +101,17 @@ public class LockAutomation(
 
     private void SendDoorOpenedNotification(StateChange e) =>
         services.NotifyOnePlus13(
-            message: "Door is opened",
+            message: TakePendingUnlock() is { } unlock
+                ? $"Door opened, {DescribeUnlock(unlock)}"
+                : "Door is opened",
             data: GetBaseNotificationData("mdi:door-open"),
             title: "Home Assistant"
         );
+
+    private StateChange? TakePendingUnlock() => Interlocked.Exchange(ref _pendingUnlock, null);
+
+    private static string DescribeUnlock(StateChange e) =>
+        e.IsPhysicallyOperated() ? "physically unlocked" : $"unlocked by {e.Username()}";
 
     private object GetBaseNotificationData(string icon, object? actions = null) =>
         new
