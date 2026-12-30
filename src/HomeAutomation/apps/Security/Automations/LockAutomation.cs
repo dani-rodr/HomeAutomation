@@ -100,11 +100,11 @@ public class LockAutomation(
             title: "Home Assistant"
         );
 
-    private static object GetBaseNotificationData(string icon, object? actions = null) =>
+    private object GetBaseNotificationData(string icon, object? actions = null) =>
         new
         {
             tag = LOCK_TAG,
-            clickAction = "entityId:lock.front_door_2",
+            clickAction = $"entityId:{entities.Lock.EntityId}",
             visibility = "public",
             notification_icon = icon,
             persistent = true,

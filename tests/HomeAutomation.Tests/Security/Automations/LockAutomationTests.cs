@@ -156,7 +156,12 @@ public class LockAutomationTests : AutomationTestBase<LockAutomation>
 
         // Assert - Should send door opened notification
         _mockNotificationServices.Verify(
-            x => x.NotifyOnePlus13("Door is opened", It.IsAny<object>(), "Home Assistant"),
+            x =>
+                x.NotifyOnePlus13(
+                    "Door is opened",
+                    It.Is<object>(data => $"{data}".Contains("entityId:lock.lock_wrapper")),
+                    "Home Assistant"
+                ),
             Times.Once,
             "Should send door opened notification when door opens"
         );

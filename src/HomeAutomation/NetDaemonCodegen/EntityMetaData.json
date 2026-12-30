@@ -4,11 +4,6 @@
       "domain": "light",
       "entities": [
         {
-          "id": "light.baby_camera_floodlight_timed",
-          "friendlyName": "Baby Camera Floodlight (Timed)",
-          "cSharpName": "BabyCameraFloodlightTimed"
-        },
-        {
           "id": "light.bathroom_lights",
           "friendlyName": "Bathroom Lights",
           "cSharpName": "BathroomLights"
@@ -341,11 +336,6 @@
           "cSharpName": "LgWebosTvOled42c4psa"
         },
         {
-          "id": "media_player.living_room_baby_camera_speaker",
-          "friendlyName": "Baby Camera Speaker",
-          "cSharpName": "LivingRoomBabyCameraSpeaker"
-        },
-        {
           "id": "media_player.living_room_tv",
           "friendlyName": "Living Room TV",
           "cSharpName": "LivingRoomTv"
@@ -660,6 +650,11 @@
           "cSharpName": "AutoTurnOnCharger"
         },
         {
+          "id": "automation.mi_scale_open_openscale_for_daniel",
+          "friendlyName": "Mi Scale: Open openScale for Daniel",
+          "cSharpName": "MiScaleOpenOpenscaleForDaniel"
+        },
+        {
           "id": "automation.set_theme",
           "friendlyName": "Home Assistant Started",
           "cSharpName": "SetTheme"
@@ -710,11 +705,6 @@
           "id": "binary_sensor.athena_home",
           "friendlyName": "Athena Home",
           "cSharpName": "AthenaHome"
-        },
-        {
-          "id": "binary_sensor.baby_camera_noise",
-          "friendlyName": "Baby Camera Noise",
-          "cSharpName": "BabyCameraNoise"
         },
         {
           "id": "binary_sensor.backups_stale",
@@ -887,19 +877,9 @@
           "cSharpName": "FlytrapCloudConnection"
         },
         {
-          "id": "binary_sensor.flytrap_overheated",
-          "friendlyName": "Flytrap Overheated",
-          "cSharpName": "FlytrapOverheated"
-        },
-        {
           "id": "binary_sensor.front_door",
           "friendlyName": "Front Door Door",
           "cSharpName": "FrontDoor"
-        },
-        {
-          "id": "binary_sensor.front_door_ui_wrapper",
-          "friendlyName": "Front Door UI",
-          "cSharpName": "FrontDoorUiWrapper"
         },
         {
           "id": "binary_sensor.guest_focus",
@@ -977,9 +957,9 @@
           "cSharpName": "KrzlKioskScreensaver"
         },
         {
-          "id": "binary_sensor.living_room_baby_camera_onvif_connection",
-          "friendlyName": "Baby Camera ONVIF connection",
-          "cSharpName": "LivingRoomBabyCameraOnvifConnection"
+          "id": "binary_sensor.living_room_front_door_batteries_charging",
+          "friendlyName": "Front Door Batteries Charging",
+          "cSharpName": "LivingRoomFrontDoorBatteriesCharging"
         },
         {
           "id": "binary_sensor.living_room_presence_sensors",
@@ -990,6 +970,11 @@
           "id": "binary_sensor.matter_server_running",
           "friendlyName": "Matter Server Running",
           "cSharpName": "MatterServerRunning"
+        },
+        {
+          "id": "binary_sensor.meralco_bill_sign_in_needed",
+          "friendlyName": "Meralco Bill Sign-in needed",
+          "cSharpName": "MeralcoBillSignInNeeded"
         },
         {
           "id": "binary_sensor.mipad",
@@ -1519,61 +1504,6 @@
           "cSharpName": "AcLaunchApp"
         },
         {
-          "id": "button.baby_camera_calibrate",
-          "friendlyName": "Baby Camera Calibrate",
-          "cSharpName": "BabyCameraCalibrate"
-        },
-        {
-          "id": "button.baby_camera_format_sd_card",
-          "friendlyName": "Baby Camera Format SD Card",
-          "cSharpName": "BabyCameraFormatSdCard"
-        },
-        {
-          "id": "button.baby_camera_launch_app",
-          "friendlyName": "Launch App",
-          "cSharpName": "BabyCameraLaunchApp"
-        },
-        {
-          "id": "button.baby_camera_manual_alarm_start",
-          "friendlyName": "Baby Camera Manual Alarm Start",
-          "cSharpName": "BabyCameraManualAlarmStart"
-        },
-        {
-          "id": "button.baby_camera_manual_alarm_stop",
-          "friendlyName": "Baby Camera Manual Alarm Stop",
-          "cSharpName": "BabyCameraManualAlarmStop"
-        },
-        {
-          "id": "button.baby_camera_move_down",
-          "friendlyName": "Baby Camera Move Down",
-          "cSharpName": "BabyCameraMoveDown"
-        },
-        {
-          "id": "button.baby_camera_move_left",
-          "friendlyName": "Baby Camera Move Left",
-          "cSharpName": "BabyCameraMoveLeft"
-        },
-        {
-          "id": "button.baby_camera_move_right",
-          "friendlyName": "Baby Camera Move Right",
-          "cSharpName": "BabyCameraMoveRight"
-        },
-        {
-          "id": "button.baby_camera_move_up",
-          "friendlyName": "Baby Camera Move Up",
-          "cSharpName": "BabyCameraMoveUp"
-        },
-        {
-          "id": "button.baby_camera_reboot",
-          "friendlyName": "Baby Camera Reboot",
-          "cSharpName": "BabyCameraReboot"
-        },
-        {
-          "id": "button.baby_camera_sync_time",
-          "friendlyName": "Baby Camera Sync Time",
-          "cSharpName": "BabyCameraSyncTime"
-        },
-        {
           "id": "button.bathroom_lights_restart",
           "friendlyName": "Bathroom Lights Restart",
           "cSharpName": "BathroomLightsRestart"
@@ -1819,6 +1749,11 @@
           "cSharpName": "ManualTrackerButtonDaniel"
         },
         {
+          "id": "button.meralco_bill_refresh",
+          "friendlyName": "Meralco Bill Refresh",
+          "cSharpName": "MeralcoBillRefresh"
+        },
+        {
           "id": "button.mipad_esphome_apply_audio_fix",
           "friendlyName": "Mipad Esphome Apply Audio Fix",
           "cSharpName": "MipadEsphomeApplyAudioFix"
@@ -1942,11 +1877,6 @@
           "id": "button.watchman_create_report_file",
           "friendlyName": "Watchman Create Report File",
           "cSharpName": "WatchmanCreateReportFile"
-        },
-        {
-          "id": "button.watchman_report",
-          "friendlyName": "Watchman Report",
-          "cSharpName": "WatchmanReport"
         },
         {
           "id": "button.xiaomi_sg_753990712_cpa4_reset_filter_life_a_4_1",
@@ -2746,41 +2676,6 @@
           "id": "number.ac_temperature_step",
           "friendlyName": "AC Temperature Step",
           "cSharpName": "AcTemperatureStep"
-        },
-        {
-          "id": "number.baby_camera_microphone_volume",
-          "friendlyName": "Baby Camera Microphone - Volume",
-          "cSharpName": "BabyCameraMicrophoneVolume"
-        },
-        {
-          "id": "number.baby_camera_motion_detection_digital_sensitivity",
-          "friendlyName": "Baby Camera Motion Detection - Digital Sensitivity",
-          "cSharpName": "BabyCameraMotionDetectionDigitalSensitivity"
-        },
-        {
-          "id": "number.baby_camera_movement_angle",
-          "friendlyName": "Baby Camera Movement Angle",
-          "cSharpName": "BabyCameraMovementAngle"
-        },
-        {
-          "id": "number.baby_camera_siren_duration",
-          "friendlyName": "Baby Camera Siren duration",
-          "cSharpName": "BabyCameraSirenDuration"
-        },
-        {
-          "id": "number.baby_camera_siren_volume",
-          "friendlyName": "Baby Camera Siren volume",
-          "cSharpName": "BabyCameraSirenVolume"
-        },
-        {
-          "id": "number.baby_camera_speaker_volume",
-          "friendlyName": "Baby Camera Speaker - Volume",
-          "cSharpName": "BabyCameraSpeakerVolume"
-        },
-        {
-          "id": "number.baby_camera_spotlight_intensity",
-          "friendlyName": "Baby Camera Spotlight Intensity",
-          "cSharpName": "BabyCameraSpotlightIntensity"
         },
         {
           "id": "number.baseus_tag_calibration_ref_power_at_1m_0_for_default",
@@ -3858,76 +3753,6 @@
           "cSharpName": "AcExternalTemperatureSensor"
         },
         {
-          "id": "select.baby_camera_automatic_alarm",
-          "friendlyName": "Baby Camera Automatic Alarm",
-          "cSharpName": "BabyCameraAutomaticAlarm"
-        },
-        {
-          "id": "select.baby_camera_automatic_reboot_time",
-          "friendlyName": "Baby Camera Automatic Reboot - Time",
-          "cSharpName": "BabyCameraAutomaticRebootTime"
-        },
-        {
-          "id": "select.baby_camera_baby_cry_detection",
-          "friendlyName": "Baby Camera Baby Cry Detection",
-          "cSharpName": "BabyCameraBabyCryDetection"
-        },
-        {
-          "id": "select.baby_camera_light_frequency",
-          "friendlyName": "Baby Camera Light Frequency",
-          "cSharpName": "BabyCameraLightFrequency"
-        },
-        {
-          "id": "select.baby_camera_motion_detection",
-          "friendlyName": "Baby Camera Motion Detection",
-          "cSharpName": "BabyCameraMotionDetection"
-        },
-        {
-          "id": "select.baby_camera_move_to_preset",
-          "friendlyName": "Baby Camera Move to Preset",
-          "cSharpName": "BabyCameraMoveToPreset"
-        },
-        {
-          "id": "select.baby_camera_night_vision",
-          "friendlyName": "Baby Camera Night Vision",
-          "cSharpName": "BabyCameraNightVision"
-        },
-        {
-          "id": "select.baby_camera_night_vision_switching",
-          "friendlyName": "Baby Camera Night Vision Switching",
-          "cSharpName": "BabyCameraNightVisionSwitching"
-        },
-        {
-          "id": "select.baby_camera_patrol_mode",
-          "friendlyName": "Baby Camera Patrol Mode",
-          "cSharpName": "BabyCameraPatrolMode"
-        },
-        {
-          "id": "select.baby_camera_person_detection",
-          "friendlyName": "Baby Camera Person Detection",
-          "cSharpName": "BabyCameraPersonDetection"
-        },
-        {
-          "id": "select.baby_camera_siren_type",
-          "friendlyName": "Baby Camera Siren Type",
-          "cSharpName": "BabyCameraSirenType"
-        },
-        {
-          "id": "select.baby_camera_spotlight_on_off_for",
-          "friendlyName": "Baby Camera Spotlight on/off for",
-          "cSharpName": "BabyCameraSpotlightOnOffFor"
-        },
-        {
-          "id": "select.baby_camera_tamper_detection",
-          "friendlyName": "Baby Camera Tamper Detection",
-          "cSharpName": "BabyCameraTamperDetection"
-        },
-        {
-          "id": "select.baby_camera_timezone",
-          "friendlyName": "Baby Camera Timezone",
-          "cSharpName": "BabyCameraTimezone"
-        },
-        {
           "id": "select.bathroom_lights_light_preset",
           "friendlyName": "Bathroom Lights Light preset",
           "cSharpName": "BathroomLightsLightPreset"
@@ -4053,11 +3878,6 @@
           "cSharpName": "LaptopChargerPowerOnBehavior"
         },
         {
-          "id": "select.living_room_baby_camera_spotlight_intensity",
-          "friendlyName": "Baby Camera Spotlight Intensity",
-          "cSharpName": "LivingRoomBabyCameraSpotlightIntensity"
-        },
-        {
           "id": "select.mipad_esphome_assistant",
           "friendlyName": "Mipad Esphome Assistant",
           "cSharpName": "MipadEsphomeAssistant"
@@ -4128,19 +3948,19 @@
           "cSharpName": "PantryMotionSensorOutPinLevel"
         },
         {
+          "id": "select.pressure_cooker_indicator_light_mode",
+          "friendlyName": "Pressure Cooker Indicator light mode",
+          "cSharpName": "PressureCookerIndicatorLightMode"
+        },
+        {
+          "id": "select.pressure_cooker_power_on_behavior",
+          "friendlyName": "Pressure Cooker Power-on behavior",
+          "cSharpName": "PressureCookerPowerOnBehavior"
+        },
+        {
           "id": "select.rgb_light_strip_light_preset",
           "friendlyName": "RGB Light Strip Light preset",
           "cSharpName": "RgbLightStripLightPreset"
-        },
-        {
-          "id": "select.rice_cooker_indicator_light_mode",
-          "friendlyName": "Rice Cooker Indicator light mode",
-          "cSharpName": "RiceCookerIndicatorLightMode"
-        },
-        {
-          "id": "select.rice_cooker_power_on_behavior",
-          "friendlyName": "Rice Cooker Power-on behavior",
-          "cSharpName": "RiceCookerPowerOnBehavior"
         },
         {
           "id": "select.sala_lights_2_light_preset",
@@ -4293,26 +4113,6 @@
           "id": "sensor.automations",
           "friendlyName": "Home Assistant Automations",
           "cSharpName": "Automations"
-        },
-        {
-          "id": "sensor.baby_camera_last_automatic_reboot_time",
-          "friendlyName": "Baby Camera Last Automatic Reboot Time",
-          "cSharpName": "BabyCameraLastAutomaticRebootTime"
-        },
-        {
-          "id": "sensor.baby_camera_link_type",
-          "friendlyName": "Baby Camera Link Type",
-          "cSharpName": "BabyCameraLinkType"
-        },
-        {
-          "id": "sensor.baby_camera_network_ssid",
-          "friendlyName": "Baby Camera Network SSID",
-          "cSharpName": "BabyCameraNetworkSsid"
-        },
-        {
-          "id": "sensor.baby_camera_recordings_synchronization",
-          "friendlyName": "Baby Camera Recordings Synchronization",
-          "cSharpName": "BabyCameraRecordingsSynchronization"
         },
         {
           "id": "sensor.backup_backup_manager_state",
@@ -5005,9 +4805,44 @@
           "cSharpName": "MediaPlayers"
         },
         {
-          "id": "sensor.meralco_electricity_rates_rate_trend",
-          "friendlyName": "Meralco Electricity Rates Rate Trend",
-          "cSharpName": "MeralcoElectricityRatesRateTrend"
+          "id": "sensor.meralco_bill_bill_date",
+          "friendlyName": "Meralco Bill Bill date",
+          "cSharpName": "MeralcoBillBillDate"
+        },
+        {
+          "id": "sensor.meralco_bill_bill_first_seen",
+          "friendlyName": "Meralco Bill Bill first seen",
+          "cSharpName": "MeralcoBillBillFirstSeen"
+        },
+        {
+          "id": "sensor.meralco_bill_due_date",
+          "friendlyName": "Meralco Bill Due date",
+          "cSharpName": "MeralcoBillDueDate"
+        },
+        {
+          "id": "sensor.meralco_bill_last_update",
+          "friendlyName": "Meralco Bill Last update",
+          "cSharpName": "MeralcoBillLastUpdate"
+        },
+        {
+          "id": "sensor.meralco_bill_next_reading_date",
+          "friendlyName": "Meralco Bill Next meter reading",
+          "cSharpName": "MeralcoBillNextReadingDate"
+        },
+        {
+          "id": "sensor.meralco_bill_period_end",
+          "friendlyName": "Meralco Bill Billing period end",
+          "cSharpName": "MeralcoBillPeriodEnd"
+        },
+        {
+          "id": "sensor.meralco_bill_period_start",
+          "friendlyName": "Meralco Bill Billing period start",
+          "cSharpName": "MeralcoBillPeriodStart"
+        },
+        {
+          "id": "sensor.meralco_bill_session_expires",
+          "friendlyName": "Meralco Bill Sign-in expires",
+          "cSharpName": "MeralcoBillSessionExpires"
         },
         {
           "id": "sensor.mi_watch_lite_79a6_area",
@@ -5203,16 +5038,6 @@
           "id": "sensor.persons",
           "friendlyName": "Home Assistant Persons",
           "cSharpName": "Persons"
-        },
-        {
-          "id": "sensor.real_debrid_download_link",
-          "friendlyName": "Real Debrid Download Link",
-          "cSharpName": "RealDebridDownloadLink"
-        },
-        {
-          "id": "sensor.real_debrid_expiration",
-          "friendlyName": "Real Debrid Expiration",
-          "cSharpName": "RealDebridExpiration"
         },
         {
           "id": "sensor.recent_entity_updates",
@@ -6204,7 +6029,7 @@
         {
           "jsonName": "person",
           "cSharpName": "Person",
-          "clrType": null
+          "clrType": "System.String"
         },
         {
           "jsonName": "android.bigText",
@@ -6668,16 +6493,6 @@
           "cSharpName": "AdguardHomeSafeSearchesEnforced"
         },
         {
-          "id": "sensor.aud_to_php_exchange_rate",
-          "friendlyName": "AUD to PHP Exchange Rate",
-          "cSharpName": "AudToPhpExchangeRate"
-        },
-        {
-          "id": "sensor.baby_camera_rssi",
-          "friendlyName": "Baby Camera RSSI",
-          "cSharpName": "BabyCameraRssi"
-        },
-        {
           "id": "sensor.backup_last_successful_automatic_backup_size",
           "friendlyName": "Backup Last successful automatic backup size",
           "cSharpName": "BackupLastSuccessfulAutomaticBackupSize"
@@ -7124,7 +6939,7 @@
         },
         {
           "id": "sensor.energy_bedlights_cost",
-          "friendlyName": "Bed Lights  Energy cost",
+          "friendlyName": "Energy bed lights cost",
           "cSharpName": "EnergyBedlightsCost"
         },
         {
@@ -7139,7 +6954,7 @@
         },
         {
           "id": "sensor.energy_consumption_cost",
-          "friendlyName": "S31 Plug 1 (Fridge) Energy cost",
+          "friendlyName": "Energy fridge cost",
           "cSharpName": "EnergyConsumptionCost"
         },
         {
@@ -7203,6 +7018,16 @@
           "cSharpName": "EnergyPcCost2"
         },
         {
+          "id": "sensor.energy_pressure_cooker",
+          "friendlyName": "Pressure Cooker Energy",
+          "cSharpName": "EnergyPressureCooker"
+        },
+        {
+          "id": "sensor.energy_pressure_cooker_cost",
+          "friendlyName": "Energy pressure cooker cost",
+          "cSharpName": "EnergyPressureCookerCost"
+        },
+        {
           "id": "sensor.energy_projector",
           "friendlyName": "Energy (Projector)",
           "cSharpName": "EnergyProjector"
@@ -7213,18 +7038,8 @@
           "cSharpName": "EnergyProjectorCost"
         },
         {
-          "id": "sensor.energy_rice_cooker",
-          "friendlyName": "Rice Cooker Energy",
-          "cSharpName": "EnergyRiceCooker"
-        },
-        {
-          "id": "sensor.energy_rice_cooker_cost",
-          "friendlyName": "Energy rice cooker cost",
-          "cSharpName": "EnergyRiceCookerCost"
-        },
-        {
           "id": "sensor.energy_sala_fan_cost",
-          "friendlyName": "Energy (Stand Fan) cost",
+          "friendlyName": "Energy stand fan cost",
           "cSharpName": "EnergySalaFanCost"
         },
         {
@@ -7234,7 +7049,7 @@
         },
         {
           "id": "sensor.energy_sala_lights_1_cost",
-          "friendlyName": "Sala Lights Energy cost",
+          "friendlyName": "Energy sala lights cost",
           "cSharpName": "EnergySalaLights1Cost"
         },
         {
@@ -7259,7 +7074,7 @@
         },
         {
           "id": "sensor.energy_unaccounted_estimate_3kw_cost",
-          "friendlyName": "Energy (Miscellaneous) cost",
+          "friendlyName": "Energy miscellaneous cost",
           "cSharpName": "EnergyUnaccountedEstimate3kwCost"
         },
         {
@@ -7276,11 +7091,6 @@
           "id": "sensor.energy_water_dispenser_cost_2",
           "friendlyName": "Energy water dispenser cost",
           "cSharpName": "EnergyWaterDispenserCost2"
-        },
-        {
-          "id": "sensor.energy_work_laptop_cost",
-          "friendlyName": "sensor Cost",
-          "cSharpName": "EnergyWorkLaptopCost"
         },
         {
           "id": "sensor.esphome_cpu_percent",
@@ -7503,6 +7313,16 @@
           "cSharpName": "LaptopChargerPower"
         },
         {
+          "id": "sensor.living_room_front_door_steady_battery_voltage",
+          "friendlyName": "Front Door Steady Battery Voltage",
+          "cSharpName": "LivingRoomFrontDoorSteadyBatteryVoltage"
+        },
+        {
+          "id": "sensor.living_room_front_door_usual_battery_voltage_2_h",
+          "friendlyName": "Front Door Usual Battery Voltage (2 h)",
+          "cSharpName": "LivingRoomFrontDoorUsualBatteryVoltage2H"
+        },
+        {
           "id": "sensor.matter_server_cpu_percent",
           "friendlyName": "Matter Server CPU percent",
           "cSharpName": "MatterServerCpuPercent"
@@ -7513,24 +7333,59 @@
           "cSharpName": "MatterServerMemoryPercent"
         },
         {
-          "id": "sensor.meralco_electricity_rates_generation_charge",
-          "friendlyName": "Meralco Electricity Rates Generation Charge",
-          "cSharpName": "MeralcoElectricityRatesGenerationCharge"
+          "id": "sensor.meralco_bill_amount_due",
+          "friendlyName": "Meralco Bill Amount due",
+          "cSharpName": "MeralcoBillAmountDue"
         },
         {
-          "id": "sensor.meralco_electricity_rates_rate",
-          "friendlyName": "Meralco Electricity Rates Rate",
-          "cSharpName": "MeralcoElectricityRatesRate"
+          "id": "sensor.meralco_bill_applied_credits",
+          "friendlyName": "Meralco Bill Applied credits",
+          "cSharpName": "MeralcoBillAppliedCredits"
         },
         {
-          "id": "sensor.meralco_electricity_rates_rate_change",
-          "friendlyName": "Meralco Electricity Rates Rate Change",
-          "cSharpName": "MeralcoElectricityRatesRateChange"
+          "id": "sensor.meralco_bill_bill_amount",
+          "friendlyName": "Meralco Bill Bill amount",
+          "cSharpName": "MeralcoBillBillAmount"
         },
         {
-          "id": "sensor.meralco_electricity_rates_rate_change_percent",
-          "friendlyName": "Meralco Electricity Rates Rate Change Percent",
-          "cSharpName": "MeralcoElectricityRatesRateChangePercent"
+          "id": "sensor.meralco_bill_consumption",
+          "friendlyName": "Meralco Bill Consumption",
+          "cSharpName": "MeralcoBillConsumption"
+        },
+        {
+          "id": "sensor.meralco_bill_daily_consumption",
+          "friendlyName": "Meralco Bill Average daily consumption",
+          "cSharpName": "MeralcoBillDailyConsumption"
+        },
+        {
+          "id": "sensor.meralco_bill_daily_cost",
+          "friendlyName": "Meralco Bill Average daily cost",
+          "cSharpName": "MeralcoBillDailyCost"
+        },
+        {
+          "id": "sensor.meralco_bill_electricity_cost",
+          "friendlyName": "Meralco Bill Electricity cost",
+          "cSharpName": "MeralcoBillElectricityCost"
+        },
+        {
+          "id": "sensor.meralco_bill_meter_reading",
+          "friendlyName": "Meralco Bill Meter reading",
+          "cSharpName": "MeralcoBillMeterReading"
+        },
+        {
+          "id": "sensor.meralco_bill_monthly_consumption",
+          "friendlyName": "Meralco Bill Average monthly consumption",
+          "cSharpName": "MeralcoBillMonthlyConsumption"
+        },
+        {
+          "id": "sensor.meralco_bill_posting_delay",
+          "friendlyName": "Meralco Bill Bill posting delay",
+          "cSharpName": "MeralcoBillPostingDelay"
+        },
+        {
+          "id": "sensor.meralco_bill_rate",
+          "friendlyName": "Meralco Bill Rate",
+          "cSharpName": "MeralcoBillRate"
         },
         {
           "id": "sensor.mi_body_composition_scale_b3e1_impedance",
@@ -7733,29 +7588,24 @@
           "cSharpName": "PantryMotionSensorUptimeSensor"
         },
         {
-          "id": "sensor.real_debrid_remaining_days",
-          "friendlyName": "Real Debrid Remaining Days",
-          "cSharpName": "RealDebridRemainingDays"
+          "id": "sensor.pressure_cooker_current",
+          "friendlyName": "Pressure Cooker Current",
+          "cSharpName": "PressureCookerCurrent"
         },
         {
-          "id": "sensor.rice_cooker_current",
-          "friendlyName": "Rice Cooker Current",
-          "cSharpName": "RiceCookerCurrent"
+          "id": "sensor.pressure_cooker_power",
+          "friendlyName": "Pressure Cooker Power",
+          "cSharpName": "PressureCookerPower"
         },
         {
-          "id": "sensor.rice_cooker_power",
-          "friendlyName": "Rice Cooker Power",
-          "cSharpName": "RiceCookerPower"
+          "id": "sensor.pressure_cooker_total_energy",
+          "friendlyName": "Pressure Cooker Total energy",
+          "cSharpName": "PressureCookerTotalEnergy"
         },
         {
-          "id": "sensor.rice_cooker_total_energy",
-          "friendlyName": "Rice Cooker Total energy",
-          "cSharpName": "RiceCookerTotalEnergy"
-        },
-        {
-          "id": "sensor.rice_cooker_voltage",
-          "friendlyName": "Rice Cooker Voltage",
-          "cSharpName": "RiceCookerVoltage"
+          "id": "sensor.pressure_cooker_voltage",
+          "friendlyName": "Pressure Cooker Voltage",
+          "cSharpName": "PressureCookerVoltage"
         },
         {
           "id": "sensor.sala_motion_sensor_g0_move_energy",
@@ -7879,7 +7729,7 @@
         },
         {
           "id": "sensor.smart_plug_power_meter_cost",
-          "friendlyName": "Energy (AC) cost",
+          "friendlyName": "Energy ac cost",
           "cSharpName": "SmartPlugPowerMeterCost"
         },
         {
@@ -7963,11 +7813,6 @@
           "cSharpName": "SystemMonitorMemoryUse"
         },
         {
-          "id": "sensor.system_monitor_processor_temperature",
-          "friendlyName": "System Monitor Processor temperature",
-          "cSharpName": "SystemMonitorProcessorTemperature"
-        },
-        {
           "id": "sensor.system_monitor_processor_use",
           "friendlyName": "System Monitor Processor use",
           "cSharpName": "SystemMonitorProcessorUse"
@@ -7983,11 +7828,6 @@
           "cSharpName": "TemperatureWeather"
         },
         {
-          "id": "sensor.usd_to_php_exchange_rate",
-          "friendlyName": "USD to PHP Exchange Rate",
-          "cSharpName": "UsdToPhpExchangeRate"
-        },
-        {
           "id": "sensor.watchman_missing_actions",
           "friendlyName": "Watchman Missing Actions",
           "cSharpName": "WatchmanMissingActions"
@@ -7996,11 +7836,6 @@
           "id": "sensor.watchman_missing_entities",
           "friendlyName": "Watchman Missing Entities",
           "cSharpName": "WatchmanMissingEntities"
-        },
-        {
-          "id": "sensor.watchman_missing_services",
-          "friendlyName": "Watchman watchman_missing_services",
-          "cSharpName": "WatchmanMissingServices"
         },
         {
           "id": "sensor.watchman_parse_duration",
@@ -8048,14 +7883,14 @@
           "cSharpName": "WattagePantryLights"
         },
         {
+          "id": "sensor.wattage_pressure_cooker",
+          "friendlyName": "Pressure Cooker Wattage",
+          "cSharpName": "WattagePressureCooker"
+        },
+        {
           "id": "sensor.wattage_projector",
           "friendlyName": "Projector Wattage (Projector)",
           "cSharpName": "WattageProjector"
-        },
-        {
-          "id": "sensor.wattage_rice_cooker",
-          "friendlyName": "Rice Cooker Wattage",
-          "cSharpName": "WattageRiceCooker"
         },
         {
           "id": "sensor.wattage_sala_lights",
@@ -8543,6 +8378,71 @@
           "jsonName": "failed",
           "cSharpName": "Failed",
           "clrType": "System.Collections.Generic.IReadOnlyList\u00601[System.String]"
+        },
+        {
+          "jsonName": "age_coverage_ratio",
+          "cSharpName": "AgeCoverageRatio",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "source_value_valid",
+          "cSharpName": "SourceValueValid",
+          "clrType": "System.Boolean"
+        },
+        {
+          "jsonName": "generation",
+          "cSharpName": "Generation",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "transmission",
+          "cSharpName": "Transmission",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "system_loss",
+          "cSharpName": "SystemLoss",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "distribution",
+          "cSharpName": "Distribution",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "senior_citizen",
+          "cSharpName": "SeniorCitizen",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "government_taxes",
+          "cSharpName": "GovernmentTaxes",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "universal_charges",
+          "cSharpName": "UniversalCharges",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "fit_all",
+          "cSharpName": "FitAll",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "gea_all",
+          "cSharpName": "GeaAll",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "lifeline",
+          "cSharpName": "Lifeline",
+          "clrType": "System.Double"
+        },
+        {
+          "jsonName": "applied_credits",
+          "cSharpName": "AppliedCredits",
+          "clrType": "System.Double"
         }
       ]
     },
@@ -8742,131 +8642,6 @@
           "id": "switch.auto_calibrate",
           "friendlyName": "Auto Calibrate",
           "cSharpName": "AutoCalibrate"
-        },
-        {
-          "id": "switch.baby_camera_auto_track",
-          "friendlyName": "Baby Camera Auto Track",
-          "cSharpName": "BabyCameraAutoTrack"
-        },
-        {
-          "id": "switch.baby_camera_automatic_reboot",
-          "friendlyName": "Baby Camera Automatic Reboot",
-          "cSharpName": "BabyCameraAutomaticReboot"
-        },
-        {
-          "id": "switch.baby_camera_automatically_upgrade_firmware",
-          "friendlyName": "Baby Camera Automatically Upgrade Firmware",
-          "cSharpName": "BabyCameraAutomaticallyUpgradeFirmware"
-        },
-        {
-          "id": "switch.baby_camera_diagnose_mode",
-          "friendlyName": "Baby Camera Diagnose Mode",
-          "cSharpName": "BabyCameraDiagnoseMode"
-        },
-        {
-          "id": "switch.baby_camera_flip",
-          "friendlyName": "Baby Camera Flip",
-          "cSharpName": "BabyCameraFlip"
-        },
-        {
-          "id": "switch.baby_camera_indicator_led",
-          "friendlyName": "Baby Camera Indicator LED",
-          "cSharpName": "BabyCameraIndicatorLed"
-        },
-        {
-          "id": "switch.baby_camera_lens_distortion_correction",
-          "friendlyName": "Baby Camera Lens Distortion Correction",
-          "cSharpName": "BabyCameraLensDistortionCorrection"
-        },
-        {
-          "id": "switch.baby_camera_media_sync",
-          "friendlyName": "Baby Camera Media Sync",
-          "cSharpName": "BabyCameraMediaSync"
-        },
-        {
-          "id": "switch.baby_camera_microphone_mute",
-          "friendlyName": "Baby Camera Microphone - Mute",
-          "cSharpName": "BabyCameraMicrophoneMute"
-        },
-        {
-          "id": "switch.baby_camera_microphone_noise_cancellation",
-          "friendlyName": "Baby Camera Microphone - Noise Cancellation",
-          "cSharpName": "BabyCameraMicrophoneNoiseCancellation"
-        },
-        {
-          "id": "switch.baby_camera_notifications",
-          "friendlyName": "Baby Camera Notifications",
-          "cSharpName": "BabyCameraNotifications"
-        },
-        {
-          "id": "switch.baby_camera_privacy",
-          "friendlyName": "Baby Camera Privacy",
-          "cSharpName": "BabyCameraPrivacy"
-        },
-        {
-          "id": "switch.baby_camera_privacy_zones",
-          "friendlyName": "Baby Camera Privacy Zones",
-          "cSharpName": "BabyCameraPrivacyZones"
-        },
-        {
-          "id": "switch.baby_camera_record_audio",
-          "friendlyName": "Baby Camera Record Audio",
-          "cSharpName": "BabyCameraRecordAudio"
-        },
-        {
-          "id": "switch.baby_camera_record_to_sd_card",
-          "friendlyName": "Baby Camera Record to SD Card",
-          "cSharpName": "BabyCameraRecordToSdCard"
-        },
-        {
-          "id": "switch.baby_camera_rich_notifications",
-          "friendlyName": "Baby Camera Rich Notifications",
-          "cSharpName": "BabyCameraRichNotifications"
-        },
-        {
-          "id": "switch.baby_camera_smart_track_baby",
-          "friendlyName": "Baby Camera Smart Track - Baby",
-          "cSharpName": "BabyCameraSmartTrackBaby"
-        },
-        {
-          "id": "switch.baby_camera_smart_track_people",
-          "friendlyName": "Baby Camera Smart Track - People",
-          "cSharpName": "BabyCameraSmartTrackPeople"
-        },
-        {
-          "id": "switch.baby_camera_smart_track_pet",
-          "friendlyName": "Baby Camera Smart Track - Pet",
-          "cSharpName": "BabyCameraSmartTrackPet"
-        },
-        {
-          "id": "switch.baby_camera_smart_track_vehicle",
-          "friendlyName": "Baby Camera Smart Track - Vehicle",
-          "cSharpName": "BabyCameraSmartTrackVehicle"
-        },
-        {
-          "id": "switch.baby_camera_speaker",
-          "friendlyName": "Baby Camera Speaker",
-          "cSharpName": "BabyCameraSpeaker"
-        },
-        {
-          "id": "switch.baby_camera_trigger_alarm_on_motion_detection",
-          "friendlyName": "Baby Camera Trigger alarm on motion_detection",
-          "cSharpName": "BabyCameraTriggerAlarmOnMotionDetection"
-        },
-        {
-          "id": "switch.baby_camera_trigger_alarm_on_people_detection",
-          "friendlyName": "Baby Camera Trigger alarm on people_detection",
-          "cSharpName": "BabyCameraTriggerAlarmOnPeopleDetection"
-        },
-        {
-          "id": "switch.baby_camera_trigger_alarm_on_sound_detection",
-          "friendlyName": "Baby Camera Trigger alarm on sound_detection",
-          "cSharpName": "BabyCameraTriggerAlarmOnSoundDetection"
-        },
-        {
-          "id": "switch.baby_camera_trigger_alarm_on_tamper_detection",
-          "friendlyName": "Baby Camera Trigger alarm on tamper_detection",
-          "cSharpName": "BabyCameraTriggerAlarmOnTamperDetection"
         },
         {
           "id": "switch.bathroom_lights_auto_update_enabled",
@@ -9099,11 +8874,6 @@
           "cSharpName": "LgWebosTvFe94Mute"
         },
         {
-          "id": "switch.living_room_baby_camera_preset_patrol_mode",
-          "friendlyName": "Baby Camera Preset Patrol Mode",
-          "cSharpName": "LivingRoomBabyCameraPresetPatrolMode"
-        },
-        {
           "id": "switch.lock_2",
           "friendlyName": "lock",
           "cSharpName": "Lock2"
@@ -9112,11 +8882,6 @@
           "id": "switch.lock_automation",
           "friendlyName": "Lock Automation",
           "cSharpName": "LockAutomation"
-        },
-        {
-          "id": "switch.lovelace_display_laptop",
-          "friendlyName": "Lovelace Display Laptop",
-          "cSharpName": "LovelaceDisplayLaptop"
         },
         {
           "id": "switch.material_rounded_theme_based_on_material_you_by_google_on_android_pre_release",
@@ -9169,11 +8934,6 @@
           "cSharpName": "MotionSensors"
         },
         {
-          "id": "switch.night_vision",
-          "friendlyName": "Baby Camera Night Vision",
-          "cSharpName": "NightVision"
-        },
-        {
           "id": "switch.pantry_lasco_dual_plug_child_lock",
           "friendlyName": "Lasco Dual Plug Child lock",
           "cSharpName": "PantryLascoDualPlugChildLock"
@@ -9219,24 +8979,19 @@
           "cSharpName": "PcOutputTv"
         },
         {
+          "id": "switch.pressure_cooker_child_lock",
+          "friendlyName": "Pressure Cooker Child lock",
+          "cSharpName": "PressureCookerChildLock"
+        },
+        {
+          "id": "switch.pressure_cooker_socket_1",
+          "friendlyName": "Pressure Cooker Socket",
+          "cSharpName": "PressureCookerSocket1"
+        },
+        {
           "id": "switch.rgb_light_strip_auto_update_enabled",
           "friendlyName": "RGB Light Strip Auto-update enabled",
           "cSharpName": "RgbLightStripAutoUpdateEnabled"
-        },
-        {
-          "id": "switch.rgb_light_strip_smooth_transitions",
-          "friendlyName": "RGB Light Strip Smooth transitions",
-          "cSharpName": "RgbLightStripSmoothTransitions"
-        },
-        {
-          "id": "switch.rice_cooker_child_lock",
-          "friendlyName": "Rice Cooker Child lock",
-          "cSharpName": "RiceCookerChildLock"
-        },
-        {
-          "id": "switch.rice_cooker_socket_1",
-          "friendlyName": "Rice Cooker Socket",
-          "cSharpName": "RiceCookerSocket1"
         },
         {
           "id": "switch.sala_fan_automation",
@@ -9622,11 +9377,6 @@
           "cSharpName": "AttributeAsSensorUpdate"
         },
         {
-          "id": "update.baby_camera_update",
-          "friendlyName": "Baby Camera Update",
-          "cSharpName": "BabyCameraUpdate"
-        },
-        {
           "id": "update.bathroom_motion_sensor_firmware",
           "friendlyName": "Bathroom Motion Sensor Firmware",
           "cSharpName": "BathroomMotionSensorFirmware"
@@ -9767,9 +9517,9 @@
           "cSharpName": "MatterServerUpdate"
         },
         {
-          "id": "update.meralco_ph_update",
-          "friendlyName": "MERALCO PH Update",
-          "cSharpName": "MeralcoPhUpdate"
+          "id": "update.meralco_bill_update",
+          "friendlyName": "Meralco Bill Update",
+          "cSharpName": "MeralcoBillUpdate"
         },
         {
           "id": "update.mosquitto_broker_update",
@@ -9800,6 +9550,11 @@
           "id": "update.netdaemon_v6_net_10_update",
           "friendlyName": "NetDaemon V6 (.NET 10) Update",
           "cSharpName": "NetdaemonV6Net10Update"
+        },
+        {
+          "id": "update.netdaemon_v7_net_11_update",
+          "friendlyName": "NetDaemon V7 (.NET 11) Update",
+          "cSharpName": "NetdaemonV7Net11Update"
         },
         {
           "id": "update.nginx_proxy_manager_update",
@@ -10158,26 +9913,6 @@
       "domain": "camera",
       "entities": [
         {
-          "id": "camera.baby_camera_hd_stream",
-          "friendlyName": "Baby Camera HD Stream",
-          "cSharpName": "BabyCameraHdStream"
-        },
-        {
-          "id": "camera.baby_camera_hd_stream_direct",
-          "friendlyName": "Baby Camera HD Stream (Direct)",
-          "cSharpName": "BabyCameraHdStreamDirect"
-        },
-        {
-          "id": "camera.baby_camera_sd_stream",
-          "friendlyName": "Baby Camera SD Stream",
-          "cSharpName": "BabyCameraSdStream"
-        },
-        {
-          "id": "camera.baby_camera_sd_stream_direct",
-          "friendlyName": "Baby Camera SD Stream (Direct)",
-          "cSharpName": "BabyCameraSdStreamDirect"
-        },
-        {
           "id": "camera.mipad_esphome_device_recording",
           "friendlyName": "Mipad Esphome Device Recording",
           "cSharpName": "MipadEsphomeDeviceRecording"
@@ -10420,11 +10155,6 @@
           "id": "text.mipad_esphome_screensaver_url",
           "friendlyName": "Mipad Esphome Screensaver URL",
           "cSharpName": "MipadEsphomeScreensaverUrl"
-        },
-        {
-          "id": "text.watchman_ignored_labels",
-          "friendlyName": "Watchman Ignored Labels",
-          "cSharpName": "WatchmanIgnoredLabels"
         },
         {
           "id": "text.watchman_ignored_labels_2",
