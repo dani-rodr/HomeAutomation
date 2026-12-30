@@ -134,7 +134,7 @@ public abstract class LightAutomationBase(MotionLight light, ILogger logger)
         MasterSwitch.TurnOff();
     }
 
-    private void ControlLightOnMotionChange(StateChange evt)
+    protected virtual void ControlLightOnMotionChange(StateChange evt)
     {
         Logger.LogDebug(
             "Motion state changed: {OldState} → {NewState} for {EntityId} by {UserId}",

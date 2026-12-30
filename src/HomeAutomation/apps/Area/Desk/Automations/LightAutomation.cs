@@ -18,6 +18,28 @@ public class LightAutomation(
             && sinceTv.Duration() < TvPowerChange
         );
 
+    /// <summary>
+    /// Turning the screen on or off by hand pauses the motion automation only until the TV turns off.
+    /// </summary>
+    protected override IEnumerable<IDisposable> GetAdditionalPersistentAutomations() =>
+        [
+            entities
+                .Display.OnTurnedOff(new(StartImmediately: false, AllowFromUnavailable: false))
+                .Where(_ => MasterSwitch.IsOff())
+                .Subscribe(_ => MasterSwitch.TurnOn()),
+        ];
+
+    protected override void ControlLightOnMotionChange(StateChange evt)
+    {
+        // Turning on the light would also turn on the TV
+        if (entities.Display.IsOff())
+        {
+            return;
+        }
+
+        base.ControlLightOnMotionChange(evt);
+    }
+
     protected override IEnumerable<IDisposable> GetLightAutomations() =>
         [GetLightMotionAutomation(), GetSalaLightsAutomation()];
 

@@ -167,6 +167,52 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveNoServiceCalls();
     }
 
+    [Fact]
+    public void TvTurnsOff_WhileAutomationIsOff_ShouldEnableAutomation()
+    {
+        _mockHaContext.SetEntityState(_entities.Light.MasterSwitch.EntityId, "off");
+
+        _mockHaContext.SimulateStateChange(_entities.Display.EntityId, "on", "off");
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Light.MasterSwitch.EntityId);
+    }
+
+    [Theory]
+    [InlineData("on", "off", "on")]
+    [InlineData("off", "on", "off")]
+    [InlineData("unavailable", "off", "off")]
+    public void OtherTvChange_ShouldLeaveAutomationAlone(string from, string to, string master)
+    {
+        _mockHaContext.SetEntityState(_entities.Light.MasterSwitch.EntityId, master);
+
+        _mockHaContext.SimulateStateChange(_entities.Display.EntityId, from, to);
+
+        _mockHaContext.GetServiceCalls("switch").Should().BeEmpty();
+    }
+
+    [Theory]
+    [InlineData("on")]
+    [InlineData("off")]
+    public void AutomationEnabled_WhileTvIsOff_ShouldNotTouchTheTv(string presence)
+    {
+        _mockHaContext.SetEntityState(_entities.Display.EntityId, "off");
+        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, presence);
+
+        _mockHaContext.SimulateStateChange(_entities.Light.MasterSwitch.EntityId, "off", "on");
+
+        _mockHaContext.ShouldNeverHaveCalledLight(_entities.Light.Light.EntityId);
+    }
+
+    [Fact]
+    public void AutomationEnabled_WhileTvIsOn_ShouldFollowPresence()
+    {
+        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "on");
+
+        _mockHaContext.SimulateStateChange(_entities.Light.MasterSwitch.EntityId, "off", "on");
+
+        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId);
+    }
+
     private void ChangeScreen(string from, string to, string userId, TimeSpan afterTvPower)
     {
         var tvChanged = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);
