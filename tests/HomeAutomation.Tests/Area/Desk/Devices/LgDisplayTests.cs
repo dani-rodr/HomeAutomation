@@ -27,21 +27,11 @@ public class LgDisplayTests : HaContextTestBase
             new { source_list = attributes, source = "HDMI 1" }
         );
 
-        // Set up mock response for power state check
-        _mockHaContext.SetServiceResponse(
-            "webostv",
-            "command",
-            "com.webos.service.tvpower/power/getPowerState",
-            new Dictionary<string, object>
-            {
-                [_entities.Display.EntityId] = new { state = "Active" },
-            }
-        );
-
         _lgDisplay = new LgDisplay(_entities, new Services(_mockHaContext), _mockLogger.Object);
         _lgDisplay.StartAutomation();
         // Set initial state
         _mockHaContext.SetEntityState(_entities.Display.EntityId, "on");
+        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, "on");
         _mockHaContext.ClearServiceCalls();
     }
 
@@ -467,39 +457,37 @@ public class LgDisplayTests : HaContextTestBase
     #endregion
     #region Screen Management Tests
 
-    [Fact]
-    public void LgScreenStateChange_WhenTurnsOn_Should_TurnOnMonitorScreen()
+    [Theory]
+    [InlineData("off", "on")]
+    [InlineData("on", "off")]
+    public void ScreenChange_Should_NotSendCommands(string from, string to)
     {
-        // Act - Simulate LG screen entity turning on
-        _mockHaContext.SimulateStateChange(
-            _entities.Light.Light.EntityId,
-            HaEntityStates.OFF,
-            HaEntityStates.ON
-        );
+        // The light turns the screen on and off in Home Assistant
+        _mockHaContext.SimulateStateChange(_entities.Light.Light.EntityId, from, to);
 
-        // Assert - Monitor screen should be turned on
-        // This would be verified through the webostv service calls in a real implementation
-        // For now, we verify the state change was processed
-        var newState = _mockHaContext.GetState(_entities.Light.Light.EntityId);
-        newState?.State.Should().Be(HaEntityStates.ON);
+        _mockHaContext.ShouldHaveNoServiceCalls();
     }
 
-    [Fact]
-    public void LgScreenStateChange_WhenTurnsOff_Should_TurnOffMonitorScreen()
+    [Theory]
+    [InlineData("off", "on")]
+    [InlineData("on", "off")]
+    public void TvPowerChange_Should_NotTouchTheLight(string from, string to)
     {
-        // Arrange - Screen initially on
-        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, HaEntityStates.ON);
+        _mockHaContext.SimulateStateChange(_entities.Display.EntityId, from, to);
 
-        // Act - Simulate LG screen entity turning off
-        _mockHaContext.SimulateStateChange(
-            _entities.Light.Light.EntityId,
-            HaEntityStates.ON,
-            HaEntityStates.OFF
-        );
+        _mockHaContext.ShouldHaveNoServiceCalls();
+    }
 
-        // Assert - Monitor screen should be turned off
-        var newState = _mockHaContext.GetState(_entities.Light.Light.EntityId);
-        newState?.State.Should().Be(HaEntityStates.OFF);
+    [Theory]
+    [InlineData("off")]
+    [InlineData("unavailable")]
+    public async Task SetBrightness_WhenScreenIsOff_Should_DoNothing(string screen)
+    {
+        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, screen);
+
+        await _lgDisplay.SetBrightnessAsync(191);
+
+        _mockHaContext.ShouldHaveNoServiceCalls();
     }
 
     [Fact]
@@ -517,11 +505,10 @@ public class LgDisplayTests : HaContextTestBase
         );
 
         _mockHaContext.AdvanceTimeByMilliseconds(600);
-        await WaitForServiceCallsAsync(4);
+        await WaitForServiceCallsAsync(3);
 
         // Assert - Should invoke SetBrightnessAsync with correct value
         _mockHaContext.ShouldHaveServiceCallSequence(
-            ("webostv", "command"),
             ("webostv", "command"),
             ("webostv", "button"),
             ("light", "turn_on")
@@ -554,10 +541,7 @@ public class LgDisplayTests : HaContextTestBase
         var task = _lgDisplay.SetBrightnessAsync(191);
 
         _mockHaContext.AdvanceTimeByMilliseconds(599);
-        _mockHaContext.ShouldHaveServiceCallSequence(
-            ("webostv", "command"),
-            ("webostv", "command")
-        );
+        _mockHaContext.ShouldHaveServiceCallSequence(("webostv", "command"));
         task.IsCompleted.Should().BeFalse();
 
         _mockHaContext.AdvanceTimeByMilliseconds(1);

@@ -9,6 +9,10 @@ public enum DisplaySource
     ScreenSaver,
 }
 
+/// <summary>
+/// The LG TV used as the desk monitor. Its light entity turns the screen on and off in Home Assistant, shows the real
+/// screen state and is unavailable while the TV is off. Only brightness is set here, through a popup on the TV.
+/// </summary>
 public class LgDisplay(DeskEntities entities, IServices services, ILogger<LgDisplay> logger)
     : MediaPlayerBase(entities.Display, logger),
         ILgDisplay
@@ -24,12 +28,7 @@ public class LgDisplay(DeskEntities entities, IServices services, ILogger<LgDisp
     public bool IsShowingLaptop => CurrentSource == Sources[DisplaySource.Laptop.ToString()];
 
     protected override IEnumerable<IDisposable> GetAutomations() =>
-        [
-            .. base.GetAutomations(),
-            AdjustBrightnessFromInput(),
-            ToggleScreenAutomation(),
-            .. SyncLightEntityWithMediaState(),
-        ];
+        [.. base.GetAutomations(), AdjustBrightnessFromInput()];
 
     public async Task SetBrightnessAsync(int value)
     {
@@ -39,8 +38,7 @@ public class LgDisplay(DeskEntities entities, IServices services, ILogger<LgDisp
             return;
         }
 
-        var screenOn = await IsScreenOnAsync();
-        if (!screenOn)
+        if (!_lightDisplay.IsOn())
         {
             Logger.LogWarning("Cannot set brightness, screen is off.");
             return;
@@ -139,51 +137,6 @@ public class LgDisplay(DeskEntities entities, IServices services, ILogger<LgDisp
         };
     }
 
-    private async Task SetScreenPowerAsync(bool on)
-    {
-        if (IsOff())
-        {
-            Logger.LogWarning("TV is off, cannot control screen power.");
-            return;
-        }
-
-        var command = on
-            ? "com.webos.service.tvpower/power/turnOnScreen"
-            : "com.webos.service.tvpower/power/turnOffScreen";
-
-        try
-        {
-            await SendCommandAsync(command);
-        }
-        catch (Exception ex)
-        {
-            var msg = ex.ToString();
-
-            // Suppress only the known "screen already on" error
-            if (on && msg.Contains("errorCode': '-102'") && msg.Contains("must be 'screen off'"))
-            {
-                Logger.LogDebug("Screen is already on. Ignoring redundant turnOnScreen command.");
-                _lightDisplay.TurnOn();
-                return;
-            }
-
-            Logger.LogError(ex, "Failed to set screen power state on LG display.");
-        }
-    }
-
-    private IDisposable ToggleScreenAutomation() =>
-        _lightDisplay.StateChanges().SubscribeAsync(async e => await SetScreenPowerAsync(e.IsOn()));
-
-    private IEnumerable<IDisposable> SyncLightEntityWithMediaState()
-    {
-        yield return MediaPlayer.OnTurnedOn().Subscribe(_ => _lightDisplay.TurnOn());
-        yield return MediaPlayer.OnTurnedOff().Subscribe(_ => _lightDisplay.TurnOff());
-        yield return _lightDisplay
-            .OnTurnedOn()
-            .Where(_ => MediaPlayer.IsOff())
-            .Subscribe(_ => TurnOn());
-    }
-
     private IDisposable AdjustBrightnessFromInput()
     {
         return _lightDisplay
@@ -203,32 +156,5 @@ public class LgDisplay(DeskEntities entities, IServices services, ILogger<LgDisp
                     }
                 }
             });
-    }
-
-    private async Task<bool> IsScreenOnAsync()
-    {
-        if (IsOff())
-        {
-            Logger.LogWarning("Cannot check screen state, LG display is off.");
-            return false;
-        }
-        var response = await SendCommandAsync("com.webos.service.tvpower/power/getPowerState");
-
-        if (response is not JsonElement json)
-        {
-            return false;
-        }
-
-        if (!json.TryGetProperty(EntityId, out var deviceData))
-        {
-            return false;
-        }
-
-        if (!deviceData.TryGetProperty("state", out var stateProp))
-        {
-            return false;
-        }
-
-        return stateProp.GetString() == "Active";
     }
 }

@@ -136,6 +136,39 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveNoServiceCalls();
     }
 
+    [Fact]
+    public void ScreenOff_ByHand_ShouldDisableAutomation()
+    {
+        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "on");
+
+        _mockHaContext.SimulateStateChange(
+            _entities.Light.Light.EntityId,
+            "on",
+            "off",
+            HaIdentity.DANIEL_RODRIGUEZ
+        );
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Light.MasterSwitch.EntityId);
+    }
+
+    [Theory]
+    [InlineData("on", "unavailable", HaIdentity.DANIEL_RODRIGUEZ)]
+    [InlineData("unavailable", "on", HaIdentity.MANUAL)]
+    public void TvPowerChange_ShouldNotCountAsScreenChangeByHand(
+        string from,
+        string to,
+        string userId
+    )
+    {
+        // The light is unavailable while the TV is off
+        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
+        _mockHaContext.ClearServiceCalls();
+
+        _mockHaContext.SimulateStateChange(_entities.Light.Light.EntityId, from, to, userId);
+
+        _mockHaContext.ShouldHaveNoServiceCalls();
+    }
+
     protected override void Dispose(bool disposing)
     {
         if (disposing)
