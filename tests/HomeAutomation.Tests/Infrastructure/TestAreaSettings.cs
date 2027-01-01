@@ -20,7 +20,6 @@ public static class TestAreaSettings
             MotionClearedReapplyMinutes = 10,
             HouseVacantTurnOffMinutes = 30,
             HouseReturnMinVacantMinutes = 20,
-            ResetScheduleCron = "0 0 * * *",
         };
 
     public static DeskLightSettings DeskLight =>

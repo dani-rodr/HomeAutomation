@@ -5,14 +5,14 @@ HomeAutomation.apps.Area.Bedroom.Config.BedroomSettings:
       hourEnd: 18
       doorOpenTemp: 25
       comfortTemp: 24
-      awayTemp: 25
+      awayTemp: 27
       mode: cool
     sunset:
       hourStart: 18
       hourEnd: 0
       doorOpenTemp: 25
       comfortTemp: 23
-      awayTemp: 25
+      awayTemp: 27
       mode: cool
     midnight:
       hourStart: 0
@@ -21,12 +21,9 @@ HomeAutomation.apps.Area.Bedroom.Config.BedroomSettings:
       comfortTemp: 22
       awayTemp: 25
       mode: cool
-    powerSavingTempOffsetC: 2
+    powerSavingTempOffsetC: 1
     enableFanAssist: false
     fanAssistAtOrAboveSetpointC: 25
-    weatherPowerSaving:
-      triggerOutdoorTempC: 30.0
-      recoveryOutdoorTempC: 30.0
     automation:
       masterSwitchReenableWhenNoMotionHours: 1
       masterSwitchReenableAfterOffHours: 8
@@ -35,7 +32,6 @@ HomeAutomation.apps.Area.Bedroom.Config.BedroomSettings:
       motionClearedReapplyMinutes: 10
       houseVacantTurnOffMinutes: 30
       houseReturnMinVacantMinutes: 20
-      resetScheduleCron: "0 0 * * *"
   light:
     sensorWaitSeconds: 15
     sensorActiveDelayValue: 45
