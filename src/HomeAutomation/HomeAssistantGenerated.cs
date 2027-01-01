@@ -2075,11 +2075,11 @@ public partial class SensorEntities
     ///<summary>Energy projector cost</summary>
     public NumericSensorEntity EnergyProjectorCost => new(_haContext, "sensor.energy_projector_cost");
     ///<summary>Energy stand fan cost</summary>
-    public NumericSensorEntity EnergySalaFanCost => new(_haContext, "sensor.energy_sala_fan_cost");
+    public NumericSensorEntity EnergyStandFanCost => new(_haContext, "sensor.energy_stand_fan_cost");
     ///<summary>Sala Lights Energy</summary>
-    public NumericSensorEntity EnergySalaLights => new(_haContext, "sensor.energy_sala_lights");
+    public NumericSensorEntity EnergyLivingRoomLights => new(_haContext, "sensor.energy_living_room_lights");
     ///<summary>Energy sala lights cost</summary>
-    public NumericSensorEntity EnergySalaLights1Cost => new(_haContext, "sensor.energy_sala_lights_1_cost");
+    public NumericSensorEntity EnergyLivingRoomLightsCost => new(_haContext, "sensor.energy_living_room_lights_cost");
     ///<summary>Energy (Stand Fan)</summary>
     public NumericSensorEntity EnergyStandFan => new(_haContext, "sensor.energy_stand_fan");
     ///<summary>Energy (TCL TV++)</summary>
@@ -2775,7 +2775,7 @@ public partial class SensorEntities
     ///<summary>Projector Wattage (Projector)</summary>
     public NumericSensorEntity WattageProjector => new(_haContext, "sensor.wattage_projector");
     ///<summary>Sala Lights Wattage</summary>
-    public NumericSensorEntity WattageSalaLights => new(_haContext, "sensor.wattage_sala_lights");
+    public NumericSensorEntity WattageLivingRoomLights => new(_haContext, "sensor.wattage_living_room_lights");
     ///<summary>Wattage (Stand Fan)</summary>
     public NumericSensorEntity WattageStandFan => new(_haContext, "sensor.wattage_stand_fan");
     ///<summary>Wattage (TCL TV++)</summary>
