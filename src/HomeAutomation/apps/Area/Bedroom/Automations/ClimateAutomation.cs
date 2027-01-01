@@ -1,396 +1,232 @@
 using System.Linq;
+using System.Reactive;
 using HomeAutomation.apps.Area.Bedroom.Config;
-using HomeAutomation.apps.Area.Bedroom.Services.Schedulers;
+using NetDaemon.Extensions.Scheduler;
 
 namespace HomeAutomation.apps.Area.Bedroom.Automations;
 
 public class ClimateAutomation(
     BedroomEntities entities,
-    IClimateAutomationScheduler climateAutomationScheduler,
+    ClimateSettings settings,
     ILogger<ClimateAutomation> logger
 ) : ToggleableAutomation(entities.ClimateAutomation, logger)
 {
     private readonly ClimateEntity _ac = entities.AirConditioner;
     private readonly SwitchEntity _fanAutomation = entities.Fan.MasterSwitch;
-
-    private readonly BinarySensorEntity _motionSensor = entities.Presence;
-
-    private readonly BinarySensorEntity _doorSensor = entities.Door;
-
+    private readonly BinarySensorEntity _presence = entities.Presence;
+    private readonly BinarySensorEntity _door = entities.Door;
+    private readonly BinarySensorEntity _house = entities.House;
     private readonly InputBooleanEntity _powerSavingMode = entities.PowerSavingMode;
 
-    private readonly WeatherEntity _weather = entities.Weather;
-
-    private bool _weatherPowerSavingActive;
+    private int? _targetTemp;
+    private bool _isSetByHand;
 
     protected override IEnumerable<IDisposable> GetPersistentAutomations()
     {
-        var automationSettings = climateAutomationScheduler.GetCurrentSettings().Automation;
-
-        yield return climateAutomationScheduler.GetResetSchedule();
-
-        yield return _weather
-            .StateAllChanges()
-            .Subscribe(e => ApplyScheduledAcSettings(weatherChange: e));
-
-        yield return climateAutomationScheduler.Changes.Subscribe(HandleBedroomSettingsChanged);
-
-        yield return _motionSensor
-            .OnCleared(new(Hours: automationSettings.MasterSwitchReenableWhenNoMotionHours))
+        yield return _presence
+            .OnCleared(new(Hours: settings.Automation.MasterSwitchReenableWhenNoMotionHours))
             .Where(_ => MasterSwitch.IsOff())
             .Subscribe(_ => MasterSwitch.TurnOn());
 
         yield return MasterSwitch
-            .OnTurnedOff(new(Hours: automationSettings.MasterSwitchReenableAfterOffHours))
+            .OnTurnedOff(new(Hours: settings.Automation.MasterSwitchReenableAfterOffHours))
             .Subscribe(_ => MasterSwitch.TurnOn());
-
-        yield return _doorSensor
-            .OnClosed(new(StartImmediately: false))
-            .Where(_ => MasterSwitch.IsOn())
-            .Subscribe(e => ApplyTimeBasedAcSetting(e, allowFanAssistEnable: false));
-
-        yield return MasterSwitch
-            .OnTurnedOn(new(StartImmediately: false))
-            .Subscribe(e => ApplyTimeBasedAcSetting(e));
     }
 
     protected override IEnumerable<IDisposable> GetToggleableAutomations() =>
         [
-            .. climateAutomationScheduler.GetSchedules(() =>
-            {
-                ApplyScheduledAcSettings();
-            }),
-            .. GetSensorBasedAutomations(),
+            .. GetScheduleAutomations(),
+            .. GetSensorAutomations(),
+            .. GetAcAutomations(),
             .. GetHousePresenceAutomations(),
-            .. GetFanModeToggleAutomation(),
         ];
 
-    private IEnumerable<IDisposable> GetSensorBasedAutomations()
+    protected override void RunInitialActions() => ResetToSchedule();
+
+    private IEnumerable<IDisposable> GetScheduleAutomations() =>
+        settings
+            .GetTimeBlocks()
+            .Select(block =>
+                // A few minutes past the hour, so the new time block has clearly started
+                SchedulerProvider.Current.ScheduleCron(
+                    $"5 {block.HourStart} * * *",
+                    () => ResetToSchedule()
+                )
+            );
+
+    private IEnumerable<IDisposable> GetSensorAutomations()
     {
-        var automationSettings = climateAutomationScheduler.GetCurrentSettings().Automation;
+        yield return _door
+            .OnOpened(new(Minutes: settings.Automation.DoorOpenReapplyMinutes))
+            .Subscribe(_ => ApplySettings(canStartFan: false));
 
-        yield return _doorSensor
-            .OnOpened(new(Minutes: automationSettings.DoorOpenReapplyMinutes))
-            .Subscribe(e => ApplyTimeBasedAcSetting(e, allowFanAssistEnable: false));
+        yield return _door
+            .OnClosed(new(StartImmediately: false))
+            .Subscribe(_ => ApplySettings(canStartFan: false));
 
-        yield return _motionSensor
-            .OnCleared(new(Minutes: automationSettings.MotionClearedReapplyMinutes))
-            .Subscribe(e => ApplyTimeBasedAcSetting(e));
+        yield return _presence
+            .OnCleared(new(Minutes: settings.Automation.MotionClearedReapplyMinutes))
+            .Subscribe(_ => ApplySettings());
 
-        yield return _motionSensor
+        yield return _presence
             .OnOccupied(
                 new(
                     StartImmediately: false,
-                    Minutes: automationSettings.MotionOccupiedReapplyMinutes
+                    Minutes: settings.Automation.MotionOccupiedReapplyMinutes
                 )
             )
-            .Subscribe(e => ApplyTimeBasedAcSetting(e));
+            .Subscribe(_ => ApplySettings());
 
         yield return _powerSavingMode
             .OnChanges(new(StartImmediately: false))
-            .Subscribe(e => ApplyTimeBasedAcSetting(e, allowFanAssistEnable: false));
+            .Subscribe(_ => ResetToSchedule(canStartFan: false));
     }
 
-    private void ApplyTimeBasedAcSetting(StateChange e, bool allowFanAssistEnable = true)
+    private IEnumerable<IDisposable> GetAcAutomations()
     {
-        Logger.LogDebug(
-            "ApplyTimeBasedAcSetting triggered by sensor: {EntityId}, NewState: {State}",
-            e.New?.EntityId,
-            e.New?.State
-        );
+        // Someone is about to use the room, so it starts at the occupied temperature
+        yield return _ac.StateChanges()
+            .Where(e => e.Old?.State is HaEntityStates.OFF && e.New.IsAvailable())
+            .Subscribe(_ => ResetToSchedule(isOccupied: true));
 
-        ApplyScheduledAcSettings(allowFanAssistEnable);
-    }
+        // A temperature this automation did not ask for was set by hand, and stays until the next reset
+        yield return _ac.StateAllChanges()
+            .Where(IsTemperatureChange)
+            .Subscribe(e => _isSetByHand = e.New?.Attributes?.Temperature != _targetTemp);
 
-    private void HandleBedroomSettingsChanged(ClimateSettings _)
-    {
-        if (MasterSwitch.IsOff())
-        {
-            Logger.LogDebug("Climate settings changed but master switch is off.");
-
-            return;
-        }
-
-        Logger.LogInformation("Climate settings changed, reapplying climate settings.");
-
-        ApplyScheduledAcSettings();
+        yield return entities
+            .AcFanModeToggle.OnPressed()
+            .Subscribe(_ => _ac.SetFanMode(GetNextFanMode()));
     }
 
     private IEnumerable<IDisposable> GetHousePresenceAutomations()
     {
-        var automationSettings = climateAutomationScheduler.GetCurrentSettings().Automation;
-        var houseOccupancy = entities.House;
+        var headingHome = entities.DanielPhone.StateChanges().Where(IsHeadingHome);
 
-        yield return houseOccupancy
-            .OnCleared(new(Minutes: automationSettings.HouseVacantTurnOffMinutes))
+        yield return headingHome
+            .Where(_ => _house.IsClear() && _ac.Is(HaEntityStates.OFF))
+            .Subscribe(_ => _ac.TurnOn());
+
+        yield return _house
+            .OnOccupied(new(StartImmediately: false))
+            .Where(e => WasEmptyLongEnough(e) && _ac.Is(HaEntityStates.OFF))
+            .Subscribe(_ => _ac.TurnOn());
+
+        // Heading home starts the wait again, so the AC also turns off if nobody arrives
+        yield return Observable
+            .Merge(
+                _house.OnCleared().Select(_ => Unit.Default),
+                headingHome.Select(_ => Unit.Default)
+            )
+            .Select(_ =>
+                Observable.Timer(
+                    TimeSpan.FromMinutes(settings.Automation.HouseVacantTurnOffMinutes),
+                    SchedulerProvider.Current
+                )
+            )
+            .Switch()
+            .Where(_ => _house.IsClear())
             .Subscribe(_ => _ac.TurnOff());
-
-        yield return houseOccupancy
-            .OnOccupied()
-            .Subscribe(e =>
-            {
-                var last = e.Old?.LastChanged;
-
-                var current = e.New?.LastChanged;
-
-                if (!(last.HasValue && current.HasValue))
-                {
-                    return;
-                }
-
-                var timeThresholdMinutes = automationSettings.HouseReturnMinVacantMinutes;
-
-                var durationEmptyMinutes = (current.Value - last.Value).TotalMinutes;
-
-                if (durationEmptyMinutes < timeThresholdMinutes)
-                {
-                    Logger.LogDebug(
-                        "House was only empty for {Minutes} minutes. Skipping AC change.",
-                        durationEmptyMinutes
-                    );
-
-                    return;
-                }
-
-                Logger.LogDebug("House was empty for {Minutes} minutes", durationEmptyMinutes);
-
-                _ac.TurnOn();
-
-                ApplyTimeBasedAcSetting(e);
-            });
     }
 
-    private IEnumerable<IDisposable> GetFanModeToggleAutomation()
+    /// <summary>Goes back to the scheduled temperature, also when it was changed by hand.</summary>
+    private void ResetToSchedule(bool? isOccupied = null, bool canStartFan = true)
     {
-        yield return entities
-            .AcFanModeToggle.OnPressed()
-            .Subscribe(_ =>
-            {
-                var modes = new[]
-                {
-                    HaEntityStates.AUTO,
-                    HaEntityStates.LOW,
-                    HaEntityStates.MEDIUM,
-                    HaEntityStates.HIGH,
-                };
-
-                var current = _ac.Attributes?.FanMode;
-
-                var index = Array.IndexOf(modes, current);
-
-                var next = modes[(index + 1) % modes.Length];
-
-                _ac.SetFanMode(next);
-            });
+        _isSetByHand = false;
+        ApplySettings(isOccupied, canStartFan);
     }
 
-    private void ApplyScheduledAcSettings(
-        bool allowFanAssistEnable = true,
-        StateChange? weatherChange = null
-    )
+    private void ApplySettings(bool? isOccupied = null, bool canStartFan = true)
     {
-        UpdateWeatherPowerSavingState(weatherChange);
-
-        if (!climateAutomationScheduler.TryGetCurrentSetting(out var timeBlock, out var setting))
-        {
-            Logger.LogDebug("Skipping AC settings: No active time block");
-
-            return;
-        }
-
-        Logger.LogDebug(
-            "AC settings evaluation: TimeBlock={TimeBlock}, AC.IsOn={AcOn}",
-            timeBlock,
-            _ac.IsOn()
-        );
-
         if (!_ac.IsOn())
         {
-            ApplyFanAssist(targetTemp: 0, allowFanAssistEnable: false);
-
-            Logger.LogDebug("Skipping AC settings: AC is currently OFF");
-
+            StopFanAssist();
             return;
         }
 
-        if (MasterSwitch.IsOff())
+        if (_isSetByHand || _presence.IsUnavailable() || _presence.IsUnknown())
         {
-            Logger.LogDebug("Skipping AC settings: master switch is off.");
-
             return;
         }
 
-        if (_doorSensor.IsUnavailable() || _doorSensor.IsUnknown())
+        var now = SchedulerProvider.Current.Now.LocalDateTime.TimeOfDay;
+        var block = settings.GetTimeBlocks().FirstOrDefault(b => b.Contains(now));
+        if (block is null)
         {
-            Logger.LogDebug(
-                "Skipping AC settings: door sensor is not ready ({DoorState})",
-                _doorSensor.State
-            );
-
             return;
         }
 
-        var powerSavingApplied = _powerSavingMode.IsOn() && _weatherPowerSavingActive;
-
-        int targetTemp = climateAutomationScheduler.CalculateTemperature(
-            setting,
-            _motionSensor.IsOccupied(),
-            _doorSensor.IsOpen(),
-            powerSavingApplied
+        // Only a door that is known to be closed counts as closed
+        var targetTemp = block.GetTemperature(
+            isOccupied ?? _presence.IsOccupied(),
+            isDoorOpen: !_door.Is(HaEntityStates.OFF)
         );
-
-        ApplyFanAssist(targetTemp, allowFanAssistEnable);
-
-        var currentTemp = _ac.Attributes?.Temperature;
-
-        var currentMode = _ac.State;
-
-        var isModeChangeRequired = !_ac.Is(setting.Mode);
-
-        var supportedModes = _ac.Attributes?.HvacModes;
-
-        var isModeSupported =
-            supportedModes is null
-            || supportedModes.Contains(setting.Mode, StringComparer.OrdinalIgnoreCase);
-
-        if (!isModeSupported)
+        if (_powerSavingMode.IsOn())
         {
-            Logger.LogWarning(
-                "Skipping unsupported AC mode change for {EntityId}: DesiredMode={DesiredMode}, SupportedModes={SupportedModes}",
-                _ac.EntityId,
-                setting.Mode,
-                supportedModes is null ? "unknown" : string.Join(", ", supportedModes)
-            );
+            targetTemp += settings.PowerSavingTempOffsetC;
         }
 
-        if (currentTemp == targetTemp && (!isModeChangeRequired || !isModeSupported))
-        {
-            Logger.LogDebug(
-                "Skipping AC settings: Already configured correctly - Temp: {CurrentTemp}°C = {TargetTemp}°C, Mode: {CurrentMode} = {TargetMode}",
-                currentTemp,
-                targetTemp,
-                currentMode,
-                setting.Mode
-            );
+        _targetTemp = targetTemp;
+        ApplyFanAssist(targetTemp, canStartFan);
 
-            return;
+        if (!_ac.Is(block.Mode))
+        {
+            _ac.SetHvacMode(block.Mode);
         }
 
-        Logger.LogDebug(
-            "Applying AC schedule for {TimeBlock}: {CurrentTemp}°C → {TargetTemp}°C, {CurrentMode} → {TargetMode}, AllowFanAssistEnable={AllowFanAssistEnable}",
-            timeBlock,
-            currentTemp,
-            targetTemp,
-            currentMode,
-            setting.Mode,
-            allowFanAssistEnable
-        );
-
-        if (isModeChangeRequired && isModeSupported)
+        if (_ac.Attributes?.Temperature != targetTemp)
         {
-            _ac.SetHvacMode(setting.Mode);
+            Logger.LogDebug("Setting the AC to {TargetTemp}°C", targetTemp);
+            _ac.SetTemperature(temperature: targetTemp);
         }
-
-        _ac.SetTemperature(temperature: targetTemp);
     }
 
-    private void ApplyFanAssist(int targetTemp, bool allowFanAssistEnable)
+    private void ApplyFanAssist(int targetTemp, bool canStartFan)
     {
-        var climateSettings = climateAutomationScheduler.GetCurrentSettings();
-
-        var shouldEnableFanAssist =
-            climateSettings.EnableFanAssist
-            && _ac.IsOn()
-            && _motionSensor.IsOccupied()
-            && targetTemp >= climateSettings.FanAssistAtOrAboveSetpointC;
-
-        if (shouldEnableFanAssist)
+        if (!_presence.IsOccupied() || targetTemp < settings.FanAssistAtOrAboveSetpointC)
         {
-            if (allowFanAssistEnable && _fanAutomation.IsOff())
-            {
-                Logger.LogDebug(
-                    "Enabling fan assist: TargetTemp={TargetTemp}°C, Threshold={Threshold}°C",
-                    targetTemp,
-                    climateSettings.FanAssistAtOrAboveSetpointC
-                );
-
-                _fanAutomation.TurnOn();
-            }
-
+            StopFanAssist();
             return;
         }
 
-        if (_fanAutomation.IsOn())
+        if (settings.EnableFanAssist && canStartFan && _fanAutomation.IsOff())
         {
-            Logger.LogDebug(
-                "Disabling fan assist: TargetTemp={TargetTemp}°C, Occupied={Occupied}, AcIsOn={AcIsOn}",
-                targetTemp,
-                _motionSensor.IsOccupied(),
-                _ac.IsOn()
-            );
+            _fanAutomation.TurnOn();
+        }
+    }
 
+    private void StopFanAssist()
+    {
+        if (settings.EnableFanAssist && _fanAutomation.IsOn())
+        {
             _fanAutomation.TurnOff();
         }
     }
 
-    private void UpdateWeatherPowerSavingState(StateChange? weatherChange = null)
+    private static bool IsTemperatureChange(
+        StateChange<ClimateEntity, EntityState<ClimateAttributes>> e
+    ) =>
+        e.Old?.Attributes?.Temperature is { } oldTemp
+        && e.New?.Attributes?.Temperature is { } newTemp
+        && newTemp != oldTemp;
+
+    private static bool IsHeadingHome(StateChange e) =>
+        e.Old?.State is HaEntityStates.AWAY && e.New?.State is HaEntityStates.NEAR_HOME;
+
+    private bool WasEmptyLongEnough(StateChange e) =>
+        e.New?.LastChanged - e.Old?.LastChanged
+        >= TimeSpan.FromMinutes(settings.Automation.HouseReturnMinVacantMinutes);
+
+    private string GetNextFanMode()
     {
-        if (_powerSavingMode.IsOff())
-        {
-            _weatherPowerSavingActive = false;
+        string[] modes =
+        [
+            HaEntityStates.AUTO,
+            HaEntityStates.LOW,
+            HaEntityStates.MEDIUM,
+            HaEntityStates.HIGH,
+        ];
 
-            return;
-        }
-
-        if (!TryGetOutdoorTemperature(weatherChange, out var outdoorTemperature))
-        {
-            return;
-        }
-
-        var thresholds = climateAutomationScheduler.GetCurrentSettings().WeatherPowerSaving;
-
-        if (outdoorTemperature >= thresholds.TriggerOutdoorTempC)
-        {
-            _weatherPowerSavingActive = true;
-            return;
-        }
-
-        if (outdoorTemperature <= thresholds.RecoveryOutdoorTempC)
-        {
-            _weatherPowerSavingActive = false;
-        }
-    }
-
-    private bool TryGetOutdoorTemperature(StateChange? weatherChange, out double outdoorTemperature)
-    {
-        if (weatherChange is not null)
-        {
-            var (_, newTemperature) = weatherChange.GetAttributeChange<double?>("temperature");
-
-            if (newTemperature.HasValue)
-            {
-                outdoorTemperature = newTemperature.Value;
-                return true;
-            }
-
-            Logger.LogDebug(
-                "Skipping power-saving check: weather temperature is unavailable or invalid in the current event payload."
-            );
-
-            outdoorTemperature = default;
-            return false;
-        }
-
-        var attributes = _weather.Attributes;
-
-        if (attributes?.Temperature is null)
-        {
-            Logger.LogDebug("Skipping power-saving check: weather temperature is unavailable.");
-            outdoorTemperature = default;
-            return false;
-        }
-
-        outdoorTemperature = attributes.Temperature.Value;
-        return true;
+        return modes[(Array.IndexOf(modes, _ac.Attributes?.FanMode) + 1) % modes.Length];
     }
 }

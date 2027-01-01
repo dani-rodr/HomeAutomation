@@ -24,6 +24,7 @@ public static class HaEntityStates
     public const string LOCKED = "locked";
     public const string HOME = "home";
     public const string AWAY = "not_home";
+    public const string NEAR_HOME = "Near Home";
     public const string PLAYING = "playing";
     public const string PAUSED = "paused";
     public const string IDLE = "idle";

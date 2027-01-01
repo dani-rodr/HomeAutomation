@@ -4,13 +4,6 @@ using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.apps.Area.Bedroom.Config;
 
-public enum TimeBlock
-{
-    Sunrise,
-    Sunset,
-    Midnight,
-}
-
 [AreaSettings("bedroom", "Bedroom", "Bedroom climate automation settings")]
 public sealed class BedroomSettings
 {
@@ -53,19 +46,9 @@ public sealed class ClimateSettings
     public int FanAssistAtOrAboveSetpointC { get; init; }
 
     [Required]
-    public WeatherPowerSavingSettings WeatherPowerSaving { get; init; } = new();
-
-    [Required]
     public ClimateAutomationSettings Automation { get; init; } = new();
 
-    public ClimateSetting GetByTimeBlock(TimeBlock timeBlock) =>
-        timeBlock switch
-        {
-            TimeBlock.Sunrise => Sunrise,
-            TimeBlock.Sunset => Sunset,
-            TimeBlock.Midnight => Midnight,
-            _ => throw new ArgumentOutOfRangeException(nameof(timeBlock), timeBlock, null),
-        };
+    public IReadOnlyList<ClimateSetting> GetTimeBlocks() => [Sunrise, Sunset, Midnight];
 }
 
 public sealed class BedroomLightSettings : MotionLightSettings
@@ -128,41 +111,6 @@ public sealed class ClimateAutomationSettings
     )]
     [Range(0, 240)]
     public int HouseReturnMinVacantMinutes { get; init; }
-
-    [Display(
-        Name = "Reset Schedule Cron",
-        Description = "Cron expression for scheduled bedroom climate reset checks."
-    )]
-    [Required]
-    public string ResetScheduleCron { get; init; } = string.Empty;
-}
-
-public sealed class WeatherPowerSavingSettings : IValidatableObject
-{
-    [Display(
-        Name = "Trigger Outdoor Temp (C)",
-        Description = "Outdoor temperature threshold in Celsius that enables weather-based power saving while the manual switch is on."
-    )]
-    [Range(10, 45)]
-    public double TriggerOutdoorTempC { get; init; }
-
-    [Display(
-        Name = "Recovery Outdoor Temp (C)",
-        Description = "Outdoor temperature threshold in Celsius below which weather-based power saving is disabled."
-    )]
-    [Range(10, 45)]
-    public double RecoveryOutdoorTempC { get; init; }
-
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (TriggerOutdoorTempC < RecoveryOutdoorTempC)
-        {
-            yield return new ValidationResult(
-                "TriggerOutdoorTempC must be greater than or equal to RecoveryOutdoorTempC.",
-                [nameof(TriggerOutdoorTempC)]
-            );
-        }
-    }
 }
 
 public sealed class ClimateSetting : IValidatableObject
@@ -231,7 +179,15 @@ public sealed class ClimateSetting : IValidatableObject
     [Required]
     public string Mode { get; init; } = string.Empty;
 
-    public bool IsValidHourRange() => HourStart is >= 0 and <= 23 && HourEnd is >= 0 and <= 23;
+    public bool Contains(TimeSpan time) => TimeRange.IsTimeInBetween(time, HourStart, HourEnd);
+
+    public int GetTemperature(bool isOccupied, bool isDoorOpen) =>
+        (isOccupied, isDoorOpen) switch
+        {
+            (true, false) => ComfortTemp,
+            (true, true) => DoorOpenTemp,
+            (false, _) => AwayTemp,
+        };
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

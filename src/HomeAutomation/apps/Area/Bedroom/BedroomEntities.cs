@@ -29,5 +29,5 @@ public class BedroomEntities(Entities entities, GlobalEntities global)
     public InputBooleanEntity PowerSavingMode => entities.InputBoolean.AcPowerSavingMode;
 
     public BinarySensorEntity House => global.House;
-    public WeatherEntity Weather => global.Weather;
+    public DeviceTrackerEntity DanielPhone => entities.DeviceTracker.Oneplus13;
 }

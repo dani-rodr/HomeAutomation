@@ -97,7 +97,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         ShouldBe(bedroom.AcFanModeToggle, "button.ac_fan_mode_toggle");
         ShouldBe(bedroom.PowerSavingMode, "input_boolean.ac_power_saving_mode");
         ShouldBe(bedroom.House, "binary_sensor.house");
-        ShouldBe(bedroom.Weather, "weather.home");
+        ShouldBe(bedroom.DanielPhone, "device_tracker.oneplus13");
     }
 
     [Fact]
