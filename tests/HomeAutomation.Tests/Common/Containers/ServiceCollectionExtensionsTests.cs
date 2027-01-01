@@ -118,7 +118,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         ShouldBe(
             livingRoom.Fan,
             "switch.sala_fan_automation",
-            "binary_sensor.sala_motion_sensor_smart_presence",
+            "binary_sensor.sala_motion_sensor_occupancy",
             "switch.ceiling_fan",
             "switch.sonoff_1002381023_1"
         );
@@ -154,7 +154,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         ShouldBe(
             desk.Light,
             "switch.lg_tv_motion_sensor",
-            "binary_sensor.desk_motion_sensor_smart_presence",
+            "binary_sensor.desk_motion_sensor_occupancy",
             "number.desk_motion_sensor_clear_delay",
             "light.lg_display"
         );
@@ -180,7 +180,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         ShouldBe(
             security.OccupancySensors,
             "binary_sensor.house_occupancy",
-            "binary_sensor.desk_motion_sensor_smart_presence"
+            "binary_sensor.desk_motion_sensor_occupancy"
         );
         ShouldBe(
             security.EmptyHouseResetSwitches,

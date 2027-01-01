@@ -28,7 +28,7 @@ public class LivingRoomEntities(
     public MotionFan Fan =>
         new(
             MasterSwitch: entities.Switch.SalaFanAutomation,
-            Presence: entities.BinarySensor.SalaMotionSensorSmartPresence,
+            Presence: entities.BinarySensor.SalaMotionSensorOccupancy,
             Fans: [entities.Switch.CeilingFan, StandFan]
         );
 

@@ -7,7 +7,7 @@ public class EmptyHouseAutomationTests : AutomationTestBase<EmptyHouseAutomation
 {
     private const string HOUSE = "binary_sensor.house_occupancy";
     private const string KITCHEN = "binary_sensor.kitchen_motion_sensors";
-    private const string DESK = "binary_sensor.desk_motion_sensor_smart_presence";
+    private const string DESK = "binary_sensor.desk_motion_sensor_occupancy";
 
     private readonly EmptyHouseAutomation _automation;
 

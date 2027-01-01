@@ -6,7 +6,7 @@ namespace HomeAutomation.Tests.Common.Base;
 
 public class MotionSensorBaseTests : HaContextTestBase
 {
-    private const string SmartPresence = "binary_sensor.device_smart_presence";
+    private const string Occupancy = "binary_sensor.device_occupancy";
     private const string EngineeringMode = "switch.device_engineering_mode";
 
     private readonly Mock<ILogger> _logger = new();
@@ -20,7 +20,7 @@ public class MotionSensorBaseTests : HaContextTestBase
             HaContext.SetEntityState($"number.device_g{gate}_move_threshold", "50");
         }
         HaContext.SetEntityState("sensor.device_g3_move_energy", "80");
-        HaContext.SetEntityState(SmartPresence, "off");
+        HaContext.SetEntityState(Occupancy, "off");
 
         _sut = new TestMotionSensor(
             new EntityFactory(HaContext, NullLogger<EntityFactory>.Instance),
@@ -35,7 +35,7 @@ public class MotionSensorBaseTests : HaContextTestBase
         HaContext.SetEntityState(EngineeringMode, "on");
         _sut.StartAutomation();
 
-        HaContext.SimulateStateChange(SmartPresence, "off", "on");
+        HaContext.SimulateStateChange(Occupancy, "off", "on");
 
         VerifyLogged("g3_move_energy", Times.Once());
         VerifyLogged("g2_move_energy", Times.Never());
@@ -47,7 +47,7 @@ public class MotionSensorBaseTests : HaContextTestBase
         HaContext.SetEntityState(EngineeringMode, "off");
         _sut.StartAutomation();
 
-        HaContext.SimulateStateChange(SmartPresence, "off", "on");
+        HaContext.SimulateStateChange(Occupancy, "off", "on");
 
         VerifyLogged("_move_energy", Times.Never());
     }
@@ -58,7 +58,7 @@ public class MotionSensorBaseTests : HaContextTestBase
         HaContext.SetEntityState(EngineeringMode, "on");
 
         _sut.StartAutomation();
-        HaContext.SimulateStateChange(SmartPresence, "unavailable", "off");
+        HaContext.SimulateStateChange(Occupancy, "unavailable", "off");
 
         HaContext.ServiceCalls.Should().BeEmpty("the sensor recovers and restarts on its own");
     }

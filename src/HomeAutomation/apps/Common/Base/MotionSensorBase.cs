@@ -13,9 +13,9 @@ public abstract class MotionSensorBase(
     ILogger logger
 ) : ToggleableAutomation(factory.Create<SwitchEntity>(deviceName, "engineering_mode"), logger)
 {
-    private readonly BinarySensorEntity SmartPresence = factory.Create<BinarySensorEntity>(
+    private readonly BinarySensorEntity Occupancy = factory.Create<BinarySensorEntity>(
         deviceName,
-        "smart_presence"
+        "occupancy"
     );
     public NumberEntity SensorDelay { get; } =
         factory.Create<NumberEntity>(deviceName, "clear_delay");
@@ -28,7 +28,7 @@ public abstract class MotionSensorBase(
 
     protected override IEnumerable<IDisposable> GetToggleableAutomations() =>
         [
-            SmartPresence
+            Occupancy
                 .OnOccupied(new(StartImmediately: false, AllowFromUnavailable: false))
                 .Subscribe(_ => MotionCalibrator.LogMotionTrigger(Zones, Logger)),
         ];

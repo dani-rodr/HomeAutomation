@@ -14,7 +14,7 @@ public class DeskEntities(
     public MotionLight Light =>
         new(
             MasterSwitch: entities.Switch.LgTvMotionSensor,
-            Presence: entities.BinarySensor.DeskMotionSensorSmartPresence,
+            Presence: entities.BinarySensor.DeskMotionSensorOccupancy,
             Sensor: motionSensor,
             Light: entities.Light.LgDisplay
         );
