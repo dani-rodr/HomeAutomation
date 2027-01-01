@@ -34,9 +34,9 @@ public class EmptyHouseAutomationTests : AutomationTestBase<EmptyHouseAutomation
         HaContext.ShouldHaveNoServiceCalls();
 
         HaContext.AdvanceTimeBySeconds(1);
-        HaContext.ShouldHaveCalledSwitchTurnOn("switch.sala_fan_automation");
+        HaContext.ShouldHaveCalledSwitchTurnOn("switch.living_room_fan_automation");
         HaContext.ShouldHaveCalledSwitchTurnOff("switch.kitchen_motion_sensor");
-        HaContext.ShouldHaveCalledLightTurnOff("light.rgb_light_strip");
+        HaContext.ShouldHaveCalledLightTurnOff("light.kitchen_light_strip");
         HaContext.ShouldHaveCalledSwitchTurnOn("switch.bedroom_fan_automation");
         HaContext.ShouldHaveCalledSwitchTurnOn("switch.bedroom_motion_sensor");
         HaContext.ShouldHaveCalledSwitchTurnOn("switch.pantry_motion_sensor");

@@ -10,35 +10,34 @@ public class LivingRoomEntities(Entities entities, KitchenEntities kitchen, Pant
 
     public MotionLight Light =>
         new(
-            MasterSwitch: entities.Switch.SalaMotionSensor,
+            MasterSwitch: entities.Switch.LivingRoomMotionSensor,
             Presence: Presence,
-            SensorDelay: entities.Number.SalaMotionSensorClearDelay,
-            Light: entities.Light.SalaLightsGroup
+            SensorDelay: entities.Number.LivingRoomMotionSensorClearDelay,
+            Light: entities.Light.LivingRoomLights
         );
-    public LightEntity SalaLights => entities.Light.SalaLights;
+    public LightEntity SalaLights => entities.Light.LivingRoomLight1;
 
-    public SwitchEntity StandFan => entities.Switch.Sonoff10023810231;
+    public SwitchEntity StandFan => entities.Switch.LivingRoomStandFan;
     public MotionFan Fan =>
         new(
-            MasterSwitch: entities.Switch.SalaFanAutomation,
-            Presence: entities.BinarySensor.SalaMotionSensorOccupancy,
-            Fans: [entities.Switch.CeilingFan, StandFan]
+            MasterSwitch: entities.Switch.LivingRoomFanAutomation,
+            Presence: entities.BinarySensor.LivingRoomMotionSensorOccupancy,
+            Fans: [entities.Switch.LivingRoomCeilingFan, StandFan]
         );
 
     public MotionFan AirPurifier =>
         new(
             MasterSwitch: entities.Switch.CleanAir,
             Presence: Presence,
-            Fans: [entities.Switch.XiaomiSmartAirPurifier4CompactAirPurifierFanSwitch, StandFan]
+            Fans: [entities.Switch.LivingRoomAirPurifierFanSwitch, StandFan]
         );
-    public SwitchEntity AirPurifierLed =>
-        entities.Switch.XiaomiSmartAirPurifier4CompactAirPurifierLedStatus;
-    public NumericSensorEntity Pm25Sensor => entities.Sensor.XiaomiSg753990712Cpa4Pm25DensityP34;
+    public SwitchEntity AirPurifierLed => entities.Switch.LivingRoomAirPurifierLedStatus;
+    public NumericSensorEntity Pm25Sensor => entities.Sensor.LivingRoomAirPurifierPm25Density;
 
-    public MediaPlayerEntity Tv => entities.MediaPlayer.Tcl65c755;
-    public MediaPlayerEntity TvAdb => entities.MediaPlayer.Adb65c755;
+    public MediaPlayerEntity Tv => entities.MediaPlayer.LivingRoomTclTv;
+    public MediaPlayerEntity TvAdb => entities.MediaPlayer.LivingRoomTclTvAdb;
     public LightEntity TvDisplay => entities.Light.TclDisplay;
-    public LightEntity TvBacklight => entities.Light.TvBacklight3Lite;
+    public LightEntity TvBacklight => entities.Light.LivingRoomTvBacklight;
     public SwitchEntity TvAutomation => entities.Switch.TvAutomation;
 
     public NumericSensorEntity TabletBatteryLevel => entities.Sensor.Mipad5BatteryLevel;
