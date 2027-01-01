@@ -449,9 +449,9 @@ public partial class LightEntities
     ///<summary>65C755 TCL Display</summary>
     public LightEntity TclDisplay => new(_haContext, "light.tcl_display");
     ///<summary>Desk Motion Sensor Status LED</summary>
-    public LightEntity ZEsp32C61StatusLed2 => new(_haContext, "light.z_esp32_c6_1_status_led_2");
+    public LightEntity DeskMotionSensorStatusLed => new(_haContext, "light.desk_motion_sensor_status_led");
     ///<summary>Pantry Motion Sensor Status LED</summary>
-    public LightEntity ZEsp32C63StatusLed => new(_haContext, "light.z_esp32_c6_3_status_led");
+    public LightEntity PantryMotionSensorStatusLed => new(_haContext, "light.pantry_motion_sensor_status_led");
 }
 
 public partial class MediaPlayerEntities
@@ -1585,9 +1585,9 @@ public partial class SelectEntities
     ///<summary>Kitchen Motion Sensor out pin level</summary>
     public SelectEntity KitchenMotionSensorOutPinLevel => new(_haContext, "select.kitchen_motion_sensor_out_pin_level");
     ///<summary>Mipad Charger Indicator light mode</summary>
-    public SelectEntity LaptopChargerIndicatorLightMode => new(_haContext, "select.laptop_charger_indicator_light_mode");
+    public SelectEntity LivingRoomMipadChargerIndicatorLightMode => new(_haContext, "select.living_room_mipad_charger_indicator_light_mode");
     ///<summary>Mipad Charger Power-on behavior</summary>
-    public SelectEntity LaptopChargerPowerOnBehavior => new(_haContext, "select.laptop_charger_power_on_behavior");
+    public SelectEntity LivingRoomMipadChargerPowerOnBehavior => new(_haContext, "select.living_room_mipad_charger_power_on_behavior");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Screen Screen brightness</summary>
     public SelectEntity LivingRoomAirPurifierBrightness => new(_haContext, "select.living_room_air_purifier_brightness");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Mode</summary>
@@ -1673,7 +1673,7 @@ public partial class SensorEntities
     /// <summary>Enumerates all numeric sensor entities currently registered (at runtime) in Home Assistant as NumericSensorEntity</summary>
     public IEnumerable<NumericSensorEntity> EnumerateAllNumeric() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("sensor.") && (e.EntityState?.AttributesJson?.TryGetProperty("unit_of_measurement", out _) ?? false)).Select(e => new NumericSensorEntity(e));
     ///<summary>Zigbee Contact Sensor (Bedroom) Linkquality</summary>
-    public NumericSensorEntity _0xa4c1380c17faffffLinkquality => new(_haContext, "sensor.0xa4c1380c17faffff_linkquality");
+    public NumericSensorEntity BedroomDoorSensorLinkquality => new(_haContext, "sensor.bedroom_door_sensor_linkquality");
     ///<summary>AC Outside Temperature</summary>
     public NumericSensorEntity AcOutsideTemperature => new(_haContext, "sensor.ac_outside_temperature");
     ///<summary>AC Room Humidity</summary>
@@ -2325,7 +2325,7 @@ public partial class SensorEntities
     ///<summary>KRZL 👸🏻 Steps</summary>
     public SensorEntity KrzlSteps => new(_haContext, "sensor.krzl_steps");
     ///<summary>Mipad Charger Power</summary>
-    public NumericSensorEntity LaptopChargerPower => new(_haContext, "sensor.laptop_charger_power");
+    public NumericSensorEntity LivingRoomMipadChargerPower => new(_haContext, "sensor.living_room_mipad_charger_power");
     ///<summary>Last Update Babycam Summary</summary>
     public SensorEntity LastUpdateBabycamSummary => new(_haContext, "sensor.last_update_babycam_summary");
     ///<summary>Home Assistant Lights</summary>
@@ -2957,7 +2957,7 @@ public partial class SwitchEntities
     ///<summary>Kitchen Motion Sensor engineering mode</summary>
     public SwitchEntity KitchenMotionSensorEngineeringMode => new(_haContext, "switch.kitchen_motion_sensor_engineering_mode");
     ///<summary>Mipad Charger Child lock</summary>
-    public SwitchEntity LaptopChargerChildLock => new(_haContext, "switch.laptop_charger_child_lock");
+    public SwitchEntity LivingRoomMipadChargerChildLock => new(_haContext, "switch.living_room_mipad_charger_child_lock");
     ///<summary>LG webOS Smart TV Lg Screen</summary>
     public SwitchEntity LgScreen => new(_haContext, "switch.lg_screen");
     ///<summary>LG webOS Smart TV LG TV</summary>

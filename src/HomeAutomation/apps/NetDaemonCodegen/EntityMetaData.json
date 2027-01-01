@@ -3540,14 +3540,14 @@
           "cSharpName": "KitchenMotionSensorOutPinLevel"
         },
         {
-          "id": "select.laptop_charger_indicator_light_mode",
+          "id": "select.living_room_mipad_charger_indicator_light_mode",
           "friendlyName": "Mipad Charger Indicator light mode",
-          "cSharpName": "LaptopChargerIndicatorLightMode"
+          "cSharpName": "LivingRoomMipadChargerIndicatorLightMode"
         },
         {
-          "id": "select.laptop_charger_power_on_behavior",
+          "id": "select.living_room_mipad_charger_power_on_behavior",
           "friendlyName": "Mipad Charger Power on behavior",
-          "cSharpName": "LaptopChargerPowerOnBehavior"
+          "cSharpName": "LivingRoomMipadChargerPowerOnBehavior"
         },
         {
           "id": "select.pantry_lights_light_preset",
@@ -5930,9 +5930,9 @@
           "cSharpName": "KitchenMotionSensorUptimeSensor"
         },
         {
-          "id": "sensor.laptop_charger_power",
+          "id": "sensor.living_room_mipad_charger_power",
           "friendlyName": "Mipad Charger Power",
-          "cSharpName": "LaptopChargerPower"
+          "cSharpName": "LivingRoomMipadChargerPower"
         },
         {
           "id": "sensor.pantry_scale_impedance",
@@ -8029,9 +8029,9 @@
           "cSharpName": "Laptop"
         },
         {
-          "id": "switch.laptop_charger_child_lock",
+          "id": "switch.living_room_mipad_charger_child_lock",
           "friendlyName": "Mipad Charger Child lock",
-          "cSharpName": "LaptopChargerChildLock"
+          "cSharpName": "LivingRoomMipadChargerChildLock"
         },
         {
           "id": "switch.lg_screen",
