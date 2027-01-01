@@ -69,13 +69,13 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     }
 
     [Fact]
-    public void MiScalePresenceDetected_Should_TurnOnMirrorLight()
+    public void SteppingOnScale_Should_TurnOnMirrorLight()
     {
         _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "on");
 
-        // Act - Simulate MiScale presence sensor turning on
+        // Act - Someone steps on the scale
 
-        var stateChange = StateChangeHelpers.PresenceDetected(_entities.MiScalePresenceSensor);
+        var stateChange = StateChangeHelpers.PresenceDetected(_entities.OnScale);
 
         _mockHaContext.EmitStateChange(stateChange);
 
@@ -125,11 +125,11 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     [Fact]
     public void ComplexScenario_With_ExactCountVerification()
     {
-        // Act - First motion is detected, then MiScale presence
+        // Act - First motion is detected, then someone steps on the scale
 
         _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "off", "on");
 
-        _mockHaContext.SimulateStateChange(_entities.MiScalePresenceSensor.EntityId, "off", "on");
+        _mockHaContext.SimulateStateChange(_entities.OnScale.EntityId, "off", "on");
 
         // Assert - Verify both lights and exact counts using entity IDs
 
@@ -242,9 +242,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
             _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
             _mockHaContext.EmitMotionCleared(_entities.Light.Presence);
 
-            _mockHaContext.EmitStateChange(
-                StateChangeHelpers.PresenceDetected(_entities.MiScalePresenceSensor)
-            );
+            _mockHaContext.EmitStateChange(StateChangeHelpers.PresenceDetected(_entities.OnScale));
         };
 
         act.Should().NotThrow();

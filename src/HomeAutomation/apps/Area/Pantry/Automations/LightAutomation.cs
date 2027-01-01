@@ -30,7 +30,7 @@ public class LightAutomation(
     private IEnumerable<IDisposable> GetMirrorLightAutomations() =>
         [
             entities
-                .MiScalePresenceSensor.OnOccupied()
+                .OnScale.OnOccupied()
                 .Where(_ => MotionSensor.IsOccupied())
                 .Subscribe(_ => entities.MirrorLight.TurnOn()),
             MotionSensor

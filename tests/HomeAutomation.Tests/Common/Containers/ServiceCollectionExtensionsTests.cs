@@ -44,10 +44,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             "light.pantry_lights"
         );
         ShouldBe(pantry.MirrorLight, "light.controller_rgb_df1c0d");
-        ShouldBe(
-            pantry.MiScalePresenceSensor,
-            "binary_sensor.bedroom_motion_sensor_mi_scale_presence"
-        );
+        ShouldBe(pantry.OnScale, "binary_sensor.bedroom_motion_sensor_on_scale");
         ShouldBe(pantry.Bathroom.MasterSwitch, "switch.bathroom_motion_sensor");
         ShouldBe(pantry.Bathroom.Presence, "binary_sensor.bathroom_presence_sensors");
     }

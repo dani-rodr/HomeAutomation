@@ -578,10 +578,10 @@ public partial class BinarySensorEntities
     public BinarySensorEntity BedLightsCloudConnection => new(_haContext, "binary_sensor.bed_lights_cloud_connection");
     ///<summary>Bed Lights  Overheated</summary>
     public BinarySensorEntity BedLightsOverheated => new(_haContext, "binary_sensor.bed_lights_overheated");
-    ///<summary>Bedroom Motion Sensor Mi Scale Presence</summary>
-    public BinarySensorEntity BedroomMotionSensorMiScalePresence => new(_haContext, "binary_sensor.bedroom_motion_sensor_mi_scale_presence");
     ///<summary>Bedroom Motion Sensor Occupancy</summary>
     public BinarySensorEntity BedroomMotionSensorOccupancy => new(_haContext, "binary_sensor.bedroom_motion_sensor_occupancy");
+    ///<summary>Bedroom Motion Sensor On Scale</summary>
+    public BinarySensorEntity BedroomMotionSensorOnScale => new(_haContext, "binary_sensor.bedroom_motion_sensor_on_scale");
     ///<summary>Bedroom Presence Sensors</summary>
     public BinarySensorEntity BedroomPresenceSensors => new(_haContext, "binary_sensor.bedroom_presence_sensors");
     ///<summary>Browser Athena Online</summary>
@@ -1712,8 +1712,6 @@ public partial class SensorEntities
     public SensorEntity BathroomMotionSensorPresenceSensorVersion => new(_haContext, "sensor.bathroom_motion_sensor_presence_sensor_version");
     ///<summary>Bed Lights  Signal level</summary>
     public SensorEntity BedLightsSignalLevel => new(_haContext, "sensor.bed_lights_signal_level");
-    ///<summary>Bedroom Motion Sensor Current Scale Reading</summary>
-    public SensorEntity BedroomMotionSensorCurrentScaleReading => new(_haContext, "sensor.bedroom_motion_sensor_current_scale_reading");
     ///<summary>Bedroom Motion Sensor light</summary>
     public SensorEntity BedroomMotionSensorLight => new(_haContext, "sensor.bedroom_motion_sensor_light");
     ///<summary>Bedroom Motion Sensor Last Lost</summary>
@@ -2294,12 +2292,14 @@ public partial class SensorEntities
     public NumericSensorEntity BedroomMotionSensorG8MoveEnergy => new(_haContext, "sensor.bedroom_motion_sensor_g8_move_energy");
     ///<summary>Bedroom Motion Sensor g8 still energy</summary>
     public NumericSensorEntity BedroomMotionSensorG8StillEnergy => new(_haContext, "sensor.bedroom_motion_sensor_g8_still_energy");
+    ///<summary>Bedroom Motion Sensor Scale Signal</summary>
+    public NumericSensorEntity BedroomMotionSensorScaleSignal => new(_haContext, "sensor.bedroom_motion_sensor_scale_signal");
+    ///<summary>Bedroom Motion Sensor Scale Weight</summary>
+    public NumericSensorEntity BedroomMotionSensorScaleWeight => new(_haContext, "sensor.bedroom_motion_sensor_scale_weight");
     ///<summary>Bedroom Motion Sensor Uptime Sensor</summary>
     public NumericSensorEntity BedroomMotionSensorUptimeSensor => new(_haContext, "sensor.bedroom_motion_sensor_uptime_sensor");
     ///<summary>Bedroom Motion Sensor Xiaomi Mi Scale Impedance</summary>
     public NumericSensorEntity BedroomMotionSensorXiaomiMiScaleImpedance => new(_haContext, "sensor.bedroom_motion_sensor_xiaomi_mi_scale_impedance");
-    ///<summary>Bedroom Motion Sensor Xiaomi Mi Scale Weight</summary>
-    public NumericSensorEntity BedroomMotionSensorXiaomiMiScaleWeight => new(_haContext, "sensor.bedroom_motion_sensor_xiaomi_mi_scale_weight");
     ///<summary>BudgetBakers Wallet BPI Balance</summary>
     public NumericSensorEntity BudgetbakersWalletBpiBalance => new(_haContext, "sensor.budgetbakers_wallet_bpi_balance");
     ///<summary>BudgetBakers Wallet Credit Card Balance</summary>
