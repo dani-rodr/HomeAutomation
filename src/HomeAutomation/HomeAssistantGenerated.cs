@@ -770,8 +770,8 @@ public partial class ButtonEntities
     public ButtonEntity BathroomMotionSensorManualClear => new(_haContext, "button.bathroom_motion_sensor_manual_clear");
     ///<summary>Bathroom Motion Sensor query params</summary>
     public ButtonEntity BathroomMotionSensorQueryParams => new(_haContext, "button.bathroom_motion_sensor_query_params");
-    ///<summary>Bathroom Motion Sensor restart</summary>
-    public ButtonEntity BathroomMotionSensorRestart => new(_haContext, "button.bathroom_motion_sensor_restart");
+    ///<summary>Bathroom Motion Sensor Restart Radar</summary>
+    public ButtonEntity BathroomMotionSensorRestartRadar => new(_haContext, "button.bathroom_motion_sensor_restart_radar");
     ///<summary>Bathroom Motion Sensor Restart ESP32</summary>
     public ButtonEntity BathroomMotionSensorRestartEsp32 => new(_haContext, "button.bathroom_motion_sensor_restart_esp32");
     ///<summary>Bedroom Motion Sensor factory reset</summary>
@@ -782,8 +782,8 @@ public partial class ButtonEntities
     public ButtonEntity BedroomMotionSensorManualClear => new(_haContext, "button.bedroom_motion_sensor_manual_clear");
     ///<summary>Bedroom Motion Sensor query params</summary>
     public ButtonEntity BedroomMotionSensorQueryParams => new(_haContext, "button.bedroom_motion_sensor_query_params");
-    ///<summary>Bedroom Motion Sensor restart</summary>
-    public ButtonEntity BedroomMotionSensorRestart => new(_haContext, "button.bedroom_motion_sensor_restart");
+    ///<summary>Bedroom Motion Sensor Restart Radar</summary>
+    public ButtonEntity BedroomMotionSensorRestartRadar => new(_haContext, "button.bedroom_motion_sensor_restart_radar");
     ///<summary>Bedroom Motion Sensor Restart ESP32</summary>
     public ButtonEntity BedroomMotionSensorRestartEsp32 => new(_haContext, "button.bedroom_motion_sensor_restart_esp32");
     ///<summary>BudgetBakers Wallet BudgetBakers Wallet Sync Now</summary>
@@ -824,8 +824,8 @@ public partial class ButtonEntities
     public ButtonEntity DeskMotionSensorManualClear => new(_haContext, "button.desk_motion_sensor_manual_clear");
     ///<summary>Desk Motion Sensor query params</summary>
     public ButtonEntity DeskMotionSensorQueryParams => new(_haContext, "button.desk_motion_sensor_query_params");
-    ///<summary>Desk Motion Sensor restart</summary>
-    public ButtonEntity DeskMotionSensorRestart => new(_haContext, "button.desk_motion_sensor_restart");
+    ///<summary>Desk Motion Sensor Restart Radar</summary>
+    public ButtonEntity DeskMotionSensorRestartRadar => new(_haContext, "button.desk_motion_sensor_restart_radar");
     ///<summary>Desk Motion Sensor Restart ESP32</summary>
     public ButtonEntity DeskMotionSensorRestartEsp32 => new(_haContext, "button.desk_motion_sensor_restart_esp32");
     ///<summary>Front Door Wake</summary>
@@ -848,8 +848,8 @@ public partial class ButtonEntities
     public ButtonEntity KitchenMotionSensorManualClear => new(_haContext, "button.kitchen_motion_sensor_manual_clear");
     ///<summary>Kitchen Motion Sensor query params</summary>
     public ButtonEntity KitchenMotionSensorQueryParams => new(_haContext, "button.kitchen_motion_sensor_query_params");
-    ///<summary>Kitchen Motion Sensor restart</summary>
-    public ButtonEntity KitchenMotionSensorRestart => new(_haContext, "button.kitchen_motion_sensor_restart");
+    ///<summary>Kitchen Motion Sensor Restart Radar</summary>
+    public ButtonEntity KitchenMotionSensorRestartRadar => new(_haContext, "button.kitchen_motion_sensor_restart_radar");
     ///<summary>Kitchen Motion Sensor Restart ESP32</summary>
     public ButtonEntity KitchenMotionSensorRestartEsp32 => new(_haContext, "button.kitchen_motion_sensor_restart_esp32");
     ///<summary>Launch App</summary>
@@ -886,8 +886,8 @@ public partial class ButtonEntities
     public ButtonEntity PantryMotionSensorManualClear => new(_haContext, "button.pantry_motion_sensor_manual_clear");
     ///<summary>Pantry Motion Sensor query params</summary>
     public ButtonEntity PantryMotionSensorQueryParams => new(_haContext, "button.pantry_motion_sensor_query_params");
-    ///<summary>Pantry Motion Sensor restart</summary>
-    public ButtonEntity PantryMotionSensorRestart => new(_haContext, "button.pantry_motion_sensor_restart");
+    ///<summary>Pantry Motion Sensor Restart Radar</summary>
+    public ButtonEntity PantryMotionSensorRestartRadar => new(_haContext, "button.pantry_motion_sensor_restart_radar");
     ///<summary>Pantry Motion Sensor Restart ESP32</summary>
     public ButtonEntity PantryMotionSensorRestartEsp32 => new(_haContext, "button.pantry_motion_sensor_restart_esp32");
     ///<summary>Restart ESP 32</summary>
@@ -900,8 +900,8 @@ public partial class ButtonEntities
     public ButtonEntity SalaMotionSensorManualClear => new(_haContext, "button.sala_motion_sensor_manual_clear");
     ///<summary>Sala Motion Sensor query params</summary>
     public ButtonEntity SalaMotionSensorQueryParams => new(_haContext, "button.sala_motion_sensor_query_params");
-    ///<summary>Sala Motion Sensor restart</summary>
-    public ButtonEntity SalaMotionSensorRestart => new(_haContext, "button.sala_motion_sensor_restart");
+    ///<summary>Sala Motion Sensor Restart Radar</summary>
+    public ButtonEntity SalaMotionSensorRestartRadar => new(_haContext, "button.sala_motion_sensor_restart_radar");
     ///<summary>Sala Motion Sensor Restart ESP32</summary>
     public ButtonEntity SalaMotionSensorRestartEsp32 => new(_haContext, "button.sala_motion_sensor_restart_esp32");
     ///<summary>Launch App</summary>
@@ -1198,10 +1198,10 @@ public partial class NumberEntities
     public NumberEntity BathroomMotionSensorMaxMoveDistanceGate => new(_haContext, "number.bathroom_motion_sensor_max_move_distance_gate");
     ///<summary>Bathroom Motion Sensor max still distance gate</summary>
     public NumberEntity BathroomMotionSensorMaxStillDistanceGate => new(_haContext, "number.bathroom_motion_sensor_max_still_distance_gate");
-    ///<summary>Bathroom Motion Sensor Still Target Delay</summary>
-    public NumberEntity BathroomMotionSensorStillTargetDelay => new(_haContext, "number.bathroom_motion_sensor_still_target_delay");
-    ///<summary>Bathroom Motion Sensor timeout</summary>
-    public NumberEntity BathroomMotionSensorTimeout => new(_haContext, "number.bathroom_motion_sensor_timeout");
+    ///<summary>Bathroom Motion Sensor Clear Delay</summary>
+    public NumberEntity BathroomMotionSensorClearDelay => new(_haContext, "number.bathroom_motion_sensor_clear_delay");
+    ///<summary>Bathroom Motion Sensor Radar Timeout</summary>
+    public NumberEntity BathroomMotionSensorRadarTimeout => new(_haContext, "number.bathroom_motion_sensor_radar_timeout");
     ///<summary>Bed Lights  Smooth off</summary>
     public NumberEntity BedLightsSmoothOff => new(_haContext, "number.bed_lights_smooth_off");
     ///<summary>Bed Lights  Smooth on</summary>
@@ -1248,10 +1248,10 @@ public partial class NumberEntities
     public NumberEntity BedroomMotionSensorMaxMoveDistanceGate => new(_haContext, "number.bedroom_motion_sensor_max_move_distance_gate");
     ///<summary>Bedroom Motion Sensor max still distance gate</summary>
     public NumberEntity BedroomMotionSensorMaxStillDistanceGate => new(_haContext, "number.bedroom_motion_sensor_max_still_distance_gate");
-    ///<summary>Bedroom Motion Sensor Still Target Delay</summary>
-    public NumberEntity BedroomMotionSensorStillTargetDelay => new(_haContext, "number.bedroom_motion_sensor_still_target_delay");
-    ///<summary>Bedroom Motion Sensor timeout</summary>
-    public NumberEntity BedroomMotionSensorTimeout => new(_haContext, "number.bedroom_motion_sensor_timeout");
+    ///<summary>Bedroom Motion Sensor Clear Delay</summary>
+    public NumberEntity BedroomMotionSensorClearDelay => new(_haContext, "number.bedroom_motion_sensor_clear_delay");
+    ///<summary>Bedroom Motion Sensor Radar Timeout</summary>
+    public NumberEntity BedroomMotionSensorRadarTimeout => new(_haContext, "number.bedroom_motion_sensor_radar_timeout");
     ///<summary>Controller RGB DF1C0D Effect speed</summary>
     public NumberEntity ControllerRgbDf1c0dEffectSpeed => new(_haContext, "number.controller_rgb_df1c0d_effect_speed");
     ///<summary>Desk Motion Sensor g0 move threshold</summary>
@@ -1296,10 +1296,10 @@ public partial class NumberEntities
     public NumberEntity DeskMotionSensorMaxMoveDistanceGate => new(_haContext, "number.desk_motion_sensor_max_move_distance_gate");
     ///<summary>Desk Motion Sensor max still distance gate</summary>
     public NumberEntity DeskMotionSensorMaxStillDistanceGate => new(_haContext, "number.desk_motion_sensor_max_still_distance_gate");
-    ///<summary>Desk Motion Sensor Still Target Delay</summary>
-    public NumberEntity DeskMotionSensorStillTargetDelay => new(_haContext, "number.desk_motion_sensor_still_target_delay");
-    ///<summary>Desk Motion Sensor timeout</summary>
-    public NumberEntity DeskMotionSensorTimeout => new(_haContext, "number.desk_motion_sensor_timeout");
+    ///<summary>Desk Motion Sensor Clear Delay</summary>
+    public NumberEntity DeskMotionSensorClearDelay => new(_haContext, "number.desk_motion_sensor_clear_delay");
+    ///<summary>Desk Motion Sensor Radar Timeout</summary>
+    public NumberEntity DeskMotionSensorRadarTimeout => new(_haContext, "number.desk_motion_sensor_radar_timeout");
     ///<summary>Flytrap Turn off in</summary>
     public NumberEntity FlytrapTurnOffIn => new(_haContext, "number.flytrap_turn_off_in");
     ///<summary>Kitchen Motion Sensor g0 move threshold</summary>
@@ -1344,10 +1344,10 @@ public partial class NumberEntities
     public NumberEntity KitchenMotionSensorMaxMoveDistanceGate => new(_haContext, "number.kitchen_motion_sensor_max_move_distance_gate");
     ///<summary>Kitchen Motion Sensor max still distance gate</summary>
     public NumberEntity KitchenMotionSensorMaxStillDistanceGate => new(_haContext, "number.kitchen_motion_sensor_max_still_distance_gate");
-    ///<summary>Kitchen Motion Sensor Still Target Delay</summary>
-    public NumberEntity KitchenMotionSensorStillTargetDelay => new(_haContext, "number.kitchen_motion_sensor_still_target_delay");
-    ///<summary>Kitchen Motion Sensor timeout</summary>
-    public NumberEntity KitchenMotionSensorTimeout => new(_haContext, "number.kitchen_motion_sensor_timeout");
+    ///<summary>Kitchen Motion Sensor Clear Delay</summary>
+    public NumberEntity KitchenMotionSensorClearDelay => new(_haContext, "number.kitchen_motion_sensor_clear_delay");
+    ///<summary>Kitchen Motion Sensor Radar Timeout</summary>
+    public NumberEntity KitchenMotionSensorRadarTimeout => new(_haContext, "number.kitchen_motion_sensor_radar_timeout");
     ///<summary>bermuda_8c_ce_fd_a9_79_a6 Calibration Ref Power at 1m. 0 for default.</summary>
     public NumberEntity MiWatchLite79a6CalibrationRefPowerAt1m0ForDefault => new(_haContext, "number.mi_watch_lite_79a6_calibration_ref_power_at_1m_0_for_default");
     ///<summary>Mipad Esphome Bluetooth Away Delay</summary>
@@ -1406,10 +1406,10 @@ public partial class NumberEntities
     public NumberEntity PantryMotionSensorMaxMoveDistanceGate => new(_haContext, "number.pantry_motion_sensor_max_move_distance_gate");
     ///<summary>Pantry Motion Sensor max still distance gate</summary>
     public NumberEntity PantryMotionSensorMaxStillDistanceGate => new(_haContext, "number.pantry_motion_sensor_max_still_distance_gate");
-    ///<summary>Pantry Motion Sensor Still Target Delay</summary>
-    public NumberEntity PantryMotionSensorStillTargetDelay => new(_haContext, "number.pantry_motion_sensor_still_target_delay");
-    ///<summary>Pantry Motion Sensor timeout</summary>
-    public NumberEntity PantryMotionSensorTimeout => new(_haContext, "number.pantry_motion_sensor_timeout");
+    ///<summary>Pantry Motion Sensor Clear Delay</summary>
+    public NumberEntity PantryMotionSensorClearDelay => new(_haContext, "number.pantry_motion_sensor_clear_delay");
+    ///<summary>Pantry Motion Sensor Radar Timeout</summary>
+    public NumberEntity PantryMotionSensorRadarTimeout => new(_haContext, "number.pantry_motion_sensor_radar_timeout");
     ///<summary>Redmi Watch 5 Calibration Ref Power at 1m. 0 for default.</summary>
     public NumberEntity RedmiWatch5Active7e31CalibrationRefPowerAt1m0ForDefault => new(_haContext, "number.redmi_watch_5_active_7e31_calibration_ref_power_at_1m_0_for_default");
     ///<summary>RGB Light Strip Smooth off</summary>
@@ -1466,10 +1466,10 @@ public partial class NumberEntities
     public NumberEntity SalaMotionSensorMaxMoveDistanceGate => new(_haContext, "number.sala_motion_sensor_max_move_distance_gate");
     ///<summary>Sala Motion Sensor max still distance gate</summary>
     public NumberEntity SalaMotionSensorMaxStillDistanceGate => new(_haContext, "number.sala_motion_sensor_max_still_distance_gate");
-    ///<summary>Sala Motion Sensor Still Target Delay</summary>
-    public NumberEntity SalaMotionSensorStillTargetDelay => new(_haContext, "number.sala_motion_sensor_still_target_delay");
-    ///<summary>Sala Motion Sensor timeout</summary>
-    public NumberEntity SalaMotionSensorTimeout => new(_haContext, "number.sala_motion_sensor_timeout");
+    ///<summary>Sala Motion Sensor Clear Delay</summary>
+    public NumberEntity SalaMotionSensorClearDelay => new(_haContext, "number.sala_motion_sensor_clear_delay");
+    ///<summary>Sala Motion Sensor Radar Timeout</summary>
+    public NumberEntity SalaMotionSensorRadarTimeout => new(_haContext, "number.sala_motion_sensor_radar_timeout");
     ///<summary>Smart Plug 1 Power on Threshold</summary>
     public NumberEntity SmartPlug1PowerOnThreshold => new(_haContext, "number.smart_plug_1_power_on_threshold");
     ///<summary>Smart Plug 2 Power on Threshold</summary>

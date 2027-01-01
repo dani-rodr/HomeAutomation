@@ -18,7 +18,7 @@ public abstract class MotionSensorBase(
         "smart_presence"
     );
     public NumberEntity SensorDelay { get; } =
-        factory.Create<NumberEntity>(deviceName, "still_target_delay");
+        factory.Create<NumberEntity>(deviceName, "clear_delay");
     private readonly IReadOnlyList<Ld2410ZoneData> Zones =
     [
         .. InitializeZoneEntities(deviceName, factory),
