@@ -148,9 +148,9 @@ public class FanAutomationTests : AutomationTestBase<FanAutomation>
 
         // Act & Assert - Verify fan structure is correct
 
-        _entities.Fan.Fans[0].EntityId.Should().Be("switch.ceiling_fan");
+        _entities.Fan.Fans[0].EntityId.Should().Be("switch.living_room_ceiling_fan");
 
-        _entities.StandFan.EntityId.Should().Be("switch.sonoff_1002381023_1");
+        _entities.StandFan.EntityId.Should().Be("switch.living_room_stand_fan");
     }
 
     [Fact]

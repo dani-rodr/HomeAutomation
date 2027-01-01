@@ -360,7 +360,7 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
             .InductionTurnOff.Should()
             .NotBeNull("Induction turn off button should be configured");
 
-        _entities.InductionPower.EntityId.Should().Be("sensor.smart_plug_3_sonoff_s31_power");
+        _entities.InductionPower.EntityId.Should().Be("sensor.kitchen_induction_cooker_plug_power");
 
         _entities.InductionTurnOff.EntityId.Should().Be("button.induction_cooker_power");
 
@@ -372,7 +372,7 @@ public class CookingAutomationTests : AutomationTestBase<CookingAutomation>
 
         _entities
             .AirFryerStatus.EntityId.Should()
-            .Be("sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_status");
+            .Be("sensor.living_room_air_fryer_operating_status");
     }
 
     #endregion

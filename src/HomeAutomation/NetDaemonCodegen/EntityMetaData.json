@@ -19,17 +19,17 @@
           "cSharpName": "BathroomMotionSensorStatusLed"
         },
         {
-          "id": "light.bed_lights",
+          "id": "light.bedroom_lights",
           "friendlyName": "Bed Lights",
           "cSharpName": "BedLights"
         },
         {
-          "id": "light.bed_lights_1",
+          "id": "light.bedroom_lights_1",
           "friendlyName": "Bed Lights ",
           "cSharpName": "BedLights1"
         },
         {
-          "id": "light.controller_rgb_df1c0d",
+          "id": "light.pantry_rgb_light",
           "friendlyName": "Controller RGB DF1C0D",
           "cSharpName": "ControllerRgbDf1c0d"
         },
@@ -64,32 +64,32 @@
           "cSharpName": "PantryLights3"
         },
         {
-          "id": "light.rgb_light_strip",
+          "id": "light.kitchen_light_strip",
           "friendlyName": "RGB Light Strip",
           "cSharpName": "RgbLightStrip"
         },
         {
-          "id": "light.rgb_light_strip_3",
+          "id": "light.kitchen_light_strip_3",
           "friendlyName": "RGB Light Strip",
           "cSharpName": "RgbLightStrip3"
         },
         {
-          "id": "light.sala_lights",
+          "id": "light.living_room_light_1",
           "friendlyName": "Sala Lights",
           "cSharpName": "SalaLights"
         },
         {
-          "id": "light.sala_lights_2",
+          "id": "light.living_room_light_2",
           "friendlyName": "Sala Lights 2",
           "cSharpName": "SalaLights2"
         },
         {
-          "id": "light.sala_lights_group",
+          "id": "light.living_room_lights",
           "friendlyName": "Sala Lights",
           "cSharpName": "SalaLightsGroup"
         },
         {
-          "id": "light.sala_lights_kitchen",
+          "id": "light.living_room_and_kitchen_lights",
           "friendlyName": "Sala Lights \u002B Kitchen",
           "cSharpName": "SalaLightsKitchen"
         },
@@ -99,77 +99,77 @@
           "cSharpName": "TclDisplay"
         },
         {
-          "id": "light.tv_backlight_3_lite",
+          "id": "light.living_room_tv_backlight",
           "friendlyName": "TV Backlight 3 Lite",
           "cSharpName": "TvBacklight3Lite"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_001",
+          "id": "light.living_room_tv_backlight_segment_001",
           "friendlyName": "TV Backlight 3 Lite Segment 001",
           "cSharpName": "TvBacklight3LiteSegment001"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_002",
+          "id": "light.living_room_tv_backlight_segment_002",
           "friendlyName": "TV Backlight 3 Lite Segment 002",
           "cSharpName": "TvBacklight3LiteSegment002"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_003",
+          "id": "light.living_room_tv_backlight_segment_003",
           "friendlyName": "TV Backlight 3 Lite Segment 003",
           "cSharpName": "TvBacklight3LiteSegment003"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_004",
+          "id": "light.living_room_tv_backlight_segment_004",
           "friendlyName": "TV Backlight 3 Lite Segment 004",
           "cSharpName": "TvBacklight3LiteSegment004"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_005",
+          "id": "light.living_room_tv_backlight_segment_005",
           "friendlyName": "TV Backlight 3 Lite Segment 005",
           "cSharpName": "TvBacklight3LiteSegment005"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_006",
+          "id": "light.living_room_tv_backlight_segment_006",
           "friendlyName": "TV Backlight 3 Lite Segment 006",
           "cSharpName": "TvBacklight3LiteSegment006"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_007",
+          "id": "light.living_room_tv_backlight_segment_007",
           "friendlyName": "TV Backlight 3 Lite Segment 007",
           "cSharpName": "TvBacklight3LiteSegment007"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_008",
+          "id": "light.living_room_tv_backlight_segment_008",
           "friendlyName": "TV Backlight 3 Lite Segment 008",
           "cSharpName": "TvBacklight3LiteSegment008"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_009",
+          "id": "light.living_room_tv_backlight_segment_009",
           "friendlyName": "TV Backlight 3 Lite Segment 009",
           "cSharpName": "TvBacklight3LiteSegment009"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_010",
+          "id": "light.living_room_tv_backlight_segment_010",
           "friendlyName": "TV Backlight 3 Lite Segment 010",
           "cSharpName": "TvBacklight3LiteSegment010"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_011",
+          "id": "light.living_room_tv_backlight_segment_011",
           "friendlyName": "TV Backlight 3 Lite Segment 011",
           "cSharpName": "TvBacklight3LiteSegment011"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_012",
+          "id": "light.living_room_tv_backlight_segment_012",
           "friendlyName": "TV Backlight 3 Lite Segment 012",
           "cSharpName": "TvBacklight3LiteSegment012"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_013",
+          "id": "light.living_room_tv_backlight_segment_013",
           "friendlyName": "TV Backlight 3 Lite Segment 013",
           "cSharpName": "TvBacklight3LiteSegment013"
         },
         {
-          "id": "light.tv_backlight_3_lite_segment_014",
+          "id": "light.living_room_tv_backlight_segment_014",
           "friendlyName": "TV Backlight 3 Lite Segment 014",
           "cSharpName": "TvBacklight3LiteSegment014"
         },
@@ -311,32 +311,32 @@
       "domain": "media_player",
       "entities": [
         {
-          "id": "media_player.65c755_television",
+          "id": "media_player.living_room_tcl_tv_homekit",
           "friendlyName": "65C755 Television",
           "cSharpName": "_65c755Television"
         },
         {
-          "id": "media_player.adb_65c755",
+          "id": "media_player.living_room_tcl_tv_adb",
           "friendlyName": "ADB 65C755",
           "cSharpName": "Adb65c755"
         },
         {
-          "id": "media_player.lg_tv",
+          "id": "media_player.desk_lg_tv",
           "friendlyName": "LG TV",
           "cSharpName": "LgTv"
         },
         {
-          "id": "media_player.lg_webos_smart_tv",
+          "id": "media_player.desk_lg_tv_webos",
           "friendlyName": "LG webOS Smart TV",
           "cSharpName": "LgWebosSmartTv"
         },
         {
-          "id": "media_player.lg_webos_tv_fe94",
+          "id": "media_player.desk_lg_tv_homekit",
           "friendlyName": "LG webOS TV FE94",
           "cSharpName": "LgWebosTvFe94"
         },
         {
-          "id": "media_player.lg_webos_tv_oled42c4psa",
+          "id": "media_player.desk_lg_tv_cast",
           "friendlyName": "[LG] webOS TV OLED42C4PSA",
           "cSharpName": "LgWebosTvOled42c4psa"
         },
@@ -381,7 +381,7 @@
           "cSharpName": "TapoCamera"
         },
         {
-          "id": "media_player.tcl65c755",
+          "id": "media_player.living_room_tcl_tv",
           "friendlyName": "TCL TV",
           "cSharpName": "Tcl65c755"
         },
@@ -697,7 +697,7 @@
       "domain": "binary_sensor",
       "entities": [
         {
-          "id": "binary_sensor.8_8_8_8",
+          "id": "binary_sensor.internet_ping",
           "friendlyName": "8.8.8.8",
           "cSharpName": "_8888"
         },
@@ -747,12 +747,12 @@
           "cSharpName": "BathroomPresenceSensors"
         },
         {
-          "id": "binary_sensor.bed_lights_cloud_connection",
+          "id": "binary_sensor.bedroom_lights_cloud_connection",
           "friendlyName": "Bed Lights  Cloud connection",
           "cSharpName": "BedLightsCloudConnection"
         },
         {
-          "id": "binary_sensor.bed_lights_overheated",
+          "id": "binary_sensor.bedroom_lights_overheated",
           "friendlyName": "Bed Lights  Overheated",
           "cSharpName": "BedLightsOverheated"
         },
@@ -832,7 +832,7 @@
           "cSharpName": "BudgetbakersWalletMetrobankArchived"
         },
         {
-          "id": "binary_sensor.contact_sensor_door",
+          "id": "binary_sensor.bedroom_door",
           "friendlyName": "Zigbee Contact Sensor (Bedroom) Door",
           "cSharpName": "ContactSensorDoor"
         },
@@ -1052,7 +1052,7 @@
           "cSharpName": "PantryLightsOverheated"
         },
         {
-          "id": "binary_sensor.pantry_mi_body_composition_scale_b3e1_stabilized",
+          "id": "binary_sensor.pantry_scale_stabilized",
           "friendlyName": "Mi Body Composition Scale (B3E1) Stabilized",
           "cSharpName": "PantryMiBodyCompositionScaleB3e1Stabilized"
         },
@@ -1072,32 +1072,32 @@
           "cSharpName": "PantryMotionSensors"
         },
         {
-          "id": "binary_sensor.rgb_light_strip_cloud_connection",
+          "id": "binary_sensor.kitchen_light_strip_cloud_connection",
           "friendlyName": "RGB Light Strip Cloud connection",
           "cSharpName": "RgbLightStripCloudConnection"
         },
         {
-          "id": "binary_sensor.rgb_light_strip_overheated",
+          "id": "binary_sensor.kitchen_light_strip_overheated",
           "friendlyName": "RGB Light Strip Overheated",
           "cSharpName": "RgbLightStripOverheated"
         },
         {
-          "id": "binary_sensor.sala_lights_2_cloud_connection",
+          "id": "binary_sensor.living_room_light_2_cloud_connection",
           "friendlyName": "Sala Lights 2 Cloud connection",
           "cSharpName": "SalaLights2CloudConnection"
         },
         {
-          "id": "binary_sensor.sala_lights_2_overheated",
+          "id": "binary_sensor.living_room_light_2_overheated",
           "friendlyName": "Sala Lights 2 Overheated",
           "cSharpName": "SalaLights2Overheated"
         },
         {
-          "id": "binary_sensor.sala_lights_cloud_connection",
+          "id": "binary_sensor.living_room_light_1_cloud_connection",
           "friendlyName": "Sala Lights Cloud connection",
           "cSharpName": "SalaLightsCloudConnection"
         },
         {
-          "id": "binary_sensor.sala_lights_overheated",
+          "id": "binary_sensor.living_room_light_1_overheated",
           "friendlyName": "Sala Lights Overheated",
           "cSharpName": "SalaLightsOverheated"
         },
@@ -1112,62 +1112,62 @@
           "cSharpName": "SalaMotionSensorSmartPresenceUnfiltered"
         },
         {
-          "id": "binary_sensor.smart_plug_1_power_exceeds_threshold",
+          "id": "binary_sensor.desk_pc_plug_power_exceeds_threshold",
           "friendlyName": "Smart Plug 1 Power Exceeds Threshold",
           "cSharpName": "SmartPlug1PowerExceedsThreshold"
         },
         {
-          "id": "binary_sensor.smart_plug_1_sonoff_s31_button",
+          "id": "binary_sensor.desk_pc_plug_button",
           "friendlyName": "Smart Plug 1 Sonoff S31 Button",
           "cSharpName": "SmartPlug1SonoffS31Button"
         },
         {
-          "id": "binary_sensor.smart_plug_1_sonoff_s31_status",
+          "id": "binary_sensor.desk_pc_plug_status",
           "friendlyName": "Smart Plug 1 Sonoff S31 Status",
           "cSharpName": "SmartPlug1SonoffS31Status"
         },
         {
-          "id": "binary_sensor.smart_plug_2_power_exceeds_threshold",
+          "id": "binary_sensor.pantry_washing_machine_plug_power_exceeds_threshold",
           "friendlyName": "Smart Plug 2 Power Exceeds Threshold",
           "cSharpName": "SmartPlug2PowerExceedsThreshold"
         },
         {
-          "id": "binary_sensor.smart_plug_2_sonoff_s31_button",
+          "id": "binary_sensor.pantry_washing_machine_plug_button",
           "friendlyName": "Smart Plug 2 Sonoff S31 Button",
           "cSharpName": "SmartPlug2SonoffS31Button"
         },
         {
-          "id": "binary_sensor.smart_plug_2_sonoff_s31_status",
+          "id": "binary_sensor.pantry_washing_machine_plug_status",
           "friendlyName": "Smart Plug 2 Sonoff S31 Status",
           "cSharpName": "SmartPlug2SonoffS31Status"
         },
         {
-          "id": "binary_sensor.smart_plug_3_power_exceeds_threshold",
+          "id": "binary_sensor.kitchen_induction_cooker_plug_power_exceeds_threshold",
           "friendlyName": "Smart Plug 3 Power Exceeds Threshold",
           "cSharpName": "SmartPlug3PowerExceedsThreshold"
         },
         {
-          "id": "binary_sensor.smart_plug_3_sonoff_s31_button",
+          "id": "binary_sensor.kitchen_induction_cooker_plug_button",
           "friendlyName": "Smart Plug 3 Sonoff S31 Button",
           "cSharpName": "SmartPlug3SonoffS31Button"
         },
         {
-          "id": "binary_sensor.smart_plug_3_sonoff_s31_status",
+          "id": "binary_sensor.kitchen_induction_cooker_plug_status",
           "friendlyName": "Smart Plug 3 Sonoff S31 Status",
           "cSharpName": "SmartPlug3SonoffS31Status"
         },
         {
-          "id": "binary_sensor.smart_plug_4_power_exceeds_threshold",
+          "id": "binary_sensor.bedroom_ac_plug_power_exceeds_threshold",
           "friendlyName": "Smart Plug 4 Power Exceeds Threshold",
           "cSharpName": "SmartPlug4PowerExceedsThreshold"
         },
         {
-          "id": "binary_sensor.smart_plug_4_sonoff_s31_button",
+          "id": "binary_sensor.bedroom_ac_plug_button",
           "friendlyName": "Smart Plug 4 Sonoff S31 Button",
           "cSharpName": "SmartPlug4SonoffS31Button"
         },
         {
-          "id": "binary_sensor.smart_plug_4_sonoff_s31_status",
+          "id": "binary_sensor.bedroom_ac_plug_status",
           "friendlyName": "Smart Plug 4 Sonoff S31 Status",
           "cSharpName": "SmartPlug4SonoffS31Status"
         },
@@ -1177,12 +1177,12 @@
           "cSharpName": "SunSolarRising"
         },
         {
-          "id": "binary_sensor.zigbee_contact_sensor_bedroom_battery_low",
+          "id": "binary_sensor.bedroom_door_sensor_battery_low",
           "friendlyName": "Zigbee Contact Sensor (Bedroom) Battery",
           "cSharpName": "ZigbeeContactSensorBedroomBatteryLow"
         },
         {
-          "id": "binary_sensor.zigbee_contact_sensor_bedroom_tamper",
+          "id": "binary_sensor.bedroom_door_sensor_tamper",
           "friendlyName": "Zigbee Contact Sensor (Bedroom) Tamper",
           "cSharpName": "ZigbeeContactSensorBedroomTamper"
         },
@@ -1494,7 +1494,7 @@
       "domain": "button",
       "entities": [
         {
-          "id": "button.65c755_identify_2",
+          "id": "button.living_room_tcl_tv_identify",
           "friendlyName": "65C755 Identify",
           "cSharpName": "_65c755Identify2"
         },
@@ -1574,12 +1574,12 @@
           "cSharpName": "BudgetbakersWalletBudgetbakersWalletSyncNow"
         },
         {
-          "id": "button.controller_rgb_df1c0d_restart",
+          "id": "button.pantry_rgb_light_restart",
           "friendlyName": "Controller RGB DF1C0D Restart",
           "cSharpName": "ControllerRgbDf1c0dRestart"
         },
         {
-          "id": "button.controller_rgb_df1c0d_unpair_remotes",
+          "id": "button.pantry_rgb_light_unpair_remotes",
           "friendlyName": "Controller RGB DF1C0D Unpair remotes",
           "cSharpName": "ControllerRgbDf1c0dUnpairRemotes"
         },
@@ -1734,12 +1734,12 @@
           "cSharpName": "KitchenMotionSensorRestartEsp32"
         },
         {
-          "id": "button.lg_webos_smart_tv_launch_app",
+          "id": "button.desk_lg_tv_launch_app",
           "friendlyName": "Launch App",
           "cSharpName": "LgWebosSmartTvLaunchApp"
         },
         {
-          "id": "button.lg_webos_tv_fe94_identify",
+          "id": "button.desk_lg_tv_homekit_identify",
           "friendlyName": "LG webOS TV FE94 Identify",
           "cSharpName": "LgWebosTvFe94Identify"
         },
@@ -1834,22 +1834,22 @@
           "cSharpName": "RestartEsp32"
         },
         {
-          "id": "button.rgb_light_strip_restart",
+          "id": "button.kitchen_light_strip_restart",
           "friendlyName": "RGB Light Strip Restart",
           "cSharpName": "RgbLightStripRestart"
         },
         {
-          "id": "button.sala_motion_sensor_launch_app",
+          "id": "button.living_room_motion_sensor_launch_app",
           "friendlyName": "Launch App",
           "cSharpName": "SalaMotionSensorLaunchApp"
         },
         {
-          "id": "button.sala_motion_sensor_manual_clear",
+          "id": "button.living_room_motion_sensor_manual_clear",
           "friendlyName": "Sala Motion Sensor Manual Clear",
           "cSharpName": "SalaMotionSensorManualClear"
         },
         {
-          "id": "button.sala_motion_sensor_query_params",
+          "id": "button.living_room_motion_sensor_query_params",
           "friendlyName": "Sala Motion Sensor query params",
           "cSharpName": "SalaMotionSensorQueryParams"
         },
@@ -1859,17 +1859,17 @@
           "cSharpName": "SalaMotionSensorRestart"
         },
         {
-          "id": "button.sala_motion_sensor_restart_esp32",
+          "id": "button.living_room_motion_sensor_restart_esp32",
           "friendlyName": "Sala Motion Sensor Restart ESP32",
           "cSharpName": "SalaMotionSensorRestartEsp32"
         },
         {
-          "id": "button.tv_backlight_3_lite_launch_app",
+          "id": "button.living_room_tv_backlight_launch_app",
           "friendlyName": "Launch App",
           "cSharpName": "TvBacklight3LiteLaunchApp"
         },
         {
-          "id": "button.tv_backlight_3_lite_request_platform_api_state",
+          "id": "button.living_room_tv_backlight_request_platform_api_state",
           "friendlyName": "TV Backlight 3 Lite Request Platform API State",
           "cSharpName": "TvBacklight3LiteRequestPlatformApiState"
         },
@@ -1884,27 +1884,27 @@
           "cSharpName": "WatchmanCreateReportFile"
         },
         {
-          "id": "button.xiaomi_sg_753990712_cpa4_reset_filter_life_a_4_1",
+          "id": "button.living_room_air_purifier_reset_filter_life",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Filter Reset Filter Life",
           "cSharpName": "XiaomiSg753990712Cpa4ResetFilterLifeA41"
         },
         {
-          "id": "button.xiaomi_sg_753990712_cpa4_toggle_a_2_1",
+          "id": "button.living_room_air_purifier_toggle",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Air Purifier Toggle",
           "cSharpName": "XiaomiSg753990712Cpa4ToggleA21"
         },
         {
-          "id": "button.xiaomi_smart_air_fryer_pro_4l_air_fryer_pause",
+          "id": "button.living_room_air_fryer_pause",
           "friendlyName": "Xiaomi Smart Air Fryer Pro 4L  Air Fryer Pause",
           "cSharpName": "XiaomiSmartAirFryerPro4lAirFryerPause"
         },
         {
-          "id": "button.xiaomi_smart_air_fryer_pro_4l_air_fryer_start_program",
+          "id": "button.living_room_air_fryer_start_program",
           "friendlyName": "Xiaomi Smart Air Fryer Pro 4L  Air Fryer Start Program",
           "cSharpName": "XiaomiSmartAirFryerPro4lAirFryerStartProgram"
         },
         {
-          "id": "button.xiaomi_smart_air_fryer_pro_4l_air_fryer_stop_program",
+          "id": "button.living_room_air_fryer_stop_program",
           "friendlyName": "Xiaomi Smart Air Fryer Pro 4L  Air Fryer Stop Program",
           "cSharpName": "XiaomiSmartAirFryerPro4lAirFryerStopProgram"
         },
@@ -2142,7 +2142,7 @@
           "cSharpName": "_21051182c"
         },
         {
-          "id": "device_tracker.8_8_8_8",
+          "id": "device_tracker.internet_ping",
           "friendlyName": "8.8.8.8",
           "cSharpName": "_8888"
         },
@@ -2339,7 +2339,7 @@
           "cSharpName": "Repair"
         },
         {
-          "id": "event.xiaomi_smart_air_fryer_pro_4l_air_fryer_completed",
+          "id": "event.living_room_air_fryer_completed",
           "friendlyName": "Xiaomi Smart Air Fryer Pro 4L  Air Fryer Completed",
           "cSharpName": "XiaomiSmartAirFryerPro4lAirFryerCompleted"
         }
@@ -2786,12 +2786,12 @@
           "cSharpName": "BathroomMotionSensorTimeout"
         },
         {
-          "id": "number.bed_lights_smooth_off",
+          "id": "number.bedroom_lights_smooth_off",
           "friendlyName": "Bed Lights  Smooth off",
           "cSharpName": "BedLightsSmoothOff"
         },
         {
-          "id": "number.bed_lights_smooth_on",
+          "id": "number.bedroom_lights_smooth_on",
           "friendlyName": "Bed Lights  Smooth on",
           "cSharpName": "BedLightsSmoothOn"
         },
@@ -2911,7 +2911,7 @@
           "cSharpName": "BedroomMotionSensorTimeout"
         },
         {
-          "id": "number.controller_rgb_df1c0d_effect_speed",
+          "id": "number.pantry_rgb_light_effect_speed",
           "friendlyName": "Controller RGB DF1C0D Effect speed",
           "cSharpName": "ControllerRgbDf1c0dEffectSpeed"
         },
@@ -3311,137 +3311,137 @@
           "cSharpName": "RedmiWatch5Active7e31CalibrationRefPowerAt1m0ForDefault"
         },
         {
-          "id": "number.rgb_light_strip_smooth_off",
+          "id": "number.kitchen_light_strip_smooth_off",
           "friendlyName": "RGB Light Strip Smooth off",
           "cSharpName": "RgbLightStripSmoothOff"
         },
         {
-          "id": "number.rgb_light_strip_smooth_on",
+          "id": "number.kitchen_light_strip_smooth_on",
           "friendlyName": "RGB Light Strip Smooth on",
           "cSharpName": "RgbLightStripSmoothOn"
         },
         {
-          "id": "number.sala_lights_2_smooth_off",
+          "id": "number.living_room_light_2_smooth_off",
           "friendlyName": "Sala Lights 2 Smooth off",
           "cSharpName": "SalaLights2SmoothOff"
         },
         {
-          "id": "number.sala_lights_2_smooth_on",
+          "id": "number.living_room_light_2_smooth_on",
           "friendlyName": "Sala Lights 2 Smooth on",
           "cSharpName": "SalaLights2SmoothOn"
         },
         {
-          "id": "number.sala_lights_smooth_off",
+          "id": "number.living_room_light_1_smooth_off",
           "friendlyName": "Sala Lights Smooth off",
           "cSharpName": "SalaLightsSmoothOff"
         },
         {
-          "id": "number.sala_lights_smooth_on",
+          "id": "number.living_room_light_1_smooth_on",
           "friendlyName": "Sala Lights Smooth on",
           "cSharpName": "SalaLightsSmoothOn"
         },
         {
-          "id": "number.sala_motion_sensor_g0_move_threshold",
+          "id": "number.living_room_motion_sensor_g0_move_threshold",
           "friendlyName": "Sala Motion Sensor g0 move threshold",
           "cSharpName": "SalaMotionSensorG0MoveThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g0_still_threshold",
+          "id": "number.living_room_motion_sensor_g0_still_threshold",
           "friendlyName": "Sala Motion Sensor g0 still threshold",
           "cSharpName": "SalaMotionSensorG0StillThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g1_move_threshold",
+          "id": "number.living_room_motion_sensor_g1_move_threshold",
           "friendlyName": "Sala Motion Sensor g1 move threshold",
           "cSharpName": "SalaMotionSensorG1MoveThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g1_still_threshold",
+          "id": "number.living_room_motion_sensor_g1_still_threshold",
           "friendlyName": "Sala Motion Sensor g1 still threshold",
           "cSharpName": "SalaMotionSensorG1StillThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g2_move_threshold",
+          "id": "number.living_room_motion_sensor_g2_move_threshold",
           "friendlyName": "Sala Motion Sensor g2 move threshold",
           "cSharpName": "SalaMotionSensorG2MoveThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g2_still_threshold",
+          "id": "number.living_room_motion_sensor_g2_still_threshold",
           "friendlyName": "Sala Motion Sensor g2 still threshold",
           "cSharpName": "SalaMotionSensorG2StillThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g3_move_threshold",
+          "id": "number.living_room_motion_sensor_g3_move_threshold",
           "friendlyName": "Sala Motion Sensor g3 move threshold",
           "cSharpName": "SalaMotionSensorG3MoveThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g3_still_threshold",
+          "id": "number.living_room_motion_sensor_g3_still_threshold",
           "friendlyName": "Sala Motion Sensor g3 still threshold",
           "cSharpName": "SalaMotionSensorG3StillThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g4_move_threshold",
+          "id": "number.living_room_motion_sensor_g4_move_threshold",
           "friendlyName": "Sala Motion Sensor g4 move threshold",
           "cSharpName": "SalaMotionSensorG4MoveThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g4_still_threshold",
+          "id": "number.living_room_motion_sensor_g4_still_threshold",
           "friendlyName": "Sala Motion Sensor g4 still threshold",
           "cSharpName": "SalaMotionSensorG4StillThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g5_move_threshold",
+          "id": "number.living_room_motion_sensor_g5_move_threshold",
           "friendlyName": "Sala Motion Sensor g5 move threshold",
           "cSharpName": "SalaMotionSensorG5MoveThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g5_still_threshold",
+          "id": "number.living_room_motion_sensor_g5_still_threshold",
           "friendlyName": "Sala Motion Sensor g5 still threshold",
           "cSharpName": "SalaMotionSensorG5StillThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g6_move_threshold",
+          "id": "number.living_room_motion_sensor_g6_move_threshold",
           "friendlyName": "Sala Motion Sensor g6 move threshold",
           "cSharpName": "SalaMotionSensorG6MoveThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g6_still_threshold",
+          "id": "number.living_room_motion_sensor_g6_still_threshold",
           "friendlyName": "Sala Motion Sensor g6 still threshold",
           "cSharpName": "SalaMotionSensorG6StillThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g7_move_threshold",
+          "id": "number.living_room_motion_sensor_g7_move_threshold",
           "friendlyName": "Sala Motion Sensor g7 move threshold",
           "cSharpName": "SalaMotionSensorG7MoveThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g7_still_threshold",
+          "id": "number.living_room_motion_sensor_g7_still_threshold",
           "friendlyName": "Sala Motion Sensor g7 still threshold",
           "cSharpName": "SalaMotionSensorG7StillThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g8_move_threshold",
+          "id": "number.living_room_motion_sensor_g8_move_threshold",
           "friendlyName": "Sala Motion Sensor g8 move threshold",
           "cSharpName": "SalaMotionSensorG8MoveThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_g8_still_threshold",
+          "id": "number.living_room_motion_sensor_g8_still_threshold",
           "friendlyName": "Sala Motion Sensor g8 still threshold",
           "cSharpName": "SalaMotionSensorG8StillThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_light_threshold",
+          "id": "number.living_room_motion_sensor_light_threshold",
           "friendlyName": "Sala Motion Sensor light threshold",
           "cSharpName": "SalaMotionSensorLightThreshold"
         },
         {
-          "id": "number.sala_motion_sensor_max_move_distance_gate",
+          "id": "number.living_room_motion_sensor_max_move_distance_gate",
           "friendlyName": "Sala Motion Sensor max move distance gate",
           "cSharpName": "SalaMotionSensorMaxMoveDistanceGate"
         },
         {
-          "id": "number.sala_motion_sensor_max_still_distance_gate",
+          "id": "number.living_room_motion_sensor_max_still_distance_gate",
           "friendlyName": "Sala Motion Sensor max still distance gate",
           "cSharpName": "SalaMotionSensorMaxStillDistanceGate"
         },
@@ -3456,32 +3456,32 @@
           "cSharpName": "SalaMotionSensorTimeout"
         },
         {
-          "id": "number.smart_plug_1_power_on_threshold",
+          "id": "number.desk_pc_plug_power_on_threshold",
           "friendlyName": "Smart Plug 1 Power on Threshold",
           "cSharpName": "SmartPlug1PowerOnThreshold"
         },
         {
-          "id": "number.smart_plug_2_power_on_threshold",
+          "id": "number.pantry_washing_machine_plug_power_on_threshold",
           "friendlyName": "Smart Plug 2 Power on Threshold",
           "cSharpName": "SmartPlug2PowerOnThreshold"
         },
         {
-          "id": "number.smart_plug_3_power_on_threshold",
+          "id": "number.kitchen_induction_cooker_plug_power_on_threshold",
           "friendlyName": "Smart Plug 3 Power on Threshold",
           "cSharpName": "SmartPlug3PowerOnThreshold"
         },
         {
-          "id": "number.smart_plug_4_power_on_threshold",
+          "id": "number.bedroom_ac_plug_power_on_threshold",
           "friendlyName": "Smart Plug 4 Power on Threshold",
           "cSharpName": "SmartPlug4PowerOnThreshold"
         },
         {
-          "id": "number.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_temperature",
+          "id": "number.living_room_air_fryer_operating_temperature",
           "friendlyName": "Xiaomi Smart Air Fryer Pro 4L  Air Fryer Operating Temperature",
           "cSharpName": "XiaomiSmartAirFryerPro4lAirFryerOperatingTemperature"
         },
         {
-          "id": "number.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_time",
+          "id": "number.living_room_air_fryer_operating_time",
           "friendlyName": "Xiaomi Smart Air Fryer Pro 4L  Air Fryer Operating Time",
           "cSharpName": "XiaomiSmartAirFryerPro4lAirFryerOperatingTime"
         }
@@ -3615,7 +3615,7 @@
       "domain": "remote",
       "entities": [
         {
-          "id": "remote.adb_65c755",
+          "id": "remote.living_room_tcl_tv_adb",
           "friendlyName": "ADB 65C755",
           "cSharpName": "Adb65c755"
         },
@@ -3756,7 +3756,7 @@
           "cSharpName": "BathroomMotionSensorOutPinLevel"
         },
         {
-          "id": "select.bed_lights_light_preset",
+          "id": "select.bedroom_lights_light_preset",
           "friendlyName": "Bed Lights  Light preset",
           "cSharpName": "BedLightsLightPreset"
         },
@@ -3766,12 +3766,12 @@
           "cSharpName": "BedroomAcAuxiliaryHeat"
         },
         {
-          "id": "select.bedroom_lasco_dual_plug_indicator_light_mode",
+          "id": "select.bedroom_dual_plug_indicator_light_mode",
           "friendlyName": "Lasco Dual Plug Indicator light mode",
           "cSharpName": "BedroomLascoDualPlugIndicatorLightMode"
         },
         {
-          "id": "select.bedroom_lasco_dual_plug_power_on_behavior",
+          "id": "select.bedroom_dual_plug_power_on_behavior",
           "friendlyName": "Lasco Dual Plug Power-on behavior",
           "cSharpName": "BedroomLascoDualPlugPowerOnBehavior"
         },
@@ -3796,12 +3796,12 @@
           "cSharpName": "BedroomMotionSensorOutPinLevel"
         },
         {
-          "id": "select.controller_rgb_df1c0d_remote_config",
+          "id": "select.pantry_rgb_light_remote_config",
           "friendlyName": "Controller RGB DF1C0D Remote config",
           "cSharpName": "ControllerRgbDf1c0dRemoteConfig"
         },
         {
-          "id": "select.controller_rgb_df1c0d_wiring",
+          "id": "select.pantry_rgb_light_wiring",
           "friendlyName": "Controller RGB DF1C0D Wiring",
           "cSharpName": "ControllerRgbDf1c0dWiring"
         },
@@ -3936,47 +3936,47 @@
           "cSharpName": "PressureCookerPowerOnBehavior"
         },
         {
-          "id": "select.rgb_light_strip_light_preset",
+          "id": "select.kitchen_light_strip_light_preset",
           "friendlyName": "RGB Light Strip Light preset",
           "cSharpName": "RgbLightStripLightPreset"
         },
         {
-          "id": "select.sala_lights_2_light_preset",
+          "id": "select.living_room_light_2_light_preset",
           "friendlyName": "Sala Lights 2 Light preset",
           "cSharpName": "SalaLights2LightPreset"
         },
         {
-          "id": "select.sala_lights_light_preset",
+          "id": "select.living_room_light_1_light_preset",
           "friendlyName": "Sala Lights Light preset",
           "cSharpName": "SalaLightsLightPreset"
         },
         {
-          "id": "select.sala_motion_sensor_baud_rate",
+          "id": "select.living_room_motion_sensor_baud_rate",
           "friendlyName": "Sala Motion Sensor baud rate",
           "cSharpName": "SalaMotionSensorBaudRate"
         },
         {
-          "id": "select.sala_motion_sensor_distance_resolution",
+          "id": "select.living_room_motion_sensor_distance_resolution",
           "friendlyName": "Sala Motion Sensor distance resolution",
           "cSharpName": "SalaMotionSensorDistanceResolution"
         },
         {
-          "id": "select.sala_motion_sensor_light_function",
+          "id": "select.living_room_motion_sensor_light_function",
           "friendlyName": "Sala Motion Sensor light function",
           "cSharpName": "SalaMotionSensorLightFunction"
         },
         {
-          "id": "select.sala_motion_sensor_out_pin_level",
+          "id": "select.living_room_motion_sensor_out_pin_level",
           "friendlyName": "Sala Motion Sensor out pin level",
           "cSharpName": "SalaMotionSensorOutPinLevel"
         },
         {
-          "id": "select.sonoff_1002163cb5_startup",
+          "id": "select.pantry_fridge_plug_startup",
           "friendlyName": "S31 Plug 1 (Fridge) Fridge Power Monitor Startup",
           "cSharpName": "Sonoff1002163cb5Startup"
         },
         {
-          "id": "select.sonoff_1002352c40_1",
+          "id": "select.living_room_ceiling_fan_startup",
           "friendlyName": "EWeLink Ceiling Fan Bed Plug 2",
           "cSharpName": "Sonoff1002352c401"
         },
@@ -3986,7 +3986,7 @@
           "cSharpName": "Sonoff1002380fe51"
         },
         {
-          "id": "select.sonoff_1002381023_1",
+          "id": "select.living_room_stand_fan_startup",
           "friendlyName": "EWeLink Plug Sala 1 Sala Stand Fan",
           "cSharpName": "Sonoff10023810231"
         },
@@ -4006,12 +4006,12 @@
           "cSharpName": "WaterDispenserPowerOnBehavior"
         },
         {
-          "id": "select.xiaomi_sg_753990712_cpa4_brightness_p_13_2",
+          "id": "select.living_room_air_purifier_brightness",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Screen Screen brightness",
           "cSharpName": "XiaomiSg753990712Cpa4BrightnessP132"
         },
         {
-          "id": "select.xiaomi_sg_753990712_cpa4_mode_p_2_4",
+          "id": "select.living_room_air_purifier_mode",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Air Purifier Mode",
           "cSharpName": "XiaomiSg753990712Cpa4ModeP24"
         },
@@ -4143,7 +4143,7 @@
           "cSharpName": "BathroomMotionSensorPresenceSensorVersion"
         },
         {
-          "id": "sensor.bed_lights_signal_level",
+          "id": "sensor.bedroom_lights_signal_level",
           "friendlyName": "Bed Lights  Signal level",
           "cSharpName": "BedLightsSignalLevel"
         },
@@ -4328,7 +4328,7 @@
           "cSharpName": "Climate"
         },
         {
-          "id": "sensor.controller_rgb_df1c0d_paired_remotes",
+          "id": "sensor.pantry_rgb_light_paired_remotes",
           "friendlyName": "Controller RGB DF1C0D Paired remotes",
           "cSharpName": "ControllerRgbDf1c0dPairedRemotes"
         },
@@ -5028,32 +5028,32 @@
           "cSharpName": "Remotes"
         },
         {
-          "id": "sensor.rgb_light_strip_signal_level",
+          "id": "sensor.kitchen_light_strip_signal_level",
           "friendlyName": "RGB Light Strip Signal level",
           "cSharpName": "RgbLightStripSignalLevel"
         },
         {
-          "id": "sensor.sala_lights_2_signal_level_2",
+          "id": "sensor.living_room_light_2_signal_level",
           "friendlyName": "Sala Lights 2 Signal level",
           "cSharpName": "SalaLights2SignalLevel2"
         },
         {
-          "id": "sensor.sala_lights_signal_level_2",
+          "id": "sensor.living_room_light_1_signal_level",
           "friendlyName": "Sala Lights Signal level",
           "cSharpName": "SalaLightsSignalLevel2"
         },
         {
-          "id": "sensor.sala_motion_sensor_light",
+          "id": "sensor.living_room_motion_sensor_light",
           "friendlyName": "Sala Motion Sensor light",
           "cSharpName": "SalaMotionSensorLight"
         },
         {
-          "id": "sensor.sala_motion_sensor_presence_sensor_mac_address",
+          "id": "sensor.living_room_motion_sensor_presence_sensor_mac_address",
           "friendlyName": "Sala Motion Sensor Presence sensor mac address",
           "cSharpName": "SalaMotionSensorPresenceSensorMacAddress"
         },
         {
-          "id": "sensor.sala_motion_sensor_presence_sensor_version",
+          "id": "sensor.living_room_motion_sensor_presence_sensor_version",
           "friendlyName": "Sala Motion Sensor Presence sensor version",
           "cSharpName": "SalaMotionSensorPresenceSensorVersion"
         },
@@ -5083,7 +5083,7 @@
           "cSharpName": "Sirens"
         },
         {
-          "id": "sensor.sonoff_1002352c40_action",
+          "id": "sensor.living_room_ceiling_fan_action",
           "friendlyName": "EWeLink Ceiling Fan Action",
           "cSharpName": "Sonoff1002352c40Action"
         },
@@ -5093,7 +5093,7 @@
           "cSharpName": "Sonoff1002380fe5Action"
         },
         {
-          "id": "sensor.sonoff_1002381023_action",
+          "id": "sensor.living_room_stand_fan_action",
           "friendlyName": "EWeLink Plug Sala 1 Action",
           "cSharpName": "Sonoff1002381023Action"
         },
@@ -5183,7 +5183,7 @@
           "cSharpName": "Tts"
         },
         {
-          "id": "sensor.tv_backlight_3_lite_status",
+          "id": "sensor.living_room_tv_backlight_status",
           "friendlyName": "TV Backlight 3 Lite Status",
           "cSharpName": "TvBacklight3LiteStatus"
         },
@@ -5233,17 +5233,17 @@
           "cSharpName": "Weather"
         },
         {
-          "id": "sensor.xiaomi_sg_753990712_cpa4_fault_p_2_2",
+          "id": "sensor.living_room_air_purifier_fault",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Air Purifier Device Fault",
           "cSharpName": "XiaomiSg753990712Cpa4FaultP22"
         },
         {
-          "id": "sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_error",
+          "id": "sensor.living_room_air_fryer_error",
           "friendlyName": "Xiaomi Smart Air Fryer Pro 4L  Air Fryer Error",
           "cSharpName": "XiaomiSmartAirFryerPro4lAirFryerError"
         },
         {
-          "id": "sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_status",
+          "id": "sensor.living_room_air_fryer_operating_status",
           "friendlyName": "Xiaomi Smart Air Fryer Pro 4L  Air Fryer Operating Status",
           "cSharpName": "XiaomiSmartAirFryerPro4lAirFryerOperatingStatus"
         },
@@ -6586,22 +6586,22 @@
           "cSharpName": "BatteryRechargable"
         },
         {
-          "id": "sensor.bedroom_lasco_dual_plug_current",
+          "id": "sensor.bedroom_dual_plug_current",
           "friendlyName": "Lasco Dual Plug Current",
           "cSharpName": "BedroomLascoDualPlugCurrent"
         },
         {
-          "id": "sensor.bedroom_lasco_dual_plug_power",
+          "id": "sensor.bedroom_dual_plug_power",
           "friendlyName": "Lasco Dual Plug Power",
           "cSharpName": "BedroomLascoDualPlugPower"
         },
         {
-          "id": "sensor.bedroom_lasco_dual_plug_total_energy",
+          "id": "sensor.bedroom_dual_plug_total_energy",
           "friendlyName": "Lasco Dual Plug Total energy",
           "cSharpName": "BedroomLascoDualPlugTotalEnergy"
         },
         {
-          "id": "sensor.bedroom_lasco_dual_plug_voltage",
+          "id": "sensor.bedroom_dual_plug_voltage",
           "friendlyName": "Lasco Dual Plug Voltage",
           "cSharpName": "BedroomLascoDualPlugVoltage"
         },
@@ -7366,17 +7366,17 @@
           "cSharpName": "MeralcoBillRate"
         },
         {
-          "id": "sensor.mi_body_composition_scale_b3e1_impedance",
+          "id": "sensor.pantry_scale_impedance",
           "friendlyName": "Mi Body Composition Scale (B3E1) Impedance",
           "cSharpName": "MiBodyCompositionScaleB3e1Impedance"
         },
         {
-          "id": "sensor.mi_body_composition_scale_b3e1_mass",
+          "id": "sensor.pantry_scale_mass",
           "friendlyName": "Mi Body Composition Scale (B3E1) Mass",
           "cSharpName": "MiBodyCompositionScaleB3e1Mass"
         },
         {
-          "id": "sensor.mi_body_composition_scale_b3e1_mass_non_stabilized",
+          "id": "sensor.pantry_scale_mass_non_stabilized",
           "friendlyName": "Mi Body Composition Scale (B3E1) Mass Non Stabilized",
           "cSharpName": "MiBodyCompositionScaleB3e1MassNonStabilized"
         },
@@ -7586,92 +7586,92 @@
           "cSharpName": "PressureCookerVoltage"
         },
         {
-          "id": "sensor.sala_motion_sensor_g0_move_energy",
+          "id": "sensor.living_room_motion_sensor_g0_move_energy",
           "friendlyName": "Sala Motion Sensor g0 move energy",
           "cSharpName": "SalaMotionSensorG0MoveEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g0_still_energy",
+          "id": "sensor.living_room_motion_sensor_g0_still_energy",
           "friendlyName": "Sala Motion Sensor g0 still energy",
           "cSharpName": "SalaMotionSensorG0StillEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g1_move_energy",
+          "id": "sensor.living_room_motion_sensor_g1_move_energy",
           "friendlyName": "Sala Motion Sensor g1 move energy",
           "cSharpName": "SalaMotionSensorG1MoveEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g1_still_energy",
+          "id": "sensor.living_room_motion_sensor_g1_still_energy",
           "friendlyName": "Sala Motion Sensor g1 still energy",
           "cSharpName": "SalaMotionSensorG1StillEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g2_move_energy",
+          "id": "sensor.living_room_motion_sensor_g2_move_energy",
           "friendlyName": "Sala Motion Sensor g2 move energy",
           "cSharpName": "SalaMotionSensorG2MoveEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g2_still_energy",
+          "id": "sensor.living_room_motion_sensor_g2_still_energy",
           "friendlyName": "Sala Motion Sensor g2 still energy",
           "cSharpName": "SalaMotionSensorG2StillEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g3_move_energy",
+          "id": "sensor.living_room_motion_sensor_g3_move_energy",
           "friendlyName": "Sala Motion Sensor g3 move energy",
           "cSharpName": "SalaMotionSensorG3MoveEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g3_still_energy",
+          "id": "sensor.living_room_motion_sensor_g3_still_energy",
           "friendlyName": "Sala Motion Sensor g3 still energy",
           "cSharpName": "SalaMotionSensorG3StillEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g4_move_energy",
+          "id": "sensor.living_room_motion_sensor_g4_move_energy",
           "friendlyName": "Sala Motion Sensor g4 move energy",
           "cSharpName": "SalaMotionSensorG4MoveEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g4_still_energy",
+          "id": "sensor.living_room_motion_sensor_g4_still_energy",
           "friendlyName": "Sala Motion Sensor g4 still energy",
           "cSharpName": "SalaMotionSensorG4StillEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g5_move_energy",
+          "id": "sensor.living_room_motion_sensor_g5_move_energy",
           "friendlyName": "Sala Motion Sensor g5 move energy",
           "cSharpName": "SalaMotionSensorG5MoveEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g5_still_energy",
+          "id": "sensor.living_room_motion_sensor_g5_still_energy",
           "friendlyName": "Sala Motion Sensor g5 still energy",
           "cSharpName": "SalaMotionSensorG5StillEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g6_move_energy",
+          "id": "sensor.living_room_motion_sensor_g6_move_energy",
           "friendlyName": "Sala Motion Sensor g6 move energy",
           "cSharpName": "SalaMotionSensorG6MoveEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g6_still_energy",
+          "id": "sensor.living_room_motion_sensor_g6_still_energy",
           "friendlyName": "Sala Motion Sensor g6 still energy",
           "cSharpName": "SalaMotionSensorG6StillEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g7_move_energy",
+          "id": "sensor.living_room_motion_sensor_g7_move_energy",
           "friendlyName": "Sala Motion Sensor g7 move energy",
           "cSharpName": "SalaMotionSensorG7MoveEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g7_still_energy",
+          "id": "sensor.living_room_motion_sensor_g7_still_energy",
           "friendlyName": "Sala Motion Sensor g7 still energy",
           "cSharpName": "SalaMotionSensorG7StillEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g8_move_energy",
+          "id": "sensor.living_room_motion_sensor_g8_move_energy",
           "friendlyName": "Sala Motion Sensor g8 move energy",
           "cSharpName": "SalaMotionSensorG8MoveEnergy"
         },
         {
-          "id": "sensor.sala_motion_sensor_g8_still_energy",
+          "id": "sensor.living_room_motion_sensor_g8_still_energy",
           "friendlyName": "Sala Motion Sensor g8 still energy",
           "cSharpName": "SalaMotionSensorG8StillEnergy"
         },
@@ -7681,27 +7681,27 @@
           "cSharpName": "SalaMotionSensorOccupancyTimeout"
         },
         {
-          "id": "sensor.sala_motion_sensor_uptime_sensor",
+          "id": "sensor.living_room_motion_sensor_uptime_sensor",
           "friendlyName": "Sala Motion Sensor Uptime Sensor",
           "cSharpName": "SalaMotionSensorUptimeSensor"
         },
         {
-          "id": "sensor.smart_plug_1_sonoff_s31_power",
+          "id": "sensor.desk_pc_plug_power",
           "friendlyName": "Smart Plug 1 Sonoff S31 Power",
           "cSharpName": "SmartPlug1SonoffS31Power"
         },
         {
-          "id": "sensor.smart_plug_2_sonoff_s31_power",
+          "id": "sensor.pantry_washing_machine_plug_power",
           "friendlyName": "Smart Plug 2 Sonoff S31 Power",
           "cSharpName": "SmartPlug2SonoffS31Power"
         },
         {
-          "id": "sensor.smart_plug_3_sonoff_s31_power",
+          "id": "sensor.kitchen_induction_cooker_plug_power",
           "friendlyName": "Smart Plug 3 Sonoff S31 Power",
           "cSharpName": "SmartPlug3SonoffS31Power"
         },
         {
-          "id": "sensor.smart_plug_4_sonoff_s31_power",
+          "id": "sensor.bedroom_ac_plug_power",
           "friendlyName": "Smart Plug 4 Sonoff S31 Power",
           "cSharpName": "SmartPlug4SonoffS31Power"
         },
@@ -7711,7 +7711,7 @@
           "cSharpName": "SmartPlugPowerMeterCost"
         },
         {
-          "id": "sensor.sonoff_1002163cb5_power",
+          "id": "sensor.pantry_fridge_plug_power",
           "friendlyName": "S31 Plug 1 (Fridge) Power",
           "cSharpName": "Sonoff1002163cb5Power"
         },
@@ -7896,57 +7896,57 @@
           "cSharpName": "WattageWaterDispenser"
         },
         {
-          "id": "sensor.xiaomi_sg_753990712_cpa4_filter_left_time_p_4_4",
+          "id": "sensor.living_room_air_purifier_filter_left_time",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Filter Filter Left Time",
           "cSharpName": "XiaomiSg753990712Cpa4FilterLeftTimeP44"
         },
         {
-          "id": "sensor.xiaomi_sg_753990712_cpa4_filter_life_level_p_4_1",
+          "id": "sensor.living_room_air_purifier_filter_life_level",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Filter Filter Life Level",
           "cSharpName": "XiaomiSg753990712Cpa4FilterLifeLevelP41"
         },
         {
-          "id": "sensor.xiaomi_sg_753990712_cpa4_filter_used_time_p_4_3",
+          "id": "sensor.living_room_air_purifier_filter_used_time",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Filter Filter Used Time",
           "cSharpName": "XiaomiSg753990712Cpa4FilterUsedTimeP43"
         },
         {
-          "id": "sensor.xiaomi_sg_753990712_cpa4_pm2_5_density_p_3_4",
+          "id": "sensor.living_room_air_purifier_pm2_5_density",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Environment PM2.5",
           "cSharpName": "XiaomiSg753990712Cpa4Pm25DensityP34"
         },
         {
-          "id": "sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_time_remaining",
+          "id": "sensor.living_room_air_fryer_time_remaining",
           "friendlyName": "Xiaomi Smart Air Fryer Pro 4L  Air Fryer Time Remaining",
           "cSharpName": "XiaomiSmartAirFryerPro4lAirFryerTimeRemaining"
         },
         {
-          "id": "sensor.zigbee_contact_sensor_bedroom_battery",
+          "id": "sensor.bedroom_door_sensor_battery",
           "friendlyName": "Zigbee Contact Sensor (Bedroom) Battery",
           "cSharpName": "ZigbeeContactSensorBedroomBattery"
         },
         {
-          "id": "sensor.zigbee_contact_sensor_bedroom_voltage",
+          "id": "sensor.bedroom_door_sensor_voltage",
           "friendlyName": "Zigbee Contact Sensor (Bedroom) Voltage",
           "cSharpName": "ZigbeeContactSensorBedroomVoltage"
         },
         {
-          "id": "sensor.zigbee_hygrometer_battery",
+          "id": "sensor.living_room_hygrometer_battery",
           "friendlyName": "Zigbee Hygrometer Battery",
           "cSharpName": "ZigbeeHygrometerBattery"
         },
         {
-          "id": "sensor.zigbee_hygrometer_humidity",
+          "id": "sensor.living_room_hygrometer_humidity",
           "friendlyName": "Zigbee Hygrometer Humidity",
           "cSharpName": "ZigbeeHygrometerHumidity"
         },
         {
-          "id": "sensor.zigbee_hygrometer_temperature",
+          "id": "sensor.living_room_hygrometer_temperature",
           "friendlyName": "Zigbee Hygrometer Temperature",
           "cSharpName": "ZigbeeHygrometerTemperature"
         },
         {
-          "id": "sensor.zigbee_hygrometer_voltage",
+          "id": "sensor.living_room_hygrometer_voltage",
           "friendlyName": "Zigbee Hygrometer Voltage",
           "cSharpName": "ZigbeeHygrometerVoltage"
         }
@@ -8507,7 +8507,7 @@
       "domain": "switch",
       "entities": [
         {
-          "id": "switch.65c755_mute_2",
+          "id": "switch.living_room_tcl_tv_mute",
           "friendlyName": "65C755 Mute",
           "cSharpName": "_65c755Mute2"
         },
@@ -8647,7 +8647,7 @@
           "cSharpName": "BathroomMotionSensorEngineeringMode"
         },
         {
-          "id": "switch.bed_lights_auto_update_enabled",
+          "id": "switch.bedroom_lights_auto_update_enabled",
           "friendlyName": "Bed Lights  Auto-update enabled",
           "cSharpName": "BedLightsAutoUpdateEnabled"
         },
@@ -8662,12 +8662,12 @@
           "cSharpName": "BedroomFanAutomation"
         },
         {
-          "id": "switch.bedroom_lasco_dual_plug_charger",
+          "id": "switch.bedroom_charger",
           "friendlyName": "Channel 2 Charger",
           "cSharpName": "BedroomLascoDualPlugCharger"
         },
         {
-          "id": "switch.bedroom_lasco_dual_plug_child_lock",
+          "id": "switch.bedroom_dual_plug_child_lock",
           "friendlyName": "Lasco Dual Plug Child lock",
           "cSharpName": "BedroomLascoDualPlugChildLock"
         },
@@ -8702,7 +8702,7 @@
           "cSharpName": "ButtonCardPreRelease"
         },
         {
-          "id": "switch.ceiling_fan",
+          "id": "switch.living_room_ceiling_fan",
           "friendlyName": "EWeLink Ceiling Fan",
           "cSharpName": "CeilingFan"
         },
@@ -8737,7 +8737,7 @@
           "cSharpName": "CloudRemote"
         },
         {
-          "id": "switch.controller_rgb_df1c0d_remote_access",
+          "id": "switch.pantry_rgb_light_remote_access",
           "friendlyName": "Controller RGB DF1C0D Remote access",
           "cSharpName": "ControllerRgbDf1c0dRemoteAccess"
         },
@@ -8847,7 +8847,7 @@
           "cSharpName": "LgTvMotionSensor"
         },
         {
-          "id": "switch.lg_webos_tv_fe94_mute",
+          "id": "switch.desk_lg_tv_homekit_mute",
           "friendlyName": "LG webOS TV FE94 Mute",
           "cSharpName": "LgWebosTvFe94Mute"
         },
@@ -8967,32 +8967,32 @@
           "cSharpName": "PressureCookerSocket1"
         },
         {
-          "id": "switch.rgb_light_strip_auto_update_enabled",
+          "id": "switch.kitchen_light_strip_auto_update_enabled",
           "friendlyName": "RGB Light Strip Auto-update enabled",
           "cSharpName": "RgbLightStripAutoUpdateEnabled"
         },
         {
-          "id": "switch.sala_fan_automation",
+          "id": "switch.living_room_fan_automation",
           "friendlyName": "Sala Fan Automation",
           "cSharpName": "SalaFanAutomation"
         },
         {
-          "id": "switch.sala_fans",
+          "id": "switch.living_room_fans",
           "friendlyName": "Sala Fans",
           "cSharpName": "SalaFans"
         },
         {
-          "id": "switch.sala_lights_2_auto_update_enabled",
+          "id": "switch.living_room_light_2_auto_update_enabled",
           "friendlyName": "Sala Lights 2 Auto-update enabled",
           "cSharpName": "SalaLights2AutoUpdateEnabled"
         },
         {
-          "id": "switch.sala_lights_auto_update_enabled",
+          "id": "switch.living_room_light_1_auto_update_enabled",
           "friendlyName": "Sala Lights Auto-update enabled",
           "cSharpName": "SalaLightsAutoUpdateEnabled"
         },
         {
-          "id": "switch.sala_motion_sensor",
+          "id": "switch.living_room_motion_sensor",
           "friendlyName": "Sala Motion Sensor",
           "cSharpName": "SalaMotionSensor"
         },
@@ -9002,52 +9002,52 @@
           "cSharpName": "SalaMotionSensorAutoCalibrate"
         },
         {
-          "id": "switch.sala_motion_sensor_control_bluetooth",
+          "id": "switch.living_room_motion_sensor_control_bluetooth",
           "friendlyName": "Sala Motion Sensor control Bluetooth",
           "cSharpName": "SalaMotionSensorControlBluetooth"
         },
         {
-          "id": "switch.sala_motion_sensor_engineering_mode",
+          "id": "switch.living_room_motion_sensor_engineering_mode",
           "friendlyName": "Sala Motion Sensor engineering mode",
           "cSharpName": "SalaMotionSensorEngineeringMode"
         },
         {
-          "id": "switch.smart_plug_1_sonoff_s31_relay",
+          "id": "switch.desk_pc_plug_relay",
           "friendlyName": "Smart Plug 1 Sonoff S31 Relay",
           "cSharpName": "SmartPlug1SonoffS31Relay"
         },
         {
-          "id": "switch.smart_plug_2_sonoff_s31_relay",
+          "id": "switch.pantry_washing_machine_plug_relay",
           "friendlyName": "Smart Plug 2 Sonoff S31 Relay",
           "cSharpName": "SmartPlug2SonoffS31Relay"
         },
         {
-          "id": "switch.smart_plug_3_sonoff_s31_relay",
+          "id": "switch.kitchen_induction_cooker_plug_relay",
           "friendlyName": "Smart Plug 3 Sonoff S31 Relay",
           "cSharpName": "SmartPlug3SonoffS31Relay"
         },
         {
-          "id": "switch.smart_plug_4_sonoff_s31_relay",
+          "id": "switch.bedroom_ac_plug_relay",
           "friendlyName": "Smart Plug 4 Sonoff S31 Relay",
           "cSharpName": "SmartPlug4SonoffS31Relay"
         },
         {
-          "id": "switch.sonoff_1002163cb5",
+          "id": "switch.pantry_fridge_plug",
           "friendlyName": "S31 Plug 1 (Fridge)",
           "cSharpName": "Sonoff1002163cb5"
         },
         {
-          "id": "switch.sonoff_1002163cb5_led",
+          "id": "switch.pantry_fridge_plug_led",
           "friendlyName": "S31 Plug 1 (Fridge) LED",
           "cSharpName": "Sonoff1002163cb5Led"
         },
         {
-          "id": "switch.sonoff_1002352c40_detach",
+          "id": "switch.living_room_ceiling_fan_detach",
           "friendlyName": "EWeLink Ceiling Fan Detach",
           "cSharpName": "Sonoff1002352c40Detach"
         },
         {
-          "id": "switch.sonoff_1002352c40_led",
+          "id": "switch.living_room_ceiling_fan_led",
           "friendlyName": "EWeLink Ceiling Fan LED",
           "cSharpName": "Sonoff1002352c40Led"
         },
@@ -9067,22 +9067,22 @@
           "cSharpName": "Sonoff1002380fe5Led"
         },
         {
-          "id": "switch.sonoff_1002381023_1",
+          "id": "switch.living_room_stand_fan",
           "friendlyName": "EWeLink Plug Sala 1",
           "cSharpName": "Sonoff10023810231"
         },
         {
-          "id": "switch.sonoff_1002381023_detach",
+          "id": "switch.living_room_stand_fan_detach",
           "friendlyName": "EWeLink Plug Sala 1 Detach",
           "cSharpName": "Sonoff1002381023Detach"
         },
         {
-          "id": "switch.sonoff_1002381023_led",
+          "id": "switch.living_room_stand_fan_led",
           "friendlyName": "EWeLink Plug Sala 1 LED",
           "cSharpName": "Sonoff1002381023Led"
         },
         {
-          "id": "switch.sonoff_100238104e_1",
+          "id": "switch.bedroom_fan",
           "friendlyName": "Channel 1 Fan",
           "cSharpName": "Sonoff100238104e1"
         },
@@ -9112,12 +9112,12 @@
           "cSharpName": "TvAutomation"
         },
         {
-          "id": "switch.tv_backlight_3_lite_gradient_toggle",
+          "id": "switch.living_room_tv_backlight_gradient_toggle",
           "friendlyName": "TV Backlight 3 Lite Gradient Toggle",
           "cSharpName": "TvBacklight3LiteGradientToggle"
         },
         {
-          "id": "switch.tv_backlight_3_lite_power_switch",
+          "id": "switch.living_room_tv_backlight_power_switch",
           "friendlyName": "TV Backlight 3 Lite Power Switch",
           "cSharpName": "TvBacklight3LitePowerSwitch"
         },
@@ -9137,27 +9137,27 @@
           "cSharpName": "WaterDispenserSocket1"
         },
         {
-          "id": "switch.xiaomi_sg_753990712_cpa4_alarm_p_6_1",
+          "id": "switch.living_room_air_purifier_alarm",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Alarm Alarm",
           "cSharpName": "XiaomiSg753990712Cpa4AlarmP61"
         },
         {
-          "id": "switch.xiaomi_sg_753990712_cpa4_on_p_2_1",
+          "id": "switch.living_room_air_purifier_on",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Air Purifier Switch Status",
           "cSharpName": "XiaomiSg753990712Cpa4OnP21"
         },
         {
-          "id": "switch.xiaomi_sg_753990712_cpa4_physical_controls_locked_p_8_1",
+          "id": "switch.living_room_air_purifier_physical_controls_locked",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Physical Control Locked Physical Control Locked",
           "cSharpName": "XiaomiSg753990712Cpa4PhysicalControlsLockedP81"
         },
         {
-          "id": "switch.xiaomi_smart_air_purifier_4_compact_air_purifier_fan_switch",
+          "id": "switch.living_room_air_purifier_fan_switch",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact Air Purifier Fan Switch",
           "cSharpName": "XiaomiSmartAirPurifier4CompactAirPurifierFanSwitch"
         },
         {
-          "id": "switch.xiaomi_smart_air_purifier_4_compact_air_purifier_led_status",
+          "id": "switch.living_room_air_purifier_led_status",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact Air Purifier LED Status",
           "cSharpName": "XiaomiSmartAirPurifier4CompactAirPurifierLedStatus"
         },
@@ -9555,7 +9555,7 @@
           "cSharpName": "PantryMotionSensorFirmware"
         },
         {
-          "id": "update.sala_motion_sensor_firmware",
+          "id": "update.living_room_motion_sensor_firmware",
           "friendlyName": "Sala Motion Sensor Firmware",
           "cSharpName": "SalaMotionSensorFirmware"
         },
@@ -9565,22 +9565,22 @@
           "cSharpName": "SambaShareUpdate"
         },
         {
-          "id": "update.smart_plug_1_firmware",
+          "id": "update.desk_pc_plug_firmware",
           "friendlyName": "Smart Plug 1 Firmware",
           "cSharpName": "SmartPlug1Firmware"
         },
         {
-          "id": "update.smart_plug_2_firmware",
+          "id": "update.pantry_washing_machine_plug_firmware",
           "friendlyName": "Smart Plug 2 Firmware",
           "cSharpName": "SmartPlug2Firmware"
         },
         {
-          "id": "update.smart_plug_3_firmware",
+          "id": "update.kitchen_induction_cooker_plug_firmware",
           "friendlyName": "Smart Plug 3 Firmware",
           "cSharpName": "SmartPlug3Firmware"
         },
         {
-          "id": "update.smart_plug_4_firmware",
+          "id": "update.bedroom_ac_plug_firmware",
           "friendlyName": "Smart Plug 4 Firmware",
           "cSharpName": "SmartPlug4Firmware"
         },
@@ -9640,12 +9640,12 @@
           "cSharpName": "XiaomiHomeUpdate"
         },
         {
-          "id": "update.zigbee_contact_sensor_bedroom",
+          "id": "update.bedroom_door_sensor",
           "friendlyName": "Zigbee Contact Sensor (Bedroom)",
           "cSharpName": "ZigbeeContactSensorBedroom"
         },
         {
-          "id": "update.zigbee_hygrometer",
+          "id": "update.living_room_hygrometer",
           "friendlyName": "Zigbee Hygrometer",
           "cSharpName": "ZigbeeHygrometer"
         },
