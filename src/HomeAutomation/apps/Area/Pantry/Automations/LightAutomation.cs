@@ -8,13 +8,9 @@ public class LightAutomation(
     PantryEntities entities,
     PantryLightSettings settings,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities.Light, logger)
+) : LightAutomationBase(entities.Light, settings, logger)
 {
     private readonly PantryLightSettings _settings = settings;
-
-    protected override int SensorWaitTime => _settings.SensorWaitSeconds;
-
-    protected override int SensorActiveDelayValue => _settings.SensorActiveDelayValue;
 
     protected override IEnumerable<IDisposable> GetAdditionalPersistentAutomations() =>
         [.. AutoToggleBathroomMotionSensor(), .. TurnOnMasterSwitchDaily()];

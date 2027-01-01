@@ -7,21 +7,15 @@ public class LightAutomation(
     LivingRoomLightSettings settings,
     IDimmingLightController dimmingController,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities.Light, logger)
+) : LightAutomationBase(entities.Light, settings, logger)
 {
-    private LivingRoomLightSettings Settings => settings;
-
-    protected override int SensorWaitTime => Settings.SensorWaitSeconds;
-
-    protected override int SensorActiveDelayValue => Settings.SensorActiveDelayValue;
-
-    protected override int SensorInactiveDelayValue => Settings.SensorInactiveDelayValue;
+    private LivingRoomLightSettings Settings { get; } = settings;
 
     public override void StartAutomation()
     {
         base.StartAutomation();
 
-        dimmingController.SetSensorActiveDelayValue(SensorActiveDelayValue);
+        dimmingController.SetSensorActiveDelayValue(Settings.SensorActiveDelayValue);
 
         dimmingController.SetDimParameters(
             brightnessPct: Settings.DimmingBrightnessPct,
@@ -70,7 +64,7 @@ public class LightAutomation(
     {
         return entities
             .Kitchen.Presence.OnOccupied(new(Seconds: Settings.KitchenOccupancyDelaySeconds))
-            .Subscribe(_ => SensorDelay?.SetNumericValue(SensorActiveDelayValue));
+            .Subscribe(_ => SensorDelay?.SetNumericValue(Settings.SensorActiveDelayValue));
     }
 
     private IDisposable TurnOffPantryLights()

@@ -1,4 +1,7 @@
 HomeAutomation.apps.Area.Bathroom.Config.BathroomSettings:
   light:
+    sensorWaitSeconds: 15
+    sensorActiveDelayValue: 15
+    sensorInactiveDelayValue: 1
     motionOnDelaySeconds: 2
     masterSwitchDisableDelayMinutes: 5

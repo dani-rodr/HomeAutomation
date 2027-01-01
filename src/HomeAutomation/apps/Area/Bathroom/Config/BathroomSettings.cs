@@ -10,7 +10,7 @@ public sealed class BathroomSettings
     public BathroomLightSettings Light { get; init; } = new();
 }
 
-public sealed class BathroomLightSettings
+public sealed class BathroomLightSettings : MotionLightSettings
 {
     [Display(
         Name = "Motion On Delay (s)",

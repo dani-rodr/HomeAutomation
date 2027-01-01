@@ -6,7 +6,7 @@ public class LightAutomation(
     DeskEntities entities,
     DeskLightSettings settings,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities.Light, logger)
+) : LightAutomationBase(entities.Light, sensorSettings: null, logger)
 {
     // The screen also goes on and off with the TV itself
     private static readonly TimeSpan TvPowerChange = TimeSpan.FromSeconds(2);

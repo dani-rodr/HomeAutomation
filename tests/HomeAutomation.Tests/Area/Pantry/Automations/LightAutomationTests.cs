@@ -35,6 +35,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
             {
                 SensorWaitSeconds = 5,
                 SensorActiveDelayValue = 5,
+                SensorInactiveDelayValue = 1,
                 BathroomAutomationTurnOffDelaySeconds = 60,
                 MasterSwitchTurnOnTime = turnOnTime,
             },

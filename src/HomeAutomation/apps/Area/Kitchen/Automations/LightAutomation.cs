@@ -6,16 +6,10 @@ public class LightAutomation(
     KitchenEntities entities,
     KitchenLightSettings settings,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities.Light, logger)
+) : LightAutomationBase(entities.Light, settings, logger)
 {
     private readonly BinarySensorEntity _powerPlug = entities.PowerPlug;
     private readonly KitchenLightSettings _settings = settings;
-
-    protected override int SensorWaitTime => _settings.SensorWaitSeconds;
-
-    protected override int SensorActiveDelayValue => _settings.SensorActiveDelayValue;
-
-    protected override int SensorInactiveDelayValue => _settings.SensorInactiveDelayValue;
 
     protected override bool DisableOnManualOff => true;
 
@@ -37,5 +31,5 @@ public class LightAutomation(
     private IDisposable SetupDelayOnPowerPlug() =>
         _powerPlug
             .OnOccupied()
-            .Subscribe(_ => SensorDelay?.SetNumericValue(SensorActiveDelayValue));
+            .Subscribe(_ => SensorDelay?.SetNumericValue(_settings.SensorActiveDelayValue));
 }

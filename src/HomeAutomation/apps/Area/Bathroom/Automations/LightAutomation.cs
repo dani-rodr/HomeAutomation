@@ -7,7 +7,7 @@ public class LightAutomation(
     BathroomLightSettings settings,
     IDimmingLightController dimmingController,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities.Light, logger)
+) : LightAutomationBase(entities.Light, settings, logger)
 {
     private bool masterSwitchEnabledByPantry = true;
 
@@ -15,7 +15,7 @@ public class LightAutomation(
 
     public override void StartAutomation()
     {
-        dimmingController.SetSensorActiveDelayValue(SensorActiveDelayValue);
+        dimmingController.SetSensorActiveDelayValue(_settings.SensorActiveDelayValue);
 
         base.StartAutomation();
     }
