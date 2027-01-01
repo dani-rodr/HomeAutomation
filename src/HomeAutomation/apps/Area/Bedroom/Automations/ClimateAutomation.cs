@@ -12,7 +12,6 @@ public class ClimateAutomation(
 ) : ToggleableAutomation(entities.ClimateAutomation, logger)
 {
     private readonly ClimateEntity _ac = entities.AirConditioner;
-    private readonly SwitchEntity _fanAutomation = entities.Fan.MasterSwitch;
     private readonly BinarySensorEntity _presence = entities.Presence;
     private readonly BinarySensorEntity _door = entities.Door;
     private readonly BinarySensorEntity _house = entities.House;
@@ -58,11 +57,9 @@ public class ClimateAutomation(
     {
         yield return _door
             .OnOpened(new(Minutes: settings.Automation.DoorOpenReapplyMinutes))
-            .Subscribe(_ => ApplySettings(canStartFan: false));
+            .Subscribe(_ => ApplySettings());
 
-        yield return _door
-            .OnClosed(new(StartImmediately: false))
-            .Subscribe(_ => ApplySettings(canStartFan: false));
+        yield return _door.OnClosed(new(StartImmediately: false)).Subscribe(_ => ApplySettings());
 
         yield return _presence
             .OnCleared(new(Minutes: settings.Automation.MotionClearedReapplyMinutes))
@@ -79,7 +76,7 @@ public class ClimateAutomation(
 
         yield return _powerSavingMode
             .OnChanges(new(StartImmediately: false))
-            .Subscribe(_ => ResetToSchedule(canStartFan: false));
+            .Subscribe(_ => ResetToSchedule());
     }
 
     private IEnumerable<IDisposable> GetAcAutomations()
@@ -130,21 +127,15 @@ public class ClimateAutomation(
     }
 
     /// <summary>Goes back to the scheduled temperature, also when it was changed by hand.</summary>
-    private void ResetToSchedule(bool? isOccupied = null, bool canStartFan = true)
+    private void ResetToSchedule(bool? isOccupied = null)
     {
         _isSetByHand = false;
-        ApplySettings(isOccupied, canStartFan);
+        ApplySettings(isOccupied);
     }
 
-    private void ApplySettings(bool? isOccupied = null, bool canStartFan = true)
+    private void ApplySettings(bool? isOccupied = null)
     {
-        if (!_ac.IsOn())
-        {
-            StopFanAssist();
-            return;
-        }
-
-        if (_isSetByHand || _presence.IsUnavailable() || _presence.IsUnknown())
+        if (!_ac.IsOn() || _isSetByHand || _presence.IsUnavailable() || _presence.IsUnknown())
         {
             return;
         }
@@ -167,7 +158,6 @@ public class ClimateAutomation(
         }
 
         _targetTemp = targetTemp;
-        ApplyFanAssist(targetTemp, canStartFan);
 
         if (!_ac.Is(block.Mode))
         {
@@ -178,28 +168,6 @@ public class ClimateAutomation(
         {
             Logger.LogDebug("Setting the AC to {TargetTemp}°C", targetTemp);
             _ac.SetTemperature(temperature: targetTemp);
-        }
-    }
-
-    private void ApplyFanAssist(int targetTemp, bool canStartFan)
-    {
-        if (!_presence.IsOccupied() || targetTemp < settings.FanAssistAtOrAboveSetpointC)
-        {
-            StopFanAssist();
-            return;
-        }
-
-        if (settings.EnableFanAssist && canStartFan && _fanAutomation.IsOff())
-        {
-            _fanAutomation.TurnOn();
-        }
-    }
-
-    private void StopFanAssist()
-    {
-        if (settings.EnableFanAssist && _fanAutomation.IsOn())
-        {
-            _fanAutomation.TurnOff();
         }
     }
 

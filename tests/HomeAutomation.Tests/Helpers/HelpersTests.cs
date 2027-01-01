@@ -11,10 +11,8 @@ public partial class HelpersTests : HaContextTestBase
     private MockHaContext _mockHaContext => HaContext;
     private readonly BinarySensorEntity _motionSensor;
     private readonly LightEntity _light;
-    private readonly SwitchEntity _switch;
     private readonly LockEntity _lock;
     private readonly ClimateEntity _climate;
-    private readonly WeatherEntity _weather;
     private readonly NumberEntity _number;
     private readonly SensorEntity _sensor;
     private readonly ButtonEntity _button;
@@ -24,10 +22,8 @@ public partial class HelpersTests : HaContextTestBase
     {
         _motionSensor = new BinarySensorEntity(_mockHaContext, "binary_sensor.test_motion");
         _light = new LightEntity(_mockHaContext, "light.test_light");
-        _switch = new SwitchEntity(_mockHaContext, "switch.test_switch");
         _lock = new LockEntity(_mockHaContext, "lock.test_lock");
         _climate = new ClimateEntity(_mockHaContext, "climate.test_climate");
-        _weather = new WeatherEntity(_mockHaContext, "weather.test_weather");
         _number = new NumberEntity(_mockHaContext, "number.test_number");
         _sensor = new SensorEntity(_mockHaContext, "sensor.test_sensor");
         _button = new ButtonEntity(_mockHaContext, "button.test_button ");
@@ -805,123 +801,6 @@ public partial class HelpersTests : HaContextTestBase
 
         // Act
         var result = _climate.IsOn();
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
-    [Theory]
-    [InlineData("dry", true)]
-    [InlineData("sunny", false)]
-    public void WeatherEntity_IsDry_Should_CheckDryState(string state, bool expected)
-    {
-        // Arrange
-        _mockHaContext.SetEntityState(_weather.EntityId, state);
-
-        // Act
-        var result = _weather.IsDry();
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
-    [Theory]
-    [InlineData("sunny", true)]
-    [InlineData("partlycloudy", false)]
-    [InlineData("cloudy", false)]
-    [InlineData("rainy", false)]
-    public void WeatherEntity_IsSunny_Should_CheckSunnyStates(string state, bool expected)
-    {
-        // Arrange
-        _mockHaContext.SetEntityState(_weather.EntityId, state);
-
-        // Act
-        var result = _weather.IsSunny();
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
-    [Theory]
-    [InlineData("rainy", true)]
-    [InlineData("pouring", true)]
-    [InlineData("lightning-rainy", true)]
-    [InlineData("sunny", false)]
-    [InlineData("cloudy", false)]
-    public void WeatherEntity_IsRainy_Should_CheckRainyStates(string state, bool expected)
-    {
-        // Arrange
-        _mockHaContext.SetEntityState(_weather.EntityId, state);
-
-        // Act
-        var result = _weather.IsRainy();
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
-    [Theory]
-    [InlineData("cloudy", true)]
-    [InlineData("partlycloudy", true)]
-    [InlineData("sunny", false)]
-    [InlineData("rainy", false)]
-    public void WeatherEntity_IsCloudy_Should_CheckCloudyStates(string state, bool expected)
-    {
-        // Arrange
-        _mockHaContext.SetEntityState(_weather.EntityId, state);
-
-        // Act
-        var result = _weather.IsCloudy();
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
-    [Theory]
-    [InlineData("clear-night", true)]
-    [InlineData("sunny", false)]
-    public void WeatherEntity_IsClearNight_Should_CheckClearNightState(string state, bool expected)
-    {
-        // Arrange
-        _mockHaContext.SetEntityState(_weather.EntityId, state);
-
-        // Act
-        var result = _weather.IsClearNight();
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
-    [Theory]
-    [InlineData("lightning", true)]
-    [InlineData("lightning-rainy", true)]
-    [InlineData("hail", true)]
-    [InlineData("sunny", false)]
-    [InlineData("rainy", false)]
-    public void WeatherEntity_IsStormy_Should_CheckStormyStates(string state, bool expected)
-    {
-        // Arrange
-        _mockHaContext.SetEntityState(_weather.EntityId, state);
-
-        // Act
-        var result = _weather.IsStormy();
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
-    [Theory]
-    [InlineData("snowy", true)]
-    [InlineData("snowy-rainy", true)]
-    [InlineData("sunny", false)]
-    [InlineData("rainy", false)]
-    public void WeatherEntity_IsSnowy_Should_CheckSnowyStates(string state, bool expected)
-    {
-        // Arrange
-        _mockHaContext.SetEntityState(_weather.EntityId, state);
-
-        // Act
-        var result = _weather.IsSnowy();
 
         // Assert
         result.Should().Be(expected);

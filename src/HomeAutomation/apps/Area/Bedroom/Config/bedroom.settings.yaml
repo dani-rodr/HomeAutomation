@@ -22,8 +22,6 @@ HomeAutomation.apps.Area.Bedroom.Config.BedroomSettings:
       awayTemp: 25
       mode: cool
     powerSavingTempOffsetC: 1
-    enableFanAssist: false
-    fanAssistAtOrAboveSetpointC: 25
     automation:
       masterSwitchReenableWhenNoMotionHours: 1
       masterSwitchReenableAfterOffHours: 8
@@ -36,4 +34,3 @@ HomeAutomation.apps.Area.Bedroom.Config.BedroomSettings:
     sensorWaitSeconds: 15
     sensorActiveDelayValue: 45
     sensorInactiveDelayValue: 1
-    lightSwitchDoubleClickTimeoutSeconds: 2

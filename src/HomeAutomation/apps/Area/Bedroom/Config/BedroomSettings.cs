@@ -4,7 +4,7 @@ using HomeAutomation.apps.Common.Settings;
 
 namespace HomeAutomation.apps.Area.Bedroom.Config;
 
-[AreaSettings("bedroom", "Bedroom", "Bedroom climate automation settings")]
+[AreaSettings("bedroom", "Bedroom", "Bedroom light and climate settings")]
 public sealed class BedroomSettings
 {
     [Required]
@@ -32,34 +32,13 @@ public sealed class ClimateSettings
     [Range(0, 5)]
     public int PowerSavingTempOffsetC { get; init; }
 
-    [Display(
-        Name = "Enable Fan Assist",
-        Description = "Whether bedroom fan assist can be enabled from climate automation."
-    )]
-    public bool EnableFanAssist { get; init; }
-
-    [Display(
-        Name = "Fan Assist At Or Above Setpoint (C)",
-        Description = "Enable fan assist when the selected AC setpoint is at or above this temperature."
-    )]
-    [Range(16, 30)]
-    public int FanAssistAtOrAboveSetpointC { get; init; }
-
     [Required]
     public ClimateAutomationSettings Automation { get; init; } = new();
 
     public IReadOnlyList<ClimateSetting> GetTimeBlocks() => [Sunrise, Sunset, Midnight];
 }
 
-public sealed class BedroomLightSettings : MotionLightSettings
-{
-    [Display(
-        Name = "Light Switch Double Click Timeout (s)",
-        Description = "Maximum gap in seconds between button presses to detect a double click."
-    )]
-    [Range(1, 10)]
-    public int LightSwitchDoubleClickTimeoutSeconds { get; init; }
-}
+public sealed class BedroomLightSettings : MotionLightSettings;
 
 public sealed class ClimateAutomationSettings
 {

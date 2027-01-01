@@ -5,5 +5,5 @@ HomeAutomation.apps.Area.Kitchen.Config.KitchenSettings:
   light:
     sensorWaitSeconds: 20
     sensorActiveDelayValue: 20
-    sensorInactiveDelayValue: 3
+    sensorInactiveDelayValue: 20
     motionOnDelaySeconds: 1

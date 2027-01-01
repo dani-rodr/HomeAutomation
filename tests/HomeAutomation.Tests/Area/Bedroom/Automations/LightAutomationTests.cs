@@ -6,8 +6,7 @@ namespace HomeAutomation.Tests.Area.Bedroom.Automations;
 
 /// <summary>
 /// Comprehensive behavioral tests for Bedroom MotionAutomation using clean assertion syntax
-/// Tests complex functionality including double-click detection, physical switch operations,
-/// and master switch disabling behavior with enhanced readability
+/// Covers motion, manual light changes and the master switch
 /// </summary>
 public class LightAutomationTests : AutomationTestBase<LightAutomation>
 {
@@ -39,7 +38,6 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
                 SensorWaitSeconds = 15,
                 SensorActiveDelayValue = 45,
                 SensorInactiveDelayValue = 1,
-                LightSwitchDoubleClickTimeoutSeconds = 2,
             },
         };
 
@@ -106,133 +104,6 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveCalledLightExactly(_entities.Light.Light.EntityId, "turn_off", 1);
 
         _mockHaContext.ShouldHaveServiceCallCount(3); // on, off, on
-    }
-
-    #endregion
-
-
-    #region Left Side Fan Switch Double-Click Tests
-
-
-    [Fact]
-    public void LeftSideFanSwitch_SingleClick_Should_DoNothing()
-    {
-        // Act - Simulate single click on left side fan switch (physical press)
-
-        var stateChange = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.MainFan,
-            "off",
-            "on",
-            userId: null
-        );
-
-        _mockHaContext.EmitStateChange(stateChange);
-
-        // Wait a moment to ensure no double-click is detected\
-
-        _mockHaContext.AdvanceTimeByMilliseconds(100);
-
-        // Assert - Should not perform any actions (single click doesn't trigger double-click logic)
-
-        _mockHaContext.ShouldHaveNoServiceCalls();
-    }
-
-    [Fact]
-    public void LeftSideFanSwitch_DoubleClick_Physical_Should_ToggleLightAndDisableMasterSwitch()
-    {
-        // Arrange - Ensure light is off initially
-
-        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, "off");
-
-        _mockHaContext.ClearServiceCalls();
-
-        // Act - Simulate double-click on left side fan switch (two rapid physical presses)
-
-        var firstClick = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.MainFan,
-            "off",
-            "on",
-            userId: null
-        );
-
-        var secondClick = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.MainFan,
-            "on",
-            "off",
-            userId: null
-        );
-
-        _mockHaContext.EmitStateChange(firstClick);
-
-        _mockHaContext.EmitStateChange(secondClick);
-
-        // Assert - Should toggle light and disable master switch
-
-        _mockHaContext.ShouldHaveCalledLightToggle(_entities.Light.Light.EntityId);
-
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Light.MasterSwitch.EntityId);
-
-        _mockHaContext.ShouldHaveServiceCallCount(2);
-    }
-
-    [Fact]
-    public void LeftSideFanSwitch_DoubleClick_Automated_Should_DoNothing()
-    {
-        // Act - Simulate double-click on left side fan switch (automated presses)
-
-        var firstClick = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.MainFan,
-            "off",
-            "on",
-            userId: "supervisor"
-        );
-
-        var secondClick = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.MainFan,
-            "on",
-            "off",
-            userId: "supervisor"
-        );
-
-        _mockHaContext.EmitStateChange(firstClick);
-
-        _mockHaContext.EmitStateChange(secondClick);
-
-        // Assert - Should not perform any actions (only physical double-clicks are handled)
-
-        _mockHaContext.ShouldHaveNoServiceCalls();
-    }
-
-    [Fact]
-    public void LeftSideFanSwitch_SlowDoubleClick_Should_DoNothing()
-    {
-        // Act - Simulate slow double-click (beyond 2-second timeout)
-
-        var firstClick = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.MainFan,
-            "off",
-            "on",
-            userId: null
-        );
-
-        _mockHaContext.EmitStateChange(firstClick);
-
-        // Wait longer than the 2-second timeout
-
-        _mockHaContext.AdvanceTimeBySeconds(3);
-
-        var secondClick = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.MainFan,
-            "on",
-            "off",
-            userId: null
-        );
-
-        _mockHaContext.EmitStateChange(secondClick);
-
-        // Assert - Should not perform any actions (timeout exceeded)
-
-        _mockHaContext.ShouldHaveNoServiceCalls();
     }
 
     #endregion
@@ -427,123 +298,8 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     #endregion
 
 
-    #region Complex Scenarios Tests
-
-
-    [Fact]
-    public void ComplexScenario_MotionDetection_Then_PhysicalSwitchOverride()
-    {
-        // Act - First motion is detected
-
-        _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
-
-        // Then the fan switch is physically double-clicked (should override and disable master switch)
-
-        DoubleClickLeftSideFanSwitch(userId: null);
-
-        // Assert - Verify both actions occurred
-
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId); // from motion
-
-        _mockHaContext.ShouldHaveCalledLightToggle(_entities.Light.Light.EntityId); // from switch
-
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Light.MasterSwitch.EntityId); // switch override
-
-        _mockHaContext.ShouldHaveServiceCallCount(3);
-    }
-
-    [Fact]
-    public void ComplexScenario_DoubleClick_Then_MotionDetection_Should_StillWork()
-    {
-        // Arrange - Ensure light is off initially and clear any setup calls
-
-        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, "off");
-
-        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, "off");
-
-        _mockHaContext.ClearServiceCalls();
-
-        // Act - First double-click (should disable master switch)
-
-        var firstClick = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.MainFan,
-            "off",
-            "on",
-            userId: null
-        );
-
-        var secondClick = StateChangeHelpers.CreateSwitchStateChange(
-            _entities.MainFan,
-            "on",
-            "off",
-            userId: null
-        );
-
-        _mockHaContext.EmitStateChange(firstClick);
-
-        _mockHaContext.EmitStateChange(secondClick);
-
-        // Verify double-click worked
-
-        _mockHaContext.ShouldHaveCalledLightToggle(_entities.Light.Light.EntityId); // from double-click
-
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Light.MasterSwitch.EntityId); // master switch disabled
-
-        // Clear calls to check motion behavior separately
-
-        _mockHaContext.ClearServiceCalls();
-
-        // Then motion is detected (should work because motion automation is always active)
-
-        _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
-
-        // Assert - Motion automation should still work (it's not controlled by master switch for motion events)
-
-        // The bedroom automation has direct motion handling that's not switchable
-
-        _mockHaContext.ShouldHaveCalledLightTurnOn(_entities.Light.Light.EntityId);
-    }
-
-    #endregion
-
-
     #region Edge Cases and Error Handling
 
-
-    [Fact]
-    public void Automation_Should_NotThrow_WhenStateChangesOccur()
-    {
-        // This test ensures automation setup doesn't throw exceptions
-
-        // Act & Assert - Should not throw
-
-        var act = () =>
-        {
-            _mockHaContext.EmitMotionDetected(_entities.Light.Presence);
-
-            _mockHaContext.EmitMotionCleared(_entities.Light.Presence);
-
-            var firstClick = StateChangeHelpers.CreateSwitchStateChange(
-                _entities.MainFan,
-                "off",
-                "on",
-                userId: null
-            );
-
-            var secondClick = StateChangeHelpers.CreateSwitchStateChange(
-                _entities.MainFan,
-                "on",
-                "off",
-                userId: null
-            );
-
-            _mockHaContext.EmitStateChange(firstClick);
-
-            _mockHaContext.EmitStateChange(secondClick);
-        };
-
-        act.Should().NotThrow();
-    }
 
     [Fact]
     public void StateTracking_Should_Work_Correctly()
@@ -588,43 +344,8 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveNoServiceCalls();
     }
 
-    [Fact]
-    public void EmptyUserId_Should_BeConsideredPhysical()
-    {
-        // Act - Simulate double-click with empty userId (should be considered physical)
-
-        DoubleClickLeftSideFanSwitch(userId: "");
-
-        // Assert - Should be treated as physical operation
-
-        _mockHaContext.ShouldHaveCalledLightToggle(_entities.Light.Light.EntityId);
-
-        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Light.MasterSwitch.EntityId);
-    }
-
     #endregion
 
-
-    private void DoubleClickLeftSideFanSwitch(string? userId)
-    {
-        _mockHaContext.EmitStateChange(
-            StateChangeHelpers.CreateSwitchStateChange(
-                _entities.MainFan,
-                "off",
-                "on",
-                userId: userId
-            )
-        );
-
-        _mockHaContext.EmitStateChange(
-            StateChangeHelpers.CreateSwitchStateChange(
-                _entities.MainFan,
-                "on",
-                "off",
-                userId: userId
-            )
-        );
-    }
 
     [Theory]
     [InlineData("on")]

@@ -74,28 +74,4 @@ public partial class HelpersTests
     }
 
     #endregion
-
-    #region SwitchEntityExtensions Tests
-
-    [Fact]
-    public void OnDoubleClick_Should_ReturnObservableOfBufferedChanges()
-    {
-        var switchChangeSubject =
-            new Subject<StateChange<SwitchEntity, EntityState<SwitchAttributes>>>();
-        var results = new List<IList<StateChange<SwitchEntity, EntityState<SwitchAttributes>>>>();
-
-        IDisposable automation = _switch.OnDoubleClick(2).Subscribe(results.Add);
-
-        _mockHaContext.SimulateStateChange(_switch.EntityId, "on", "off");
-        _mockHaContext.AdvanceTimeBy(TimeSpan.FromMilliseconds(500));
-        _mockHaContext.SimulateStateChange(_switch.EntityId, "off", "on");
-        _mockHaContext.AdvanceTimeBy(TimeSpan.FromMilliseconds(500));
-
-        switchChangeSubject.Should().NotBeNull();
-        results.Should().NotBeEmpty();
-
-        automation.Dispose();
-    }
-
-    #endregion
 }

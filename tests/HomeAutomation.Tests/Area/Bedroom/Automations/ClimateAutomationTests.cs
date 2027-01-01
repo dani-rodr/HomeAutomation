@@ -10,7 +10,6 @@ public class ClimateAutomationTests : AutomationTestBase<ClimateAutomation>
     private ClimateAutomation? _automation;
 
     private string Ac => _entities.AirConditioner.EntityId;
-    private string FanAutomation => _entities.Fan.MasterSwitch.EntityId;
 
     public ClimateAutomationTests()
     {
@@ -21,7 +20,6 @@ public class ClimateAutomationTests : AutomationTestBase<ClimateAutomation>
         HaContext.SetEntityState(_entities.Door.EntityId, "on");
         HaContext.SetEntityState(_entities.House.EntityId, "on");
         HaContext.SetEntityState(_entities.PowerSavingMode.EntityId, "off");
-        HaContext.SetEntityState(FanAutomation, "off");
         HaContext.SetEntityState(_entities.ClimateAutomation.EntityId, "on");
     }
 
@@ -365,54 +363,6 @@ public class ClimateAutomationTests : AutomationTestBase<ClimateAutomation>
 
     #endregion
 
-    #region Fan assist
-
-    [Fact]
-    public void FanAssistDisabled_ShouldNot_TouchFanAutomation()
-    {
-        HaContext.SetEntityState(FanAutomation, "on");
-        Start(keepServiceCalls: true);
-
-        HaContext.SimulateStateChange(_entities.Presence.EntityId, "on", "off");
-        HaContext.AdvanceTimeByMinutes(10);
-        HaContext.SimulateStateChange(Ac, "cool", "off");
-        HaContext.SimulateStateChange(_entities.Door.EntityId, "on", "off");
-
-        HaContext.ShouldNeverHaveCalledSwitch(FanAutomation);
-    }
-
-    [Fact]
-    public void FanAssist_Should_TurnOnAtThreshold()
-    {
-        Start(enableFanAssist: true, keepServiceCalls: true);
-
-        HaContext.ShouldHaveCalledSwitchTurnOn(FanAutomation);
-    }
-
-    [Fact]
-    public void FanAssist_Should_TurnOffWhenRoomIsEmpty()
-    {
-        HaContext.SetEntityState(FanAutomation, "on");
-        Start(enableFanAssist: true);
-
-        HaContext.SimulateStateChange(_entities.Presence.EntityId, "on", "off");
-        HaContext.AdvanceTimeByMinutes(10);
-
-        HaContext.ShouldHaveCalledSwitchTurnOff(FanAutomation);
-    }
-
-    [Fact]
-    public void FanAssist_WhenPowerSavingChanges_ShouldNot_StartFan()
-    {
-        Start(enableFanAssist: true);
-
-        HaContext.SimulateStateChange(_entities.PowerSavingMode.EntityId, "off", "on");
-
-        HaContext.ShouldNeverHaveCalledSwitch(FanAutomation);
-    }
-
-    #endregion
-
     #region Master switch
 
     [Fact]
@@ -453,16 +403,12 @@ public class ClimateAutomationTests : AutomationTestBase<ClimateAutomation>
 
     #endregion
 
-    private void Start(int hour = 10, bool enableFanAssist = false, bool keepServiceCalls = false)
+    private void Start(int hour = 10, bool keepServiceCalls = false)
     {
         var localTime = new DateTime(2027, 1, 1, hour, 0, 0, DateTimeKind.Local);
         HaContext.AdvanceTimeTo(new DateTimeOffset(localTime).ToUniversalTime());
 
-        _automation = new ClimateAutomation(
-            _entities,
-            CreateSettings(enableFanAssist),
-            Logger.Object
-        );
+        _automation = new ClimateAutomation(_entities, CreateSettings(), Logger.Object);
         _automation.StartAutomation();
 
         if (!keepServiceCalls)
@@ -484,15 +430,13 @@ public class ClimateAutomationTests : AutomationTestBase<ClimateAutomation>
             )
         );
 
-    private static ClimateSettings CreateSettings(bool enableFanAssist) =>
+    private static ClimateSettings CreateSettings() =>
         new()
         {
             Sunrise = new ClimateSetting(25, 24, 27, "cool", 5, 18),
             Sunset = new ClimateSetting(25, 23, 27, "cool", 18, 0),
             Midnight = new ClimateSetting(24, 22, 26, "cool", 0, 5),
             PowerSavingTempOffsetC = 1,
-            EnableFanAssist = enableFanAssist,
-            FanAssistAtOrAboveSetpointC = 25,
             Automation = TestAreaSettings.ClimateAutomation,
         };
 

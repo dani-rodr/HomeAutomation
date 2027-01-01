@@ -1,4 +1,4 @@
 HomeAutomation.apps.Security.Config.SecuritySettings:
   presence:
     danielMinimumAbsenceSeconds: 0
-    athenaMinimumAbsenceSeconds: 0
+    athenaMinimumAbsenceSeconds: 10

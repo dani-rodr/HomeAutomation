@@ -188,15 +188,6 @@ public static class StateChangeHelpers
     ) => CreateStateChange(climateEntity, oldState, newState, userId);
 
     /// <summary>
-    /// Creates a StateChange for a weather entity
-    /// </summary>
-    public static StateChange CreateWeatherStateChange(
-        WeatherEntity weatherEntity,
-        string oldState,
-        string newState
-    ) => CreateStateChange(weatherEntity, oldState, newState);
-
-    /// <summary>
     /// Creates a StateChange for an input boolean entity
     /// </summary>
     public static StateChange CreateInputBooleanStateChange(
