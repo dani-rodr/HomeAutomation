@@ -11,7 +11,6 @@ global using HomeAutomation.apps.Common.Contracts;
 global using HomeAutomation.apps.Common.Interface;
 global using HomeAutomation.apps.Common.Services;
 global using HomeAutomation.apps.Common.Services.Factories;
-global using HomeAutomation.apps.Common.Services.Schedulers;
 global using HomeAutomation.apps.Helpers;
 global using HomeAutomation.apps.Helpers.Extensions;
 global using HomeAutomation.apps.Helpers.Extensions.Entities;

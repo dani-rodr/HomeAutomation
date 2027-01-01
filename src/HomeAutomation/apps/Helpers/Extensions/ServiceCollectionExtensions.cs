@@ -33,7 +33,6 @@ public static class ServiceCollectionExtensions
             ))
             .AddTransient<IDimmingLightControllerFactory, DimmingLightControllerFactory>()
             .AddTransient<IPersonControllerFactory, PersonControllerFactory>()
-            .AddTransient<IMotionSensorRestartScheduler, MotionSensorRestartScheduler>()
             .AddSecurityServices()
             .AddBedroomServices()
             .AddDeskServices()

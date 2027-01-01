@@ -26,7 +26,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             bathroom.Light,
             "switch.bathroom_motion_sensor",
             "binary_sensor.bathroom_presence_sensors",
-            "number.bathroom_motion_sensor_still_target_delay",
+            "number.bathroom_motion_sensor_clear_delay",
             "light.bathroom_lights"
         );
     }
@@ -40,7 +40,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             pantry.Light,
             "switch.pantry_motion_sensor",
             "binary_sensor.pantry_motion_sensors",
-            "number.pantry_motion_sensor_still_target_delay",
+            "number.pantry_motion_sensor_clear_delay",
             "light.pantry_lights"
         );
         ShouldBe(pantry.MirrorLight, "light.controller_rgb_df1c0d");
@@ -61,7 +61,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             kitchen.Light,
             "switch.kitchen_motion_sensor",
             "binary_sensor.kitchen_motion_sensors",
-            "number.kitchen_motion_sensor_still_target_delay",
+            "number.kitchen_motion_sensor_clear_delay",
             "light.rgb_light_strip"
         );
         ShouldBe(kitchen.PowerPlug, "binary_sensor.smart_plug_3_power_exceeds_threshold");
@@ -83,7 +83,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             bedroom.Light,
             "switch.bedroom_motion_sensor",
             "binary_sensor.bedroom_presence_sensors",
-            "number.bedroom_motion_sensor_still_target_delay",
+            "number.bedroom_motion_sensor_clear_delay",
             "light.bed_lights"
         );
         ShouldBe(
@@ -112,7 +112,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             livingRoom.Light,
             "switch.sala_motion_sensor",
             "binary_sensor.living_room_presence_sensors",
-            "number.sala_motion_sensor_still_target_delay",
+            "number.sala_motion_sensor_clear_delay",
             "light.sala_lights_group"
         );
         ShouldBe(
@@ -155,7 +155,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             desk.Light,
             "switch.lg_tv_motion_sensor",
             "binary_sensor.desk_motion_sensor_smart_presence",
-            "number.desk_motion_sensor_still_target_delay",
+            "number.desk_motion_sensor_clear_delay",
             "light.lg_display"
         );
         ShouldBe(desk.Display, "media_player.lg_tv");

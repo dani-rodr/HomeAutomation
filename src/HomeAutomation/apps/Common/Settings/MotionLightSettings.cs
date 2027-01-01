@@ -3,12 +3,12 @@ using System.ComponentModel.DataAnnotations;
 namespace HomeAutomation.apps.Common.Settings;
 
 /// <summary>
-/// How long a room's motion sensor keeps reporting presence (its still target delay).
+/// How long a room's motion sensor keeps reporting presence (its clear delay).
 /// Shared by every room whose light switches between an active and an inactive delay.
 /// </summary>
 public abstract class MotionLightSettings
 {
-    /// <summary>The highest still target delay the motion sensors accept.</summary>
+    /// <summary>The highest clear delay the motion sensors accept.</summary>
     public const int MaxSensorDelaySeconds = 150;
 
     [Display(
