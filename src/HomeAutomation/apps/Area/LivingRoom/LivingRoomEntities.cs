@@ -41,7 +41,7 @@ public class LivingRoomEntities(Entities entities, KitchenEntities kitchen, Pant
     public SwitchEntity TvAutomation => entities.Switch.TvAutomation;
 
     public NumericSensorEntity TabletBatteryLevel => entities.Sensor.Mipad5BatteryLevel;
-    public SwitchEntity TabletCharger => entities.Switch.MipadChargerSocket1;
+    public SwitchEntity TabletCharger => entities.Switch.LivingRoomMipadChargerSocket1;
 
     public MotionLight Kitchen => kitchen.Light;
     public MotionLight Pantry => pantry.Light;

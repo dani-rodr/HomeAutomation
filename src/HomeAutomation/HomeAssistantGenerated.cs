@@ -635,7 +635,7 @@ public partial class BinarySensorEntities
     ///<summary>ESPHome Device Builder Running</summary>
     public BinarySensorEntity EsphomeRunning => new(_haContext, "binary_sensor.esphome_running");
     ///<summary>Flytrap Cloud connection</summary>
-    public BinarySensorEntity FlytrapCloudConnection => new(_haContext, "binary_sensor.flytrap_cloud_connection");
+    public BinarySensorEntity LivingRoomFlytrapCloudConnection => new(_haContext, "binary_sensor.living_room_flytrap_cloud_connection");
     ///<summary>Front Door Door</summary>
     public BinarySensorEntity FrontDoor => new(_haContext, "binary_sensor.front_door");
     ///<summary>Guest Focus</summary>
@@ -855,7 +855,7 @@ public partial class ButtonEntities
     ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Stop Program</summary>
     public ButtonEntity LivingRoomAirFryerStopProgram => new(_haContext, "button.living_room_air_fryer_stop_program");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Reset Filter Life</summary>
-    public ButtonEntity LivingRoomAirPurifierResetFilterLife => new(_haContext, "button.living_room_air_purifier_reset_filter_life");
+    public ButtonEntity LivingRoomAirPurifierResetFilter => new(_haContext, "button.living_room_air_purifier_reset_filter");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Toggle</summary>
     public ButtonEntity LivingRoomAirPurifierToggle => new(_haContext, "button.living_room_air_purifier_toggle");
     ///<summary>Launch App</summary>
@@ -1285,7 +1285,7 @@ public partial class NumberEntities
     ///<summary>Smart Plug 1 Power on Threshold</summary>
     public NumberEntity DeskPcPlugPowerOnThreshold => new(_haContext, "number.desk_pc_plug_power_on_threshold");
     ///<summary>Flytrap Turn off in</summary>
-    public NumberEntity FlytrapTurnOffIn => new(_haContext, "number.flytrap_turn_off_in");
+    public NumberEntity LivingRoomFlytrapTurnOffIn => new(_haContext, "number.living_room_flytrap_turn_off_in");
     ///<summary>Smart Plug 3 Power on Threshold</summary>
     public NumberEntity KitchenInductionCookerPlugPowerOnThreshold => new(_haContext, "number.kitchen_induction_cooker_plug_power_on_threshold");
     ///<summary>RGB Light Strip Smooth off</summary>
@@ -1589,7 +1589,7 @@ public partial class SelectEntities
     ///<summary>Mipad Charger Power-on behavior</summary>
     public SelectEntity LivingRoomMipadChargerPowerOnBehavior => new(_haContext, "select.living_room_mipad_charger_power_on_behavior");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Screen Screen brightness</summary>
-    public SelectEntity LivingRoomAirPurifierBrightness => new(_haContext, "select.living_room_air_purifier_brightness");
+    public SelectEntity LivingRoomAirPurifierScreenBrightness => new(_haContext, "select.living_room_air_purifier_screen_brightness");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Mode</summary>
     public SelectEntity LivingRoomAirPurifierMode => new(_haContext, "select.living_room_air_purifier_mode");
     ///<summary>EWeLink Ceiling Fan Bed Plug 2</summary>
@@ -1643,17 +1643,17 @@ public partial class SelectEntities
     ///<summary>Controller RGB DF1C0D Wiring</summary>
     public SelectEntity PantryRgbLightWiring => new(_haContext, "select.pantry_rgb_light_wiring");
     ///<summary>Pressure Cooker Indicator light mode</summary>
-    public SelectEntity PressureCookerIndicatorLightMode => new(_haContext, "select.pressure_cooker_indicator_light_mode");
+    public SelectEntity KitchenPressureCookerIndicatorLightMode => new(_haContext, "select.kitchen_pressure_cooker_indicator_light_mode");
     ///<summary>Pressure Cooker Power-on behavior</summary>
-    public SelectEntity PressureCookerPowerOnBehavior => new(_haContext, "select.pressure_cooker_power_on_behavior");
+    public SelectEntity KitchenPressureCookerPowerOnBehavior => new(_haContext, "select.kitchen_pressure_cooker_power_on_behavior");
     ///<summary>EWeLink Plug Sala 2 Laptop Plug</summary>
     public SelectEntity Sonoff1002380fe51 => new(_haContext, "select.sonoff_1002380fe5_1");
     ///<summary>EWeLink Plug Bedroom 1 Bed Plug 1</summary>
     public SelectEntity Sonoff100238104e1 => new(_haContext, "select.sonoff_100238104e_1");
     ///<summary>Water Dispenser Indicator light mode</summary>
-    public SelectEntity WaterDispenserIndicatorLightMode => new(_haContext, "select.water_dispenser_indicator_light_mode");
+    public SelectEntity PantryWaterDispenserIndicatorLightMode => new(_haContext, "select.pantry_water_dispenser_indicator_light_mode");
     ///<summary>Water Dispenser Power-on behavior</summary>
-    public SelectEntity WaterDispenserPowerOnBehavior => new(_haContext, "select.water_dispenser_power_on_behavior");
+    public SelectEntity PantryWaterDispenserPowerOnBehavior => new(_haContext, "select.pantry_water_dispenser_power_on_behavior");
     ///<summary>Zigbee2MQTT Bridge Log level</summary>
     public SelectEntity Zigbee2mqttBridgeLogLevel => new(_haContext, "select.zigbee2mqtt_bridge_log_level");
 }
@@ -2113,9 +2113,9 @@ public partial class SensorEntities
     ///<summary>Home Assistant Fans</summary>
     public SensorEntity Fans => new(_haContext, "sensor.fans");
     ///<summary>Flytrap Auto-off at</summary>
-    public SensorEntity FlytrapAutoOffAt => new(_haContext, "sensor.flytrap_auto_off_at");
+    public SensorEntity LivingRoomFlytrapAutoOffAt => new(_haContext, "sensor.living_room_flytrap_auto_off_at");
     ///<summary>Flytrap Signal level</summary>
-    public SensorEntity FlytrapSignalLevel2 => new(_haContext, "sensor.flytrap_signal_level_2");
+    public SensorEntity LivingRoomFlytrapSignalLevel => new(_haContext, "sensor.living_room_flytrap_signal_level");
     ///<summary>Home UV Index</summary>
     public SensorEntity ForecastUvIndex => new(_haContext, "sensor.forecast_uv_index");
     ///<summary>Forecasted Monthly Electricity Bill</summary>
@@ -2339,11 +2339,11 @@ public partial class SensorEntities
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Device Fault</summary>
     public SensorEntity LivingRoomAirPurifierFault => new(_haContext, "sensor.living_room_air_purifier_fault");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Filter Left Time</summary>
-    public NumericSensorEntity LivingRoomAirPurifierFilterLeftTime => new(_haContext, "sensor.living_room_air_purifier_filter_left_time");
+    public NumericSensorEntity LivingRoomAirPurifierFilterTimeLeft => new(_haContext, "sensor.living_room_air_purifier_filter_time_left");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Filter Life Level</summary>
-    public NumericSensorEntity LivingRoomAirPurifierFilterLifeLevel => new(_haContext, "sensor.living_room_air_purifier_filter_life_level");
+    public NumericSensorEntity LivingRoomAirPurifierFilterLife => new(_haContext, "sensor.living_room_air_purifier_filter_life");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Filter Used Time</summary>
-    public NumericSensorEntity LivingRoomAirPurifierFilterUsedTime => new(_haContext, "sensor.living_room_air_purifier_filter_used_time");
+    public NumericSensorEntity LivingRoomAirPurifierFilterTimeUsed => new(_haContext, "sensor.living_room_air_purifier_filter_time_used");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Environment PM2.5</summary>
     public NumericSensorEntity LivingRoomAirPurifierPm25Density => new(_haContext, "sensor.living_room_air_purifier_pm2_5_density");
     ///<summary>EWeLink Ceiling Fan Action</summary>
@@ -2493,7 +2493,7 @@ public partial class SensorEntities
     ///<summary>MiPad Browser width</summary>
     public NumericSensorEntity MipadBrowserWidth => new(_haContext, "sensor.mipad_browser_width");
     ///<summary>Mipad Charger Total energy</summary>
-    public NumericSensorEntity MipadChargerTotalEnergy => new(_haContext, "sensor.mipad_charger_total_energy");
+    public NumericSensorEntity LivingRoomMipadChargerTotalEnergy => new(_haContext, "sensor.living_room_mipad_charger_total_energy");
     ///<summary>Mipad Esphome Assistant Response</summary>
     public SensorEntity MipadEsphomeAssistantResponse => new(_haContext, "sensor.mipad_esphome_assistant_response");
     ///<summary>Mipad Esphome Baudrate</summary>
@@ -2569,7 +2569,7 @@ public partial class SensorEntities
     ///<summary>Lasco Dual Plug Voltage</summary>
     public NumericSensorEntity PantryLascoDualPlugVoltage => new(_haContext, "sensor.pantry_lasco_dual_plug_voltage");
     ///<summary>Pantry Lights Signal level</summary>
-    public SensorEntity PantryLightsSignalLevel2 => new(_haContext, "sensor.pantry_lights_signal_level_2");
+    public SensorEntity PantryLightsSignalLevel => new(_haContext, "sensor.pantry_lights_signal_level");
     ///<summary>Pantry Motion Sensor Clear Countdown</summary>
     public NumericSensorEntity PantryMotionSensorClearCountdown => new(_haContext, "sensor.pantry_motion_sensor_clear_countdown");
     ///<summary>Pantry Motion Sensor g0 move energy</summary>
@@ -2637,13 +2637,13 @@ public partial class SensorEntities
     ///<summary>Home Assistant Persons</summary>
     public SensorEntity Persons => new(_haContext, "sensor.persons");
     ///<summary>Pressure Cooker Current</summary>
-    public NumericSensorEntity PressureCookerCurrent => new(_haContext, "sensor.pressure_cooker_current");
+    public NumericSensorEntity KitchenPressureCookerCurrent => new(_haContext, "sensor.kitchen_pressure_cooker_current");
     ///<summary>Pressure Cooker Power</summary>
-    public NumericSensorEntity PressureCookerPower => new(_haContext, "sensor.pressure_cooker_power");
+    public NumericSensorEntity KitchenPressureCookerPower => new(_haContext, "sensor.kitchen_pressure_cooker_power");
     ///<summary>Pressure Cooker Total energy</summary>
-    public NumericSensorEntity PressureCookerTotalEnergy => new(_haContext, "sensor.pressure_cooker_total_energy");
+    public NumericSensorEntity KitchenPressureCookerTotalEnergy => new(_haContext, "sensor.kitchen_pressure_cooker_total_energy");
     ///<summary>Pressure Cooker Voltage</summary>
-    public NumericSensorEntity PressureCookerVoltage => new(_haContext, "sensor.pressure_cooker_voltage");
+    public NumericSensorEntity KitchenPressureCookerVoltage => new(_haContext, "sensor.kitchen_pressure_cooker_voltage");
     ///<summary>System Monitor Recent Entity Updates</summary>
     public SensorEntity RecentEntityUpdates => new(_haContext, "sensor.recent_entity_updates");
     ///<summary>Home Assistant Remotes</summary>
@@ -2753,9 +2753,9 @@ public partial class SensorEntities
     ///<summary>Watchman Status</summary>
     public SensorEntity WatchmanStatus => new(_haContext, "sensor.watchman_status");
     ///<summary>Water Dispenser Power</summary>
-    public NumericSensorEntity WaterDispenserPower => new(_haContext, "sensor.water_dispenser_power");
+    public NumericSensorEntity PantryWaterDispenserPower => new(_haContext, "sensor.pantry_water_dispenser_power");
     ///<summary>Water Dispenser Total energy</summary>
-    public NumericSensorEntity WaterDispenserTotalEnergy => new(_haContext, "sensor.water_dispenser_total_energy");
+    public NumericSensorEntity PantryWaterDispenserTotalEnergy => new(_haContext, "sensor.pantry_water_dispenser_total_energy");
     ///<summary>Home Assistant Water heaters</summary>
     public SensorEntity WaterHeaters => new(_haContext, "sensor.water_heaters");
     ///<summary>Bathroom Lights Wattage</summary>
@@ -2937,13 +2937,13 @@ public partial class SwitchEntities
     ///<summary>Engineering Mode</summary>
     public SwitchEntity EngineeringMode => new(_haContext, "switch.engineering_mode");
     ///<summary>Flytrap</summary>
-    public SwitchEntity Flytrap => new(_haContext, "switch.flytrap");
+    public SwitchEntity LivingRoomFlytrap => new(_haContext, "switch.living_room_flytrap");
     ///<summary>Flytrap Auto-off enabled</summary>
-    public SwitchEntity FlytrapAutoOffEnabled => new(_haContext, "switch.flytrap_auto_off_enabled");
+    public SwitchEntity LivingRoomFlytrapAutoOffEnabled => new(_haContext, "switch.living_room_flytrap_auto_off_enabled");
     ///<summary>Flytrap Auto-update enabled</summary>
-    public SwitchEntity FlytrapAutoUpdateEnabled => new(_haContext, "switch.flytrap_auto_update_enabled");
+    public SwitchEntity LivingRoomFlytrapAutoUpdateEnabled => new(_haContext, "switch.living_room_flytrap_auto_update_enabled");
     ///<summary>Flytrap LED</summary>
-    public SwitchEntity FlytrapLed => new(_haContext, "switch.flytrap_led");
+    public SwitchEntity LivingRoomFlytrapLed => new(_haContext, "switch.living_room_flytrap_led");
     ///<summary>Gree A/C Pre-release</summary>
     public SwitchEntity GreeACPreRelease => new(_haContext, "switch.gree_a_c_pre_release");
     ///<summary>Smart Plug 3 Sonoff S31 Relay</summary>
@@ -2971,9 +2971,9 @@ public partial class SwitchEntities
     ///<summary>Xiaomi Smart Air Purifier 4 Compact Air Purifier LED Status</summary>
     public SwitchEntity LivingRoomAirPurifierLedStatus => new(_haContext, "switch.living_room_air_purifier_led_status");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Switch Status</summary>
-    public SwitchEntity LivingRoomAirPurifierOn => new(_haContext, "switch.living_room_air_purifier_on");
+    public SwitchEntity LivingRoomAirPurifierPower => new(_haContext, "switch.living_room_air_purifier_power");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact  Physical Control Locked Physical Control Locked</summary>
-    public SwitchEntity LivingRoomAirPurifierPhysicalControlsLocked => new(_haContext, "switch.living_room_air_purifier_physical_controls_locked");
+    public SwitchEntity LivingRoomAirPurifierChildLock => new(_haContext, "switch.living_room_air_purifier_child_lock");
     ///<summary>EWeLink Ceiling Fan</summary>
     public SwitchEntity LivingRoomCeilingFan => new(_haContext, "switch.living_room_ceiling_fan");
     ///<summary>EWeLink Ceiling Fan Detach</summary>
@@ -3013,7 +3013,7 @@ public partial class SwitchEntities
     ///<summary>Material You Theme - A Fully Featured Implementation of Material Design 3 Pre-release</summary>
     public SwitchEntity MaterialRoundedThemeBasedOnMaterialYouByGoogleOnAndroidPreRelease => new(_haContext, "switch.material_rounded_theme_based_on_material_you_by_google_on_android_pre_release");
     ///<summary>Mipad Charger Socket</summary>
-    public SwitchEntity MipadChargerSocket1 => new(_haContext, "switch.mipad_charger_socket_1");
+    public SwitchEntity LivingRoomMipadChargerSocket1 => new(_haContext, "switch.living_room_mipad_charger_socket_1");
     ///<summary>Mipad Esphome Baby Cam</summary>
     public SwitchEntity MipadEsphomeBabyCam => new(_haContext, "switch.mipad_esphome_baby_cam");
     ///<summary>Mipad Esphome Browser Display</summary>
@@ -3055,9 +3055,9 @@ public partial class SwitchEntities
     ///<summary>PC Output TV</summary>
     public SwitchEntity PcOutputTv => new(_haContext, "switch.pc_output_tv");
     ///<summary>Pressure Cooker Child lock</summary>
-    public SwitchEntity PressureCookerChildLock => new(_haContext, "switch.pressure_cooker_child_lock");
+    public SwitchEntity KitchenPressureCookerChildLock => new(_haContext, "switch.kitchen_pressure_cooker_child_lock");
     ///<summary>Pressure Cooker Socket</summary>
-    public SwitchEntity PressureCookerSocket1 => new(_haContext, "switch.pressure_cooker_socket_1");
+    public SwitchEntity KitchenPressureCookerSocket1 => new(_haContext, "switch.kitchen_pressure_cooker_socket_1");
     ///<summary>Laptop Plug</summary>
     public SwitchEntity Sonoff1002380fe51 => new(_haContext, "switch.sonoff_1002380fe5_1");
     ///<summary>EWeLink Plug Sala 2 Detach</summary>
@@ -3077,9 +3077,9 @@ public partial class SwitchEntities
     ///<summary>DANIEL-PC</summary>
     public SwitchEntity WakeOnLan => new(_haContext, "switch.wake_on_lan");
     ///<summary>Water Dispenser Child lock</summary>
-    public SwitchEntity WaterDispenserChildLock => new(_haContext, "switch.water_dispenser_child_lock");
+    public SwitchEntity PantryWaterDispenserChildLock => new(_haContext, "switch.pantry_water_dispenser_child_lock");
     ///<summary>Water Dispenser Socket</summary>
-    public SwitchEntity WaterDispenserSocket1 => new(_haContext, "switch.water_dispenser_socket_1");
+    public SwitchEntity PantryWaterDispenserSocket1 => new(_haContext, "switch.pantry_water_dispenser_socket_1");
     ///<summary>Zigbee2MQTT Bridge Permit join</summary>
     public SwitchEntity Zigbee2mqttBridgePermitJoin => new(_haContext, "switch.zigbee2mqtt_bridge_permit_join");
 }

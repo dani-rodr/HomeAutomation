@@ -765,9 +765,9 @@
           "cSharpName": "FileEditorRunning"
         },
         {
-          "id": "binary_sensor.flytrap_cloud_connection",
+          "id": "binary_sensor.living_room_flytrap_cloud_connection",
           "friendlyName": "Flytrap Cloud connection",
-          "cSharpName": "FlytrapCloudConnection"
+          "cSharpName": "LivingRoomFlytrapCloudConnection"
         },
         {
           "id": "binary_sensor.flytrap_overheated",
@@ -1472,9 +1472,9 @@
           "cSharpName": "UnignoreAllIssues"
         },
         {
-          "id": "button.living_room_air_purifier_reset_filter_life",
+          "id": "button.living_room_air_purifier_reset_filter",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Filter Reset Filter Life",
-          "cSharpName": "LivingRoomAirPurifierResetFilterLife"
+          "cSharpName": "LivingRoomAirPurifierResetFilter"
         },
         {
           "id": "button.living_room_air_purifier_toggle",
@@ -2645,9 +2645,9 @@
           "cSharpName": "DeskMotionSensorTimeout"
         },
         {
-          "id": "number.flytrap_turn_off_in",
+          "id": "number.living_room_flytrap_turn_off_in",
           "friendlyName": "Flytrap Turn off in",
-          "cSharpName": "FlytrapTurnOffIn"
+          "cSharpName": "LivingRoomFlytrapTurnOffIn"
         },
         {
           "id": "number.garbage_lid_g0_move_threshold",
@@ -3640,19 +3640,19 @@
           "cSharpName": "Sonoff100238104e1"
         },
         {
-          "id": "select.water_dispenser_indicator_light_mode",
+          "id": "select.pantry_water_dispenser_indicator_light_mode",
           "friendlyName": "Water Dispenser Indicator light mode",
-          "cSharpName": "WaterDispenserIndicatorLightMode"
+          "cSharpName": "PantryWaterDispenserIndicatorLightMode"
         },
         {
-          "id": "select.water_dispenser_power_on_behavior",
+          "id": "select.pantry_water_dispenser_power_on_behavior",
           "friendlyName": "Water Dispenser Power on behavior",
-          "cSharpName": "WaterDispenserPowerOnBehavior"
+          "cSharpName": "PantryWaterDispenserPowerOnBehavior"
         },
         {
-          "id": "select.living_room_air_purifier_brightness",
+          "id": "select.living_room_air_purifier_screen_brightness",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Screen Screen brightness",
-          "cSharpName": "LivingRoomAirPurifierBrightness"
+          "cSharpName": "LivingRoomAirPurifierScreenBrightness"
         },
         {
           "id": "select.living_room_air_purifier_mode",
@@ -3932,14 +3932,14 @@
           "cSharpName": "FileEditorVersion"
         },
         {
-          "id": "sensor.flytrap_auto_off_at",
+          "id": "sensor.living_room_flytrap_auto_off_at",
           "friendlyName": "Flytrap Auto-off at",
-          "cSharpName": "FlytrapAutoOffAt"
+          "cSharpName": "LivingRoomFlytrapAutoOffAt"
         },
         {
-          "id": "sensor.flytrap_signal_level_2",
+          "id": "sensor.living_room_flytrap_signal_level",
           "friendlyName": "Flytrap Signal level",
-          "cSharpName": "FlytrapSignalLevel2"
+          "cSharpName": "LivingRoomFlytrapSignalLevel"
         },
         {
           "id": "sensor.front_door_operator",
@@ -4192,9 +4192,9 @@
           "cSharpName": "Numbers"
         },
         {
-          "id": "sensor.pantry_lights_signal_level_2",
+          "id": "sensor.pantry_lights_signal_level",
           "friendlyName": "Pantry Lights Signal level",
-          "cSharpName": "PantryLightsSignalLevel2"
+          "cSharpName": "PantryLightsSignalLevel"
         },
         {
           "id": "sensor.pantry_motion_sensor_light",
@@ -6305,9 +6305,9 @@
           "cSharpName": "WatchmanMissingServices"
         },
         {
-          "id": "sensor.water_dispenser_power",
+          "id": "sensor.pantry_water_dispenser_power",
           "friendlyName": "Water Dispenser Power",
-          "cSharpName": "WaterDispenserPower"
+          "cSharpName": "PantryWaterDispenserPower"
         },
         {
           "id": "sensor.water_dispenser_wattage",
@@ -6400,19 +6400,19 @@
           "cSharpName": "WifiTemperatureHumidityTemperature"
         },
         {
-          "id": "sensor.living_room_air_purifier_filter_left_time",
+          "id": "sensor.living_room_air_purifier_filter_time_left",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Filter Filter Left Time",
-          "cSharpName": "LivingRoomAirPurifierFilterLeftTime"
+          "cSharpName": "LivingRoomAirPurifierFilterTimeLeft"
         },
         {
-          "id": "sensor.living_room_air_purifier_filter_life_level",
+          "id": "sensor.living_room_air_purifier_filter_life",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Filter Filter Life Level",
-          "cSharpName": "LivingRoomAirPurifierFilterLifeLevel"
+          "cSharpName": "LivingRoomAirPurifierFilterLife"
         },
         {
-          "id": "sensor.living_room_air_purifier_filter_used_time",
+          "id": "sensor.living_room_air_purifier_filter_time_used",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Filter Filter Used Time",
-          "cSharpName": "LivingRoomAirPurifierFilterUsedTime"
+          "cSharpName": "LivingRoomAirPurifierFilterTimeUsed"
         },
         {
           "id": "sensor.living_room_air_purifier_pm2_5_density",
@@ -7959,24 +7959,24 @@
           "cSharpName": "EngineeringMode"
         },
         {
-          "id": "switch.flytrap",
+          "id": "switch.living_room_flytrap",
           "friendlyName": "Flytrap",
-          "cSharpName": "Flytrap"
+          "cSharpName": "LivingRoomFlytrap"
         },
         {
-          "id": "switch.flytrap_auto_off_enabled",
+          "id": "switch.living_room_flytrap_auto_off_enabled",
           "friendlyName": "Flytrap Auto-off enabled",
-          "cSharpName": "FlytrapAutoOffEnabled"
+          "cSharpName": "LivingRoomFlytrapAutoOffEnabled"
         },
         {
-          "id": "switch.flytrap_auto_update_enabled",
+          "id": "switch.living_room_flytrap_auto_update_enabled",
           "friendlyName": "Flytrap Auto-update enabled",
-          "cSharpName": "FlytrapAutoUpdateEnabled"
+          "cSharpName": "LivingRoomFlytrapAutoUpdateEnabled"
         },
         {
-          "id": "switch.flytrap_led",
+          "id": "switch.living_room_flytrap_led",
           "friendlyName": "Flytrap LED",
-          "cSharpName": "FlytrapLed"
+          "cSharpName": "LivingRoomFlytrapLed"
         },
         {
           "id": "switch.garbage_lid_auto_calibrate",
@@ -8074,9 +8074,9 @@
           "cSharpName": "LockAutomation"
         },
         {
-          "id": "switch.mipad_charger_socket_1",
+          "id": "switch.living_room_mipad_charger_socket_1",
           "friendlyName": "Mipad Charger Socket 1",
-          "cSharpName": "MipadChargerSocket1"
+          "cSharpName": "LivingRoomMipadChargerSocket1"
         },
         {
           "id": "switch.motion_sensor_auto_reactivate",
@@ -8319,14 +8319,14 @@
           "cSharpName": "WakeOnLan"
         },
         {
-          "id": "switch.water_dispenser_child_lock",
+          "id": "switch.pantry_water_dispenser_child_lock",
           "friendlyName": "Water Dispenser Child lock",
-          "cSharpName": "WaterDispenserChildLock"
+          "cSharpName": "PantryWaterDispenserChildLock"
         },
         {
-          "id": "switch.water_dispenser_socket_1",
+          "id": "switch.pantry_water_dispenser_socket_1",
           "friendlyName": "Water Dispenser Socket 1",
-          "cSharpName": "WaterDispenserSocket1"
+          "cSharpName": "PantryWaterDispenserSocket1"
         },
         {
           "id": "switch.living_room_air_purifier_alarm",
@@ -8334,14 +8334,14 @@
           "cSharpName": "LivingRoomAirPurifierAlarm"
         },
         {
-          "id": "switch.living_room_air_purifier_on",
+          "id": "switch.living_room_air_purifier_power",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Air Purifier Switch Status",
-          "cSharpName": "LivingRoomAirPurifierOn"
+          "cSharpName": "LivingRoomAirPurifierPower"
         },
         {
-          "id": "switch.living_room_air_purifier_physical_controls_locked",
+          "id": "switch.living_room_air_purifier_child_lock",
           "friendlyName": "Xiaomi Smart Air Purifier 4 Compact  Physical Control Locked Physical Control Locked",
-          "cSharpName": "LivingRoomAirPurifierPhysicalControlsLocked"
+          "cSharpName": "LivingRoomAirPurifierChildLock"
         },
         {
           "id": "switch.living_room_air_purifier_fan_switch",

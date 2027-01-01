@@ -135,7 +135,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         ShouldBe(livingRoom.TvBacklight, "light.living_room_tv_backlight");
         ShouldBe(livingRoom.TvAutomation, "switch.tv_automation");
         ShouldBe(livingRoom.TabletBatteryLevel, "sensor.mipad5_battery_level");
-        ShouldBe(livingRoom.TabletCharger, "switch.mipad_charger_socket_1");
+        ShouldBe(livingRoom.TabletCharger, "switch.living_room_mipad_charger_socket_1");
         ShouldBe(livingRoom.FrontDoor, "binary_sensor.door_wrapper");
         ShouldBe(livingRoom.Kitchen.MasterSwitch, "switch.kitchen_motion_sensor");
         ShouldBe(livingRoom.Kitchen.Presence, "binary_sensor.kitchen_motion_sensors");
@@ -168,7 +168,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
 
         ShouldBe(security.LockAutomation, "switch.lock_automation");
         ShouldBe(security.Lock, "lock.lock_wrapper");
-        ShouldBe(security.Flytrap, "switch.flytrap");
+        ShouldBe(security.Flytrap, "switch.living_room_flytrap");
         ShouldBe(security.FrontDoor, "binary_sensor.door_wrapper");
         ShouldBe(security.House, "binary_sensor.house");
 

@@ -19,7 +19,7 @@ public class SecurityEntities(
 {
     public SwitchEntity LockAutomation => entities.Switch.LockAutomation;
     public LockEntity Lock => entities.Lock.LockWrapper;
-    public SwitchEntity Flytrap => entities.Switch.Flytrap;
+    public SwitchEntity Flytrap => entities.Switch.LivingRoomFlytrap;
 
     public BinarySensorEntity FrontDoor => livingRoom.FrontDoor;
     public BinarySensorEntity House => global.House;
