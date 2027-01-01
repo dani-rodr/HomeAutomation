@@ -416,6 +416,8 @@ public partial class LightEntities
     public LightEntity SalaLightsGroup => new(_haContext, "light.sala_lights_group");
     ///<summary>Sala Lights + Kitchen</summary>
     public LightEntity SalaLightsKitchen => new(_haContext, "light.sala_lights_kitchen");
+    ///<summary>65C755 TCL Display</summary>
+    public LightEntity TclDisplay => new(_haContext, "light.tcl_display");
     ///<summary>TV Backlight 3 Lite</summary>
     public LightEntity TvBacklight3Lite => new(_haContext, "light.tv_backlight_3_lite");
     ///<summary>TV Backlight 3 Lite Segment 001</summary>

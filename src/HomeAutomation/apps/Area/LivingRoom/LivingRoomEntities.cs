@@ -36,6 +36,11 @@ public class LivingRoomEntities(Entities entities, KitchenEntities kitchen, Pant
     public NumericSensorEntity Pm25Sensor => entities.Sensor.XiaomiSg753990712Cpa4Pm25DensityP34;
 
     public MediaPlayerEntity Tv => entities.MediaPlayer.Tcl65c755;
+    public MediaPlayerEntity TvAdb => entities.MediaPlayer.Adb65c755;
+    public LightEntity TvDisplay => entities.Light.TclDisplay;
+    public LightEntity TvBacklight => entities.Light.TvBacklight3Lite;
+    public SwitchEntity TvAutomation => entities.Switch.TvAutomation;
+
     public NumericSensorEntity TabletBatteryLevel => entities.Sensor.Mipad5BatteryLevel;
     public SwitchEntity TabletCharger => entities.Switch.MipadChargerSocket1;
 

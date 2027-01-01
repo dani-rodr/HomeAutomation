@@ -136,6 +136,10 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         );
         ShouldBe(livingRoom.Pm25Sensor, "sensor.xiaomi_sg_753990712_cpa4_pm2_5_density_p_3_4");
         ShouldBe(livingRoom.Tv, "media_player.tcl65c755");
+        ShouldBe(livingRoom.TvAdb, "media_player.adb_65c755");
+        ShouldBe(livingRoom.TvDisplay, "light.tcl_display");
+        ShouldBe(livingRoom.TvBacklight, "light.tv_backlight_3_lite");
+        ShouldBe(livingRoom.TvAutomation, "switch.tv_automation");
         ShouldBe(livingRoom.TabletBatteryLevel, "sensor.mipad5_battery_level");
         ShouldBe(livingRoom.TabletCharger, "switch.mipad_charger_socket_1");
         ShouldBe(livingRoom.FrontDoor, "binary_sensor.door_wrapper");

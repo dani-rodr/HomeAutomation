@@ -17,6 +17,9 @@ public class DeskEntities(Entities entities, LivingRoomEntities livingRoom)
     /// set its brightness, so the automations here only say when.
     /// </summary>
     public MediaPlayerEntity Display => entities.MediaPlayer.LgTv;
+
+    /// <summary>The webOS integration behind <see cref="Display"/>, for commands only it takes.</summary>
+    public MediaPlayerEntity DisplayRemote => entities.MediaPlayer.LgWebosSmartTv;
     public SwitchEntity DesktopPower => entities.Switch.DanielPc;
 
     public LightEntity SalaLights => livingRoom.SalaLights;

@@ -14,3 +14,8 @@ HomeAutomation.apps.Area.LivingRoom.Config.LivingRoomSettings:
   fan:
     motionOnDelaySeconds: 3
     motionOffDelayMinutes: 1
+  tv:
+    brightnessSalaOn: 80
+    brightnessKitchenOnly: 50
+    brightnessBacklightOnly: 35
+    brightnessDark: 20

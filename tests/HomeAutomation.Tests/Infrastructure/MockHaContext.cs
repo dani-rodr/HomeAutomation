@@ -122,6 +122,19 @@ public class MockHaContext : IHaContext
             attributesProperty.SetValue(entityState, attributesJson);
         }
 
+        // The typed attributes are read from this one. Only for lights, as the climate tests were written without it.
+        if (entityId.StartsWith("light."))
+        {
+            typeof(EntityState)
+                .GetProperty(
+                    "AttributesJson",
+                    System.Reflection.BindingFlags.Instance
+                        | System.Reflection.BindingFlags.Public
+                        | System.Reflection.BindingFlags.NonPublic
+                )
+                ?.SetValue(entityState, attributesJson);
+        }
+
         return entityState;
     }
 

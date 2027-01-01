@@ -14,6 +14,9 @@ public sealed class LivingRoomSettings
 
     [Required]
     public LivingRoomFanSettings Fan { get; init; } = new();
+
+    [Required]
+    public LivingRoomTvSettings Tv { get; init; } = new();
 }
 
 public sealed class LivingRoomAirQualitySettings : IValidatableObject
@@ -97,4 +100,35 @@ public sealed class LivingRoomFanSettings
     )]
     [Range(1, 60)]
     public int MotionOffDelayMinutes { get; init; }
+}
+
+public sealed class LivingRoomTvSettings
+{
+    [Display(
+        Name = "Brightness When Sala On (%)",
+        Description = "TV brightness while the sala lights are on."
+    )]
+    [Range(1, 100)]
+    public int BrightnessSalaOn { get; init; }
+
+    [Display(
+        Name = "Brightness When Only Kitchen On (%)",
+        Description = "TV brightness while the kitchen lights are on and the sala lights are off."
+    )]
+    [Range(1, 100)]
+    public int BrightnessKitchenOnly { get; init; }
+
+    [Display(
+        Name = "Brightness When Only Backlight On (%)",
+        Description = "TV brightness while the sala and kitchen lights are off and the TV backlight is on."
+    )]
+    [Range(1, 100)]
+    public int BrightnessBacklightOnly { get; init; }
+
+    [Display(
+        Name = "Brightness When All Off (%)",
+        Description = "TV brightness while the sala lights, the kitchen lights and the TV backlight are all off."
+    )]
+    [Range(1, 100)]
+    public int BrightnessDark { get; init; }
 }

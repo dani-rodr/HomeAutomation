@@ -22,8 +22,49 @@ public class DisplayAutomationTests : AutomationTestBase<DisplayAutomation>
         _entities = HaContext.CreateEntities<DeskEntities>();
         HaContext.SetEntityState(_entities.Display.EntityId, HaEntityStates.OFF);
 
-        _automation = new DisplayAutomation(_entities, _desktop.Object, Logger.Object);
+        _automation = new DisplayAutomation(
+            _entities,
+            _desktop.Object,
+            new Services(HaContext),
+            Logger.Object
+        );
         StartAutomation(_automation, _entities.Light.MasterSwitch.EntityId);
+    }
+
+    [Theory]
+    [InlineData("65", true)]
+    [InlineData("80", false)]
+    public void MonitorBrightness_ShouldShowOnItsLight(string backlight, bool changes)
+    {
+        HaContext.SetServiceResponse(
+            "webostv",
+            "command",
+            DisplayAutomation.ReadSettingsCommand,
+            new Dictionary<string, object>
+            {
+                [_entities.DisplayRemote.EntityId] = new { settings = new { backlight } },
+            }
+        );
+        HaContext.SetEntityState(_entities.Light.Light.EntityId, HaEntityStates.ON);
+        HaContext.SetEntityAttributes(_entities.Light.Light.EntityId, new { brightness = 204 });
+
+        HaContext.AdvanceTimeByMinutes(5);
+
+        HaContext
+            .GetServiceCalls("light")
+            .Select(c => ((LightTurnOnParameters)c.Data!).BrightnessPct)
+            .Should()
+            .Equal(changes ? [65L] : []);
+    }
+
+    [Fact]
+    public void MonitorOff_ShouldNotBeAskedForItsBrightness()
+    {
+        HaContext.SetEntityState(_entities.Light.Light.EntityId, HaEntityStates.OFF);
+
+        HaContext.AdvanceTimeByMinutes(5);
+
+        HaContext.ShouldHaveNoServiceCalls();
     }
 
     [Fact]

@@ -19,6 +19,8 @@ public class LivingRoomApp(
 
         yield return automationFactory.Create<TabletAutomation>(entities);
 
+        yield return automationFactory.Create<TvAutomation>(entities, Settings.Tv);
+
         yield return automationFactory.Create<LightAutomation>(
             entities,
             Settings.Light,

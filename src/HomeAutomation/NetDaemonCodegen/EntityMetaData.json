@@ -94,6 +94,11 @@
           "cSharpName": "SalaLightsKitchen"
         },
         {
+          "id": "light.tcl_display",
+          "friendlyName": "65C755 TCL Display",
+          "cSharpName": "TclDisplay"
+        },
+        {
           "id": "light.tv_backlight_3_lite",
           "friendlyName": "TV Backlight 3 Lite",
           "cSharpName": "TvBacklight3Lite"
