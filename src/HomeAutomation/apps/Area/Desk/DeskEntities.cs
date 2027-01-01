@@ -1,21 +1,14 @@
-using HomeAutomation.apps.Area.Desk.Devices;
 using HomeAutomation.apps.Area.LivingRoom;
 
 namespace HomeAutomation.apps.Area.Desk;
 
-public class DeskEntities(
-    Entities entities,
-    MotionSensor motionSensor,
-    LivingRoomEntities livingRoom
-)
+public class DeskEntities(Entities entities, LivingRoomEntities livingRoom)
 {
-    public MotionSensor MotionSensor => motionSensor;
-
     public MotionLight Light =>
         new(
             MasterSwitch: entities.Switch.LgTvMotionSensor,
             Presence: entities.BinarySensor.DeskMotionSensorOccupancy,
-            Sensor: motionSensor,
+            SensorDelay: entities.Number.DeskMotionSensorClearDelay,
             Light: entities.Light.LgDisplay
         );
 

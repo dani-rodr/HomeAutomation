@@ -1,17 +1,14 @@
 using HomeAutomation.apps.Area.Bathroom;
-using HomeAutomation.apps.Area.Pantry.Devices;
 
 namespace HomeAutomation.apps.Area.Pantry;
 
-public class PantryEntities(Entities entities, MotionSensor motionSensor, BathroomEntities bathroom)
+public class PantryEntities(Entities entities, BathroomEntities bathroom)
 {
-    public MotionSensor MotionSensor => motionSensor;
-
     public MotionLight Light =>
         new(
             MasterSwitch: entities.Switch.PantryMotionSensor,
             Presence: entities.BinarySensor.PantryMotionSensors,
-            Sensor: motionSensor,
+            SensorDelay: entities.Number.PantryMotionSensorClearDelay,
             Light: entities.Light.PantryLights
         );
 

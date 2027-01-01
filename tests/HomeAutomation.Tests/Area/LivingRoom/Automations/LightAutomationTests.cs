@@ -194,14 +194,14 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // In real automation, this would be handled by IsOn().ForSeconds(10)
 
-        _entities.Light.Sensor.SensorDelay.SetNumericValue(45); // SensorActiveDelayValue
+        _entities.Light.SensorDelay.SetNumericValue(45); // SensorActiveDelayValue
 
         // Assert - Should set sensor delay to active value (45)
 
         _mockHaContext.ShouldHaveCalledService(
             "number",
             "set_value",
-            _entities.Light.Sensor.SensorDelay.EntityId
+            _entities.Light.SensorDelay.EntityId
         );
     }
 
@@ -408,14 +408,14 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         // Simulate the sensor delay automation from base class
 
-        _entities.Light.Sensor.SensorDelay.SetNumericValue(45); // SensorActiveDelayValue
+        _entities.Light.SensorDelay.SetNumericValue(45); // SensorActiveDelayValue
 
         // Assert - Should set sensor delay to custom active value
 
         _mockHaContext.ShouldHaveCalledService(
             "number",
             "set_value",
-            _entities.Light.Sensor.SensorDelay.EntityId
+            _entities.Light.SensorDelay.EntityId
         );
     }
 
@@ -442,7 +442,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
 
         _mockHaContext.EmitMotionDetected(_entities.Kitchen.Presence);
 
-        _entities.Light.Sensor.SensorDelay.SetNumericValue(45); // Simulate the delay change
+        _entities.Light.SensorDelay.SetNumericValue(45); // Simulate the delay change
 
         // Act 3 - TV turns off (changes condition for master switch automation)
 
@@ -461,7 +461,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveCalledService(
             "number",
             "set_value",
-            _entities.Light.Sensor.SensorDelay.EntityId
+            _entities.Light.SensorDelay.EntityId
         );
     }
 

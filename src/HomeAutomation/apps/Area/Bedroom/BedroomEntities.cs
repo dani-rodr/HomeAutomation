@@ -1,11 +1,9 @@
-using HomeAutomation.apps.Area.Bedroom.Devices;
 using HomeAutomation.apps.Common;
 
 namespace HomeAutomation.apps.Area.Bedroom;
 
-public class BedroomEntities(Entities entities, MotionSensor motionSensor, GlobalEntities global)
+public class BedroomEntities(Entities entities, GlobalEntities global)
 {
-    public MotionSensor MotionSensor => motionSensor;
     public BinarySensorEntity Presence => entities.BinarySensor.BedroomPresenceSensors;
     public BinarySensorEntity Door => entities.BinarySensor.ContactSensorDoor;
 
@@ -13,7 +11,7 @@ public class BedroomEntities(Entities entities, MotionSensor motionSensor, Globa
         new(
             MasterSwitch: entities.Switch.BedroomMotionSensor,
             Presence: Presence,
-            Sensor: motionSensor,
+            SensorDelay: entities.Number.BedroomMotionSensorClearDelay,
             Light: entities.Light.BedLights
         );
 

@@ -348,7 +348,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     {
         ShouldBe(light.MasterSwitch, masterSwitch);
         ShouldBe(light.Presence, presence);
-        ShouldBe(light.Sensor.SensorDelay, sensorDelay);
+        ShouldBe(light.SensorDelay, sensorDelay);
         ShouldBe(light.Light, lightId);
     }
 

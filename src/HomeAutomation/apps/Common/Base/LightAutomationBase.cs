@@ -14,7 +14,7 @@ public abstract class LightAutomationBase(
 ) : ToggleableAutomation(light.MasterSwitch, logger)
 {
     protected readonly BinarySensorEntity MotionSensor = light.Presence;
-    protected readonly NumberEntity? SensorDelay = light.Sensor.SensorDelay;
+    protected readonly NumberEntity? SensorDelay = light.SensorDelay;
     protected readonly LightEntity Light = light.Light;
 
     /// <summary>

@@ -20,7 +20,6 @@ public static class ServiceCollectionExtensions
             .AddAreaSettingsEngine()
             .AddTransient<IEventHandler, HaEventHandler>()
             .AddTransient<GlobalEntities>()
-            .AddTransient<ITypedEntityFactory, EntityFactory>()
             .AddTransient<IAutomationFactory, AutomationFactory>()
             .AddTransient<IServices, Services>()
             .AddTransient<INotificationServices, NotificationServices>()

@@ -44,7 +44,7 @@ Each area has one `XxxEntities` class beside its app. It is the only place that 
 
 ```
 Area/Pantry/PantryEntities.cs        # one per room
-Area/Pantry/Devices/MotionSensor.cs  # Devices/ holds single physical devices only
+Area/Desk/Devices/Desktop.cs         # Devices/ holds single physical devices only
 Security/SecurityEntities.cs
 Common/GlobalEntities.cs             # whole-house entities used by more than one area
 ```
@@ -52,7 +52,6 @@ Common/GlobalEntities.cs             # whole-house entities used by more than on
 - Automations take the area's `XxxEntities` directly. No per-automation interface or mapper class.
 - Group entities that belong together with the shared records `MotionLight` and `MotionFan`.
 - Map each entity once, in the area that owns it. Another area injects the owner's class and exposes only what it needs, e.g. `public MotionLight Bathroom => bathroom.Light;`.
-- `XxxEntities` holds the room's `MotionSensor`. It also runs automations, so only that room's app may start it; an area reading another room's entities must not.
 - Dependencies go one way: Pantry → Bathroom, LivingRoom → Kitchen and Pantry, Desk → LivingRoom, Security → rooms. If two areas need each other, move the shared entity to `GlobalEntities`.
 - Remove an entity when no automation reads it.
 - Tests build the real class with `HaContext.CreateEntities<PantryEntities>()`. Entity IDs are checked in `ServiceCollectionExtensionsTests`.
@@ -141,7 +140,7 @@ Wrap with try-catch + CancellationToken; never fire-and-forget async inside `Sub
 
 - **Versions**: .NET, NetDaemon and add-on slug live in `Directory.Build.props`; keep `nd-codegen` in `.config/dotnet-tools.json` on the same version
 - **Area settings**: `apps/Area/*/Config/*.settings.yaml` is the only source of default values and is embedded in the app; settings classes hold no values. The live files on Home Assistant hold only the settings that differ from the defaults and are never touched by a deploy. Saving settings restarts that area's app
-- **Motion sensors**: the ESPHome firmware (`esphome/Common/ld2410.base.yaml` in `HomeAssistant-Configuration`) owns detection, hold time, recovery and the nightly restart; this repo only sets the delay and follows presence. `MotionSensorContractTests` fails when an entity the code uses is missing from `HomeAssistantGenerated.cs`, so after changing the firmware, flash, run `nd-codegen`, then test
+- **Motion sensors**: the ESPHome firmware (`esphome/Common/ld2410.base.yaml` in `HomeAssistant-Configuration`) owns detection, hold time, recovery and the nightly restart; this repo only sets the clear delay and follows occupancy, through the generated entities. After changing the firmware, flash and run `nd-codegen`: a renamed or removed entity then fails the build. To debug a trigger, read the sensor's Last Trigger, Last Lost and Clear Countdown in Home Assistant
 - **Generated code**: `HomeAssistantGenerated.cs` (run `nd-codegen` to refresh)
 - **Global usings**: `apps/GlobalUsings.cs` — add when ≥ 3 files share a namespace
 - **EditorConfig**: `.editorconfig` enforces style rules

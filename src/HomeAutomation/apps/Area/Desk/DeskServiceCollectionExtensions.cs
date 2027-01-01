@@ -7,9 +7,6 @@ public static class DeskServiceCollectionExtensions
 {
     public static IServiceCollection AddDeskServices(this IServiceCollection services)
     {
-        return services
-            .AddTransient<MotionSensor>()
-            .AddTransient<DeskEntities>()
-            .AddTransient<IDesktop, Desktop>();
+        return services.AddTransient<DeskEntities>().AddTransient<IDesktop, Desktop>();
     }
 }

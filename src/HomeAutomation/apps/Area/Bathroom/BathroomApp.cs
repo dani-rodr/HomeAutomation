@@ -13,12 +13,10 @@ public class BathroomApp(
 {
     protected override IEnumerable<IAutomation> CreateAutomations()
     {
-        yield return entities.MotionSensor;
-
         yield return automationFactory.Create<LightAutomation>(
             entities,
             Settings.Light,
-            dimmingLightControllerFactory.Create(entities.Light.Sensor.SensorDelay)
+            dimmingLightControllerFactory.Create(entities.Light.SensorDelay)
         );
     }
 }

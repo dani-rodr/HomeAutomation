@@ -12,8 +12,6 @@ public class PantryApp(
 {
     protected override IEnumerable<IAutomation> CreateAutomations()
     {
-        yield return entities.MotionSensor;
-
         yield return automationFactory.Create<LightAutomation>(entities, Settings.Light);
     }
 }

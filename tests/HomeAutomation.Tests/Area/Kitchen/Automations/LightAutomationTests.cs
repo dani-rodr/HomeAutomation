@@ -159,7 +159,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveCalledService(
             "number",
             "set_value",
-            _entities.Light.Sensor.SensorDelay.EntityId
+            _entities.Light.SensorDelay.EntityId
         );
     }
 
@@ -179,7 +179,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldNotHaveCalledService(
             "number",
             "set_value",
-            _entities.Light.Sensor.SensorDelay.EntityId
+            _entities.Light.SensorDelay.EntityId
         );
     }
 
@@ -208,7 +208,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
             "number",
             "set_value",
             2,
-            _entities.Light.Sensor.SensorDelay.EntityId
+            _entities.Light.SensorDelay.EntityId
         );
     }
 
@@ -464,7 +464,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveCalledService(
             "number",
             "set_value",
-            _entities.Light.Sensor.SensorDelay.EntityId
+            _entities.Light.SensorDelay.EntityId
         );
 
         // Motion cleared should immediately turn off light (no delay)
@@ -502,7 +502,7 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.ShouldHaveCalledService(
             "number",
             "set_value",
-            _entities.Light.Sensor.SensorDelay.EntityId
+            _entities.Light.SensorDelay.EntityId
         );
 
         // Verify total service calls (1 sensor delay + 1 light turn off)

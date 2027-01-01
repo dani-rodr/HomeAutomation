@@ -1718,6 +1718,10 @@ public partial class SensorEntities
     public SensorEntity BathroomLightsSignalLevel => new(_haContext, "sensor.bathroom_lights_signal_level");
     ///<summary>Bathroom Motion Sensor light</summary>
     public SensorEntity BathroomMotionSensorLight => new(_haContext, "sensor.bathroom_motion_sensor_light");
+    ///<summary>Bathroom Motion Sensor Last Lost</summary>
+    public SensorEntity BathroomMotionSensorLastLost => new(_haContext, "sensor.bathroom_motion_sensor_last_lost");
+    ///<summary>Bathroom Motion Sensor Last Trigger</summary>
+    public SensorEntity BathroomMotionSensorLastTrigger => new(_haContext, "sensor.bathroom_motion_sensor_last_trigger");
     ///<summary>Bathroom Motion Sensor Presence sensor mac address</summary>
     public SensorEntity BathroomMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.bathroom_motion_sensor_presence_sensor_mac_address");
     ///<summary>Bathroom Motion Sensor Presence sensor version</summary>
@@ -1728,6 +1732,10 @@ public partial class SensorEntities
     public SensorEntity BedroomMotionSensorCurrentScaleReading => new(_haContext, "sensor.bedroom_motion_sensor_current_scale_reading");
     ///<summary>Bedroom Motion Sensor light</summary>
     public SensorEntity BedroomMotionSensorLight => new(_haContext, "sensor.bedroom_motion_sensor_light");
+    ///<summary>Bedroom Motion Sensor Last Lost</summary>
+    public SensorEntity BedroomMotionSensorLastLost => new(_haContext, "sensor.bedroom_motion_sensor_last_lost");
+    ///<summary>Bedroom Motion Sensor Last Trigger</summary>
+    public SensorEntity BedroomMotionSensorLastTrigger => new(_haContext, "sensor.bedroom_motion_sensor_last_trigger");
     ///<summary>Bedroom Motion Sensor Presence sensor mac address</summary>
     public SensorEntity BedroomMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.bedroom_motion_sensor_presence_sensor_mac_address");
     ///<summary>Bedroom Motion Sensor Presence sensor version</summary>
@@ -1824,6 +1832,10 @@ public partial class SensorEntities
     public SensorEntity Dates => new(_haContext, "sensor.dates");
     ///<summary>Home Assistant Date/times</summary>
     public SensorEntity Datetimes => new(_haContext, "sensor.datetimes");
+    ///<summary>Desk Motion Sensor Last Lost</summary>
+    public SensorEntity DeskMotionSensorLastLost => new(_haContext, "sensor.desk_motion_sensor_last_lost");
+    ///<summary>Desk Motion Sensor Last Trigger</summary>
+    public SensorEntity DeskMotionSensorLastTrigger => new(_haContext, "sensor.desk_motion_sensor_last_trigger");
     ///<summary>Desk Motion Sensor Presence sensor mac address</summary>
     public SensorEntity DeskMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.desk_motion_sensor_presence_sensor_mac_address");
     ///<summary>Desk Motion Sensor Presence sensor version</summary>
@@ -1930,6 +1942,10 @@ public partial class SensorEntities
     public SensorEntity IphoneSsid => new(_haContext, "sensor.iphone_ssid");
     ///<summary>Kitchen Motion Sensor light</summary>
     public SensorEntity KitchenMotionSensorLight => new(_haContext, "sensor.kitchen_motion_sensor_light");
+    ///<summary>Kitchen Motion Sensor Last Lost</summary>
+    public SensorEntity KitchenMotionSensorLastLost => new(_haContext, "sensor.kitchen_motion_sensor_last_lost");
+    ///<summary>Kitchen Motion Sensor Last Trigger</summary>
+    public SensorEntity KitchenMotionSensorLastTrigger => new(_haContext, "sensor.kitchen_motion_sensor_last_trigger");
     ///<summary>Kitchen Motion Sensor Presence sensor mac address</summary>
     public SensorEntity KitchenMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.kitchen_motion_sensor_presence_sensor_mac_address");
     ///<summary>Kitchen Motion Sensor Presence sensor version</summary>
@@ -2062,6 +2078,10 @@ public partial class SensorEntities
     public SensorEntity PantryLightsSignalLevel2 => new(_haContext, "sensor.pantry_lights_signal_level_2");
     ///<summary>Pantry Motion Sensor light</summary>
     public SensorEntity PantryMotionSensorLight => new(_haContext, "sensor.pantry_motion_sensor_light");
+    ///<summary>Pantry Motion Sensor Last Lost</summary>
+    public SensorEntity PantryMotionSensorLastLost => new(_haContext, "sensor.pantry_motion_sensor_last_lost");
+    ///<summary>Pantry Motion Sensor Last Trigger</summary>
+    public SensorEntity PantryMotionSensorLastTrigger => new(_haContext, "sensor.pantry_motion_sensor_last_trigger");
     ///<summary>Pantry Motion Sensor Presence sensor mac address</summary>
     public SensorEntity PantryMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.pantry_motion_sensor_presence_sensor_mac_address");
     ///<summary>Pantry Motion Sensor Presence sensor version</summary>
@@ -2084,6 +2104,10 @@ public partial class SensorEntities
     public SensorEntity SalaLightsSignalLevel2 => new(_haContext, "sensor.sala_lights_signal_level_2");
     ///<summary>Sala Motion Sensor light</summary>
     public SensorEntity SalaMotionSensorLight => new(_haContext, "sensor.sala_motion_sensor_light");
+    ///<summary>Sala Motion Sensor Last Lost</summary>
+    public SensorEntity SalaMotionSensorLastLost => new(_haContext, "sensor.sala_motion_sensor_last_lost");
+    ///<summary>Sala Motion Sensor Last Trigger</summary>
+    public SensorEntity SalaMotionSensorLastTrigger => new(_haContext, "sensor.sala_motion_sensor_last_trigger");
     ///<summary>Sala Motion Sensor Presence sensor mac address</summary>
     public SensorEntity SalaMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.sala_motion_sensor_presence_sensor_mac_address");
     ///<summary>Sala Motion Sensor Presence sensor version</summary>

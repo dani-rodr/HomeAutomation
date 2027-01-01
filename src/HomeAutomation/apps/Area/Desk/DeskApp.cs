@@ -15,8 +15,6 @@ public class DeskApp(
     {
         yield return desktop;
 
-        yield return entities.MotionSensor;
-
         yield return automationFactory.Create<LightAutomation>(entities, Settings.Light);
 
         yield return automationFactory.Create<DisplayAutomation>(entities, desktop);

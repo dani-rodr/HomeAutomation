@@ -35,17 +35,14 @@ Each area has one `XxxEntities` class, the only place that names its Home Assist
 ```csharp
 public class PantryEntities(
     Entities entities,
-    MotionSensor motionSensor,
     BathroomEntities bathroom
 )
 {
-    public MotionSensor MotionSensor => motionSensor;
-
     public MotionLight Light =>
         new(
             MasterSwitch: entities.Switch.PantryMotionSensor,
             Presence: entities.BinarySensor.PantryMotionSensors,
-            Sensor: motionSensor,
+            SensorDelay: entities.Number.PantryMotionSensorClearDelay,
             Light: entities.Light.PantryLights
         );
 
@@ -57,7 +54,6 @@ public class PantryEntities(
 - **One mapping per entity**: map it in the area that owns it; other areas inject that class.
 - **Whole-house entities** used by more than one area go in `GlobalEntities`.
 - **Group related entities** with the shared `MotionLight` and `MotionFan` records.
-- **Sensor lifecycle**: `MotionSensor` also runs automations. Only the room's own app starts it.
 - **No pass-through layers**: automations take the entities class directly.
 
 ## 3. Composition-Based Services

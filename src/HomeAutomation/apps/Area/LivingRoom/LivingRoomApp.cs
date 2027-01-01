@@ -19,12 +19,10 @@ public class LivingRoomApp(
 
         yield return automationFactory.Create<TabletAutomation>(entities);
 
-        yield return entities.MotionSensor;
-
         yield return automationFactory.Create<LightAutomation>(
             entities,
             Settings.Light,
-            dimmingLightControllerFactory.Create(entities.Light.Sensor.SensorDelay)
+            dimmingLightControllerFactory.Create(entities.Light.SensorDelay)
         );
     }
 }

@@ -1,16 +1,12 @@
-using HomeAutomation.apps.Area.Kitchen.Devices;
-
 namespace HomeAutomation.apps.Area.Kitchen;
 
-public class KitchenEntities(Entities entities, MotionSensor motionSensor)
+public class KitchenEntities(Entities entities)
 {
-    public MotionSensor MotionSensor => motionSensor;
-
     public MotionLight Light =>
         new(
             MasterSwitch: entities.Switch.KitchenMotionSensor,
             Presence: entities.BinarySensor.KitchenMotionSensors,
-            Sensor: motionSensor,
+            SensorDelay: entities.Number.KitchenMotionSensorClearDelay,
             Light: entities.Light.RgbLightStrip
         );
 
