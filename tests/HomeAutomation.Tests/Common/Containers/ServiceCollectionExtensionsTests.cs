@@ -203,7 +203,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         ShouldBe(daniel.Counter, "counter.people");
         ShouldBe(daniel.HomeTriggers, "binary_sensor.oneplus_13_ble");
         ShouldBe(daniel.AwayTriggers, "binary_sensor.oneplus_13_ble");
-        daniel.MinimumAbsenceSeconds.Should().Be(0);
         daniel.UnlockOnHomeTrigger.Should().BeTrue();
 
         ShouldBe(athena.Presence, "input_boolean.athena_home");
@@ -212,7 +211,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         string[] devices = ["binary_sensor.iphone_17_pro_max_ble", "binary_sensor.apple_watch_ble"];
         athena.HomeTriggers.Select(e => e.EntityId).Should().Equal(devices);
         athena.AwayTriggers.Select(e => e.EntityId).Should().Equal(devices);
-        athena.MinimumAbsenceSeconds.Should().Be(30);
         athena.UnlockOnHomeTrigger.Should().BeTrue();
     }
 
@@ -302,8 +300,9 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
     public void AddHomeEntitiesAndServices_ShouldResolveSecurityApp()
     {
         using var provider = CreateServiceProvider();
+        using var scope = provider.CreateScope();
 
-        var app = provider.GetRequiredService<SecurityApp>();
+        var app = scope.ServiceProvider.GetRequiredService<SecurityApp>();
 
         app.Should().NotBeNull();
     }

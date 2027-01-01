@@ -19,7 +19,7 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </None>
     <!-- Embedded below; a file on disk only holds the settings changed there -->
-    <None Update="apps\Area\*\Config\*.settings.yaml">
+    <None Update="apps\**\Config\*.settings.yaml">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </None>
@@ -40,7 +40,7 @@
   <ItemGroup>
     <!-- Default area settings: the only place their values are defined -->
     <EmbeddedResource
-      Include="apps\Area\*\Config\*.settings.yaml"
+      Include="apps\**\Config\*.settings.yaml"
       LogicalName="%(Filename)%(Extension)"
       WithCulture="false"
     />

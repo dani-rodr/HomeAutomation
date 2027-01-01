@@ -139,7 +139,7 @@ Wrap with try-catch + CancellationToken; never fire-and-forget async inside `Sub
 ## Project Config Notes
 
 - **Versions**: .NET, NetDaemon and add-on slug live in `Directory.Build.props`; keep `nd-codegen` in `.config/dotnet-tools.json` on the same version
-- **Area settings**: `apps/Area/*/Config/*.settings.yaml` is the only source of default values and is embedded in the app; settings classes hold no values. The live files on Home Assistant hold only the settings that differ from the defaults and are never touched by a deploy. Saving settings restarts that area's app
+- **Area settings**: `apps/**/Config/*.settings.yaml` is the only source of default values and is embedded in the app; settings classes hold no values. The live files on Home Assistant hold only the settings that differ from the defaults and are never touched by a deploy. Saving settings restarts that area's app
 - **Motion sensors**: the ESPHome firmware (`esphome/Common/ld2410.base.yaml` in `HomeAssistant-Configuration`) owns detection, hold time, recovery and the nightly restart; this repo only sets the clear delay and follows occupancy, through the generated entities. After changing the firmware, flash and run `nd-codegen`: a renamed or removed entity then fails the build. To debug a trigger, read the sensor's Last Trigger, Last Lost and Clear Countdown in Home Assistant
 - **Generated code**: `HomeAssistantGenerated.cs` (run `nd-codegen` to refresh)
 - **Global usings**: `apps/GlobalUsings.cs` — add when ≥ 3 files share a namespace

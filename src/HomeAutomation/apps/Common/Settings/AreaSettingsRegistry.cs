@@ -32,15 +32,11 @@ public sealed class AreaSettingsRegistry(IEnumerable<AreaSettingsDescriptor> des
             .Select(type =>
             {
                 var attribute = type.GetCustomAttribute<AreaSettingsAttribute>(inherit: false)!;
-                var folderName = ResolveAreaFolderName(type);
-                var settingsFilePath = Path.Combine(
+                var settingsFilePath = Path.Combine([
                     AppContext.BaseDirectory,
-                    "apps",
-                    "Area",
-                    folderName,
-                    "Config",
-                    $"{attribute.Key}.settings.yaml"
-                );
+                    .. ResolveConfigFolder(type),
+                    $"{attribute.Key}.settings.yaml",
+                ]);
 
                 return new AreaSettingsDescriptor(
                     Key: attribute.Key,
@@ -55,21 +51,16 @@ public sealed class AreaSettingsRegistry(IEnumerable<AreaSettingsDescriptor> des
         return new AreaSettingsRegistry(descriptors);
     }
 
-    private static string ResolveAreaFolderName(Type type)
+    // The namespace follows the folders, e.g. apps/Area/Kitchen/Config
+    private static string[] ResolveConfigFolder(Type type)
     {
         var namespaceParts = type.Namespace?.Split('.') ?? [];
-        var areaIndex = Array.FindIndex(
-            namespaceParts,
-            part => string.Equals(part, "Area", StringComparison.Ordinal)
-        );
+        var appsIndex = Array.IndexOf(namespaceParts, "apps");
 
-        if (areaIndex >= 0 && areaIndex + 1 < namespaceParts.Length)
-        {
-            return namespaceParts[areaIndex + 1];
-        }
-
-        throw new InvalidOperationException(
-            $"Unable to resolve area folder from settings type namespace '{type.Namespace}'."
-        );
+        return appsIndex >= 0
+            ? namespaceParts[appsIndex..]
+            : throw new InvalidOperationException(
+                $"Unable to resolve the settings folder from namespace '{type.Namespace}'."
+            );
     }
 }

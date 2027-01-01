@@ -61,6 +61,15 @@ public class AreaSettingsDefaultsTests
         }
     }
 
+    [Theory]
+    [InlineData("kitchen", "apps/Area/Kitchen/Config/kitchen.settings.yaml")]
+    [InlineData("security", "apps/Security/Config/security.settings.yaml")]
+    public void SettingsFile_Should_BeInTheFolderOfItsSettings(string areaKey, string expected) =>
+        Path.GetRelativePath(AppContext.BaseDirectory, GetArea(areaKey).SettingsFilePath)
+            .Replace('\\', '/')
+            .Should()
+            .Be(expected);
+
     private static AreaSettingsDescriptor GetArea(string areaKey)
     {
         Registry.TryGet(areaKey, out var area).Should().BeTrue();
