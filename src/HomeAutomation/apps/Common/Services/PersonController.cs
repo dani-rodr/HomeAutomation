@@ -10,7 +10,6 @@ public interface IPersonController : IAutomation
     string Name { get; }
     IObservable<string> OnArrived(BinaryDuration? duration = null);
     IObservable<string> OnDeparted(BinaryDuration? duration = null);
-    IObservable<string> OnUnlocked(BinaryDuration? duration = null);
 
     /// <summary>
     /// Whether an arrival reported by <see cref="OnArrived"/> may unlock the door.
@@ -28,22 +27,34 @@ public class PersonController(TrackedPerson person, ILogger logger)
     private readonly Subject<string> _arrivedHomeSubject = new();
     private readonly Subject<string> _leftHomeSubject = new();
 
+    // Phones and watches go quiet for a moment now and then
+    private const int SEVERAL_DEVICES_GONE_IN_SECONDS = 30;
+    private readonly LeftBehindDevices? _leftBehind = person.MayLeaveDevicesHome
+        ? new([.. person.HomeTriggers])
+        : null;
+
     public IObservable<string> OnArrived(BinaryDuration? duration = null) =>
         person
             .HomeTriggers.OnTurnedOn(duration)
             .Where(_ => _presence.IsOff())
             .Select(trigger => trigger.Entity.EntityId)
+            .Where(entityId => _leftBehind?.IsArrival(entityId) ?? true)
             .Merge(_arrivedHomeSubject);
 
     public IObservable<string> OnDeparted(BinaryDuration? duration = null) =>
         person
-            .AwayTriggers.OnTurnedOff(duration)
+            .AwayTriggers.OnTurnedOff(GoneDuration(duration))
             .Where(_ => _presence.IsOn())
             .Select(trigger => trigger.Entity.EntityId)
             .Merge(_leftHomeSubject);
 
-    public IObservable<string> OnUnlocked(BinaryDuration? duration = null) =>
-        person.DirectUnlockTriggers.OnTurnedOn(duration).Select(trigger => trigger.Entity.EntityId);
+    private BinaryDuration? GoneDuration(BinaryDuration? duration) =>
+        _leftBehind is null
+            ? duration
+            : (duration ?? new()) with
+            {
+                Seconds = SEVERAL_DEVICES_GONE_IN_SECONDS,
+            };
 
     // The manual toggle reports the presence entity and always unlocks
     public bool ShouldUnlockOnArrival(string triggerEntityId) =>
@@ -59,6 +70,7 @@ public class PersonController(TrackedPerson person, ILogger logger)
                 "{PersonName} arrived home. Updating location and incrementing counter.",
                 Name
             );
+            _leftBehind?.PersonArrived();
             _presence.TurnOn();
             _counter.Increment();
         }
@@ -72,13 +84,24 @@ public class PersonController(TrackedPerson person, ILogger logger)
                 "{PersonName} left home. Updating location and decrementing counter.",
                 Name
             );
+            _leftBehind?.PersonLeft();
             _presence.TurnOff();
             _counter.Decrement();
         }
     }
 
-    protected override IEnumerable<IDisposable> GetAutomations() =>
-        [_toggle.OnPressed().Subscribe(ToggleLocation)];
+    protected override IEnumerable<IDisposable> GetAutomations()
+    {
+        yield return _toggle.OnPressed().Subscribe(ToggleLocation);
+
+        if (_leftBehind is not null)
+        {
+            _leftBehind.Start(isAway: _presence.IsOff());
+            yield return person
+                .HomeTriggers.OnTurnedOff(GoneDuration(new(StartImmediately: false)))
+                .Subscribe(e => _leftBehind.DeviceLeft(e.Entity.EntityId));
+        }
+    }
 
     private void ToggleLocation(StateChange e)
     {

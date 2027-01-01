@@ -560,12 +560,12 @@ public partial class BinarySensorEntities
     public BinarySensorEntity _8888 => new(_haContext, "binary_sensor.8_8_8_8");
     ///<summary>AdGuard Home Running</summary>
     public BinarySensorEntity AdguardHomeRunning => new(_haContext, "binary_sensor.adguard_home_running");
+    ///<summary>Apple Watch BLE</summary>
+    public BinarySensorEntity AppleWatchBle => new(_haContext, "binary_sensor.apple_watch_ble");
     ///<summary>Athena Home</summary>
     public BinarySensorEntity AthenaHome => new(_haContext, "binary_sensor.athena_home");
     ///<summary>Backups Stale</summary>
     public BinarySensorEntity BackupsStale => new(_haContext, "binary_sensor.backups_stale");
-    ///<summary>Baseus Tag BLE</summary>
-    public BinarySensorEntity BaseusTagBle => new(_haContext, "binary_sensor.baseus_tag_ble");
     ///<summary>Bathroom Lights Cloud connection</summary>
     public BinarySensorEntity BathroomLightsCloudConnection => new(_haContext, "binary_sensor.bathroom_lights_cloud_connection");
     ///<summary>Bathroom Lights Overheated</summary>
@@ -640,8 +640,8 @@ public partial class BinarySensorEntities
     public BinarySensorEntity HygrometerTamper => new(_haContext, "binary_sensor.hygrometer_tamper");
     ///<summary>8.8.8.8 Internet</summary>
     public BinarySensorEntity Internet => new(_haContext, "binary_sensor.internet");
-    ///<summary>iPhone Device Tracker IPhone</summary>
-    public BinarySensorEntity Iphone => new(_haContext, "binary_sensor.iphone");
+    ///<summary>IPhone 17 Pro Max BLE</summary>
+    public BinarySensorEntity Iphone17ProMaxBle => new(_haContext, "binary_sensor.iphone_17_pro_max_ble");
     ///<summary>Aenics iPhone Focus</summary>
     public BinarySensorEntity IphoneFocus => new(_haContext, "binary_sensor.iphone_focus");
     ///<summary>Kitchen Motion Sensor Occupancy</summary>

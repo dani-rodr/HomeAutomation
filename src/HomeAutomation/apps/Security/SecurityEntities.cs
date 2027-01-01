@@ -43,12 +43,14 @@ public class SecurityEntities(
             Presence = entities.InputBoolean.AthenaHome,
             ToggleLocation = entities.Button.ManualTrackerButtonAthena,
             Counter = entities.Counter.People,
-            HomeTriggers = [entities.BinarySensor.Iphone],
-            AwayTriggers = [entities.BinarySensor.Iphone],
-            DirectUnlockTriggers = [entities.BinarySensor.BaseusTagBle],
-            // Wi-Fi presence is too slow to unlock on; it only marks home and away
-            UnlockOnHomeTrigger = false,
+            HomeTriggers = AthenaDevices,
+            AwayTriggers = AthenaDevices,
+            MayLeaveDevicesHome = true,
+            UnlockOnHomeTrigger = true,
         };
+
+    private IReadOnlyList<BinarySensorEntity> AthenaDevices =>
+        [entities.BinarySensor.Iphone17ProMaxBle, entities.BinarySensor.AppleWatchBle];
 
     public MotionLight Kitchen => kitchen.Light;
 

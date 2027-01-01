@@ -9,7 +9,12 @@ public record TrackedPerson
     public required CounterEntity Counter { get; init; }
     public required IEnumerable<BinarySensorEntity> HomeTriggers { get; init; }
     public required IEnumerable<BinarySensorEntity> AwayTriggers { get; init; }
-    public IEnumerable<BinarySensorEntity> DirectUnlockTriggers { get; init; } = [];
+
+    /// <summary>
+    /// Set when the person carries several devices and may leave some at home. Any one of them
+    /// leaving marks the person away, and only a device that left can bring them back.
+    /// </summary>
+    public bool MayLeaveDevicesHome { get; init; }
 
     /// <summary>
     /// When false, home triggers only mark the person as home and never unlock the door.

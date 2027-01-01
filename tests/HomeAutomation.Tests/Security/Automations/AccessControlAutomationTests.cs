@@ -21,7 +21,6 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
     // Observable subjects for controlling person controller events in tests
     private readonly Subject<string> _person1ArrivedHome = new();
     private readonly Subject<string> _person1LeftHome = new();
-    private readonly Subject<string> _person1DirectUnlock = new();
     private readonly Subject<string> _person2ArrivedHome = new();
     private readonly Subject<string> _person2LeftHome = new();
 
@@ -723,11 +722,6 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
                 ),
             Times.Once
         );
-        _mockPerson1Controller.Verify(
-            p =>
-                p.OnUnlocked(It.Is<BinaryDuration?>(d => d != null && d.StartImmediately == false)),
-            Times.Once
-        );
     }
 
     #endregion
@@ -871,21 +865,6 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
 
     #endregion
 
-    [Fact]
-    public void DirectUnlockTriggers_ShouldUnlockDoor()
-    {
-        // Act - Trigger direct unlock via person controller observable
-        _person1DirectUnlock.OnNext(_triggers.Person1DirectUnlockTrigger.EntityId);
-
-        // Assert - Should unlock door immediately
-        _mockHaContext.ShouldHaveCalledLockUnlock(_entities.Lock.EntityId);
-        _mockPerson1Controller.Verify(
-            p => p.SetHome(),
-            Times.Once,
-            "Should set Person 1 home when home trigger activates"
-        );
-    }
-
     #region Helper Methods
 
     private Mock<IPersonController> CreateMockPersonController(int index)
@@ -899,15 +878,11 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
         {
             mock.Setup(p => p.OnArrived(It.IsAny<BinaryDuration?>())).Returns(_person1ArrivedHome);
             mock.Setup(p => p.OnDeparted(It.IsAny<BinaryDuration?>())).Returns(_person1LeftHome);
-            mock.Setup(p => p.OnUnlocked(It.IsAny<BinaryDuration?>()))
-                .Returns(_person1DirectUnlock);
         }
         else
         {
             mock.Setup(p => p.OnArrived(It.IsAny<BinaryDuration?>())).Returns(_person2ArrivedHome);
             mock.Setup(p => p.OnDeparted(It.IsAny<BinaryDuration?>())).Returns(_person2LeftHome);
-            mock.Setup(p => p.OnUnlocked(It.IsAny<BinaryDuration?>()))
-                .Returns(Observable.Never<string>()); // Person 2 has no direct unlock
         }
 
         return mock;
@@ -923,8 +898,6 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
             new(haContext, "binary_sensor.person1_home_trigger");
         public BinarySensorEntity Person1AwayTrigger =>
             new(haContext, "binary_sensor.person1_away_trigger");
-        public BinarySensorEntity Person1DirectUnlockTrigger =>
-            new(haContext, "binary_sensor.person1_direct_unlock_trigger");
         public BinarySensorEntity Person2HomeTrigger =>
             new(haContext, "binary_sensor.person2_home_trigger");
         public BinarySensorEntity Person2AwayTrigger =>
@@ -942,7 +915,6 @@ public class AccessControlAutomationTests : AutomationTestBase<AccessControlAuto
             // Dispose observable subjects
             _person1ArrivedHome.Dispose();
             _person1LeftHome.Dispose();
-            _person1DirectUnlock.Dispose();
             _person2ArrivedHome.Dispose();
             _person2LeftHome.Dispose();
 

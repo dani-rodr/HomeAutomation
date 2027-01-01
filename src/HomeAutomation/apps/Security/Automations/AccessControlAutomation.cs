@@ -53,18 +53,6 @@ public class AccessControlAutomation(
             yield return person
                 .OnDeparted(new(StartImmediately: false))
                 .Subscribe(triggerId => OnDeparture(person, triggerId));
-            yield return person
-                .OnUnlocked(new(StartImmediately: false))
-                .Subscribe(triggerId =>
-                {
-                    Logger.LogInformation(
-                        "{PersonName} direct unlock trigger activated: {TriggerEntity}",
-                        person.Name,
-                        triggerId
-                    );
-                    _lock.Unlock();
-                    person.SetHome();
-                });
         }
     }
 

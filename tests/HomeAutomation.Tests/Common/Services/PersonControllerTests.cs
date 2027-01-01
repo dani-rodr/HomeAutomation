@@ -11,7 +11,6 @@ public class PersonControllerTests : HaContextTestBase
     private readonly PersonController _controller;
     private readonly List<string> _arrivedHomeEvents = [];
     private readonly List<string> _leftHomeEvents = [];
-    private readonly List<string> _directUnlockEvents = [];
 
     public PersonControllerTests()
     {
@@ -25,7 +24,6 @@ public class PersonControllerTests : HaContextTestBase
         // Subscribe to observables to collect events for testing
         _controller.OnArrived().Subscribe(_arrivedHomeEvents.Add);
         _controller.OnDeparted().Subscribe(_leftHomeEvents.Add);
-        _controller.OnUnlocked().Subscribe(_directUnlockEvents.Add);
     }
 
     private PersonController CreateController(bool unlockOnHomeTrigger) =>
@@ -346,72 +344,6 @@ public class PersonControllerTests : HaContextTestBase
     }
 
     [Fact]
-    public void DirectUnlock_SingleTrigger_ShouldEmitEntityIdImmediately()
-    {
-        // Act - Direct unlock trigger activates
-        var stateChange = StateChangeHelpers.CreateStateChange(
-            _entities.DirectUnlockTrigger1,
-            "off",
-            "on"
-        );
-        _mockHaContext.EmitStateChange(stateChange);
-
-        // Assert - Should emit immediately (no delay)
-        Assert.Single(_directUnlockEvents);
-        Assert.Equal(_entities.DirectUnlockTrigger1.EntityId, _directUnlockEvents[0]);
-    }
-
-    [Fact]
-    public void DirectUnlock_WhenTriggerIsAlreadyOnBeforeSubscription_ShouldEmitImmediately()
-    {
-        _mockHaContext.SetEntityState(_entities.DirectUnlockTrigger1.EntityId, "on");
-
-        var events = new List<string>();
-
-        using var subscription = _controller.OnUnlocked().Subscribe(events.Add);
-
-        events.Should().ContainSingle().Which.Should().Be(_entities.DirectUnlockTrigger1.EntityId);
-    }
-
-    [Fact]
-    public void DirectUnlock_MultipleTriggers_ShouldEmitAllEntityIds()
-    {
-        // Act - Multiple direct unlock triggers activate
-        var trigger1Change = StateChangeHelpers.CreateStateChange(
-            _entities.DirectUnlockTrigger1,
-            "off",
-            "on"
-        );
-        var trigger2Change = StateChangeHelpers.CreateStateChange(
-            _entities.DirectUnlockTrigger2,
-            "off",
-            "on"
-        );
-        _mockHaContext.EmitStateChange(trigger1Change);
-        _mockHaContext.EmitStateChange(trigger2Change);
-
-        // Assert - Should emit both trigger entity IDs
-        Assert.Equal(2, _directUnlockEvents.Count);
-        Assert.Contains(_entities.DirectUnlockTrigger1.EntityId, _directUnlockEvents);
-        Assert.Contains(_entities.DirectUnlockTrigger2.EntityId, _directUnlockEvents);
-    }
-
-    [Fact]
-    public void DirectUnlock_TriggerTurnsOff_ShouldNotEmit()
-    {
-        // Act - Direct unlock trigger turns off (not on)
-        var stateChange = StateChangeHelpers.CreateStateChange(
-            _entities.DirectUnlockTrigger1,
-            "on",
-            "off"
-        );
-        _mockHaContext.EmitStateChange(stateChange);
-
-        // Assert - Should not emit (only responds to "on" state)
-        Assert.Empty(_directUnlockEvents);
-    }
-
-    [Fact]
     public void Name_ShouldReturnConfiguredName()
     {
         // Act & Assert
@@ -635,10 +567,6 @@ public class PersonControllerTests : HaContextTestBase
         public BinarySensorEntity HomeTrigger2 => new(context, "binary_sensor.home_trigger_2");
         public BinarySensorEntity AwayTrigger1 => new(context, "binary_sensor.away_trigger_1");
         public BinarySensorEntity AwayTrigger2 => new(context, "binary_sensor.away_trigger_2");
-        public BinarySensorEntity DirectUnlockTrigger1 =>
-            new(context, "binary_sensor.direct_unlock_1");
-        public BinarySensorEntity DirectUnlockTrigger2 =>
-            new(context, "binary_sensor.direct_unlock_2");
 
         public TrackedPerson ToPerson() =>
             new()
@@ -649,7 +577,6 @@ public class PersonControllerTests : HaContextTestBase
                 ToggleLocation = ToggleLocation,
                 HomeTriggers = [HomeTrigger1, HomeTrigger2],
                 AwayTriggers = [AwayTrigger1, AwayTrigger2],
-                DirectUnlockTriggers = [DirectUnlockTrigger1, DirectUnlockTrigger2],
                 UnlockOnHomeTrigger = true,
             };
     }
