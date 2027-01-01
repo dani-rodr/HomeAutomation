@@ -13,15 +13,15 @@ public sealed class BathroomSettings
 public sealed class BathroomLightSettings : MotionLightSettings
 {
     [Display(
-        Name = "Motion On Delay (s)",
-        Description = "Seconds to wait after motion is detected before turning bathroom lights on."
+        Name = "Master Switch Re-enable Delay (s)",
+        Description = "Seconds the bathroom must stay occupied before its master switch turns back on."
     )]
     [Range(0, 30)]
     public int MotionOnDelaySeconds { get; init; }
 
     [Display(
-        Name = "Master Switch Disable Delay (min)",
-        Description = "Minutes to keep automations disabled after the bathroom master switch is turned off."
+        Name = "Master Switch Re-enable Window (min)",
+        Description = "Minutes after the master switch turns off during which bathroom presence can turn it back on. After that, only pantry motion or the switch itself can."
     )]
     [Range(1, 60)]
     public int MasterSwitchDisableDelayMinutes { get; init; }
