@@ -7,17 +7,20 @@ public class LightAutomation(
     BedroomEntities entities,
     BedroomLightSettings settings,
     ILogger<LightAutomation> logger
-) : LightAutomationBase(entities.Light, logger)
+) : LightAutomationBase(entities.Light, settings, logger)
 {
     private readonly SwitchEntity _leftSideFanSwitch = entities.MainFan;
     private readonly BedroomLightSettings _settings = settings;
 
-    protected override int SensorActiveDelayValue => _settings.SensorActiveDelayValue;
-
     protected override bool DisableOnManualOff => true;
 
     protected override IEnumerable<IDisposable> GetAdditionalPersistentAutomations() =>
-        [.. GetLightSwitchAutomations(), .. GetSensorDelayAutomations()];
+        [.. GetLightSwitchAutomations(), .. base.GetSensorDelayAutomations()];
+
+    /// <summary>
+    /// Empty because the delays are persistent here: they also apply while the light automation is off.
+    /// </summary>
+    protected override IEnumerable<IDisposable> GetSensorDelayAutomations() => [];
 
     protected override IEnumerable<IDisposable> GetLightAutomations() =>
         [

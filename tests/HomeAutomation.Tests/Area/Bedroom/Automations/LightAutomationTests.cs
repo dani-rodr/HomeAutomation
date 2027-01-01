@@ -36,7 +36,9 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
             Climate = new ClimateSettings(),
             Light = new BedroomLightSettings
             {
+                SensorWaitSeconds = 15,
                 SensorActiveDelayValue = 45,
+                SensorInactiveDelayValue = 1,
                 LightSwitchDoubleClickTimeoutSeconds = 2,
             },
         };
@@ -622,6 +624,32 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
                 userId: userId
             )
         );
+    }
+
+    [Theory]
+    [InlineData("on")]
+    [InlineData("off")]
+    public void SustainedPresence_Should_SetSensorDelayOnce_WhetherAutomationIsOnOrOff(
+        string masterSwitch
+    )
+    {
+        _mockHaContext.SimulateStateChange(
+            _entities.Light.MasterSwitch.EntityId,
+            "on",
+            masterSwitch
+        );
+        _mockHaContext.ClearServiceCalls();
+
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, "off", "on");
+        _mockHaContext.AdvanceTimeBySeconds(15);
+
+        _mockHaContext
+            .GetServiceCalls("number")
+            .Should()
+            .ContainSingle()
+            .Which.Data!.ToString()
+            .Should()
+            .Contain("45");
     }
 
     protected override void Dispose(bool disposing)

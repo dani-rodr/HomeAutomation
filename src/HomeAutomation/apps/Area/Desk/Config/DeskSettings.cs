@@ -14,16 +14,16 @@ public sealed class DeskLightSettings : IValidatableObject
 {
     [Display(
         Name = "Long Sensor Delay (s)",
-        Description = "Long occupancy delay in seconds used for sustained desk presence."
+        Description = "Seconds the sensor keeps reporting presence after movement stops, while the PC is on screen."
     )]
-    [Range(1, 600)]
+    [Range(1, MotionLightSettings.MaxSensorDelaySeconds)]
     public int LongSensorDelaySeconds { get; init; }
 
     [Display(
         Name = "Short Sensor Delay (s)",
-        Description = "Short occupancy delay in seconds used for quick desk transitions."
+        Description = "Seconds the sensor keeps reporting presence after movement stops, for any other source."
     )]
-    [Range(1, 600)]
+    [Range(1, MotionLightSettings.MaxSensorDelaySeconds)]
     public int ShortSensorDelaySeconds { get; init; }
 
     [Display(

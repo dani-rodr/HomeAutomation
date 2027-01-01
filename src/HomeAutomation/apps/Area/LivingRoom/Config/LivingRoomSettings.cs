@@ -51,29 +51,8 @@ public sealed class LivingRoomAirQualitySettings : IValidatableObject
     }
 }
 
-public sealed class LivingRoomLightSettings
+public sealed class LivingRoomLightSettings : MotionLightSettings
 {
-    [Display(
-        Name = "Sensor Wait (s)",
-        Description = "Base wait time for living room occupancy sensor transitions."
-    )]
-    [Range(1, 300)]
-    public int SensorWaitSeconds { get; init; }
-
-    [Display(
-        Name = "Sensor Active Delay (s)",
-        Description = "Delay in seconds before occupancy is considered active."
-    )]
-    [Range(1, 900)]
-    public int SensorActiveDelayValue { get; init; }
-
-    [Display(
-        Name = "Sensor Inactive Delay (s)",
-        Description = "Delay in seconds before occupancy is considered inactive."
-    )]
-    [Range(1, 60)]
-    public int SensorInactiveDelayValue { get; init; }
-
     [Display(
         Name = "Dimming Brightness (%)",
         Description = "Brightness percentage used during dimming transitions."

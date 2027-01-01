@@ -1,14 +1,21 @@
+using HomeAutomation.apps.Common.Settings;
+
 namespace HomeAutomation.apps.Common.Base;
 
-public abstract class LightAutomationBase(MotionLight light, ILogger logger)
-    : ToggleableAutomation(light.MasterSwitch, logger)
+/// <param name="light">The light and the sensors it follows.</param>
+/// <param name="sensorSettings">
+/// The room's sensor delays. Null only when the room overrides <see cref="GetSensorDelayAutomations"/>.
+/// </param>
+/// <param name="logger">The automation's logger.</param>
+public abstract class LightAutomationBase(
+    MotionLight light,
+    MotionLightSettings? sensorSettings,
+    ILogger logger
+) : ToggleableAutomation(light.MasterSwitch, logger)
 {
     protected readonly BinarySensorEntity MotionSensor = light.Presence;
     protected readonly NumberEntity? SensorDelay = light.Sensor.SensorDelay;
     protected readonly LightEntity Light = light.Light;
-    protected virtual int SensorWaitTime => 15;
-    protected virtual int SensorActiveDelayValue => 5;
-    protected virtual int SensorInactiveDelayValue => 1;
 
     /// <summary>
     /// When true, manually turning the light off always disables the automation, even when unoccupied.
@@ -59,43 +66,40 @@ public abstract class LightAutomationBase(MotionLight light, ILogger logger)
 
     protected virtual IEnumerable<IDisposable> GetSensorDelayAutomations()
     {
-        if (SensorDelay == null)
+        if (SensorDelay == null || sensorSettings == null)
         {
-            Logger.LogDebug(
-                "No sensor delay entity configured for {AutomationType}",
-                GetType().Name
-            );
+            Logger.LogDebug("No sensor delay configured for {AutomationType}", GetType().Name);
             yield break;
         }
 
         Logger.LogDebug(
             "Configuring sensor delay automations: ActiveValue={ActiveValue}, InactiveValue={InactiveValue}, WaitTime={WaitTime}s",
-            SensorActiveDelayValue,
-            SensorInactiveDelayValue,
-            SensorWaitTime
+            sensorSettings.SensorActiveDelayValue,
+            sensorSettings.SensorInactiveDelayValue,
+            sensorSettings.SensorWaitSeconds
         );
 
         yield return MotionSensor
-            .OnOccupied(new(Seconds: SensorWaitTime))
+            .OnOccupied(new(Seconds: sensorSettings.SensorWaitSeconds))
             .Subscribe(_ =>
             {
                 Logger.LogDebug(
                     "Motion sustained for {WaitTime}s - setting sensor delay to active value {Value}",
-                    SensorWaitTime,
-                    SensorActiveDelayValue
+                    sensorSettings.SensorWaitSeconds,
+                    sensorSettings.SensorActiveDelayValue
                 );
-                SensorDelay.SetNumericValue(SensorActiveDelayValue);
+                SensorDelay.SetNumericValue(sensorSettings.SensorActiveDelayValue);
             });
         yield return MotionSensor
-            .OnCleared(new(Seconds: SensorWaitTime))
+            .OnCleared(new(Seconds: sensorSettings.SensorWaitSeconds))
             .Subscribe(_ =>
             {
                 Logger.LogDebug(
                     "Motion cleared for {WaitTime}s - setting sensor delay to inactive value {Value}",
-                    SensorWaitTime,
-                    SensorInactiveDelayValue
+                    sensorSettings.SensorWaitSeconds,
+                    sensorSettings.SensorInactiveDelayValue
                 );
-                SensorDelay.SetNumericValue(SensorInactiveDelayValue);
+                SensorDelay.SetNumericValue(sensorSettings.SensorInactiveDelayValue);
             });
         yield return MotionSensor
             .OnFlickering()
@@ -104,9 +108,9 @@ public abstract class LightAutomationBase(MotionLight light, ILogger logger)
                 Logger.LogDebug(
                     "Motion sensor flickering detected ({EventCount} events) - setting sensor delay to active value {Value}",
                     events,
-                    SensorActiveDelayValue
+                    sensorSettings.SensorActiveDelayValue
                 );
-                SensorDelay.SetNumericValue(SensorActiveDelayValue);
+                SensorDelay.SetNumericValue(sensorSettings.SensorActiveDelayValue);
             });
     }
 

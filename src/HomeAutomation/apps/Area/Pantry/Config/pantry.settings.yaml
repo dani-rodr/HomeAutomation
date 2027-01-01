@@ -2,5 +2,6 @@ HomeAutomation.apps.Area.Pantry.Config.PantrySettings:
   light:
     sensorWaitSeconds: 5
     sensorActiveDelayValue: 5
+    sensorInactiveDelayValue: 1
     bathroomAutomationTurnOffDelaySeconds: 60
     masterSwitchTurnOnTime: '09:00'

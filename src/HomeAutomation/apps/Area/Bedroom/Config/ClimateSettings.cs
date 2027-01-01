@@ -68,15 +68,8 @@ public sealed class ClimateSettings
         };
 }
 
-public sealed class BedroomLightSettings
+public sealed class BedroomLightSettings : MotionLightSettings
 {
-    [Display(
-        Name = "Sensor Active Delay (s)",
-        Description = "Delay in seconds before bedroom occupancy is considered active for lighting."
-    )]
-    [Range(1, 300)]
-    public int SensorActiveDelayValue { get; init; }
-
     [Display(
         Name = "Light Switch Double Click Timeout (s)",
         Description = "Maximum gap in seconds between button presses to detect a double click."

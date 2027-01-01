@@ -37,5 +37,7 @@ HomeAutomation.apps.Area.Bedroom.Config.BedroomSettings:
       houseReturnMinVacantMinutes: 20
       resetScheduleCron: "0 0 * * *"
   light:
+    sensorWaitSeconds: 15
     sensorActiveDelayValue: 45
+    sensorInactiveDelayValue: 1
     lightSwitchDoubleClickTimeoutSeconds: 2

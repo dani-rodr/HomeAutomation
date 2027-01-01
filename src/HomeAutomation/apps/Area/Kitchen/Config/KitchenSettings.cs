@@ -30,29 +30,8 @@ public sealed class KitchenCookingSettings
     public int BoilingPowerThresholdWatts { get; init; }
 }
 
-public sealed class KitchenLightSettings
+public sealed class KitchenLightSettings : MotionLightSettings
 {
-    [Display(
-        Name = "Sensor Wait (s)",
-        Description = "Base wait time used by the kitchen sensor logic before state transitions."
-    )]
-    [Range(0, 120)]
-    public int SensorWaitSeconds { get; init; }
-
-    [Display(
-        Name = "Sensor Active Delay (s)",
-        Description = "Delay in seconds before treating the kitchen sensor as actively occupied."
-    )]
-    [Range(0, 120)]
-    public int SensorActiveDelayValue { get; init; }
-
-    [Display(
-        Name = "Sensor Inactive Delay (s)",
-        Description = "Delay in seconds before treating the kitchen sensor as inactive."
-    )]
-    [Range(0, 120)]
-    public int SensorInactiveDelayValue { get; init; }
-
     [Display(
         Name = "Motion On Delay (s)",
         Description = "Seconds to wait after kitchen motion before turning lights on."

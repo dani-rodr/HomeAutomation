@@ -44,6 +44,9 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         {
             Light = new BathroomLightSettings
             {
+                SensorWaitSeconds = 10,
+                SensorActiveDelayValue = 25,
+                SensorInactiveDelayValue = 2,
                 MotionOnDelaySeconds = 2,
                 MasterSwitchDisableDelayMinutes = 5,
             },
@@ -303,6 +306,36 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         _mockHaContext.AdvanceTimeBySeconds(2);
 
         _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Light.MasterSwitch.EntityId);
+    }
+
+    [Theory]
+    [InlineData("off", "on", 25)]
+    [InlineData("on", "off", 2)]
+    public void Presence_AfterSensorWait_Should_SetConfiguredSensorDelay(
+        string from,
+        string to,
+        int delay
+    )
+    {
+        _mockHaContext.SimulateStateChange(_entities.Light.Presence.EntityId, from, to);
+        _mockHaContext.AdvanceTimeBySeconds(9);
+        _mockHaContext.GetServiceCalls("number").Should().BeEmpty();
+
+        _mockHaContext.AdvanceTimeBySeconds(1);
+
+        _mockHaContext
+            .GetServiceCalls("number")
+            .Should()
+            .ContainSingle()
+            .Which.Data!.ToString()
+            .Should()
+            .Contain($"{delay}");
+    }
+
+    [Fact]
+    public void StartAutomation_Should_GiveConfiguredActiveDelayToDimmingController()
+    {
+        _mockDimmingController.Verify(x => x.SetSensorActiveDelayValue(25), Times.Once);
     }
 
     protected override void Dispose(bool disposing)
