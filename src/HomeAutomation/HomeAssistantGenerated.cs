@@ -50,7 +50,6 @@ public static class GeneratedExtensions
         serviceCollection.AddTransient<EventEntities>();
         serviceCollection.AddTransient<FanEntities>();
         serviceCollection.AddTransient<InputBooleanEntities>();
-        serviceCollection.AddTransient<InputButtonEntities>();
         serviceCollection.AddTransient<InputNumberEntities>();
         serviceCollection.AddTransient<LockEntities>();
         serviceCollection.AddTransient<NumberEntities>();
@@ -205,7 +204,6 @@ public class GeneratedEntityFactory : IEntityFactory
             "event" => new EventEntity(haContext, entityId),
             "fan" => new FanEntity(haContext, entityId),
             "input_boolean" => new InputBooleanEntity(haContext, entityId),
-            "input_button" => new InputButtonEntity(haContext, entityId),
             "input_number" => new InputNumberEntity(haContext, entityId),
             "input_select" => new InputSelectEntity(haContext, entityId),
             "input_text" => new InputTextEntity(haContext, entityId),
@@ -266,7 +264,6 @@ public interface IEntities
 
     InputBooleanEntities InputBoolean { get; }
 
-    InputButtonEntities InputButton { get; }
 
     InputNumberEntities InputNumber { get; }
 
@@ -344,7 +341,6 @@ public partial class Entities : IEntities
     public EventEntities Event => new(_haContext);
     public FanEntities Fan => new(_haContext);
     public InputBooleanEntities InputBoolean => new(_haContext);
-    public InputButtonEntities InputButton => new(_haContext);
     public InputNumberEntities InputNumber => new(_haContext);
     public LockEntities Lock => new(_haContext);
     public NumberEntities Number => new(_haContext);
@@ -1082,20 +1078,6 @@ public partial class InputBooleanEntities
     public InputBooleanEntity NetdaemonHomeAutomationAppsCommonStartupApp => new(_haContext, "input_boolean.netdaemon_home_automation_apps_common_startup_app");
     ///<summary>netdaemon_home_automation_apps_security_security_app</summary>
     public InputBooleanEntity NetdaemonHomeAutomationAppsSecuritySecurityApp => new(_haContext, "input_boolean.netdaemon_home_automation_apps_security_security_app");
-}
-
-public partial class InputButtonEntities
-{
-    private readonly IHaContext _haContext;
-    public InputButtonEntities(IHaContext haContext)
-    {
-        _haContext = haContext;
-    }
-
-    /// <summary>Enumerates all input_button entities currently registered (at runtime) in Home Assistant as InputButtonEntity</summary>
-    public IEnumerable<InputButtonEntity> EnumerateAll() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("input_button.")).Select(e => new InputButtonEntity(e));
-    ///<summary>Remote PC</summary>
-    public InputButtonEntity RemotePc => new(_haContext, "input_button.remote_pc");
 }
 
 public partial class InputNumberEntities
@@ -4254,29 +4236,6 @@ public partial record InputBooleanEntity : Entity<InputBooleanEntity, EntityStat
 }
 
 public partial record InputBooleanAttributes
-{
-    [JsonPropertyName("editable")]
-    public bool? Editable { get; init; }
-
-    [JsonPropertyName("icon")]
-    public string? Icon { get; init; }
-
-    [JsonPropertyName("friendly_name")]
-    public string? FriendlyName { get; init; }
-}
-
-public partial record InputButtonEntity : Entity<InputButtonEntity, EntityState<InputButtonAttributes>, InputButtonAttributes>, IInputButtonEntityCore
-{
-    public InputButtonEntity(IHaContext haContext, string entityId) : base(haContext, entityId)
-    {
-    }
-
-    public InputButtonEntity(IEntityCore entity) : base(entity)
-    {
-    }
-}
-
-public partial record InputButtonAttributes
 {
     [JsonPropertyName("editable")]
     public bool? Editable { get; init; }

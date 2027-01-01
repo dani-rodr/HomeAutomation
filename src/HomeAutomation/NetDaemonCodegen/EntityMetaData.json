@@ -2522,33 +2522,6 @@
       ]
     },
     {
-      "domain": "input_button",
-      "entities": [
-        {
-          "id": "input_button.remote_pc",
-          "friendlyName": "Remote PC",
-          "cSharpName": "RemotePc"
-        }
-      ],
-      "attributes": [
-        {
-          "jsonName": "editable",
-          "cSharpName": "Editable",
-          "clrType": "System.Boolean"
-        },
-        {
-          "jsonName": "icon",
-          "cSharpName": "Icon",
-          "clrType": "System.String"
-        },
-        {
-          "jsonName": "friendly_name",
-          "cSharpName": "FriendlyName",
-          "clrType": "System.String"
-        }
-      ]
-    },
-    {
       "domain": "input_number",
       "isNumeric": true,
       "entities": [

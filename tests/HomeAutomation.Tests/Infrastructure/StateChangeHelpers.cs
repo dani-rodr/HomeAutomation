@@ -218,18 +218,6 @@ public static class StateChangeHelpers
         CreateStateChange(button, "", NextButtonPressState(), userId);
 
     /// <summary>
-    /// Creates a StateChange for an input button press
-    /// </summary>
-    public static StateChange CreateButtonPress(InputButtonEntity button) =>
-        CreateStateChange(button, "", NextButtonPressState());
-
-    /// <summary>
-    /// Creates a StateChange for an input button press with user context
-    /// </summary>
-    public static StateChange CreateButtonPress(InputButtonEntity button, string? userId) =>
-        CreateStateChange(button, "", NextButtonPressState(), userId);
-
-    /// <summary>
     /// Creates a StateChange for a lock being locked
     /// </summary>
     public static StateChange LockLocked(LockEntity lockEntity) =>

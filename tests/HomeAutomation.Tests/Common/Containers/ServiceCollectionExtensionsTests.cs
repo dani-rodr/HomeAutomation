@@ -160,7 +160,6 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         );
         ShouldBe(desk.Display, "media_player.lg_tv");
         ShouldBe(desk.DesktopPower, "switch.daniel_pc");
-        ShouldBe(desk.RemotePcButton, "input_button.remote_pc");
         ShouldBe(desk.SalaLights, "light.sala_lights");
     }
 

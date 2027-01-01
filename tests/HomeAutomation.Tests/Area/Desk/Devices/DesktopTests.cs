@@ -14,7 +14,6 @@ public class DesktopTests : HaContextTestBase
     private MockHaContext _mockHaContext => HaContext;
     private readonly Mock<ILogger<Desktop>> _mockLogger;
     private readonly Mock<IEventHandler> _mockEventHandler;
-    private readonly Mock<INotificationServices> _mockNotificationServices;
     private readonly DeskEntities _entities;
     private readonly Desktop _desktop;
     private readonly List<bool> _stateChanges = [];
@@ -23,16 +22,10 @@ public class DesktopTests : HaContextTestBase
     {
         _mockLogger = new Mock<ILogger<Desktop>>();
         _mockEventHandler = new Mock<IEventHandler>();
-        _mockNotificationServices = new Mock<INotificationServices>();
 
         _entities = _mockHaContext.CreateEntities<DeskEntities>();
 
-        _desktop = new Desktop(
-            _entities,
-            _mockEventHandler.Object,
-            _mockNotificationServices.Object,
-            _mockLogger.Object
-        );
+        _desktop = new Desktop(_entities, _mockEventHandler.Object, _mockLogger.Object);
         _desktop.StartAutomation();
         // Subscribe to state changes to track behavior
         _desktop.StateChanges().Subscribe(state => _stateChanges.Add(state));
@@ -176,138 +169,6 @@ public class DesktopTests : HaContextTestBase
 
     #endregion
 
-    #region Remote PC Button Tests
-
-    [Fact]
-    public void RemotePcButton_WithDanielUser_Should_LaunchMoonlightOnOnePlus13()
-    {
-        // Act - Simulate button press from Daniel
-        var buttonPress = StateChangeHelpers.CreateStateChange(
-            _entities.RemotePcButton,
-            "off",
-            DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffZ"),
-            HaIdentity.DANIEL_RODRIGUEZ
-        );
-        _mockHaContext.EmitStateChange(buttonPress);
-
-        // Assert
-        _mockNotificationServices.Verify(
-            x => x.LaunchAppOnePlus13("com.limelight"),
-            Times.Once,
-            "Should launch Moonlight app on OnePlus 13 for Daniel user"
-        );
-        _mockNotificationServices.Verify(
-            x => x.LaunchAppMiPad(It.IsAny<string>()),
-            Times.Never,
-            "Should not launch app on MiPad for Daniel user"
-        );
-    }
-
-    [Fact]
-    public void RemotePcButton_WithMiPadUser_Should_LaunchMoonlightOnMiPad()
-    {
-        // Act - Simulate button press from MiPad
-        var buttonPress = StateChangeHelpers.CreateStateChange(
-            _entities.RemotePcButton,
-            "off",
-            DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffZ"),
-            HaIdentity.MIPAD5
-        );
-        _mockHaContext.EmitStateChange(buttonPress);
-
-        // Assert
-        _mockNotificationServices.Verify(
-            x => x.LaunchAppMiPad("com.limelight"),
-            Times.Once,
-            "Should launch Moonlight app on MiPad for MiPad user"
-        );
-        _mockNotificationServices.Verify(
-            x => x.LaunchAppOnePlus13(It.IsAny<string>()),
-            Times.Never,
-            "Should not launch app on OnePlus 13 for MiPad user"
-        );
-    }
-
-    [Fact]
-    public void RemotePcButton_WithUnknownUser_Should_NotLaunchAnyApp()
-    {
-        // Act - Simulate button press from unknown user
-        var buttonPress = StateChangeHelpers.CreateStateChange(
-            _entities.RemotePcButton,
-            "off",
-            DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffZ"),
-            "unknown-user-id"
-        );
-        _mockHaContext.EmitStateChange(buttonPress);
-
-        // Assert
-        _mockNotificationServices.Verify(
-            x => x.LaunchAppOnePlus13(It.IsAny<string>()),
-            Times.Never,
-            "Should not launch app on OnePlus 13 for unknown user"
-        );
-        _mockNotificationServices.Verify(
-            x => x.LaunchAppMiPad(It.IsAny<string>()),
-            Times.Never,
-            "Should not launch app on MiPad for unknown user"
-        );
-    }
-
-    [Fact]
-    public void RemotePcButton_WithInvalidButtonPress_Should_NotLaunchApp()
-    {
-        // Act - Simulate invalid button press (not a valid timestamp)
-        var invalidButtonPress = StateChangeHelpers.CreateStateChange(
-            _entities.RemotePcButton,
-            "off",
-            "invalid-timestamp",
-            HaIdentity.DANIEL_RODRIGUEZ
-        );
-        _mockHaContext.EmitStateChange(invalidButtonPress);
-
-        // Assert
-        _mockNotificationServices.Verify(
-            x => x.LaunchAppOnePlus13(It.IsAny<string>()),
-            Times.Never,
-            "Should not launch app for invalid button press"
-        );
-    }
-
-    [Fact]
-    public void RemotePcButton_MultipleValidPresses_Should_HandleEachCorrectly()
-    {
-        // Act - Simulate multiple button presses from different users
-        var danielPress = StateChangeHelpers.CreateStateChange(
-            _entities.RemotePcButton,
-            "off",
-            DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffZ"),
-            HaIdentity.DANIEL_RODRIGUEZ
-        );
-        var mipadPress = StateChangeHelpers.CreateStateChange(
-            _entities.RemotePcButton,
-            "off",
-            DateTime.Now.AddSeconds(1).ToString("yyyy-MM-ddTHH:mm:ss.fffZ"),
-            HaIdentity.MIPAD5
-        );
-
-        _mockHaContext.EmitStateChange(danielPress);
-        _mockHaContext.EmitStateChange(mipadPress);
-
-        // Assert
-        _mockNotificationServices.Verify(
-            x => x.LaunchAppOnePlus13("com.limelight"),
-            Times.Once,
-            "Should launch Moonlight on OnePlus 13 for Daniel"
-        );
-        _mockNotificationServices.Verify(
-            x => x.LaunchAppMiPad("com.limelight"),
-            Times.Once,
-            "Should launch Moonlight on MiPad for MiPad user"
-        );
-    }
-
-    #endregion
-
     #region ComputerBase Interface Tests
 
     [Fact]
@@ -390,11 +251,6 @@ public class DesktopTests : HaContextTestBase
             _entities.DesktopPower.EntityId,
             HaEntityStates.OFF,
             HaEntityStates.ON
-        );
-        _mockHaContext.SimulateStateChange(
-            _entities.RemotePcButton.EntityId,
-            "off",
-            DateTime.Now.ToString()
         );
 
         // Assert

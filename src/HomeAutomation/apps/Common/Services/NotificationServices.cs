@@ -1,7 +1,6 @@
 namespace HomeAutomation.apps.Common.Services;
 
-public class NotificationServices(IServices services, ILogger<NotificationServices> logger)
-    : INotificationServices
+public class NotificationServices(IServices services) : INotificationServices
 {
     private readonly NotifyServices _notifyServices = services.Notify;
 
@@ -27,23 +26,5 @@ public class NotificationServices(IServices services, ILogger<NotificationServic
                 Data = data,
             }
         );
-    }
-
-    public void LaunchAppOnePlus13(string packageName)
-    {
-        logger.LogDebug(
-            "Sending 'command_launch_app' to OnePlus 13 for package: {PackageName}",
-            packageName
-        );
-        NotifyOnePlus13("command_launch_app", new { package_name = packageName });
-    }
-
-    public void LaunchAppMiPad(string packageName)
-    {
-        logger.LogDebug(
-            "Sending 'command_launch_app' to MiPad for package: {PackageName}",
-            packageName
-        );
-        NotifyMiPad("command_launch_app", new { package_name = packageName });
     }
 }

@@ -18,7 +18,6 @@ public class DeskEntities(Entities entities, LivingRoomEntities livingRoom)
     /// </summary>
     public MediaPlayerEntity Display => entities.MediaPlayer.LgTv;
     public SwitchEntity DesktopPower => entities.Switch.DanielPc;
-    public InputButtonEntity RemotePcButton => entities.InputButton.RemotePc;
 
     public LightEntity SalaLights => livingRoom.SalaLights;
 }
