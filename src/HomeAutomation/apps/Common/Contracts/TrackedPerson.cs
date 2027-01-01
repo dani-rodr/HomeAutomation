@@ -11,10 +11,10 @@ public record TrackedPerson
     public required IEnumerable<BinarySensorEntity> AwayTriggers { get; init; }
 
     /// <summary>
-    /// Set when the person carries several devices and may leave some at home. Any one of them
-    /// leaving marks the person away, and only a device that left can bring them back.
+    /// How long a device must be out of range before it counts as having left, for devices that
+    /// drop out now and then.
     /// </summary>
-    public bool MayLeaveDevicesHome { get; init; }
+    public int MinimumAbsenceSeconds { get; init; }
 
     /// <summary>
     /// When false, home triggers only mark the person as home and never unlock the door.

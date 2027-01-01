@@ -21,40 +21,31 @@ public class PersonController(TrackedPerson person, ILogger logger)
     : AutomationBase(logger),
         IPersonController
 {
+    private const int LEFT_BEHIND_AFTER_MINUTES = 5;
+
     private readonly InputBooleanEntity _presence = person.Presence;
     private readonly CounterEntity _counter = person.Counter;
     private readonly ButtonEntity _toggle = person.ToggleLocation;
     private readonly Subject<string> _arrivedHomeSubject = new();
     private readonly Subject<string> _leftHomeSubject = new();
 
-    // Phones and watches go quiet for a moment now and then
-    private const int SEVERAL_DEVICES_GONE_IN_SECONDS = 30;
-    private readonly LeftBehindDevices? _leftBehind = person.MayLeaveDevicesHome
-        ? new([.. person.HomeTriggers])
-        : null;
+    // Devices that stayed home when the person left, so they can't bring the person back
+    private volatile IReadOnlyList<string> _leftBehind = [];
 
     public IObservable<string> OnArrived(BinaryDuration? duration = null) =>
         person
             .HomeTriggers.OnTurnedOn(duration)
             .Where(_ => _presence.IsOff())
+            .Where(HasReturned)
             .Select(trigger => trigger.Entity.EntityId)
-            .Where(entityId => _leftBehind?.IsArrival(entityId) ?? true)
             .Merge(_arrivedHomeSubject);
 
     public IObservable<string> OnDeparted(BinaryDuration? duration = null) =>
         person
-            .AwayTriggers.OnTurnedOff(GoneDuration(duration))
+            .AwayTriggers.OnTurnedOff(AtLeastMinimumAbsence(duration ?? new()))
             .Where(_ => _presence.IsOn())
             .Select(trigger => trigger.Entity.EntityId)
             .Merge(_leftHomeSubject);
-
-    private BinaryDuration? GoneDuration(BinaryDuration? duration) =>
-        _leftBehind is null
-            ? duration
-            : (duration ?? new()) with
-            {
-                Seconds = SEVERAL_DEVICES_GONE_IN_SECONDS,
-            };
 
     // The manual toggle reports the presence entity and always unlocks
     public bool ShouldUnlockOnArrival(string triggerEntityId) =>
@@ -70,7 +61,7 @@ public class PersonController(TrackedPerson person, ILogger logger)
                 "{PersonName} arrived home. Updating location and incrementing counter.",
                 Name
             );
-            _leftBehind?.PersonArrived();
+            _leftBehind = [];
             _presence.TurnOn();
             _counter.Increment();
         }
@@ -84,24 +75,48 @@ public class PersonController(TrackedPerson person, ILogger logger)
                 "{PersonName} left home. Updating location and decrementing counter.",
                 Name
             );
-            _leftBehind?.PersonLeft();
             _presence.TurnOff();
             _counter.Decrement();
         }
     }
 
-    protected override IEnumerable<IDisposable> GetAutomations()
-    {
-        yield return _toggle.OnPressed().Subscribe(ToggleLocation);
+    protected override IEnumerable<IDisposable> GetAutomations() =>
+        [
+            _toggle.OnPressed().Subscribe(ToggleLocation),
+            person
+                .HomeTriggers.OnTurnedOff(new(Minutes: LEFT_BEHIND_AFTER_MINUTES))
+                .Where(_ => _presence.IsOff())
+                .Subscribe(_ => MarkDevicesLeftBehind()),
+        ];
 
-        if (_leftBehind is not null)
+    private BinaryDuration AtLeastMinimumAbsence(BinaryDuration duration) =>
+        duration with
         {
-            _leftBehind.Start(isAway: _presence.IsOff());
-            yield return person
-                .HomeTriggers.OnTurnedOff(GoneDuration(new(StartImmediately: false)))
-                .Subscribe(e => _leftBehind.DeviceLeft(e.Entity.EntityId));
+            Seconds = Math.Max(duration.Seconds, person.MinimumAbsenceSeconds),
+        };
+
+    private void MarkDevicesLeftBehind()
+    {
+        string[] stillHome =
+        [
+            .. person.HomeTriggers.Where(device => device.IsOn()).Select(device => device.EntityId),
+        ];
+
+        if (stillHome.Length == 0)
+        {
+            return;
         }
+
+        Logger.LogDebug("{PersonName} left {Devices} at home", Name, stillHome);
+        _leftBehind = [.. _leftBehind.Union(stillHome)];
     }
+
+    private bool HasReturned(StateChange device) =>
+        !_leftBehind.Contains(device.Entity.EntityId)
+        && !WasGoneBriefly(device.Old?.LastChanged, device.New?.LastChanged);
+
+    private bool WasGoneBriefly(DateTime? left, DateTime? returned) =>
+        returned - left < TimeSpan.FromSeconds(person.MinimumAbsenceSeconds);
 
     private void ToggleLocation(StateChange e)
     {

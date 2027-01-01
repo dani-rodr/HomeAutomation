@@ -45,7 +45,7 @@ public class SecurityEntities(
             Counter = entities.Counter.People,
             HomeTriggers = AthenaDevices,
             AwayTriggers = AthenaDevices,
-            MayLeaveDevicesHome = true,
+            MinimumAbsenceSeconds = 30,
             UnlockOnHomeTrigger = true,
         };
 

@@ -10,6 +10,8 @@ public class PersonWithSeveralDevicesTests : HaContextTestBase
     private readonly BinarySensorEntity _watch;
     private readonly List<string> _arrivals = [];
     private readonly List<string> _departures = [];
+    private readonly Dictionary<string, DateTime> _changedAt = [];
+    private DateTime _startedAt;
     private PersonController? _controller;
 
     public PersonWithSeveralDevicesTests()
@@ -133,6 +135,25 @@ public class PersonWithSeveralDevicesTests : HaContextTestBase
         _arrivals.Should().BeEmpty();
     }
 
+    [Fact]
+    public void DeviceLeftAtHome_Should_CountAgainOnTheNextTrip()
+    {
+        LeaveWithPhone();
+        HaContext.AdvanceTimeBySeconds(3600);
+        Appear(_phone);
+        _controller!.SetHome();
+        HaContext.SetEntityState(_presence.EntityId, "on");
+        _arrivals.Clear();
+
+        Disappear(_watch);
+        HaContext.AdvanceTimeBySeconds(30);
+        MarkAway();
+        HaContext.AdvanceTimeBySeconds(3600);
+        Appear(_watch);
+
+        _arrivals.Should().Equal(_watch.EntityId);
+    }
+
     private void StartAtHome() => Start(presence: "on", phone: "on", watch: "on");
 
     private void LeaveWithPhone()
@@ -151,6 +172,7 @@ public class PersonWithSeveralDevicesTests : HaContextTestBase
 
     private void Start(string presence, string phone, string watch)
     {
+        _startedAt = SchedulerProvider.Current.Now.UtcDateTime;
         HaContext.SetEntityState(_presence.EntityId, presence);
         HaContext.SetEntityState(_phone.EntityId, phone);
         HaContext.SetEntityState(_watch.EntityId, watch);
@@ -163,7 +185,7 @@ public class PersonWithSeveralDevicesTests : HaContextTestBase
                 ToggleLocation = new(HaContext, "button.test_toggle"),
                 HomeTriggers = [_phone, _watch],
                 AwayTriggers = [_phone, _watch],
-                MayLeaveDevicesHome = true,
+                MinimumAbsenceSeconds = 30,
                 UnlockOnHomeTrigger = true,
             },
             Mock.Of<ILogger<PersonController>>()
@@ -177,8 +199,20 @@ public class PersonWithSeveralDevicesTests : HaContextTestBase
 
     private void Appear(BinarySensorEntity device) => Change(device, "off", "on");
 
-    private void Change(BinarySensorEntity device, string from, string to) =>
-        HaContext.SimulateStateChange(device.EntityId, from, to);
+    private void Change(BinarySensorEntity device, string from, string to)
+    {
+        var now = SchedulerProvider.Current.Now.UtcDateTime;
+        var since = _changedAt.GetValueOrDefault(device.EntityId, _startedAt);
+        _changedAt[device.EntityId] = now;
+        HaContext.SetEntityState(device.EntityId, to);
+        HaContext.EmitStateChange(
+            new StateChange(
+                device,
+                new EntityState { State = from, LastChanged = since },
+                new EntityState { State = to, LastChanged = now }
+            )
+        );
+    }
 
     protected override void Dispose(bool disposing)
     {

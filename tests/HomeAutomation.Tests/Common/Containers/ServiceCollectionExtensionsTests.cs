@@ -203,7 +203,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         ShouldBe(daniel.Counter, "counter.people");
         ShouldBe(daniel.HomeTriggers, "binary_sensor.oneplus_13_ble");
         ShouldBe(daniel.AwayTriggers, "binary_sensor.oneplus_13_ble");
-        daniel.MayLeaveDevicesHome.Should().BeFalse();
+        daniel.MinimumAbsenceSeconds.Should().Be(0);
         daniel.UnlockOnHomeTrigger.Should().BeTrue();
 
         ShouldBe(athena.Presence, "input_boolean.athena_home");
@@ -212,7 +212,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         string[] devices = ["binary_sensor.iphone_17_pro_max_ble", "binary_sensor.apple_watch_ble"];
         athena.HomeTriggers.Select(e => e.EntityId).Should().Equal(devices);
         athena.AwayTriggers.Select(e => e.EntityId).Should().Equal(devices);
-        athena.MayLeaveDevicesHome.Should().BeTrue();
+        athena.MinimumAbsenceSeconds.Should().Be(30);
         athena.UnlockOnHomeTrigger.Should().BeTrue();
     }
 
