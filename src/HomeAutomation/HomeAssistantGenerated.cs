@@ -387,55 +387,15 @@ public partial class LightEntities
     ///<summary>Bathroom Motion Sensor Status LED</summary>
     public LightEntity BathroomMotionSensorStatusLed => new(_haContext, "light.bathroom_motion_sensor_status_led");
     ///<summary>Bed Lights</summary>
-    public LightEntity BedroomLights => new(_haContext, "light.bedroom_lights");
+    public LightEntity BedLights => new(_haContext, "light.bed_lights");
     ///<summary>Bed Lights </summary>
-    public LightEntity BedroomLights1 => new(_haContext, "light.bedroom_lights_1");
-    ///<summary>RGB Light Strip</summary>
-    public LightEntity KitchenLightStrip => new(_haContext, "light.kitchen_light_strip");
-    ///<summary>RGB Light Strip</summary>
-    public LightEntity KitchenLightStrip3 => new(_haContext, "light.kitchen_light_strip_3");
+    public LightEntity BedLights1 => new(_haContext, "light.bed_lights_1");
+    ///<summary>Controller RGB DF1C0D</summary>
+    public LightEntity ControllerRgbDf1c0d => new(_haContext, "light.controller_rgb_df1c0d");
     ///<summary>LG Display</summary>
     public LightEntity LgDisplay => new(_haContext, "light.lg_display");
     ///<summary>Lights</summary>
     public LightEntity Lights => new(_haContext, "light.lights");
-    ///<summary>Sala Lights + Kitchen</summary>
-    public LightEntity LivingRoomAndKitchenLights => new(_haContext, "light.living_room_and_kitchen_lights");
-    ///<summary>Sala Lights</summary>
-    public LightEntity LivingRoomLight1 => new(_haContext, "light.living_room_light_1");
-    ///<summary>Sala Lights 2</summary>
-    public LightEntity LivingRoomLight2 => new(_haContext, "light.living_room_light_2");
-    ///<summary>Sala Lights</summary>
-    public LightEntity LivingRoomLights => new(_haContext, "light.living_room_lights");
-    ///<summary>TV Backlight 3 Lite</summary>
-    public LightEntity LivingRoomTvBacklight => new(_haContext, "light.living_room_tv_backlight");
-    ///<summary>TV Backlight 3 Lite Segment 001</summary>
-    public LightEntity LivingRoomTvBacklightSegment001 => new(_haContext, "light.living_room_tv_backlight_segment_001");
-    ///<summary>TV Backlight 3 Lite Segment 002</summary>
-    public LightEntity LivingRoomTvBacklightSegment002 => new(_haContext, "light.living_room_tv_backlight_segment_002");
-    ///<summary>TV Backlight 3 Lite Segment 003</summary>
-    public LightEntity LivingRoomTvBacklightSegment003 => new(_haContext, "light.living_room_tv_backlight_segment_003");
-    ///<summary>TV Backlight 3 Lite Segment 004</summary>
-    public LightEntity LivingRoomTvBacklightSegment004 => new(_haContext, "light.living_room_tv_backlight_segment_004");
-    ///<summary>TV Backlight 3 Lite Segment 005</summary>
-    public LightEntity LivingRoomTvBacklightSegment005 => new(_haContext, "light.living_room_tv_backlight_segment_005");
-    ///<summary>TV Backlight 3 Lite Segment 006</summary>
-    public LightEntity LivingRoomTvBacklightSegment006 => new(_haContext, "light.living_room_tv_backlight_segment_006");
-    ///<summary>TV Backlight 3 Lite Segment 007</summary>
-    public LightEntity LivingRoomTvBacklightSegment007 => new(_haContext, "light.living_room_tv_backlight_segment_007");
-    ///<summary>TV Backlight 3 Lite Segment 008</summary>
-    public LightEntity LivingRoomTvBacklightSegment008 => new(_haContext, "light.living_room_tv_backlight_segment_008");
-    ///<summary>TV Backlight 3 Lite Segment 009</summary>
-    public LightEntity LivingRoomTvBacklightSegment009 => new(_haContext, "light.living_room_tv_backlight_segment_009");
-    ///<summary>TV Backlight 3 Lite Segment 010</summary>
-    public LightEntity LivingRoomTvBacklightSegment010 => new(_haContext, "light.living_room_tv_backlight_segment_010");
-    ///<summary>TV Backlight 3 Lite Segment 011</summary>
-    public LightEntity LivingRoomTvBacklightSegment011 => new(_haContext, "light.living_room_tv_backlight_segment_011");
-    ///<summary>TV Backlight 3 Lite Segment 012</summary>
-    public LightEntity LivingRoomTvBacklightSegment012 => new(_haContext, "light.living_room_tv_backlight_segment_012");
-    ///<summary>TV Backlight 3 Lite Segment 013</summary>
-    public LightEntity LivingRoomTvBacklightSegment013 => new(_haContext, "light.living_room_tv_backlight_segment_013");
-    ///<summary>TV Backlight 3 Lite Segment 014</summary>
-    public LightEntity LivingRoomTvBacklightSegment014 => new(_haContext, "light.living_room_tv_backlight_segment_014");
     ///<summary>MiPad Screen</summary>
     public LightEntity MipadScreen => new(_haContext, "light.mipad_screen");
     ///<summary>OnePlus13 Screen</summary>
@@ -444,10 +404,50 @@ public partial class LightEntities
     public LightEntity PantryLights => new(_haContext, "light.pantry_lights");
     ///<summary>Pantry Lights</summary>
     public LightEntity PantryLights3 => new(_haContext, "light.pantry_lights_3");
-    ///<summary>Controller RGB DF1C0D</summary>
-    public LightEntity PantryRgbLight => new(_haContext, "light.pantry_rgb_light");
+    ///<summary>RGB Light Strip</summary>
+    public LightEntity RgbLightStrip => new(_haContext, "light.rgb_light_strip");
+    ///<summary>RGB Light Strip</summary>
+    public LightEntity RgbLightStrip3 => new(_haContext, "light.rgb_light_strip_3");
+    ///<summary>Sala Lights</summary>
+    public LightEntity SalaLights => new(_haContext, "light.sala_lights");
+    ///<summary>Sala Lights 2</summary>
+    public LightEntity SalaLights2 => new(_haContext, "light.sala_lights_2");
+    ///<summary>Sala Lights</summary>
+    public LightEntity SalaLightsGroup => new(_haContext, "light.sala_lights_group");
+    ///<summary>Sala Lights + Kitchen</summary>
+    public LightEntity SalaLightsKitchen => new(_haContext, "light.sala_lights_kitchen");
     ///<summary>65C755 TCL Display</summary>
     public LightEntity TclDisplay => new(_haContext, "light.tcl_display");
+    ///<summary>TV Backlight 3 Lite</summary>
+    public LightEntity TvBacklight3Lite => new(_haContext, "light.tv_backlight_3_lite");
+    ///<summary>TV Backlight 3 Lite Segment 001</summary>
+    public LightEntity TvBacklight3LiteSegment001 => new(_haContext, "light.tv_backlight_3_lite_segment_001");
+    ///<summary>TV Backlight 3 Lite Segment 002</summary>
+    public LightEntity TvBacklight3LiteSegment002 => new(_haContext, "light.tv_backlight_3_lite_segment_002");
+    ///<summary>TV Backlight 3 Lite Segment 003</summary>
+    public LightEntity TvBacklight3LiteSegment003 => new(_haContext, "light.tv_backlight_3_lite_segment_003");
+    ///<summary>TV Backlight 3 Lite Segment 004</summary>
+    public LightEntity TvBacklight3LiteSegment004 => new(_haContext, "light.tv_backlight_3_lite_segment_004");
+    ///<summary>TV Backlight 3 Lite Segment 005</summary>
+    public LightEntity TvBacklight3LiteSegment005 => new(_haContext, "light.tv_backlight_3_lite_segment_005");
+    ///<summary>TV Backlight 3 Lite Segment 006</summary>
+    public LightEntity TvBacklight3LiteSegment006 => new(_haContext, "light.tv_backlight_3_lite_segment_006");
+    ///<summary>TV Backlight 3 Lite Segment 007</summary>
+    public LightEntity TvBacklight3LiteSegment007 => new(_haContext, "light.tv_backlight_3_lite_segment_007");
+    ///<summary>TV Backlight 3 Lite Segment 008</summary>
+    public LightEntity TvBacklight3LiteSegment008 => new(_haContext, "light.tv_backlight_3_lite_segment_008");
+    ///<summary>TV Backlight 3 Lite Segment 009</summary>
+    public LightEntity TvBacklight3LiteSegment009 => new(_haContext, "light.tv_backlight_3_lite_segment_009");
+    ///<summary>TV Backlight 3 Lite Segment 010</summary>
+    public LightEntity TvBacklight3LiteSegment010 => new(_haContext, "light.tv_backlight_3_lite_segment_010");
+    ///<summary>TV Backlight 3 Lite Segment 011</summary>
+    public LightEntity TvBacklight3LiteSegment011 => new(_haContext, "light.tv_backlight_3_lite_segment_011");
+    ///<summary>TV Backlight 3 Lite Segment 012</summary>
+    public LightEntity TvBacklight3LiteSegment012 => new(_haContext, "light.tv_backlight_3_lite_segment_012");
+    ///<summary>TV Backlight 3 Lite Segment 013</summary>
+    public LightEntity TvBacklight3LiteSegment013 => new(_haContext, "light.tv_backlight_3_lite_segment_013");
+    ///<summary>TV Backlight 3 Lite Segment 014</summary>
+    public LightEntity TvBacklight3LiteSegment014 => new(_haContext, "light.tv_backlight_3_lite_segment_014");
     ///<summary>Desk Motion Sensor Status LED</summary>
     public LightEntity ZEsp32C61StatusLed2 => new(_haContext, "light.z_esp32_c6_1_status_led_2");
     ///<summary>Pantry Motion Sensor Status LED</summary>
@@ -464,20 +464,18 @@ public partial class MediaPlayerEntities
 
     /// <summary>Enumerates all media_player entities currently registered (at runtime) in Home Assistant as MediaPlayerEntity</summary>
     public IEnumerable<MediaPlayerEntity> EnumerateAll() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("media_player.")).Select(e => new MediaPlayerEntity(e));
-    ///<summary>LG TV</summary>
-    public MediaPlayerEntity DeskLgTv => new(_haContext, "media_player.desk_lg_tv");
-    ///<summary>[LG] webOS TV OLED42C4PSA</summary>
-    public MediaPlayerEntity DeskLgTvCast => new(_haContext, "media_player.desk_lg_tv_cast");
-    ///<summary>LG webOS TV FE94</summary>
-    public MediaPlayerEntity DeskLgTvHomekit => new(_haContext, "media_player.desk_lg_tv_homekit");
-    ///<summary>LG webOS Smart TV</summary>
-    public MediaPlayerEntity DeskLgTvWebos => new(_haContext, "media_player.desk_lg_tv_webos");
-    ///<summary>TCL TV</summary>
-    public MediaPlayerEntity LivingRoomTclTv => new(_haContext, "media_player.living_room_tcl_tv");
-    ///<summary>ADB 65C755</summary>
-    public MediaPlayerEntity LivingRoomTclTvAdb => new(_haContext, "media_player.living_room_tcl_tv_adb");
     ///<summary>65C755 Television</summary>
-    public MediaPlayerEntity LivingRoomTclTvHomekit => new(_haContext, "media_player.living_room_tcl_tv_homekit");
+    public MediaPlayerEntity _65c755Television => new(_haContext, "media_player.65c755_television");
+    ///<summary>ADB 65C755</summary>
+    public MediaPlayerEntity Adb65c755 => new(_haContext, "media_player.adb_65c755");
+    ///<summary>LG TV</summary>
+    public MediaPlayerEntity LgTv => new(_haContext, "media_player.lg_tv");
+    ///<summary>LG webOS Smart TV</summary>
+    public MediaPlayerEntity LgWebosSmartTv => new(_haContext, "media_player.lg_webos_smart_tv");
+    ///<summary>LG webOS TV FE94</summary>
+    public MediaPlayerEntity LgWebosTvFe94 => new(_haContext, "media_player.lg_webos_tv_fe94");
+    ///<summary>[LG] webOS TV OLED42C4PSA</summary>
+    public MediaPlayerEntity LgWebosTvOled42c4psa => new(_haContext, "media_player.lg_webos_tv_oled42c4psa");
     ///<summary>Living Room TV</summary>
     public MediaPlayerEntity LivingRoomTv => new(_haContext, "media_player.living_room_tv");
     ///<summary>Living Room TV</summary>
@@ -494,6 +492,8 @@ public partial class MediaPlayerEntities
     public MediaPlayerEntity Projector2 => new(_haContext, "media_player.projector_2");
     ///<summary>Tapo Camera</summary>
     public MediaPlayerEntity TapoCamera => new(_haContext, "media_player.tapo_camera");
+    ///<summary>TCL TV</summary>
+    public MediaPlayerEntity Tcl65c755 => new(_haContext, "media_player.tcl65c755");
     ///<summary>Xiaomi TV Box</summary>
     public MediaPlayerEntity XiaomiTvBox => new(_haContext, "media_player.xiaomi_tv_box");
 }
@@ -556,6 +556,8 @@ public partial class BinarySensorEntities
 
     /// <summary>Enumerates all binary_sensor entities currently registered (at runtime) in Home Assistant as BinarySensorEntity</summary>
     public IEnumerable<BinarySensorEntity> EnumerateAll() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("binary_sensor.")).Select(e => new BinarySensorEntity(e));
+    ///<summary>8.8.8.8</summary>
+    public BinarySensorEntity _8888 => new(_haContext, "binary_sensor.8_8_8_8");
     ///<summary>AdGuard Home Running</summary>
     public BinarySensorEntity AdguardHomeRunning => new(_haContext, "binary_sensor.adguard_home_running");
     ///<summary>Apple Watch BLE</summary>
@@ -572,22 +574,10 @@ public partial class BinarySensorEntities
     public BinarySensorEntity BathroomMotionSensorOccupancy => new(_haContext, "binary_sensor.bathroom_motion_sensor_occupancy");
     ///<summary>Bathroom Presence Sensors</summary>
     public BinarySensorEntity BathroomPresenceSensors => new(_haContext, "binary_sensor.bathroom_presence_sensors");
-    ///<summary>Smart Plug 4 Sonoff S31 Button</summary>
-    public BinarySensorEntity BedroomAcPlugButton => new(_haContext, "binary_sensor.bedroom_ac_plug_button");
-    ///<summary>Smart Plug 4 Power Exceeds Threshold</summary>
-    public BinarySensorEntity BedroomAcPlugPowerExceedsThreshold => new(_haContext, "binary_sensor.bedroom_ac_plug_power_exceeds_threshold");
-    ///<summary>Smart Plug 4 Sonoff S31 Status</summary>
-    public BinarySensorEntity BedroomAcPlugStatus => new(_haContext, "binary_sensor.bedroom_ac_plug_status");
-    ///<summary>Zigbee Contact Sensor (Bedroom) Door</summary>
-    public BinarySensorEntity BedroomDoor => new(_haContext, "binary_sensor.bedroom_door");
-    ///<summary>Zigbee Contact Sensor (Bedroom) Battery</summary>
-    public BinarySensorEntity BedroomDoorSensorBatteryLow => new(_haContext, "binary_sensor.bedroom_door_sensor_battery_low");
-    ///<summary>Zigbee Contact Sensor (Bedroom) Tamper</summary>
-    public BinarySensorEntity BedroomDoorSensorTamper => new(_haContext, "binary_sensor.bedroom_door_sensor_tamper");
     ///<summary>Bed Lights  Cloud connection</summary>
-    public BinarySensorEntity BedroomLightsCloudConnection => new(_haContext, "binary_sensor.bedroom_lights_cloud_connection");
+    public BinarySensorEntity BedLightsCloudConnection => new(_haContext, "binary_sensor.bed_lights_cloud_connection");
     ///<summary>Bed Lights  Overheated</summary>
-    public BinarySensorEntity BedroomLightsOverheated => new(_haContext, "binary_sensor.bedroom_lights_overheated");
+    public BinarySensorEntity BedLightsOverheated => new(_haContext, "binary_sensor.bed_lights_overheated");
     ///<summary>Bedroom Motion Sensor Occupancy</summary>
     public BinarySensorEntity BedroomMotionSensorOccupancy => new(_haContext, "binary_sensor.bedroom_motion_sensor_occupancy");
     ///<summary>Bedroom Motion Sensor On Scale</summary>
@@ -616,6 +606,10 @@ public partial class BinarySensorEntities
     public BinarySensorEntity BudgetbakersWalletMeralcoArchived => new(_haContext, "binary_sensor.budgetbakers_wallet_meralco_archived");
     ///<summary>BudgetBakers Wallet Metrobank Archived</summary>
     public BinarySensorEntity BudgetbakersWalletMetrobankArchived => new(_haContext, "binary_sensor.budgetbakers_wallet_metrobank_archived");
+    ///<summary>Zigbee Contact Sensor (Bedroom) Door</summary>
+    public BinarySensorEntity ContactSensorDoor => new(_haContext, "binary_sensor.contact_sensor_door");
+    ///<summary>Bedroom Door</summary>
+    public BinarySensorEntity ContactSensorDoorTmp => new(_haContext, "binary_sensor.contact_sensor_door_tmp");
     ///<summary>Daniel Home</summary>
     public BinarySensorEntity DanielHome => new(_haContext, "binary_sensor.daniel_home");
     ///<summary>DANIEL-PC Network status</summary>
@@ -624,12 +618,6 @@ public partial class BinarySensorEntities
     public BinarySensorEntity DanielPcSshStatus => new(_haContext, "binary_sensor.daniel_pc_ssh_status");
     ///<summary>Desk Motion Sensor Occupancy</summary>
     public BinarySensorEntity DeskMotionSensorOccupancy => new(_haContext, "binary_sensor.desk_motion_sensor_occupancy");
-    ///<summary>Smart Plug 1 Sonoff S31 Button</summary>
-    public BinarySensorEntity DeskPcPlugButton => new(_haContext, "binary_sensor.desk_pc_plug_button");
-    ///<summary>Smart Plug 1 Power Exceeds Threshold</summary>
-    public BinarySensorEntity DeskPcPlugPowerExceedsThreshold => new(_haContext, "binary_sensor.desk_pc_plug_power_exceeds_threshold");
-    ///<summary>Smart Plug 1 Sonoff S31 Status</summary>
-    public BinarySensorEntity DeskPcPlugStatus => new(_haContext, "binary_sensor.desk_pc_plug_status");
     ///<summary>Front Door Wrapper</summary>
     public BinarySensorEntity DoorWrapper => new(_haContext, "binary_sensor.door_wrapper");
     ///<summary>ESPHome Device Builder Running</summary>
@@ -652,22 +640,10 @@ public partial class BinarySensorEntities
     public BinarySensorEntity HygrometerTamper => new(_haContext, "binary_sensor.hygrometer_tamper");
     ///<summary>8.8.8.8 Internet</summary>
     public BinarySensorEntity Internet => new(_haContext, "binary_sensor.internet");
-    ///<summary>8.8.8.8</summary>
-    public BinarySensorEntity InternetPing => new(_haContext, "binary_sensor.internet_ping");
     ///<summary>IPhone 17 Pro Max BLE</summary>
     public BinarySensorEntity Iphone17ProMaxBle => new(_haContext, "binary_sensor.iphone_17_pro_max_ble");
     ///<summary>Aenics iPhone Focus</summary>
     public BinarySensorEntity IphoneFocus => new(_haContext, "binary_sensor.iphone_focus");
-    ///<summary>Smart Plug 3 Sonoff S31 Button</summary>
-    public BinarySensorEntity KitchenInductionCookerPlugButton => new(_haContext, "binary_sensor.kitchen_induction_cooker_plug_button");
-    ///<summary>Smart Plug 3 Power Exceeds Threshold</summary>
-    public BinarySensorEntity KitchenInductionCookerPlugPowerExceedsThreshold => new(_haContext, "binary_sensor.kitchen_induction_cooker_plug_power_exceeds_threshold");
-    ///<summary>Smart Plug 3 Sonoff S31 Status</summary>
-    public BinarySensorEntity KitchenInductionCookerPlugStatus => new(_haContext, "binary_sensor.kitchen_induction_cooker_plug_status");
-    ///<summary>RGB Light Strip Cloud connection</summary>
-    public BinarySensorEntity KitchenLightStripCloudConnection => new(_haContext, "binary_sensor.kitchen_light_strip_cloud_connection");
-    ///<summary>RGB Light Strip Overheated</summary>
-    public BinarySensorEntity KitchenLightStripOverheated => new(_haContext, "binary_sensor.kitchen_light_strip_overheated");
     ///<summary>Kitchen Motion Sensor Occupancy</summary>
     public BinarySensorEntity KitchenMotionSensorOccupancy => new(_haContext, "binary_sensor.kitchen_motion_sensor_occupancy");
     ///<summary>Kitchen Motion Sensors</summary>
@@ -680,16 +656,6 @@ public partial class BinarySensorEntities
     public BinarySensorEntity KrzlKioskScreensaver => new(_haContext, "binary_sensor.krzl_kiosk_screensaver");
     ///<summary>Front Door Batteries Charging</summary>
     public BinarySensorEntity LivingRoomFrontDoorBatteriesCharging => new(_haContext, "binary_sensor.living_room_front_door_batteries_charging");
-    ///<summary>Sala Lights Cloud connection</summary>
-    public BinarySensorEntity LivingRoomLight1CloudConnection => new(_haContext, "binary_sensor.living_room_light_1_cloud_connection");
-    ///<summary>Sala Lights Overheated</summary>
-    public BinarySensorEntity LivingRoomLight1Overheated => new(_haContext, "binary_sensor.living_room_light_1_overheated");
-    ///<summary>Sala Lights 2 Cloud connection</summary>
-    public BinarySensorEntity LivingRoomLight2CloudConnection => new(_haContext, "binary_sensor.living_room_light_2_cloud_connection");
-    ///<summary>Sala Lights 2 Overheated</summary>
-    public BinarySensorEntity LivingRoomLight2Overheated => new(_haContext, "binary_sensor.living_room_light_2_overheated");
-    ///<summary>Sala Motion Sensor Occupancy</summary>
-    public BinarySensorEntity LivingRoomMotionSensorOccupancy => new(_haContext, "binary_sensor.living_room_motion_sensor_occupancy");
     ///<summary>Living Room Presence Sensors</summary>
     public BinarySensorEntity LivingRoomPresenceSensors => new(_haContext, "binary_sensor.living_room_presence_sensors");
     ///<summary>Matter Server Running</summary>
@@ -708,6 +674,10 @@ public partial class BinarySensorEntities
     public BinarySensorEntity MipadEsphomeRedmiWatch5Active7e31Presence => new(_haContext, "binary_sensor.mipad_esphome_redmi_watch_5_active_7e31_presence");
     ///<summary>Mipad Esphome Server Status</summary>
     public BinarySensorEntity MipadEsphomeServerStatus => new(_haContext, "binary_sensor.mipad_esphome_server_status");
+    ///<summary>OnePlus 13 BLE</summary>
+    public BinarySensorEntity Oneplus13Ble => new(_haContext, "binary_sensor.oneplus_13_ble");
+    ///<summary>OnePlus 13</summary>
+    public BinarySensorEntity Oneplus13Wifi => new(_haContext, "binary_sensor.oneplus_13_wifi");
     ///<summary>OnePlus13</summary>
     public BinarySensorEntity Oneplus13 => new(_haContext, "binary_sensor.oneplus13");
     ///<summary>OnePlus13 Browser charging</summary>
@@ -716,28 +686,60 @@ public partial class BinarySensorEntities
     public BinarySensorEntity Oneplus13BrowserDarkMode => new(_haContext, "binary_sensor.oneplus13_browser_dark_mode");
     ///<summary>OnePlus13 Browser FullyKiosk</summary>
     public BinarySensorEntity Oneplus13BrowserFullykiosk => new(_haContext, "binary_sensor.oneplus13_browser_fullykiosk");
-    ///<summary>OnePlus 13 BLE</summary>
-    public BinarySensorEntity Oneplus13Ble => new(_haContext, "binary_sensor.oneplus_13_ble");
-    ///<summary>OnePlus 13</summary>
-    public BinarySensorEntity Oneplus13Wifi => new(_haContext, "binary_sensor.oneplus_13_wifi");
     ///<summary>Pantry Lights Cloud connection</summary>
     public BinarySensorEntity PantryLightsCloudConnection => new(_haContext, "binary_sensor.pantry_lights_cloud_connection");
     ///<summary>Pantry Lights Overheated</summary>
     public BinarySensorEntity PantryLightsOverheated => new(_haContext, "binary_sensor.pantry_lights_overheated");
+    ///<summary>Mi Body Composition Scale (B3E1) Stabilized</summary>
+    public BinarySensorEntity PantryMiBodyCompositionScaleB3e1Stabilized => new(_haContext, "binary_sensor.pantry_mi_body_composition_scale_b3e1_stabilized");
     ///<summary>Pantry Motion Sensor Occupancy</summary>
     public BinarySensorEntity PantryMotionSensorOccupancy => new(_haContext, "binary_sensor.pantry_motion_sensor_occupancy");
     ///<summary>Pantry Presence Sensors</summary>
     public BinarySensorEntity PantryMotionSensors => new(_haContext, "binary_sensor.pantry_motion_sensors");
-    ///<summary>Mi Body Composition Scale (B3E1) Stabilized</summary>
-    public BinarySensorEntity PantryScaleStabilized => new(_haContext, "binary_sensor.pantry_scale_stabilized");
-    ///<summary>Smart Plug 2 Sonoff S31 Button</summary>
-    public BinarySensorEntity PantryWashingMachinePlugButton => new(_haContext, "binary_sensor.pantry_washing_machine_plug_button");
+    ///<summary>RGB Light Strip Cloud connection</summary>
+    public BinarySensorEntity RgbLightStripCloudConnection => new(_haContext, "binary_sensor.rgb_light_strip_cloud_connection");
+    ///<summary>RGB Light Strip Overheated</summary>
+    public BinarySensorEntity RgbLightStripOverheated => new(_haContext, "binary_sensor.rgb_light_strip_overheated");
+    ///<summary>Sala Lights 2 Cloud connection</summary>
+    public BinarySensorEntity SalaLights2CloudConnection => new(_haContext, "binary_sensor.sala_lights_2_cloud_connection");
+    ///<summary>Sala Lights 2 Overheated</summary>
+    public BinarySensorEntity SalaLights2Overheated => new(_haContext, "binary_sensor.sala_lights_2_overheated");
+    ///<summary>Sala Lights Cloud connection</summary>
+    public BinarySensorEntity SalaLightsCloudConnection => new(_haContext, "binary_sensor.sala_lights_cloud_connection");
+    ///<summary>Sala Lights Overheated</summary>
+    public BinarySensorEntity SalaLightsOverheated => new(_haContext, "binary_sensor.sala_lights_overheated");
+    ///<summary>Sala Motion Sensor Occupancy</summary>
+    public BinarySensorEntity SalaMotionSensorOccupancy => new(_haContext, "binary_sensor.sala_motion_sensor_occupancy");
+    ///<summary>Smart Plug 1 Power Exceeds Threshold</summary>
+    public BinarySensorEntity SmartPlug1PowerExceedsThreshold => new(_haContext, "binary_sensor.smart_plug_1_power_exceeds_threshold");
+    ///<summary>Smart Plug 1 Sonoff S31 Button</summary>
+    public BinarySensorEntity SmartPlug1SonoffS31Button => new(_haContext, "binary_sensor.smart_plug_1_sonoff_s31_button");
+    ///<summary>Smart Plug 1 Sonoff S31 Status</summary>
+    public BinarySensorEntity SmartPlug1SonoffS31Status => new(_haContext, "binary_sensor.smart_plug_1_sonoff_s31_status");
     ///<summary>Smart Plug 2 Power Exceeds Threshold</summary>
-    public BinarySensorEntity PantryWashingMachinePlugPowerExceedsThreshold => new(_haContext, "binary_sensor.pantry_washing_machine_plug_power_exceeds_threshold");
+    public BinarySensorEntity SmartPlug2PowerExceedsThreshold => new(_haContext, "binary_sensor.smart_plug_2_power_exceeds_threshold");
+    ///<summary>Smart Plug 2 Sonoff S31 Button</summary>
+    public BinarySensorEntity SmartPlug2SonoffS31Button => new(_haContext, "binary_sensor.smart_plug_2_sonoff_s31_button");
     ///<summary>Smart Plug 2 Sonoff S31 Status</summary>
-    public BinarySensorEntity PantryWashingMachinePlugStatus => new(_haContext, "binary_sensor.pantry_washing_machine_plug_status");
+    public BinarySensorEntity SmartPlug2SonoffS31Status => new(_haContext, "binary_sensor.smart_plug_2_sonoff_s31_status");
+    ///<summary>Smart Plug 3 Power Exceeds Threshold</summary>
+    public BinarySensorEntity SmartPlug3PowerExceedsThreshold => new(_haContext, "binary_sensor.smart_plug_3_power_exceeds_threshold");
+    ///<summary>Smart Plug 3 Sonoff S31 Button</summary>
+    public BinarySensorEntity SmartPlug3SonoffS31Button => new(_haContext, "binary_sensor.smart_plug_3_sonoff_s31_button");
+    ///<summary>Smart Plug 3 Sonoff S31 Status</summary>
+    public BinarySensorEntity SmartPlug3SonoffS31Status => new(_haContext, "binary_sensor.smart_plug_3_sonoff_s31_status");
+    ///<summary>Smart Plug 4 Power Exceeds Threshold</summary>
+    public BinarySensorEntity SmartPlug4PowerExceedsThreshold => new(_haContext, "binary_sensor.smart_plug_4_power_exceeds_threshold");
+    ///<summary>Smart Plug 4 Sonoff S31 Button</summary>
+    public BinarySensorEntity SmartPlug4SonoffS31Button => new(_haContext, "binary_sensor.smart_plug_4_sonoff_s31_button");
+    ///<summary>Smart Plug 4 Sonoff S31 Status</summary>
+    public BinarySensorEntity SmartPlug4SonoffS31Status => new(_haContext, "binary_sensor.smart_plug_4_sonoff_s31_status");
     ///<summary>Sun Solar rising</summary>
     public BinarySensorEntity SunSolarRising => new(_haContext, "binary_sensor.sun_solar_rising");
+    ///<summary>Zigbee Contact Sensor (Bedroom) Battery</summary>
+    public BinarySensorEntity ZigbeeContactSensorBedroomBatteryLow => new(_haContext, "binary_sensor.zigbee_contact_sensor_bedroom_battery_low");
+    ///<summary>Zigbee Contact Sensor (Bedroom) Tamper</summary>
+    public BinarySensorEntity ZigbeeContactSensorBedroomTamper => new(_haContext, "binary_sensor.zigbee_contact_sensor_bedroom_tamper");
     ///<summary>Zigbee2MQTT Bridge Connection state</summary>
     public BinarySensorEntity Zigbee2mqttBridgeConnectionState => new(_haContext, "binary_sensor.zigbee2mqtt_bridge_connection_state");
 }
@@ -752,6 +754,8 @@ public partial class ButtonEntities
 
     /// <summary>Enumerates all button entities currently registered (at runtime) in Home Assistant as ButtonEntity</summary>
     public IEnumerable<ButtonEntity> EnumerateAll() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("button.")).Select(e => new ButtonEntity(e));
+    ///<summary>65C755 Identify</summary>
+    public ButtonEntity _65c755Identify2 => new(_haContext, "button.65c755_identify_2");
     ///<summary>AC Fan Mode Toggle</summary>
     public ButtonEntity AcFanModeToggle => new(_haContext, "button.ac_fan_mode_toggle");
     ///<summary>Launch App</summary>
@@ -764,10 +768,10 @@ public partial class ButtonEntities
     public ButtonEntity BathroomMotionSensorManualClear => new(_haContext, "button.bathroom_motion_sensor_manual_clear");
     ///<summary>Bathroom Motion Sensor query params</summary>
     public ButtonEntity BathroomMotionSensorQueryParams => new(_haContext, "button.bathroom_motion_sensor_query_params");
-    ///<summary>Bathroom Motion Sensor Restart ESP32</summary>
-    public ButtonEntity BathroomMotionSensorRestartEsp32 => new(_haContext, "button.bathroom_motion_sensor_restart_esp32");
     ///<summary>Bathroom Motion Sensor Restart Radar</summary>
     public ButtonEntity BathroomMotionSensorRestartRadar => new(_haContext, "button.bathroom_motion_sensor_restart_radar");
+    ///<summary>Bathroom Motion Sensor Restart ESP32</summary>
+    public ButtonEntity BathroomMotionSensorRestartEsp32 => new(_haContext, "button.bathroom_motion_sensor_restart_esp32");
     ///<summary>Bedroom Motion Sensor factory reset</summary>
     public ButtonEntity BedroomMotionSensorFactoryReset => new(_haContext, "button.bedroom_motion_sensor_factory_reset");
     ///<summary>Launch App</summary>
@@ -776,12 +780,16 @@ public partial class ButtonEntities
     public ButtonEntity BedroomMotionSensorManualClear => new(_haContext, "button.bedroom_motion_sensor_manual_clear");
     ///<summary>Bedroom Motion Sensor query params</summary>
     public ButtonEntity BedroomMotionSensorQueryParams => new(_haContext, "button.bedroom_motion_sensor_query_params");
-    ///<summary>Bedroom Motion Sensor Restart ESP32</summary>
-    public ButtonEntity BedroomMotionSensorRestartEsp32 => new(_haContext, "button.bedroom_motion_sensor_restart_esp32");
     ///<summary>Bedroom Motion Sensor Restart Radar</summary>
     public ButtonEntity BedroomMotionSensorRestartRadar => new(_haContext, "button.bedroom_motion_sensor_restart_radar");
+    ///<summary>Bedroom Motion Sensor Restart ESP32</summary>
+    public ButtonEntity BedroomMotionSensorRestartEsp32 => new(_haContext, "button.bedroom_motion_sensor_restart_esp32");
     ///<summary>BudgetBakers Wallet BudgetBakers Wallet Sync Now</summary>
     public ButtonEntity BudgetbakersWalletBudgetbakersWalletSyncNow => new(_haContext, "button.budgetbakers_wallet_budgetbakers_wallet_sync_now");
+    ///<summary>Controller RGB DF1C0D Restart</summary>
+    public ButtonEntity ControllerRgbDf1c0dRestart => new(_haContext, "button.controller_rgb_df1c0d_restart");
+    ///<summary>Controller RGB DF1C0D Unpair remotes</summary>
+    public ButtonEntity ControllerRgbDf1c0dUnpairRemotes => new(_haContext, "button.controller_rgb_df1c0d_unpair_remotes");
     ///<summary>DANIEL-PC_hass-agent DANIEL-PC_Big_Picture_Mode</summary>
     public ButtonEntity DanielPcHassAgentBigPictureMode => new(_haContext, "button.daniel_pc_hass_agent_big_picture_mode");
     ///<summary>DANIEL-PC_hass-agent DANIEL-PC_Display_Monitor</summary>
@@ -806,10 +814,6 @@ public partial class ButtonEntities
     public ButtonEntity DanielPcPower => new(_haContext, "button.daniel_pc_power");
     ///<summary>DANIEL-PC Restart</summary>
     public ButtonEntity DanielPcRestart => new(_haContext, "button.daniel_pc_restart");
-    ///<summary>LG webOS TV FE94 Identify</summary>
-    public ButtonEntity DeskLgTvHomekitIdentify => new(_haContext, "button.desk_lg_tv_homekit_identify");
-    ///<summary>Launch App</summary>
-    public ButtonEntity DeskLgTvLaunchApp => new(_haContext, "button.desk_lg_tv_launch_app");
     ///<summary>Desk Motion Sensor factory reset</summary>
     public ButtonEntity DeskMotionSensorFactoryReset => new(_haContext, "button.desk_motion_sensor_factory_reset");
     ///<summary>Launch App</summary>
@@ -818,10 +822,10 @@ public partial class ButtonEntities
     public ButtonEntity DeskMotionSensorManualClear => new(_haContext, "button.desk_motion_sensor_manual_clear");
     ///<summary>Desk Motion Sensor query params</summary>
     public ButtonEntity DeskMotionSensorQueryParams => new(_haContext, "button.desk_motion_sensor_query_params");
-    ///<summary>Desk Motion Sensor Restart ESP32</summary>
-    public ButtonEntity DeskMotionSensorRestartEsp32 => new(_haContext, "button.desk_motion_sensor_restart_esp32");
     ///<summary>Desk Motion Sensor Restart Radar</summary>
     public ButtonEntity DeskMotionSensorRestartRadar => new(_haContext, "button.desk_motion_sensor_restart_radar");
+    ///<summary>Desk Motion Sensor Restart ESP32</summary>
+    public ButtonEntity DeskMotionSensorRestartEsp32 => new(_haContext, "button.desk_motion_sensor_restart_esp32");
     ///<summary>Front Door Wake</summary>
     public ButtonEntity FrontDoorWake => new(_haContext, "button.front_door_wake");
     ///<summary>Google Home Synchronize devices</summary>
@@ -836,44 +840,20 @@ public partial class ButtonEntities
     public ButtonEntity IgnoreAllIssues => new(_haContext, "button.ignore_all_issues");
     ///<summary>Induction</summary>
     public ButtonEntity InductionCookerPower => new(_haContext, "button.induction_cooker_power");
-    ///<summary>RGB Light Strip Restart</summary>
-    public ButtonEntity KitchenLightStripRestart => new(_haContext, "button.kitchen_light_strip_restart");
     ///<summary>Launch App</summary>
     public ButtonEntity KitchenMotionSensorLaunchApp => new(_haContext, "button.kitchen_motion_sensor_launch_app");
     ///<summary>Kitchen Motion Sensor Manual Clear</summary>
     public ButtonEntity KitchenMotionSensorManualClear => new(_haContext, "button.kitchen_motion_sensor_manual_clear");
     ///<summary>Kitchen Motion Sensor query params</summary>
     public ButtonEntity KitchenMotionSensorQueryParams => new(_haContext, "button.kitchen_motion_sensor_query_params");
-    ///<summary>Kitchen Motion Sensor Restart ESP32</summary>
-    public ButtonEntity KitchenMotionSensorRestartEsp32 => new(_haContext, "button.kitchen_motion_sensor_restart_esp32");
     ///<summary>Kitchen Motion Sensor Restart Radar</summary>
     public ButtonEntity KitchenMotionSensorRestartRadar => new(_haContext, "button.kitchen_motion_sensor_restart_radar");
-    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Pause</summary>
-    public ButtonEntity LivingRoomAirFryerPause => new(_haContext, "button.living_room_air_fryer_pause");
-    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Start Program</summary>
-    public ButtonEntity LivingRoomAirFryerStartProgram => new(_haContext, "button.living_room_air_fryer_start_program");
-    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Stop Program</summary>
-    public ButtonEntity LivingRoomAirFryerStopProgram => new(_haContext, "button.living_room_air_fryer_stop_program");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Reset Filter Life</summary>
-    public ButtonEntity LivingRoomAirPurifierResetFilterLife => new(_haContext, "button.living_room_air_purifier_reset_filter_life");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Toggle</summary>
-    public ButtonEntity LivingRoomAirPurifierToggle => new(_haContext, "button.living_room_air_purifier_toggle");
+    ///<summary>Kitchen Motion Sensor Restart ESP32</summary>
+    public ButtonEntity KitchenMotionSensorRestartEsp32 => new(_haContext, "button.kitchen_motion_sensor_restart_esp32");
     ///<summary>Launch App</summary>
-    public ButtonEntity LivingRoomMotionSensorLaunchApp => new(_haContext, "button.living_room_motion_sensor_launch_app");
-    ///<summary>Sala Motion Sensor Manual Clear</summary>
-    public ButtonEntity LivingRoomMotionSensorManualClear => new(_haContext, "button.living_room_motion_sensor_manual_clear");
-    ///<summary>Sala Motion Sensor query params</summary>
-    public ButtonEntity LivingRoomMotionSensorQueryParams => new(_haContext, "button.living_room_motion_sensor_query_params");
-    ///<summary>Sala Motion Sensor Restart ESP32</summary>
-    public ButtonEntity LivingRoomMotionSensorRestartEsp32 => new(_haContext, "button.living_room_motion_sensor_restart_esp32");
-    ///<summary>Sala Motion Sensor Restart Radar</summary>
-    public ButtonEntity LivingRoomMotionSensorRestartRadar => new(_haContext, "button.living_room_motion_sensor_restart_radar");
-    ///<summary>65C755 Identify</summary>
-    public ButtonEntity LivingRoomTclTvIdentify => new(_haContext, "button.living_room_tcl_tv_identify");
-    ///<summary>Launch App</summary>
-    public ButtonEntity LivingRoomTvBacklightLaunchApp => new(_haContext, "button.living_room_tv_backlight_launch_app");
-    ///<summary>TV Backlight 3 Lite Request Platform API State</summary>
-    public ButtonEntity LivingRoomTvBacklightRequestPlatformApiState => new(_haContext, "button.living_room_tv_backlight_request_platform_api_state");
+    public ButtonEntity LgWebosSmartTvLaunchApp => new(_haContext, "button.lg_webos_smart_tv_launch_app");
+    ///<summary>LG webOS TV FE94 Identify</summary>
+    public ButtonEntity LgWebosTvFe94Identify => new(_haContext, "button.lg_webos_tv_fe94_identify");
     ///<summary>Manual Tracker Button Athena</summary>
     public ButtonEntity ManualTrackerButtonAthena => new(_haContext, "button.manual_tracker_button_athena");
     ///<summary>Manual Tracker Button Daniel</summary>
@@ -904,20 +884,42 @@ public partial class ButtonEntities
     public ButtonEntity PantryMotionSensorManualClear => new(_haContext, "button.pantry_motion_sensor_manual_clear");
     ///<summary>Pantry Motion Sensor query params</summary>
     public ButtonEntity PantryMotionSensorQueryParams => new(_haContext, "button.pantry_motion_sensor_query_params");
-    ///<summary>Pantry Motion Sensor Restart ESP32</summary>
-    public ButtonEntity PantryMotionSensorRestartEsp32 => new(_haContext, "button.pantry_motion_sensor_restart_esp32");
     ///<summary>Pantry Motion Sensor Restart Radar</summary>
     public ButtonEntity PantryMotionSensorRestartRadar => new(_haContext, "button.pantry_motion_sensor_restart_radar");
-    ///<summary>Controller RGB DF1C0D Restart</summary>
-    public ButtonEntity PantryRgbLightRestart => new(_haContext, "button.pantry_rgb_light_restart");
-    ///<summary>Controller RGB DF1C0D Unpair remotes</summary>
-    public ButtonEntity PantryRgbLightUnpairRemotes => new(_haContext, "button.pantry_rgb_light_unpair_remotes");
+    ///<summary>Pantry Motion Sensor Restart ESP32</summary>
+    public ButtonEntity PantryMotionSensorRestartEsp32 => new(_haContext, "button.pantry_motion_sensor_restart_esp32");
     ///<summary>Restart ESP 32</summary>
     public ButtonEntity RestartEsp32 => new(_haContext, "button.restart_esp_32");
+    ///<summary>RGB Light Strip Restart</summary>
+    public ButtonEntity RgbLightStripRestart => new(_haContext, "button.rgb_light_strip_restart");
+    ///<summary>Launch App</summary>
+    public ButtonEntity SalaMotionSensorLaunchApp => new(_haContext, "button.sala_motion_sensor_launch_app");
+    ///<summary>Sala Motion Sensor Manual Clear</summary>
+    public ButtonEntity SalaMotionSensorManualClear => new(_haContext, "button.sala_motion_sensor_manual_clear");
+    ///<summary>Sala Motion Sensor query params</summary>
+    public ButtonEntity SalaMotionSensorQueryParams => new(_haContext, "button.sala_motion_sensor_query_params");
+    ///<summary>Sala Motion Sensor Restart Radar</summary>
+    public ButtonEntity SalaMotionSensorRestartRadar => new(_haContext, "button.sala_motion_sensor_restart_radar");
+    ///<summary>Sala Motion Sensor Restart ESP32</summary>
+    public ButtonEntity SalaMotionSensorRestartEsp32 => new(_haContext, "button.sala_motion_sensor_restart_esp32");
+    ///<summary>Launch App</summary>
+    public ButtonEntity TvBacklight3LiteLaunchApp => new(_haContext, "button.tv_backlight_3_lite_launch_app");
+    ///<summary>TV Backlight 3 Lite Request Platform API State</summary>
+    public ButtonEntity TvBacklight3LiteRequestPlatformApiState => new(_haContext, "button.tv_backlight_3_lite_request_platform_api_state");
     ///<summary>Repairs Unignore all</summary>
     public ButtonEntity UnignoreAllIssues => new(_haContext, "button.unignore_all_issues");
     ///<summary>Watchman Create Report File</summary>
     public ButtonEntity WatchmanCreateReportFile => new(_haContext, "button.watchman_create_report_file");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Reset Filter Life</summary>
+    public ButtonEntity XiaomiSg753990712Cpa4ResetFilterLifeA41 => new(_haContext, "button.xiaomi_sg_753990712_cpa4_reset_filter_life_a_4_1");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Toggle</summary>
+    public ButtonEntity XiaomiSg753990712Cpa4ToggleA21 => new(_haContext, "button.xiaomi_sg_753990712_cpa4_toggle_a_2_1");
+    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Pause</summary>
+    public ButtonEntity XiaomiSmartAirFryerPro4lAirFryerPause => new(_haContext, "button.xiaomi_smart_air_fryer_pro_4l_air_fryer_pause");
+    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Start Program</summary>
+    public ButtonEntity XiaomiSmartAirFryerPro4lAirFryerStartProgram => new(_haContext, "button.xiaomi_smart_air_fryer_pro_4l_air_fryer_start_program");
+    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Stop Program</summary>
+    public ButtonEntity XiaomiSmartAirFryerPro4lAirFryerStopProgram => new(_haContext, "button.xiaomi_smart_air_fryer_pro_4l_air_fryer_stop_program");
     ///<summary>Zigbee2MQTT Bridge Restart</summary>
     public ButtonEntity Zigbee2mqttBridgeRestart => new(_haContext, "button.zigbee2mqtt_bridge_restart");
 }
@@ -976,6 +978,8 @@ public partial class DeviceTrackerEntities
     public IEnumerable<DeviceTrackerEntity> EnumerateAll() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("device_tracker.")).Select(e => new DeviceTrackerEntity(e));
     ///<summary>MiPad5</summary>
     public DeviceTrackerEntity _21051182c => new(_haContext, "device_tracker.21051182c");
+    ///<summary>8.8.8.8</summary>
+    public DeviceTrackerEntity _8888 => new(_haContext, "device_tracker.8_8_8_8");
     ///<summary>athena_bezos</summary>
     public DeviceTrackerEntity AthenaBezos => new(_haContext, "device_tracker.athena_bezos");
     ///<summary>Baseus Tag Bermuda Tracker</summary>
@@ -986,8 +990,6 @@ public partial class DeviceTrackerEntities
     public DeviceTrackerEntity Fa81a3f91759480c9a239defdca9aa1410040004 => new(_haContext, "device_tracker.fa81a3f9_1759_480c_9a23_9defdca9aa14_100_40004");
     ///<summary>Guest</summary>
     public DeviceTrackerEntity Guest => new(_haContext, "device_tracker.guest");
-    ///<summary>8.8.8.8</summary>
-    public DeviceTrackerEntity InternetPing => new(_haContext, "device_tracker.internet_ping");
     ///<summary>Aenics</summary>
     public DeviceTrackerEntity Iphone => new(_haContext, "device_tracker.iphone");
     ///<summary>IPhone 17 Pro Max</summary>
@@ -998,10 +1000,10 @@ public partial class DeviceTrackerEntities
     public DeviceTrackerEntity MiWatchLite79a6BermudaTracker => new(_haContext, "device_tracker.mi_watch_lite_79a6_bermuda_tracker");
     ///<summary>IPhone 11</summary>
     public DeviceTrackerEntity MyIphone => new(_haContext, "device_tracker.my_iphone");
-    ///<summary>OnePlus13</summary>
-    public DeviceTrackerEntity Oneplus13 => new(_haContext, "device_tracker.oneplus13");
     ///<summary>OnePlus 13 Bermuda Tracker</summary>
     public DeviceTrackerEntity Oneplus13BermudaTracker => new(_haContext, "device_tracker.oneplus_13_bermuda_tracker");
+    ///<summary>OnePlus13</summary>
+    public DeviceTrackerEntity Oneplus13 => new(_haContext, "device_tracker.oneplus13");
     ///<summary>Redmi Watch 5 Bermuda Tracker</summary>
     public DeviceTrackerEntity RedmiWatch5Active7e31BermudaTracker => new(_haContext, "device_tracker.redmi_watch_5_active_7e31_bermuda_tracker");
 }
@@ -1018,10 +1020,10 @@ public partial class EventEntities
     public IEnumerable<EventEntity> EnumerateAll() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("event.")).Select(e => new EventEntity(e));
     ///<summary>Backup Automatic backup</summary>
     public EventEntity BackupAutomaticBackup => new(_haContext, "event.backup_automatic_backup");
-    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Completed</summary>
-    public EventEntity LivingRoomAirFryerCompleted => new(_haContext, "event.living_room_air_fryer_completed");
     ///<summary>Repairs</summary>
     public EventEntity Repair => new(_haContext, "event.repair");
+    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Completed</summary>
+    public EventEntity XiaomiSmartAirFryerPro4lAirFryerCompleted => new(_haContext, "event.xiaomi_smart_air_fryer_pro_4l_air_fryer_completed");
 }
 
 public partial class FanEntities
@@ -1138,8 +1140,6 @@ public partial class NumberEntities
     public NumberEntity BathroomLightsSmoothOff => new(_haContext, "number.bathroom_lights_smooth_off");
     ///<summary>Bathroom Lights Smooth on</summary>
     public NumberEntity BathroomLightsSmoothOn => new(_haContext, "number.bathroom_lights_smooth_on");
-    ///<summary>Bathroom Motion Sensor Clear Delay</summary>
-    public NumberEntity BathroomMotionSensorClearDelay => new(_haContext, "number.bathroom_motion_sensor_clear_delay");
     ///<summary>Bathroom Motion Sensor g0 move threshold</summary>
     public NumberEntity BathroomMotionSensorG0MoveThreshold => new(_haContext, "number.bathroom_motion_sensor_g0_move_threshold");
     ///<summary>Bathroom Motion Sensor g0 still threshold</summary>
@@ -1182,16 +1182,14 @@ public partial class NumberEntities
     public NumberEntity BathroomMotionSensorMaxMoveDistanceGate => new(_haContext, "number.bathroom_motion_sensor_max_move_distance_gate");
     ///<summary>Bathroom Motion Sensor max still distance gate</summary>
     public NumberEntity BathroomMotionSensorMaxStillDistanceGate => new(_haContext, "number.bathroom_motion_sensor_max_still_distance_gate");
+    ///<summary>Bathroom Motion Sensor Clear Delay</summary>
+    public NumberEntity BathroomMotionSensorClearDelay => new(_haContext, "number.bathroom_motion_sensor_clear_delay");
     ///<summary>Bathroom Motion Sensor Radar Timeout</summary>
     public NumberEntity BathroomMotionSensorRadarTimeout => new(_haContext, "number.bathroom_motion_sensor_radar_timeout");
-    ///<summary>Smart Plug 4 Power on Threshold</summary>
-    public NumberEntity BedroomAcPlugPowerOnThreshold => new(_haContext, "number.bedroom_ac_plug_power_on_threshold");
     ///<summary>Bed Lights  Smooth off</summary>
-    public NumberEntity BedroomLightsSmoothOff => new(_haContext, "number.bedroom_lights_smooth_off");
+    public NumberEntity BedLightsSmoothOff => new(_haContext, "number.bed_lights_smooth_off");
     ///<summary>Bed Lights  Smooth on</summary>
-    public NumberEntity BedroomLightsSmoothOn => new(_haContext, "number.bedroom_lights_smooth_on");
-    ///<summary>Bedroom Motion Sensor Clear Delay</summary>
-    public NumberEntity BedroomMotionSensorClearDelay => new(_haContext, "number.bedroom_motion_sensor_clear_delay");
+    public NumberEntity BedLightsSmoothOn => new(_haContext, "number.bed_lights_smooth_on");
     ///<summary>Bedroom Motion Sensor g0 move threshold</summary>
     public NumberEntity BedroomMotionSensorG0MoveThreshold => new(_haContext, "number.bedroom_motion_sensor_g0_move_threshold");
     ///<summary>Bedroom Motion Sensor g0 still threshold</summary>
@@ -1234,10 +1232,12 @@ public partial class NumberEntities
     public NumberEntity BedroomMotionSensorMaxMoveDistanceGate => new(_haContext, "number.bedroom_motion_sensor_max_move_distance_gate");
     ///<summary>Bedroom Motion Sensor max still distance gate</summary>
     public NumberEntity BedroomMotionSensorMaxStillDistanceGate => new(_haContext, "number.bedroom_motion_sensor_max_still_distance_gate");
+    ///<summary>Bedroom Motion Sensor Clear Delay</summary>
+    public NumberEntity BedroomMotionSensorClearDelay => new(_haContext, "number.bedroom_motion_sensor_clear_delay");
     ///<summary>Bedroom Motion Sensor Radar Timeout</summary>
     public NumberEntity BedroomMotionSensorRadarTimeout => new(_haContext, "number.bedroom_motion_sensor_radar_timeout");
-    ///<summary>Desk Motion Sensor Clear Delay</summary>
-    public NumberEntity DeskMotionSensorClearDelay => new(_haContext, "number.desk_motion_sensor_clear_delay");
+    ///<summary>Controller RGB DF1C0D Effect speed</summary>
+    public NumberEntity ControllerRgbDf1c0dEffectSpeed => new(_haContext, "number.controller_rgb_df1c0d_effect_speed");
     ///<summary>Desk Motion Sensor g0 move threshold</summary>
     public NumberEntity DeskMotionSensorG0MoveThreshold => new(_haContext, "number.desk_motion_sensor_g0_move_threshold");
     ///<summary>Desk Motion Sensor g0 still threshold</summary>
@@ -1280,20 +1280,12 @@ public partial class NumberEntities
     public NumberEntity DeskMotionSensorMaxMoveDistanceGate => new(_haContext, "number.desk_motion_sensor_max_move_distance_gate");
     ///<summary>Desk Motion Sensor max still distance gate</summary>
     public NumberEntity DeskMotionSensorMaxStillDistanceGate => new(_haContext, "number.desk_motion_sensor_max_still_distance_gate");
+    ///<summary>Desk Motion Sensor Clear Delay</summary>
+    public NumberEntity DeskMotionSensorClearDelay => new(_haContext, "number.desk_motion_sensor_clear_delay");
     ///<summary>Desk Motion Sensor Radar Timeout</summary>
     public NumberEntity DeskMotionSensorRadarTimeout => new(_haContext, "number.desk_motion_sensor_radar_timeout");
-    ///<summary>Smart Plug 1 Power on Threshold</summary>
-    public NumberEntity DeskPcPlugPowerOnThreshold => new(_haContext, "number.desk_pc_plug_power_on_threshold");
     ///<summary>Flytrap Turn off in</summary>
     public NumberEntity FlytrapTurnOffIn => new(_haContext, "number.flytrap_turn_off_in");
-    ///<summary>Smart Plug 3 Power on Threshold</summary>
-    public NumberEntity KitchenInductionCookerPlugPowerOnThreshold => new(_haContext, "number.kitchen_induction_cooker_plug_power_on_threshold");
-    ///<summary>RGB Light Strip Smooth off</summary>
-    public NumberEntity KitchenLightStripSmoothOff => new(_haContext, "number.kitchen_light_strip_smooth_off");
-    ///<summary>RGB Light Strip Smooth on</summary>
-    public NumberEntity KitchenLightStripSmoothOn => new(_haContext, "number.kitchen_light_strip_smooth_on");
-    ///<summary>Kitchen Motion Sensor Clear Delay</summary>
-    public NumberEntity KitchenMotionSensorClearDelay => new(_haContext, "number.kitchen_motion_sensor_clear_delay");
     ///<summary>Kitchen Motion Sensor g0 move threshold</summary>
     public NumberEntity KitchenMotionSensorG0MoveThreshold => new(_haContext, "number.kitchen_motion_sensor_g0_move_threshold");
     ///<summary>Kitchen Motion Sensor g0 still threshold</summary>
@@ -1336,66 +1328,10 @@ public partial class NumberEntities
     public NumberEntity KitchenMotionSensorMaxMoveDistanceGate => new(_haContext, "number.kitchen_motion_sensor_max_move_distance_gate");
     ///<summary>Kitchen Motion Sensor max still distance gate</summary>
     public NumberEntity KitchenMotionSensorMaxStillDistanceGate => new(_haContext, "number.kitchen_motion_sensor_max_still_distance_gate");
+    ///<summary>Kitchen Motion Sensor Clear Delay</summary>
+    public NumberEntity KitchenMotionSensorClearDelay => new(_haContext, "number.kitchen_motion_sensor_clear_delay");
     ///<summary>Kitchen Motion Sensor Radar Timeout</summary>
     public NumberEntity KitchenMotionSensorRadarTimeout => new(_haContext, "number.kitchen_motion_sensor_radar_timeout");
-    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Operating Temperature</summary>
-    public NumberEntity LivingRoomAirFryerOperatingTemperature => new(_haContext, "number.living_room_air_fryer_operating_temperature");
-    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Operating Time</summary>
-    public NumberEntity LivingRoomAirFryerOperatingTime => new(_haContext, "number.living_room_air_fryer_operating_time");
-    ///<summary>Sala Lights Smooth off</summary>
-    public NumberEntity LivingRoomLight1SmoothOff => new(_haContext, "number.living_room_light_1_smooth_off");
-    ///<summary>Sala Lights Smooth on</summary>
-    public NumberEntity LivingRoomLight1SmoothOn => new(_haContext, "number.living_room_light_1_smooth_on");
-    ///<summary>Sala Lights 2 Smooth off</summary>
-    public NumberEntity LivingRoomLight2SmoothOff => new(_haContext, "number.living_room_light_2_smooth_off");
-    ///<summary>Sala Lights 2 Smooth on</summary>
-    public NumberEntity LivingRoomLight2SmoothOn => new(_haContext, "number.living_room_light_2_smooth_on");
-    ///<summary>Sala Motion Sensor Clear Delay</summary>
-    public NumberEntity LivingRoomMotionSensorClearDelay => new(_haContext, "number.living_room_motion_sensor_clear_delay");
-    ///<summary>Sala Motion Sensor g0 move threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG0MoveThreshold => new(_haContext, "number.living_room_motion_sensor_g0_move_threshold");
-    ///<summary>Sala Motion Sensor g0 still threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG0StillThreshold => new(_haContext, "number.living_room_motion_sensor_g0_still_threshold");
-    ///<summary>Sala Motion Sensor g1 move threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG1MoveThreshold => new(_haContext, "number.living_room_motion_sensor_g1_move_threshold");
-    ///<summary>Sala Motion Sensor g1 still threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG1StillThreshold => new(_haContext, "number.living_room_motion_sensor_g1_still_threshold");
-    ///<summary>Sala Motion Sensor g2 move threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG2MoveThreshold => new(_haContext, "number.living_room_motion_sensor_g2_move_threshold");
-    ///<summary>Sala Motion Sensor g2 still threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG2StillThreshold => new(_haContext, "number.living_room_motion_sensor_g2_still_threshold");
-    ///<summary>Sala Motion Sensor g3 move threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG3MoveThreshold => new(_haContext, "number.living_room_motion_sensor_g3_move_threshold");
-    ///<summary>Sala Motion Sensor g3 still threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG3StillThreshold => new(_haContext, "number.living_room_motion_sensor_g3_still_threshold");
-    ///<summary>Sala Motion Sensor g4 move threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG4MoveThreshold => new(_haContext, "number.living_room_motion_sensor_g4_move_threshold");
-    ///<summary>Sala Motion Sensor g4 still threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG4StillThreshold => new(_haContext, "number.living_room_motion_sensor_g4_still_threshold");
-    ///<summary>Sala Motion Sensor g5 move threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG5MoveThreshold => new(_haContext, "number.living_room_motion_sensor_g5_move_threshold");
-    ///<summary>Sala Motion Sensor g5 still threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG5StillThreshold => new(_haContext, "number.living_room_motion_sensor_g5_still_threshold");
-    ///<summary>Sala Motion Sensor g6 move threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG6MoveThreshold => new(_haContext, "number.living_room_motion_sensor_g6_move_threshold");
-    ///<summary>Sala Motion Sensor g6 still threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG6StillThreshold => new(_haContext, "number.living_room_motion_sensor_g6_still_threshold");
-    ///<summary>Sala Motion Sensor g7 move threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG7MoveThreshold => new(_haContext, "number.living_room_motion_sensor_g7_move_threshold");
-    ///<summary>Sala Motion Sensor g7 still threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG7StillThreshold => new(_haContext, "number.living_room_motion_sensor_g7_still_threshold");
-    ///<summary>Sala Motion Sensor g8 move threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG8MoveThreshold => new(_haContext, "number.living_room_motion_sensor_g8_move_threshold");
-    ///<summary>Sala Motion Sensor g8 still threshold</summary>
-    public NumberEntity LivingRoomMotionSensorG8StillThreshold => new(_haContext, "number.living_room_motion_sensor_g8_still_threshold");
-    ///<summary>Sala Motion Sensor light threshold</summary>
-    public NumberEntity LivingRoomMotionSensorLightThreshold => new(_haContext, "number.living_room_motion_sensor_light_threshold");
-    ///<summary>Sala Motion Sensor max move distance gate</summary>
-    public NumberEntity LivingRoomMotionSensorMaxMoveDistanceGate => new(_haContext, "number.living_room_motion_sensor_max_move_distance_gate");
-    ///<summary>Sala Motion Sensor max still distance gate</summary>
-    public NumberEntity LivingRoomMotionSensorMaxStillDistanceGate => new(_haContext, "number.living_room_motion_sensor_max_still_distance_gate");
-    ///<summary>Sala Motion Sensor Radar Timeout</summary>
-    public NumberEntity LivingRoomMotionSensorRadarTimeout => new(_haContext, "number.living_room_motion_sensor_radar_timeout");
     ///<summary>bermuda_8c_ce_fd_a9_79_a6 Calibration Ref Power at 1m. 0 for default.</summary>
     public NumberEntity MiWatchLite79a6CalibrationRefPowerAt1m0ForDefault => new(_haContext, "number.mi_watch_lite_79a6_calibration_ref_power_at_1m_0_for_default");
     ///<summary>Mipad Esphome Bluetooth Away Delay</summary>
@@ -1412,8 +1348,6 @@ public partial class NumberEntities
     public NumberEntity PantryLightsSmoothOff => new(_haContext, "number.pantry_lights_smooth_off");
     ///<summary>Pantry Lights Smooth on</summary>
     public NumberEntity PantryLightsSmoothOn => new(_haContext, "number.pantry_lights_smooth_on");
-    ///<summary>Pantry Motion Sensor Clear Delay</summary>
-    public NumberEntity PantryMotionSensorClearDelay => new(_haContext, "number.pantry_motion_sensor_clear_delay");
     ///<summary>Pantry Motion Sensor g0 move threshold</summary>
     public NumberEntity PantryMotionSensorG0MoveThreshold => new(_haContext, "number.pantry_motion_sensor_g0_move_threshold");
     ///<summary>Pantry Motion Sensor g0 still threshold</summary>
@@ -1456,14 +1390,82 @@ public partial class NumberEntities
     public NumberEntity PantryMotionSensorMaxMoveDistanceGate => new(_haContext, "number.pantry_motion_sensor_max_move_distance_gate");
     ///<summary>Pantry Motion Sensor max still distance gate</summary>
     public NumberEntity PantryMotionSensorMaxStillDistanceGate => new(_haContext, "number.pantry_motion_sensor_max_still_distance_gate");
+    ///<summary>Pantry Motion Sensor Clear Delay</summary>
+    public NumberEntity PantryMotionSensorClearDelay => new(_haContext, "number.pantry_motion_sensor_clear_delay");
     ///<summary>Pantry Motion Sensor Radar Timeout</summary>
     public NumberEntity PantryMotionSensorRadarTimeout => new(_haContext, "number.pantry_motion_sensor_radar_timeout");
-    ///<summary>Controller RGB DF1C0D Effect speed</summary>
-    public NumberEntity PantryRgbLightEffectSpeed => new(_haContext, "number.pantry_rgb_light_effect_speed");
-    ///<summary>Smart Plug 2 Power on Threshold</summary>
-    public NumberEntity PantryWashingMachinePlugPowerOnThreshold => new(_haContext, "number.pantry_washing_machine_plug_power_on_threshold");
     ///<summary>Redmi Watch 5 Calibration Ref Power at 1m. 0 for default.</summary>
     public NumberEntity RedmiWatch5Active7e31CalibrationRefPowerAt1m0ForDefault => new(_haContext, "number.redmi_watch_5_active_7e31_calibration_ref_power_at_1m_0_for_default");
+    ///<summary>RGB Light Strip Smooth off</summary>
+    public NumberEntity RgbLightStripSmoothOff => new(_haContext, "number.rgb_light_strip_smooth_off");
+    ///<summary>RGB Light Strip Smooth on</summary>
+    public NumberEntity RgbLightStripSmoothOn => new(_haContext, "number.rgb_light_strip_smooth_on");
+    ///<summary>Sala Lights 2 Smooth off</summary>
+    public NumberEntity SalaLights2SmoothOff => new(_haContext, "number.sala_lights_2_smooth_off");
+    ///<summary>Sala Lights 2 Smooth on</summary>
+    public NumberEntity SalaLights2SmoothOn => new(_haContext, "number.sala_lights_2_smooth_on");
+    ///<summary>Sala Lights Smooth off</summary>
+    public NumberEntity SalaLightsSmoothOff => new(_haContext, "number.sala_lights_smooth_off");
+    ///<summary>Sala Lights Smooth on</summary>
+    public NumberEntity SalaLightsSmoothOn => new(_haContext, "number.sala_lights_smooth_on");
+    ///<summary>Sala Motion Sensor g0 move threshold</summary>
+    public NumberEntity SalaMotionSensorG0MoveThreshold => new(_haContext, "number.sala_motion_sensor_g0_move_threshold");
+    ///<summary>Sala Motion Sensor g0 still threshold</summary>
+    public NumberEntity SalaMotionSensorG0StillThreshold => new(_haContext, "number.sala_motion_sensor_g0_still_threshold");
+    ///<summary>Sala Motion Sensor g1 move threshold</summary>
+    public NumberEntity SalaMotionSensorG1MoveThreshold => new(_haContext, "number.sala_motion_sensor_g1_move_threshold");
+    ///<summary>Sala Motion Sensor g1 still threshold</summary>
+    public NumberEntity SalaMotionSensorG1StillThreshold => new(_haContext, "number.sala_motion_sensor_g1_still_threshold");
+    ///<summary>Sala Motion Sensor g2 move threshold</summary>
+    public NumberEntity SalaMotionSensorG2MoveThreshold => new(_haContext, "number.sala_motion_sensor_g2_move_threshold");
+    ///<summary>Sala Motion Sensor g2 still threshold</summary>
+    public NumberEntity SalaMotionSensorG2StillThreshold => new(_haContext, "number.sala_motion_sensor_g2_still_threshold");
+    ///<summary>Sala Motion Sensor g3 move threshold</summary>
+    public NumberEntity SalaMotionSensorG3MoveThreshold => new(_haContext, "number.sala_motion_sensor_g3_move_threshold");
+    ///<summary>Sala Motion Sensor g3 still threshold</summary>
+    public NumberEntity SalaMotionSensorG3StillThreshold => new(_haContext, "number.sala_motion_sensor_g3_still_threshold");
+    ///<summary>Sala Motion Sensor g4 move threshold</summary>
+    public NumberEntity SalaMotionSensorG4MoveThreshold => new(_haContext, "number.sala_motion_sensor_g4_move_threshold");
+    ///<summary>Sala Motion Sensor g4 still threshold</summary>
+    public NumberEntity SalaMotionSensorG4StillThreshold => new(_haContext, "number.sala_motion_sensor_g4_still_threshold");
+    ///<summary>Sala Motion Sensor g5 move threshold</summary>
+    public NumberEntity SalaMotionSensorG5MoveThreshold => new(_haContext, "number.sala_motion_sensor_g5_move_threshold");
+    ///<summary>Sala Motion Sensor g5 still threshold</summary>
+    public NumberEntity SalaMotionSensorG5StillThreshold => new(_haContext, "number.sala_motion_sensor_g5_still_threshold");
+    ///<summary>Sala Motion Sensor g6 move threshold</summary>
+    public NumberEntity SalaMotionSensorG6MoveThreshold => new(_haContext, "number.sala_motion_sensor_g6_move_threshold");
+    ///<summary>Sala Motion Sensor g6 still threshold</summary>
+    public NumberEntity SalaMotionSensorG6StillThreshold => new(_haContext, "number.sala_motion_sensor_g6_still_threshold");
+    ///<summary>Sala Motion Sensor g7 move threshold</summary>
+    public NumberEntity SalaMotionSensorG7MoveThreshold => new(_haContext, "number.sala_motion_sensor_g7_move_threshold");
+    ///<summary>Sala Motion Sensor g7 still threshold</summary>
+    public NumberEntity SalaMotionSensorG7StillThreshold => new(_haContext, "number.sala_motion_sensor_g7_still_threshold");
+    ///<summary>Sala Motion Sensor g8 move threshold</summary>
+    public NumberEntity SalaMotionSensorG8MoveThreshold => new(_haContext, "number.sala_motion_sensor_g8_move_threshold");
+    ///<summary>Sala Motion Sensor g8 still threshold</summary>
+    public NumberEntity SalaMotionSensorG8StillThreshold => new(_haContext, "number.sala_motion_sensor_g8_still_threshold");
+    ///<summary>Sala Motion Sensor light threshold</summary>
+    public NumberEntity SalaMotionSensorLightThreshold => new(_haContext, "number.sala_motion_sensor_light_threshold");
+    ///<summary>Sala Motion Sensor max move distance gate</summary>
+    public NumberEntity SalaMotionSensorMaxMoveDistanceGate => new(_haContext, "number.sala_motion_sensor_max_move_distance_gate");
+    ///<summary>Sala Motion Sensor max still distance gate</summary>
+    public NumberEntity SalaMotionSensorMaxStillDistanceGate => new(_haContext, "number.sala_motion_sensor_max_still_distance_gate");
+    ///<summary>Sala Motion Sensor Clear Delay</summary>
+    public NumberEntity SalaMotionSensorClearDelay => new(_haContext, "number.sala_motion_sensor_clear_delay");
+    ///<summary>Sala Motion Sensor Radar Timeout</summary>
+    public NumberEntity SalaMotionSensorRadarTimeout => new(_haContext, "number.sala_motion_sensor_radar_timeout");
+    ///<summary>Smart Plug 1 Power on Threshold</summary>
+    public NumberEntity SmartPlug1PowerOnThreshold => new(_haContext, "number.smart_plug_1_power_on_threshold");
+    ///<summary>Smart Plug 2 Power on Threshold</summary>
+    public NumberEntity SmartPlug2PowerOnThreshold => new(_haContext, "number.smart_plug_2_power_on_threshold");
+    ///<summary>Smart Plug 3 Power on Threshold</summary>
+    public NumberEntity SmartPlug3PowerOnThreshold => new(_haContext, "number.smart_plug_3_power_on_threshold");
+    ///<summary>Smart Plug 4 Power on Threshold</summary>
+    public NumberEntity SmartPlug4PowerOnThreshold => new(_haContext, "number.smart_plug_4_power_on_threshold");
+    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Operating Temperature</summary>
+    public NumberEntity XiaomiSmartAirFryerPro4lAirFryerOperatingTemperature => new(_haContext, "number.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_temperature");
+    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Operating Time</summary>
+    public NumberEntity XiaomiSmartAirFryerPro4lAirFryerOperatingTime => new(_haContext, "number.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_time");
 }
 
 public partial class PersonEntities
@@ -1493,7 +1495,7 @@ public partial class RemoteEntities
     /// <summary>Enumerates all remote entities currently registered (at runtime) in Home Assistant as RemoteEntity</summary>
     public IEnumerable<RemoteEntity> EnumerateAll() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("remote.")).Select(e => new RemoteEntity(e));
     ///<summary>ADB 65C755</summary>
-    public RemoteEntity LivingRoomTclTvAdb => new(_haContext, "remote.living_room_tcl_tv_adb");
+    public RemoteEntity Adb65c755 => new(_haContext, "remote.adb_65c755");
     ///<summary>Living Room TV</summary>
     public RemoteEntity LivingRoomTv => new(_haContext, "remote.living_room_tv");
     ///<summary>Projector</summary>
@@ -1550,14 +1552,14 @@ public partial class SelectEntities
     public SelectEntity BathroomMotionSensorLightFunction => new(_haContext, "select.bathroom_motion_sensor_light_function");
     ///<summary>Bathroom Motion Sensor out pin level</summary>
     public SelectEntity BathroomMotionSensorOutPinLevel => new(_haContext, "select.bathroom_motion_sensor_out_pin_level");
+    ///<summary>Bed Lights  Light preset</summary>
+    public SelectEntity BedLightsLightPreset => new(_haContext, "select.bed_lights_light_preset");
     ///<summary>AC Auxiliary heat</summary>
     public SelectEntity BedroomAcAuxiliaryHeat => new(_haContext, "select.bedroom_ac_auxiliary_heat");
     ///<summary>Lasco Dual Plug Indicator light mode</summary>
-    public SelectEntity BedroomDualPlugIndicatorLightMode => new(_haContext, "select.bedroom_dual_plug_indicator_light_mode");
+    public SelectEntity BedroomLascoDualPlugIndicatorLightMode => new(_haContext, "select.bedroom_lasco_dual_plug_indicator_light_mode");
     ///<summary>Lasco Dual Plug Power-on behavior</summary>
-    public SelectEntity BedroomDualPlugPowerOnBehavior => new(_haContext, "select.bedroom_dual_plug_power_on_behavior");
-    ///<summary>Bed Lights  Light preset</summary>
-    public SelectEntity BedroomLightsLightPreset => new(_haContext, "select.bedroom_lights_light_preset");
+    public SelectEntity BedroomLascoDualPlugPowerOnBehavior => new(_haContext, "select.bedroom_lasco_dual_plug_power_on_behavior");
     ///<summary>Bedroom Motion Sensor baud rate</summary>
     public SelectEntity BedroomMotionSensorBaudRate => new(_haContext, "select.bedroom_motion_sensor_baud_rate");
     ///<summary>Bedroom Motion Sensor distance resolution</summary>
@@ -1566,6 +1568,10 @@ public partial class SelectEntities
     public SelectEntity BedroomMotionSensorLightFunction => new(_haContext, "select.bedroom_motion_sensor_light_function");
     ///<summary>Bedroom Motion Sensor out pin level</summary>
     public SelectEntity BedroomMotionSensorOutPinLevel => new(_haContext, "select.bedroom_motion_sensor_out_pin_level");
+    ///<summary>Controller RGB DF1C0D Remote config</summary>
+    public SelectEntity ControllerRgbDf1c0dRemoteConfig => new(_haContext, "select.controller_rgb_df1c0d_remote_config");
+    ///<summary>Controller RGB DF1C0D Wiring</summary>
+    public SelectEntity ControllerRgbDf1c0dWiring => new(_haContext, "select.controller_rgb_df1c0d_wiring");
     ///<summary>Desk Motion Sensor baud rate</summary>
     public SelectEntity DeskMotionSensorBaudRate => new(_haContext, "select.desk_motion_sensor_baud_rate");
     ///<summary>Desk Motion Sensor distance resolution</summary>
@@ -1574,8 +1580,6 @@ public partial class SelectEntities
     public SelectEntity DeskMotionSensorLightFunction => new(_haContext, "select.desk_motion_sensor_light_function");
     ///<summary>Desk Motion Sensor out pin level</summary>
     public SelectEntity DeskMotionSensorOutPinLevel => new(_haContext, "select.desk_motion_sensor_out_pin_level");
-    ///<summary>RGB Light Strip Light preset</summary>
-    public SelectEntity KitchenLightStripLightPreset => new(_haContext, "select.kitchen_light_strip_light_preset");
     ///<summary>Kitchen Motion Sensor baud rate</summary>
     public SelectEntity KitchenMotionSensorBaudRate => new(_haContext, "select.kitchen_motion_sensor_baud_rate");
     ///<summary>Kitchen Motion Sensor distance resolution</summary>
@@ -1588,26 +1592,6 @@ public partial class SelectEntities
     public SelectEntity LaptopChargerIndicatorLightMode => new(_haContext, "select.laptop_charger_indicator_light_mode");
     ///<summary>Mipad Charger Power-on behavior</summary>
     public SelectEntity LaptopChargerPowerOnBehavior => new(_haContext, "select.laptop_charger_power_on_behavior");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Screen Screen brightness</summary>
-    public SelectEntity LivingRoomAirPurifierBrightness => new(_haContext, "select.living_room_air_purifier_brightness");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Mode</summary>
-    public SelectEntity LivingRoomAirPurifierMode => new(_haContext, "select.living_room_air_purifier_mode");
-    ///<summary>EWeLink Ceiling Fan Bed Plug 2</summary>
-    public SelectEntity LivingRoomCeilingFanStartup => new(_haContext, "select.living_room_ceiling_fan_startup");
-    ///<summary>Sala Lights Light preset</summary>
-    public SelectEntity LivingRoomLight1LightPreset => new(_haContext, "select.living_room_light_1_light_preset");
-    ///<summary>Sala Lights 2 Light preset</summary>
-    public SelectEntity LivingRoomLight2LightPreset => new(_haContext, "select.living_room_light_2_light_preset");
-    ///<summary>Sala Motion Sensor baud rate</summary>
-    public SelectEntity LivingRoomMotionSensorBaudRate => new(_haContext, "select.living_room_motion_sensor_baud_rate");
-    ///<summary>Sala Motion Sensor distance resolution</summary>
-    public SelectEntity LivingRoomMotionSensorDistanceResolution => new(_haContext, "select.living_room_motion_sensor_distance_resolution");
-    ///<summary>Sala Motion Sensor light function</summary>
-    public SelectEntity LivingRoomMotionSensorLightFunction => new(_haContext, "select.living_room_motion_sensor_light_function");
-    ///<summary>Sala Motion Sensor out pin level</summary>
-    public SelectEntity LivingRoomMotionSensorOutPinLevel => new(_haContext, "select.living_room_motion_sensor_out_pin_level");
-    ///<summary>EWeLink Plug Sala 1 Sala Stand Fan</summary>
-    public SelectEntity LivingRoomStandFanStartup => new(_haContext, "select.living_room_stand_fan_startup");
     ///<summary>Mipad Esphome Assistant</summary>
     public SelectEntity MipadEsphomeAssistant => new(_haContext, "select.mipad_esphome_assistant");
     ///<summary>Mipad Esphome Assistant 2</summary>
@@ -1622,8 +1606,6 @@ public partial class SelectEntities
     public SelectEntity MipadEsphomeWakeWord => new(_haContext, "select.mipad_esphome_wake_word");
     ///<summary>Mipad Esphome Wake word 2</summary>
     public SelectEntity MipadEsphomeWakeWord2 => new(_haContext, "select.mipad_esphome_wake_word_2");
-    ///<summary>S31 Plug 1 (Fridge) Fridge Power Monitor Startup</summary>
-    public SelectEntity PantryFridgePlugStartup => new(_haContext, "select.pantry_fridge_plug_startup");
     ///<summary>Lasco Dual Plug Indicator light mode</summary>
     public SelectEntity PantryLascoDualPlugIndicatorLightMode => new(_haContext, "select.pantry_lasco_dual_plug_indicator_light_mode");
     ///<summary>Lasco Dual Plug Power-on behavior</summary>
@@ -1638,22 +1620,42 @@ public partial class SelectEntities
     public SelectEntity PantryMotionSensorLightFunction => new(_haContext, "select.pantry_motion_sensor_light_function");
     ///<summary>Pantry Motion Sensor out pin level</summary>
     public SelectEntity PantryMotionSensorOutPinLevel => new(_haContext, "select.pantry_motion_sensor_out_pin_level");
-    ///<summary>Controller RGB DF1C0D Remote config</summary>
-    public SelectEntity PantryRgbLightRemoteConfig => new(_haContext, "select.pantry_rgb_light_remote_config");
-    ///<summary>Controller RGB DF1C0D Wiring</summary>
-    public SelectEntity PantryRgbLightWiring => new(_haContext, "select.pantry_rgb_light_wiring");
     ///<summary>Pressure Cooker Indicator light mode</summary>
     public SelectEntity PressureCookerIndicatorLightMode => new(_haContext, "select.pressure_cooker_indicator_light_mode");
     ///<summary>Pressure Cooker Power-on behavior</summary>
     public SelectEntity PressureCookerPowerOnBehavior => new(_haContext, "select.pressure_cooker_power_on_behavior");
+    ///<summary>RGB Light Strip Light preset</summary>
+    public SelectEntity RgbLightStripLightPreset => new(_haContext, "select.rgb_light_strip_light_preset");
+    ///<summary>Sala Lights 2 Light preset</summary>
+    public SelectEntity SalaLights2LightPreset => new(_haContext, "select.sala_lights_2_light_preset");
+    ///<summary>Sala Lights Light preset</summary>
+    public SelectEntity SalaLightsLightPreset => new(_haContext, "select.sala_lights_light_preset");
+    ///<summary>Sala Motion Sensor baud rate</summary>
+    public SelectEntity SalaMotionSensorBaudRate => new(_haContext, "select.sala_motion_sensor_baud_rate");
+    ///<summary>Sala Motion Sensor distance resolution</summary>
+    public SelectEntity SalaMotionSensorDistanceResolution => new(_haContext, "select.sala_motion_sensor_distance_resolution");
+    ///<summary>Sala Motion Sensor light function</summary>
+    public SelectEntity SalaMotionSensorLightFunction => new(_haContext, "select.sala_motion_sensor_light_function");
+    ///<summary>Sala Motion Sensor out pin level</summary>
+    public SelectEntity SalaMotionSensorOutPinLevel => new(_haContext, "select.sala_motion_sensor_out_pin_level");
+    ///<summary>S31 Plug 1 (Fridge) Fridge Power Monitor Startup</summary>
+    public SelectEntity Sonoff1002163cb5Startup => new(_haContext, "select.sonoff_1002163cb5_startup");
+    ///<summary>EWeLink Ceiling Fan Bed Plug 2</summary>
+    public SelectEntity Sonoff1002352c401 => new(_haContext, "select.sonoff_1002352c40_1");
     ///<summary>EWeLink Plug Sala 2 Laptop Plug</summary>
     public SelectEntity Sonoff1002380fe51 => new(_haContext, "select.sonoff_1002380fe5_1");
+    ///<summary>EWeLink Plug Sala 1 Sala Stand Fan</summary>
+    public SelectEntity Sonoff10023810231 => new(_haContext, "select.sonoff_1002381023_1");
     ///<summary>EWeLink Plug Bedroom 1 Bed Plug 1</summary>
     public SelectEntity Sonoff100238104e1 => new(_haContext, "select.sonoff_100238104e_1");
     ///<summary>Water Dispenser Indicator light mode</summary>
     public SelectEntity WaterDispenserIndicatorLightMode => new(_haContext, "select.water_dispenser_indicator_light_mode");
     ///<summary>Water Dispenser Power-on behavior</summary>
     public SelectEntity WaterDispenserPowerOnBehavior => new(_haContext, "select.water_dispenser_power_on_behavior");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Screen Screen brightness</summary>
+    public SelectEntity XiaomiSg753990712Cpa4BrightnessP132 => new(_haContext, "select.xiaomi_sg_753990712_cpa4_brightness_p_13_2");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Mode</summary>
+    public SelectEntity XiaomiSg753990712Cpa4ModeP24 => new(_haContext, "select.xiaomi_sg_753990712_cpa4_mode_p_2_4");
     ///<summary>Zigbee2MQTT Bridge Log level</summary>
     public SelectEntity Zigbee2mqttBridgeLogLevel => new(_haContext, "select.zigbee2mqtt_bridge_log_level");
 }
@@ -1672,6 +1674,506 @@ public partial class SensorEntities
     public IEnumerable<SensorEntity> EnumerateAllNonNumeric() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("sensor.") && !(e.EntityState?.AttributesJson?.TryGetProperty("unit_of_measurement", out _) ?? false)).Select(e => new SensorEntity(e));
     /// <summary>Enumerates all numeric sensor entities currently registered (at runtime) in Home Assistant as NumericSensorEntity</summary>
     public IEnumerable<NumericSensorEntity> EnumerateAllNumeric() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("sensor.") && (e.EntityState?.AttributesJson?.TryGetProperty("unit_of_measurement", out _) ?? false)).Select(e => new NumericSensorEntity(e));
+    ///<summary>AdGuard Home Newest version</summary>
+    public SensorEntity AdguardHomeNewestVersion => new(_haContext, "sensor.adguard_home_newest_version");
+    ///<summary>AdGuard Home Version</summary>
+    public SensorEntity AdguardHomeVersion => new(_haContext, "sensor.adguard_home_version");
+    ///<summary>Home Assistant Air quality</summary>
+    public SensorEntity AirQuality => new(_haContext, "sensor.air_quality");
+    ///<summary>Home Assistant Alarm control panels</summary>
+    public SensorEntity AlarmControlPanels => new(_haContext, "sensor.alarm_control_panels");
+    ///<summary>Home Assistant Areas</summary>
+    public SensorEntity Areas => new(_haContext, "sensor.areas");
+    ///<summary>Home Assistant Automations</summary>
+    public SensorEntity Automations => new(_haContext, "sensor.automations");
+    ///<summary>Backup Backup Manager state</summary>
+    public SensorEntity BackupBackupManagerState => new(_haContext, "sensor.backup_backup_manager_state");
+    ///<summary>Backup Last attempted automatic backup</summary>
+    public SensorEntity BackupLastAttemptedAutomaticBackup => new(_haContext, "sensor.backup_last_attempted_automatic_backup");
+    ///<summary>Backup Last successful automatic backup</summary>
+    public SensorEntity BackupLastSuccessfulAutomaticBackup => new(_haContext, "sensor.backup_last_successful_automatic_backup");
+    ///<summary>Backup Next scheduled automatic backup</summary>
+    public SensorEntity BackupNextScheduledAutomaticBackup => new(_haContext, "sensor.backup_next_scheduled_automatic_backup");
+    ///<summary>Backup State</summary>
+    public SensorEntity BackupState => new(_haContext, "sensor.backup_state");
+    ///<summary>Baseus Tag Area</summary>
+    public SensorEntity BaseusTagArea => new(_haContext, "sensor.baseus_tag_area");
+    ///<summary>Bathroom Lights Signal level</summary>
+    public SensorEntity BathroomLightsSignalLevel => new(_haContext, "sensor.bathroom_lights_signal_level");
+    ///<summary>Bathroom Motion Sensor light</summary>
+    public SensorEntity BathroomMotionSensorLight => new(_haContext, "sensor.bathroom_motion_sensor_light");
+    ///<summary>Bathroom Motion Sensor Last Lost</summary>
+    public SensorEntity BathroomMotionSensorLastLost => new(_haContext, "sensor.bathroom_motion_sensor_last_lost");
+    ///<summary>Bathroom Motion Sensor Last Trigger</summary>
+    public SensorEntity BathroomMotionSensorLastTrigger => new(_haContext, "sensor.bathroom_motion_sensor_last_trigger");
+    ///<summary>Bathroom Motion Sensor Presence sensor mac address</summary>
+    public SensorEntity BathroomMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.bathroom_motion_sensor_presence_sensor_mac_address");
+    ///<summary>Bathroom Motion Sensor Presence sensor version</summary>
+    public SensorEntity BathroomMotionSensorPresenceSensorVersion => new(_haContext, "sensor.bathroom_motion_sensor_presence_sensor_version");
+    ///<summary>Bed Lights  Signal level</summary>
+    public SensorEntity BedLightsSignalLevel => new(_haContext, "sensor.bed_lights_signal_level");
+    ///<summary>Bedroom Motion Sensor light</summary>
+    public SensorEntity BedroomMotionSensorLight => new(_haContext, "sensor.bedroom_motion_sensor_light");
+    ///<summary>Bedroom Motion Sensor Last Lost</summary>
+    public SensorEntity BedroomMotionSensorLastLost => new(_haContext, "sensor.bedroom_motion_sensor_last_lost");
+    ///<summary>Bedroom Motion Sensor Last Trigger</summary>
+    public SensorEntity BedroomMotionSensorLastTrigger => new(_haContext, "sensor.bedroom_motion_sensor_last_trigger");
+    ///<summary>Bedroom Motion Sensor Presence sensor mac address</summary>
+    public SensorEntity BedroomMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.bedroom_motion_sensor_presence_sensor_mac_address");
+    ///<summary>Bedroom Motion Sensor Presence sensor version</summary>
+    public SensorEntity BedroomMotionSensorPresenceSensorVersion => new(_haContext, "sensor.bedroom_motion_sensor_presence_sensor_version");
+    ///<summary>Bermuda Global Active proxy count</summary>
+    public SensorEntity BermudaGlobalActiveProxyCount => new(_haContext, "sensor.bermuda_global_active_proxy_count");
+    ///<summary>Bermuda Global Total proxy count</summary>
+    public SensorEntity BermudaGlobalTotalProxyCount => new(_haContext, "sensor.bermuda_global_total_proxy_count");
+    ///<summary>Home Assistant Binary sensors</summary>
+    public SensorEntity BinarySensors => new(_haContext, "sensor.binary_sensors");
+    ///<summary>BudgetBakers Wallet BPI Currency</summary>
+    public SensorEntity BudgetbakersWalletBpiCurrency => new(_haContext, "sensor.budgetbakers_wallet_bpi_currency");
+    ///<summary>BudgetBakers Wallet BPI Last Record Date</summary>
+    public SensorEntity BudgetbakersWalletBpiLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_bpi_last_record_date");
+    ///<summary>BudgetBakers Wallet BPI Record Count</summary>
+    public SensorEntity BudgetbakersWalletBpiRecordCount => new(_haContext, "sensor.budgetbakers_wallet_bpi_record_count");
+    ///<summary>BudgetBakers Wallet BudgetBakers Wallet Accounts</summary>
+    public SensorEntity BudgetbakersWalletBudgetbakersWalletAccounts => new(_haContext, "sensor.budgetbakers_wallet_budgetbakers_wallet_accounts");
+    ///<summary>BudgetBakers Wallet BudgetBakers Wallet Gmail Import</summary>
+    public SensorEntity BudgetbakersWalletBudgetbakersWalletGmailImport => new(_haContext, "sensor.budgetbakers_wallet_budgetbakers_wallet_gmail_import");
+    ///<summary>BudgetBakers Wallet BudgetBakers Wallet Last Sync</summary>
+    public SensorEntity BudgetbakersWalletBudgetbakersWalletLastSync => new(_haContext, "sensor.budgetbakers_wallet_budgetbakers_wallet_last_sync");
+    ///<summary>BudgetBakers Wallet BudgetBakers Wallet Recent Transactions</summary>
+    public SensorEntity BudgetbakersWalletBudgetbakersWalletRecentTransactions => new(_haContext, "sensor.budgetbakers_wallet_budgetbakers_wallet_recent_transactions");
+    ///<summary>BudgetBakers Wallet Credit Card Currency</summary>
+    public SensorEntity BudgetbakersWalletCreditCardCurrency => new(_haContext, "sensor.budgetbakers_wallet_credit_card_currency");
+    ///<summary>BudgetBakers Wallet Credit Card Last Record Date</summary>
+    public SensorEntity BudgetbakersWalletCreditCardLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_credit_card_last_record_date");
+    ///<summary>BudgetBakers Wallet Credit Card Record Count</summary>
+    public SensorEntity BudgetbakersWalletCreditCardRecordCount => new(_haContext, "sensor.budgetbakers_wallet_credit_card_record_count");
+    ///<summary>BudgetBakers Wallet Data Annotation Currency</summary>
+    public SensorEntity BudgetbakersWalletDataAnnotationCurrency => new(_haContext, "sensor.budgetbakers_wallet_data_annotation_currency");
+    ///<summary>BudgetBakers Wallet Data Annotation Last Record Date</summary>
+    public SensorEntity BudgetbakersWalletDataAnnotationLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_data_annotation_last_record_date");
+    ///<summary>BudgetBakers Wallet Data Annotation Record Count</summary>
+    public SensorEntity BudgetbakersWalletDataAnnotationRecordCount => new(_haContext, "sensor.budgetbakers_wallet_data_annotation_record_count");
+    ///<summary>BudgetBakers Wallet GoTyme Currency</summary>
+    public SensorEntity BudgetbakersWalletGotymeCurrency => new(_haContext, "sensor.budgetbakers_wallet_gotyme_currency");
+    ///<summary>BudgetBakers Wallet GoTyme Last Record Date</summary>
+    public SensorEntity BudgetbakersWalletGotymeLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_gotyme_last_record_date");
+    ///<summary>BudgetBakers Wallet GoTyme Record Count</summary>
+    public SensorEntity BudgetbakersWalletGotymeRecordCount => new(_haContext, "sensor.budgetbakers_wallet_gotyme_record_count");
+    ///<summary>BudgetBakers Wallet Maribank Currency</summary>
+    public SensorEntity BudgetbakersWalletMaribankCurrency => new(_haContext, "sensor.budgetbakers_wallet_maribank_currency");
+    ///<summary>BudgetBakers Wallet Maribank Last Record Date</summary>
+    public SensorEntity BudgetbakersWalletMaribankLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_maribank_last_record_date");
+    ///<summary>BudgetBakers Wallet Maribank Record Count</summary>
+    public SensorEntity BudgetbakersWalletMaribankRecordCount => new(_haContext, "sensor.budgetbakers_wallet_maribank_record_count");
+    ///<summary>BudgetBakers Wallet Meralco Currency</summary>
+    public SensorEntity BudgetbakersWalletMeralcoCurrency => new(_haContext, "sensor.budgetbakers_wallet_meralco_currency");
+    ///<summary>BudgetBakers Wallet Meralco Last Record Date</summary>
+    public SensorEntity BudgetbakersWalletMeralcoLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_meralco_last_record_date");
+    ///<summary>BudgetBakers Wallet Meralco Record Count</summary>
+    public SensorEntity BudgetbakersWalletMeralcoRecordCount => new(_haContext, "sensor.budgetbakers_wallet_meralco_record_count");
+    ///<summary>BudgetBakers Wallet Metrobank Currency</summary>
+    public SensorEntity BudgetbakersWalletMetrobankCurrency => new(_haContext, "sensor.budgetbakers_wallet_metrobank_currency");
+    ///<summary>BudgetBakers Wallet Metrobank Last Record Date</summary>
+    public SensorEntity BudgetbakersWalletMetrobankLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_metrobank_last_record_date");
+    ///<summary>BudgetBakers Wallet Metrobank Record Count</summary>
+    public SensorEntity BudgetbakersWalletMetrobankRecordCount => new(_haContext, "sensor.budgetbakers_wallet_metrobank_record_count");
+    ///<summary>Home Assistant Buttons</summary>
+    public SensorEntity Buttons => new(_haContext, "sensor.buttons");
+    ///<summary>Home Assistant Calendars</summary>
+    public SensorEntity Calendars => new(_haContext, "sensor.calendars");
+    ///<summary>Home Assistant Cameras</summary>
+    public SensorEntity Cameras => new(_haContext, "sensor.cameras");
+    ///<summary>Home Assistant Climate</summary>
+    public SensorEntity Climate => new(_haContext, "sensor.climate");
+    ///<summary>Controller RGB DF1C0D Paired remotes</summary>
+    public SensorEntity ControllerRgbDf1c0dPairedRemotes => new(_haContext, "sensor.controller_rgb_df1c0d_paired_remotes");
+    ///<summary>Home Assistant Counters</summary>
+    public SensorEntity Counters => new(_haContext, "sensor.counters");
+    ///<summary>Home Assistant Covers</summary>
+    public SensorEntity Covers => new(_haContext, "sensor.covers");
+    ///<summary>Home Assistant Custom integrations</summary>
+    public SensorEntity CustomIntegrations => new(_haContext, "sensor.custom_integrations");
+    ///<summary>DANIEL-PC_hass-agent DANIEL-PC_hass-agent_activewindow</summary>
+    public SensorEntity DanielPcHassAgentActivewindow => new(_haContext, "sensor.daniel_pc_hass_agent_activewindow");
+    ///<summary>DANIEL-PC_hass-agent DANIEL-PC_hass-agent_incognito</summary>
+    public SensorEntity DanielPcHassAgentIncognito => new(_haContext, "sensor.daniel_pc_hass_agent_incognito");
+    ///<summary>DANIEL-PC_hass-agent DANIEL-PC_hass-agent_move_mouse_status</summary>
+    public SensorEntity DanielPcHassAgentMoveMouseStatus => new(_haContext, "sensor.daniel_pc_hass_agent_move_mouse_status");
+    ///<summary>DANIEL-PC_hass-agent MS Teams Active</summary>
+    public SensorEntity DanielPcHassAgentMsteamsactive => new(_haContext, "sensor.daniel_pc_hass_agent_msteamsactive");
+    ///<summary>DANIEL-PC_hass-agent TV Output</summary>
+    public SensorEntity DanielPcHassAgentTvOutput => new(_haContext, "sensor.daniel_pc_hass_agent_tv_output");
+    ///<summary>DANIEL-PC_hass-agent VPN Connected</summary>
+    public SensorEntity DanielPcHassAgentVpnconnected => new(_haContext, "sensor.daniel_pc_hass_agent_vpnconnected");
+    ///<summary>DANIEL-PC Network interface</summary>
+    public SensorEntity DanielPcNetworkInterface => new(_haContext, "sensor.daniel_pc_network_interface");
+    ///<summary>DANIEL-PC Processes</summary>
+    public SensorEntity DanielPcProcesses => new(_haContext, "sensor.daniel_pc_processes");
+    ///<summary>Home Assistant Dates</summary>
+    public SensorEntity Dates => new(_haContext, "sensor.dates");
+    ///<summary>Home Assistant Date/times</summary>
+    public SensorEntity Datetimes => new(_haContext, "sensor.datetimes");
+    ///<summary>Desk Motion Sensor Last Lost</summary>
+    public SensorEntity DeskMotionSensorLastLost => new(_haContext, "sensor.desk_motion_sensor_last_lost");
+    ///<summary>Desk Motion Sensor Last Trigger</summary>
+    public SensorEntity DeskMotionSensorLastTrigger => new(_haContext, "sensor.desk_motion_sensor_last_trigger");
+    ///<summary>Desk Motion Sensor Presence sensor mac address</summary>
+    public SensorEntity DeskMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.desk_motion_sensor_presence_sensor_mac_address");
+    ///<summary>Desk Motion Sensor Presence sensor version</summary>
+    public SensorEntity DeskMotionSensorPresenceSensorVersion => new(_haContext, "sensor.desk_motion_sensor_presence_sensor_version");
+    ///<summary>Home Assistant Device trackers</summary>
+    public SensorEntity DeviceTrackers => new(_haContext, "sensor.device_trackers");
+    ///<summary>Home Assistant Devices</summary>
+    public SensorEntity Devices => new(_haContext, "sensor.devices");
+    ///<summary>Home Assistant Entities</summary>
+    public SensorEntity Entities => new(_haContext, "sensor.entities");
+    ///<summary>ESPHome Device Builder Newest version</summary>
+    public SensorEntity EsphomeNewestVersion => new(_haContext, "sensor.esphome_newest_version");
+    ///<summary>ESPHome Device Builder Version</summary>
+    public SensorEntity EsphomeVersion => new(_haContext, "sensor.esphome_version");
+    ///<summary>Electricity Bill</summary>
+    public SensorEntity EstimatedMonthlyElectricityBill => new(_haContext, "sensor.estimated_monthly_electricity_bill");
+    ///<summary>Home Assistant Fans</summary>
+    public SensorEntity Fans => new(_haContext, "sensor.fans");
+    ///<summary>Flytrap Auto-off at</summary>
+    public SensorEntity FlytrapAutoOffAt => new(_haContext, "sensor.flytrap_auto_off_at");
+    ///<summary>Flytrap Signal level</summary>
+    public SensorEntity FlytrapSignalLevel2 => new(_haContext, "sensor.flytrap_signal_level_2");
+    ///<summary>Home UV Index</summary>
+    public SensorEntity ForecastUvIndex => new(_haContext, "sensor.forecast_uv_index");
+    ///<summary>Front Door Operator</summary>
+    public SensorEntity FrontDoorOperator => new(_haContext, "sensor.front_door_operator");
+    ///<summary>Govee to MQTT Version</summary>
+    public SensorEntity GoveeToMqttVersion => new(_haContext, "sensor.govee_to_mqtt_version");
+    ///<summary>Home Assistant Groups</summary>
+    public SensorEntity Groups => new(_haContext, "sensor.groups");
+    ///<summary>Guest Activity</summary>
+    public SensorEntity GuestActivity => new(_haContext, "sensor.guest_activity");
+    ///<summary>Guest App Version</summary>
+    public SensorEntity GuestAppVersion => new(_haContext, "sensor.guest_app_version");
+    ///<summary>Guest Average Active Pace</summary>
+    public SensorEntity GuestAverageActivePace => new(_haContext, "sensor.guest_average_active_pace");
+    ///<summary>Guest Battery State</summary>
+    public SensorEntity GuestBatteryState => new(_haContext, "sensor.guest_battery_state");
+    ///<summary>Guest BSSID</summary>
+    public SensorEntity GuestBssid => new(_haContext, "sensor.guest_bssid");
+    ///<summary>Guest Current Cadence</summary>
+    public SensorEntity GuestCurrentCadence => new(_haContext, "sensor.guest_current_cadence");
+    ///<summary>Guest Current Pace</summary>
+    public SensorEntity GuestCurrentPace => new(_haContext, "sensor.guest_current_pace");
+    ///<summary>Guest Distance</summary>
+    public SensorEntity GuestDistance => new(_haContext, "sensor.guest_distance");
+    ///<summary>Guest Floors Ascended</summary>
+    public SensorEntity GuestFloorsAscended => new(_haContext, "sensor.guest_floors_ascended");
+    ///<summary>Guest Floors Descended</summary>
+    public SensorEntity GuestFloorsDescended => new(_haContext, "sensor.guest_floors_descended");
+    ///<summary>Guest Geocoded Location</summary>
+    public SensorEntity GuestGeocodedLocation => new(_haContext, "sensor.guest_geocoded_location");
+    ///<summary>Guest Location permission</summary>
+    public SensorEntity GuestLocationPermission => new(_haContext, "sensor.guest_location_permission");
+    ///<summary>Guest Pressure</summary>
+    public SensorEntity GuestPressure => new(_haContext, "sensor.guest_pressure");
+    ///<summary>Guest SSID</summary>
+    public SensorEntity GuestSsid => new(_haContext, "sensor.guest_ssid");
+    ///<summary>Guest Steps</summary>
+    public SensorEntity GuestSteps => new(_haContext, "sensor.guest_steps");
+    ///<summary>HA-MCP File &amp; YAML Tools Version</summary>
+    public SensorEntity HaMcpFileYamlToolsVersion => new(_haContext, "sensor.ha_mcp_file_yaml_tools_version");
+    ///<summary>Home Assistant Humidifiers</summary>
+    public SensorEntity Humidifiers => new(_haContext, "sensor.humidifiers");
+    ///<summary>Home Assistant Images</summary>
+    public SensorEntity Images => new(_haContext, "sensor.images");
+    ///<summary>Home Assistant Input booleans</summary>
+    public SensorEntity InputBooleans => new(_haContext, "sensor.input_booleans");
+    ///<summary>Home Assistant Input buttons</summary>
+    public SensorEntity InputButtons => new(_haContext, "sensor.input_buttons");
+    ///<summary>Home Assistant Input date/times</summary>
+    public SensorEntity InputDatetimes => new(_haContext, "sensor.input_datetimes");
+    ///<summary>Home Assistant Input numbers</summary>
+    public SensorEntity InputNumbers => new(_haContext, "sensor.input_numbers");
+    ///<summary>Home Assistant Input selects</summary>
+    public SensorEntity InputSelects => new(_haContext, "sensor.input_selects");
+    ///<summary>Home Assistant Input texts</summary>
+    public SensorEntity InputTexts => new(_haContext, "sensor.input_texts");
+    ///<summary>Home Assistant Integrations</summary>
+    public SensorEntity Integrations => new(_haContext, "sensor.integrations");
+    ///<summary>Aenics iPhone Activity</summary>
+    public SensorEntity IphoneActivity => new(_haContext, "sensor.iphone_activity");
+    ///<summary>Aenics iPhone App Version</summary>
+    public SensorEntity IphoneAppVersion => new(_haContext, "sensor.iphone_app_version");
+    ///<summary>Aenics iPhone Audio Output</summary>
+    public SensorEntity IphoneAudioOutput => new(_haContext, "sensor.iphone_audio_output");
+    ///<summary>Aenics iPhone Battery State</summary>
+    public SensorEntity IphoneBatteryState => new(_haContext, "sensor.iphone_battery_state");
+    ///<summary>Aenics iPhone BSSID</summary>
+    public SensorEntity IphoneBssid => new(_haContext, "sensor.iphone_bssid");
+    ///<summary>Aenics iPhone Connection Type</summary>
+    public SensorEntity IphoneConnectionType => new(_haContext, "sensor.iphone_connection_type");
+    ///<summary>Aenics iPhone Geocoded Location</summary>
+    public SensorEntity IphoneGeocodedLocation => new(_haContext, "sensor.iphone_geocoded_location");
+    ///<summary>Aenics iPhone Last Update Trigger</summary>
+    public SensorEntity IphoneLastUpdateTrigger => new(_haContext, "sensor.iphone_last_update_trigger");
+    ///<summary>Aenics iPhone Location permission</summary>
+    public SensorEntity IphoneLocationPermission => new(_haContext, "sensor.iphone_location_permission");
+    ///<summary>Aenics iPhone SIM 1</summary>
+    public SensorEntity IphoneSim1 => new(_haContext, "sensor.iphone_sim_1");
+    ///<summary>Aenics iPhone SIM 2</summary>
+    public SensorEntity IphoneSim2 => new(_haContext, "sensor.iphone_sim_2");
+    ///<summary>Aenics iPhone SSID</summary>
+    public SensorEntity IphoneSsid => new(_haContext, "sensor.iphone_ssid");
+    ///<summary>Kitchen Motion Sensor light</summary>
+    public SensorEntity KitchenMotionSensorLight => new(_haContext, "sensor.kitchen_motion_sensor_light");
+    ///<summary>Kitchen Motion Sensor Last Lost</summary>
+    public SensorEntity KitchenMotionSensorLastLost => new(_haContext, "sensor.kitchen_motion_sensor_last_lost");
+    ///<summary>Kitchen Motion Sensor Last Trigger</summary>
+    public SensorEntity KitchenMotionSensorLastTrigger => new(_haContext, "sensor.kitchen_motion_sensor_last_trigger");
+    ///<summary>Kitchen Motion Sensor Presence sensor mac address</summary>
+    public SensorEntity KitchenMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.kitchen_motion_sensor_presence_sensor_mac_address");
+    ///<summary>Kitchen Motion Sensor Presence sensor version</summary>
+    public SensorEntity KitchenMotionSensorPresenceSensorVersion => new(_haContext, "sensor.kitchen_motion_sensor_presence_sensor_version");
+    ///<summary>KRZL 👸🏻 Activity</summary>
+    public SensorEntity KrzlActivity => new(_haContext, "sensor.krzl_activity");
+    ///<summary>KRZL 👸🏻 App Version</summary>
+    public SensorEntity KrzlAppVersion => new(_haContext, "sensor.krzl_app_version");
+    ///<summary>KRZL 👸🏻 Average Active Pace</summary>
+    public SensorEntity KrzlAverageActivePace => new(_haContext, "sensor.krzl_average_active_pace");
+    ///<summary>KRZL 👸🏻 Battery State</summary>
+    public SensorEntity KrzlBatteryState => new(_haContext, "sensor.krzl_battery_state");
+    ///<summary>KRZL 👸🏻 BSSID</summary>
+    public SensorEntity KrzlBssid => new(_haContext, "sensor.krzl_bssid");
+    ///<summary>KRZL 👸🏻 Current Cadence</summary>
+    public SensorEntity KrzlCurrentCadence => new(_haContext, "sensor.krzl_current_cadence");
+    ///<summary>KRZL 👸🏻 Current Pace</summary>
+    public SensorEntity KrzlCurrentPace => new(_haContext, "sensor.krzl_current_pace");
+    ///<summary>KRZL 👸🏻 Distance</summary>
+    public SensorEntity KrzlDistance => new(_haContext, "sensor.krzl_distance");
+    ///<summary>KRZL 👸🏻 Floors Ascended</summary>
+    public SensorEntity KrzlFloorsAscended => new(_haContext, "sensor.krzl_floors_ascended");
+    ///<summary>KRZL 👸🏻 Floors Descended</summary>
+    public SensorEntity KrzlFloorsDescended => new(_haContext, "sensor.krzl_floors_descended");
+    ///<summary>KRZL 👸🏻 Focus name</summary>
+    public SensorEntity KrzlFocusName => new(_haContext, "sensor.krzl_focus_name");
+    ///<summary>KRZL 👸🏻 Geocoded Location</summary>
+    public SensorEntity KrzlGeocodedLocation => new(_haContext, "sensor.krzl_geocoded_location");
+    ///<summary>KRZL 👸🏻 Location permission</summary>
+    public SensorEntity KrzlLocationPermission => new(_haContext, "sensor.krzl_location_permission");
+    ///<summary>KRZL 👸🏻 Pressure</summary>
+    public SensorEntity KrzlPressure => new(_haContext, "sensor.krzl_pressure");
+    ///<summary>KRZL 👸🏻 SSID</summary>
+    public SensorEntity KrzlSsid => new(_haContext, "sensor.krzl_ssid");
+    ///<summary>KRZL 👸🏻 Steps</summary>
+    public SensorEntity KrzlSteps => new(_haContext, "sensor.krzl_steps");
+    ///<summary>Last Update Babycam Summary</summary>
+    public SensorEntity LastUpdateBabycamSummary => new(_haContext, "sensor.last_update_babycam_summary");
+    ///<summary>Home Assistant Lights</summary>
+    public SensorEntity Lights => new(_haContext, "sensor.lights");
+    ///<summary>Home Assistant Locks</summary>
+    public SensorEntity Locks => new(_haContext, "sensor.locks");
+    ///<summary>Matter Server Newest version</summary>
+    public SensorEntity MatterServerNewestVersion => new(_haContext, "sensor.matter_server_newest_version");
+    ///<summary>Matter Server Version</summary>
+    public SensorEntity MatterServerVersion => new(_haContext, "sensor.matter_server_version");
+    ///<summary>Home Assistant Media players</summary>
+    public SensorEntity MediaPlayers => new(_haContext, "sensor.media_players");
+    ///<summary>Meralco Bill Bill date</summary>
+    public SensorEntity MeralcoBillBillDate => new(_haContext, "sensor.meralco_bill_bill_date");
+    ///<summary>Meralco Bill Bill first seen</summary>
+    public SensorEntity MeralcoBillBillFirstSeen => new(_haContext, "sensor.meralco_bill_bill_first_seen");
+    ///<summary>Meralco Bill Due date</summary>
+    public SensorEntity MeralcoBillDueDate => new(_haContext, "sensor.meralco_bill_due_date");
+    ///<summary>Meralco Bill Last update</summary>
+    public SensorEntity MeralcoBillLastUpdate => new(_haContext, "sensor.meralco_bill_last_update");
+    ///<summary>Meralco Bill Next meter reading</summary>
+    public SensorEntity MeralcoBillNextReadingDate => new(_haContext, "sensor.meralco_bill_next_reading_date");
+    ///<summary>Meralco Bill Billing period end</summary>
+    public SensorEntity MeralcoBillPeriodEnd => new(_haContext, "sensor.meralco_bill_period_end");
+    ///<summary>Meralco Bill Billing period start</summary>
+    public SensorEntity MeralcoBillPeriodStart => new(_haContext, "sensor.meralco_bill_period_start");
+    ///<summary>Meralco Bill Sign-in expires</summary>
+    public SensorEntity MeralcoBillSessionExpires => new(_haContext, "sensor.meralco_bill_session_expires");
+    ///<summary>bermuda_8c_ce_fd_a9_79_a6 Area</summary>
+    public SensorEntity MiWatchLite79a6Area => new(_haContext, "sensor.mi_watch_lite_79a6_area");
+    ///<summary>MiPad Browser ID</summary>
+    public SensorEntity MipadBrowserId => new(_haContext, "sensor.mipad_browser_id");
+    ///<summary>MiPad Browser path</summary>
+    public SensorEntity MipadBrowserPath => new(_haContext, "sensor.mipad_browser_path");
+    ///<summary>MiPad Browser user</summary>
+    public SensorEntity MipadBrowserUser => new(_haContext, "sensor.mipad_browser_user");
+    ///<summary>MiPad Browser userAgent</summary>
+    public SensorEntity MipadBrowserUseragent => new(_haContext, "sensor.mipad_browser_useragent");
+    ///<summary>MiPad Browser visibility</summary>
+    public SensorEntity MipadBrowserVisibility => new(_haContext, "sensor.mipad_browser_visibility");
+    ///<summary>Mipad Esphome Assistant Response</summary>
+    public SensorEntity MipadEsphomeAssistantResponse => new(_haContext, "sensor.mipad_esphome_assistant_response");
+    ///<summary>Mipad Esphome Connected Clients</summary>
+    public SensorEntity MipadEsphomeConnectedClients => new(_haContext, "sensor.mipad_esphome_connected_clients");
+    ///<summary>Mipad Esphome Female Count</summary>
+    public SensorEntity MipadEsphomeFemaleCount => new(_haContext, "sensor.mipad_esphome_female_count");
+    ///<summary>Mipad Esphome Fix Status</summary>
+    public SensorEntity MipadEsphomeFixStatus => new(_haContext, "sensor.mipad_esphome_fix_status");
+    ///<summary>Mipad Esphome Intent Launcher Status</summary>
+    public SensorEntity MipadEsphomeIntentLauncherStatus => new(_haContext, "sensor.mipad_esphome_intent_launcher_status");
+    ///<summary>Mipad Esphome Male Count</summary>
+    public SensorEntity MipadEsphomeMaleCount => new(_haContext, "sensor.mipad_esphome_male_count");
+    ///<summary>Mipad Esphome Serial Port</summary>
+    public SensorEntity MipadEsphomeSerialPort => new(_haContext, "sensor.mipad_esphome_serial_port");
+    ///<summary>Mipad Esphome TCP Port</summary>
+    public SensorEntity MipadEsphomeTcpPort => new(_haContext, "sensor.mipad_esphome_tcp_port");
+    ///<summary>Mipad Esphome Voice Command</summary>
+    public SensorEntity MipadEsphomeVoiceCommand => new(_haContext, "sensor.mipad_esphome_voice_command");
+    ///<summary>MiPad Panel</summary>
+    public SensorEntity MipadPanel => new(_haContext, "sensor.mipad_panel");
+    ///<summary>MiPad5 Battery state</summary>
+    public SensorEntity Mipad5BatteryState => new(_haContext, "sensor.mipad5_battery_state");
+    ///<summary>MiPad5 Charger type</summary>
+    public SensorEntity Mipad5ChargerType => new(_haContext, "sensor.mipad5_charger_type");
+    ///<summary>Home Assistant Numbers</summary>
+    public SensorEntity Numbers => new(_haContext, "sensor.numbers");
+    ///<summary>OnePlus 13 Area</summary>
+    public SensorEntity Oneplus13Area => new(_haContext, "sensor.oneplus_13_area");
+    ///<summary>OnePlus13 Battery state</summary>
+    public SensorEntity Oneplus13BatteryState => new(_haContext, "sensor.oneplus13_battery_state");
+    ///<summary>OnePlus13 BLE transmitter</summary>
+    public SensorEntity Oneplus13BleTransmitter => new(_haContext, "sensor.oneplus13_ble_transmitter");
+    ///<summary>OnePlus13 Browser ID</summary>
+    public SensorEntity Oneplus13BrowserId => new(_haContext, "sensor.oneplus13_browser_id");
+    ///<summary>OnePlus13 Browser path</summary>
+    public SensorEntity Oneplus13BrowserPath => new(_haContext, "sensor.oneplus13_browser_path");
+    ///<summary>OnePlus13 Browser user</summary>
+    public SensorEntity Oneplus13BrowserUser => new(_haContext, "sensor.oneplus13_browser_user");
+    ///<summary>OnePlus13 Browser userAgent</summary>
+    public SensorEntity Oneplus13BrowserUseragent => new(_haContext, "sensor.oneplus13_browser_useragent");
+    ///<summary>OnePlus13 Browser visibility</summary>
+    public SensorEntity Oneplus13BrowserVisibility => new(_haContext, "sensor.oneplus13_browser_visibility");
+    ///<summary>OnePlus13 Charger type</summary>
+    public SensorEntity Oneplus13ChargerType => new(_haContext, "sensor.oneplus13_charger_type");
+    ///<summary>OnePlus13 Last used app</summary>
+    public SensorEntity Oneplus13LastUsedApp => new(_haContext, "sensor.oneplus13_last_used_app");
+    ///<summary>OnePlus13 Network type</summary>
+    public SensorEntity Oneplus13NetworkType => new(_haContext, "sensor.oneplus13_network_type");
+    ///<summary>OnePlus13 Panel</summary>
+    public SensorEntity Oneplus13Panel => new(_haContext, "sensor.oneplus13_panel");
+    ///<summary>OnePlus13 Wi-Fi connection</summary>
+    public SensorEntity Oneplus13WiFiConnection => new(_haContext, "sensor.oneplus13_wi_fi_connection");
+    ///<summary>Pantry Lights Signal level</summary>
+    public SensorEntity PantryLightsSignalLevel2 => new(_haContext, "sensor.pantry_lights_signal_level_2");
+    ///<summary>Pantry Motion Sensor light</summary>
+    public SensorEntity PantryMotionSensorLight => new(_haContext, "sensor.pantry_motion_sensor_light");
+    ///<summary>Pantry Motion Sensor Last Lost</summary>
+    public SensorEntity PantryMotionSensorLastLost => new(_haContext, "sensor.pantry_motion_sensor_last_lost");
+    ///<summary>Pantry Motion Sensor Last Trigger</summary>
+    public SensorEntity PantryMotionSensorLastTrigger => new(_haContext, "sensor.pantry_motion_sensor_last_trigger");
+    ///<summary>Pantry Motion Sensor Presence sensor mac address</summary>
+    public SensorEntity PantryMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.pantry_motion_sensor_presence_sensor_mac_address");
+    ///<summary>Pantry Motion Sensor Presence sensor version</summary>
+    public SensorEntity PantryMotionSensorPresenceSensorVersion => new(_haContext, "sensor.pantry_motion_sensor_presence_sensor_version");
+    ///<summary>Pending Update Count</summary>
+    public SensorEntity PendingUpdateCount => new(_haContext, "sensor.pending_update_count");
+    ///<summary>Home Assistant Persistent notifications</summary>
+    public SensorEntity PersistentNotifications => new(_haContext, "sensor.persistent_notifications");
+    ///<summary>Home Assistant Persons</summary>
+    public SensorEntity Persons => new(_haContext, "sensor.persons");
+    ///<summary>System Monitor Recent Entity Updates</summary>
+    public SensorEntity RecentEntityUpdates => new(_haContext, "sensor.recent_entity_updates");
+    ///<summary>Home Assistant Remotes</summary>
+    public SensorEntity Remotes => new(_haContext, "sensor.remotes");
+    ///<summary>RGB Light Strip Signal level</summary>
+    public SensorEntity RgbLightStripSignalLevel => new(_haContext, "sensor.rgb_light_strip_signal_level");
+    ///<summary>Sala Lights 2 Signal level</summary>
+    public SensorEntity SalaLights2SignalLevel2 => new(_haContext, "sensor.sala_lights_2_signal_level_2");
+    ///<summary>Sala Lights Signal level</summary>
+    public SensorEntity SalaLightsSignalLevel2 => new(_haContext, "sensor.sala_lights_signal_level_2");
+    ///<summary>Sala Motion Sensor light</summary>
+    public SensorEntity SalaMotionSensorLight => new(_haContext, "sensor.sala_motion_sensor_light");
+    ///<summary>Sala Motion Sensor Last Lost</summary>
+    public SensorEntity SalaMotionSensorLastLost => new(_haContext, "sensor.sala_motion_sensor_last_lost");
+    ///<summary>Sala Motion Sensor Last Trigger</summary>
+    public SensorEntity SalaMotionSensorLastTrigger => new(_haContext, "sensor.sala_motion_sensor_last_trigger");
+    ///<summary>Sala Motion Sensor Presence sensor mac address</summary>
+    public SensorEntity SalaMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.sala_motion_sensor_presence_sensor_mac_address");
+    ///<summary>Sala Motion Sensor Presence sensor version</summary>
+    public SensorEntity SalaMotionSensorPresenceSensorVersion => new(_haContext, "sensor.sala_motion_sensor_presence_sensor_version");
+    ///<summary>Home Assistant Scenes</summary>
+    public SensorEntity Scenes => new(_haContext, "sensor.scenes");
+    ///<summary>Home Assistant Scripts</summary>
+    public SensorEntity Scripts => new(_haContext, "sensor.scripts");
+    ///<summary>Home Assistant Selects</summary>
+    public SensorEntity Selects => new(_haContext, "sensor.selects");
+    ///<summary>Home Assistant Sensors</summary>
+    public SensorEntity Sensors => new(_haContext, "sensor.sensors");
+    ///<summary>Home Assistant Sirens</summary>
+    public SensorEntity Sirens => new(_haContext, "sensor.sirens");
+    ///<summary>EWeLink Ceiling Fan Action</summary>
+    public SensorEntity Sonoff1002352c40Action => new(_haContext, "sensor.sonoff_1002352c40_action");
+    ///<summary>EWeLink Plug Sala 2 Action</summary>
+    public SensorEntity Sonoff1002380fe5Action => new(_haContext, "sensor.sonoff_1002380fe5_action");
+    ///<summary>EWeLink Plug Sala 1 Action</summary>
+    public SensorEntity Sonoff1002381023Action => new(_haContext, "sensor.sonoff_1002381023_action");
+    ///<summary>EWeLink Plug Bedroom 1 Action</summary>
+    public SensorEntity Sonoff100238104eAction => new(_haContext, "sensor.sonoff_100238104e_action");
+    ///<summary>Happiness Mood</summary>
+    public SensorEntity SpookMood => new(_haContext, "sensor.spook_mood");
+    ///<summary>Home Assistant Speech-to-text</summary>
+    public SensorEntity Stt => new(_haContext, "sensor.stt");
+    ///<summary>Sun Next dawn</summary>
+    public SensorEntity SunNextDawn => new(_haContext, "sensor.sun_next_dawn");
+    ///<summary>Sun Next dusk</summary>
+    public SensorEntity SunNextDusk => new(_haContext, "sensor.sun_next_dusk");
+    ///<summary>Sun Next midnight</summary>
+    public SensorEntity SunNextMidnight => new(_haContext, "sensor.sun_next_midnight");
+    ///<summary>Sun Next noon</summary>
+    public SensorEntity SunNextNoon => new(_haContext, "sensor.sun_next_noon");
+    ///<summary>Sun Next rising</summary>
+    public SensorEntity SunNextRising => new(_haContext, "sensor.sun_next_rising");
+    ///<summary>Sun Next setting</summary>
+    public SensorEntity SunNextSetting => new(_haContext, "sensor.sun_next_setting");
+    ///<summary>Home Assistant Suns</summary>
+    public SensorEntity Suns => new(_haContext, "sensor.suns");
+    ///<summary>Home Assistant Switches</summary>
+    public SensorEntity Switches => new(_haContext, "sensor.switches");
+    ///<summary>System Monitor Uptime</summary>
+    public SensorEntity SystemMonitorLastBoot => new(_haContext, "sensor.system_monitor_last_boot");
+    ///<summary>Home Assistant Texts</summary>
+    public SensorEntity Texts => new(_haContext, "sensor.texts");
+    ///<summary>Home Assistant Timers</summary>
+    public SensorEntity Timers => new(_haContext, "sensor.timers");
+    ///<summary>Home Assistant Times</summary>
+    public SensorEntity Times => new(_haContext, "sensor.times");
+    ///<summary>Home Assistant To-do lists</summary>
+    public SensorEntity Todos => new(_haContext, "sensor.todos");
+    ///<summary>Home Assistant Text-to-speech</summary>
+    public SensorEntity Tts => new(_haContext, "sensor.tts");
+    ///<summary>TV Backlight 3 Lite Status</summary>
+    public SensorEntity TvBacklight3LiteStatus => new(_haContext, "sensor.tv_backlight_3_lite_status");
+    ///<summary>Home Assistant Update</summary>
+    public SensorEntity Update => new(_haContext, "sensor.update");
+    ///<summary>Home Assistant Vacuums</summary>
+    public SensorEntity Vacuums => new(_haContext, "sensor.vacuums");
+    ///<summary>Watchman Ignored Files</summary>
+    public SensorEntity WatchmanIgnoredFiles => new(_haContext, "sensor.watchman_ignored_files");
+    ///<summary>Watchman Last Parse</summary>
+    public SensorEntity WatchmanLastParse => new(_haContext, "sensor.watchman_last_parse");
+    ///<summary>Watchman Last Update</summary>
+    public SensorEntity WatchmanLastUpdated => new(_haContext, "sensor.watchman_last_updated");
+    ///<summary>Watchman Processed Files</summary>
+    public SensorEntity WatchmanProcessedFiles => new(_haContext, "sensor.watchman_processed_files");
+    ///<summary>Watchman Status</summary>
+    public SensorEntity WatchmanStatus => new(_haContext, "sensor.watchman_status");
+    ///<summary>Home Assistant Water heaters</summary>
+    public SensorEntity WaterHeaters => new(_haContext, "sensor.water_heaters");
+    ///<summary>Home Assistant Weather</summary>
+    public SensorEntity Weather => new(_haContext, "sensor.weather");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Device Fault</summary>
+    public SensorEntity XiaomiSg753990712Cpa4FaultP22 => new(_haContext, "sensor.xiaomi_sg_753990712_cpa4_fault_p_2_2");
+    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Error</summary>
+    public SensorEntity XiaomiSmartAirFryerPro4lAirFryerError => new(_haContext, "sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_error");
+    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Operating Status</summary>
+    public SensorEntity XiaomiSmartAirFryerPro4lAirFryerOperatingStatus => new(_haContext, "sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_status");
+    ///<summary>Zigbee2MQTT Bridge Version</summary>
+    public SensorEntity Zigbee2mqttBridgeVersion => new(_haContext, "sensor.zigbee2mqtt_bridge_version");
+    ///<summary>Home Assistant Zones</summary>
+    public SensorEntity Zones => new(_haContext, "sensor.zones");
     ///<summary>Zigbee Contact Sensor (Bedroom) Linkquality</summary>
     public NumericSensorEntity _0xa4c1380c17faffffLinkquality => new(_haContext, "sensor.0xa4c1380c17faffff_linkquality");
     ///<summary>AC Outside Temperature</summary>
@@ -1692,42 +2194,16 @@ public partial class SensorEntities
     public NumericSensorEntity AdguardHomeDnsQueriesBlockedRatio => new(_haContext, "sensor.adguard_home_dns_queries_blocked_ratio");
     ///<summary>AdGuard Home Memory percent</summary>
     public NumericSensorEntity AdguardHomeMemoryPercent => new(_haContext, "sensor.adguard_home_memory_percent");
-    ///<summary>AdGuard Home Newest version</summary>
-    public SensorEntity AdguardHomeNewestVersion => new(_haContext, "sensor.adguard_home_newest_version");
     ///<summary>AdGuard Home Parental control blocked</summary>
     public NumericSensorEntity AdguardHomeParentalControlBlocked => new(_haContext, "sensor.adguard_home_parental_control_blocked");
     ///<summary>AdGuard Home Safe browsing blocked</summary>
     public NumericSensorEntity AdguardHomeSafeBrowsingBlocked => new(_haContext, "sensor.adguard_home_safe_browsing_blocked");
     ///<summary>AdGuard Home Safe searches enforced</summary>
     public NumericSensorEntity AdguardHomeSafeSearchesEnforced => new(_haContext, "sensor.adguard_home_safe_searches_enforced");
-    ///<summary>AdGuard Home Version</summary>
-    public SensorEntity AdguardHomeVersion => new(_haContext, "sensor.adguard_home_version");
-    ///<summary>Home Assistant Air quality</summary>
-    public SensorEntity AirQuality => new(_haContext, "sensor.air_quality");
-    ///<summary>Home Assistant Alarm control panels</summary>
-    public SensorEntity AlarmControlPanels => new(_haContext, "sensor.alarm_control_panels");
-    ///<summary>Home Assistant Areas</summary>
-    public SensorEntity Areas => new(_haContext, "sensor.areas");
-    ///<summary>Home Assistant Automations</summary>
-    public SensorEntity Automations => new(_haContext, "sensor.automations");
-    ///<summary>Backup Backup Manager state</summary>
-    public SensorEntity BackupBackupManagerState => new(_haContext, "sensor.backup_backup_manager_state");
-    ///<summary>Backup Last attempted automatic backup</summary>
-    public SensorEntity BackupLastAttemptedAutomaticBackup => new(_haContext, "sensor.backup_last_attempted_automatic_backup");
-    ///<summary>Backup Last successful automatic backup</summary>
-    public SensorEntity BackupLastSuccessfulAutomaticBackup => new(_haContext, "sensor.backup_last_successful_automatic_backup");
     ///<summary>Backup Last successful automatic backup size</summary>
     public NumericSensorEntity BackupLastSuccessfulAutomaticBackupSize => new(_haContext, "sensor.backup_last_successful_automatic_backup_size");
-    ///<summary>Backup Next scheduled automatic backup</summary>
-    public SensorEntity BackupNextScheduledAutomaticBackup => new(_haContext, "sensor.backup_next_scheduled_automatic_backup");
-    ///<summary>Backup State</summary>
-    public SensorEntity BackupState => new(_haContext, "sensor.backup_state");
-    ///<summary>Baseus Tag Area</summary>
-    public SensorEntity BaseusTagArea => new(_haContext, "sensor.baseus_tag_area");
     ///<summary>Baseus Tag Distance</summary>
     public NumericSensorEntity BaseusTagDistance => new(_haContext, "sensor.baseus_tag_distance");
-    ///<summary>Bathroom Lights Signal level</summary>
-    public SensorEntity BathroomLightsSignalLevel => new(_haContext, "sensor.bathroom_lights_signal_level");
     ///<summary>Bathroom Motion Sensor Clear Countdown</summary>
     public NumericSensorEntity BathroomMotionSensorClearCountdown => new(_haContext, "sensor.bathroom_motion_sensor_clear_countdown");
     ///<summary>Bathroom Motion Sensor g0 move energy</summary>
@@ -1766,36 +2242,18 @@ public partial class SensorEntities
     public NumericSensorEntity BathroomMotionSensorG8MoveEnergy => new(_haContext, "sensor.bathroom_motion_sensor_g8_move_energy");
     ///<summary>Bathroom Motion Sensor g8 still energy</summary>
     public NumericSensorEntity BathroomMotionSensorG8StillEnergy => new(_haContext, "sensor.bathroom_motion_sensor_g8_still_energy");
-    ///<summary>Bathroom Motion Sensor Last Lost</summary>
-    public SensorEntity BathroomMotionSensorLastLost => new(_haContext, "sensor.bathroom_motion_sensor_last_lost");
-    ///<summary>Bathroom Motion Sensor Last Trigger</summary>
-    public SensorEntity BathroomMotionSensorLastTrigger => new(_haContext, "sensor.bathroom_motion_sensor_last_trigger");
-    ///<summary>Bathroom Motion Sensor light</summary>
-    public SensorEntity BathroomMotionSensorLight => new(_haContext, "sensor.bathroom_motion_sensor_light");
-    ///<summary>Bathroom Motion Sensor Presence sensor mac address</summary>
-    public SensorEntity BathroomMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.bathroom_motion_sensor_presence_sensor_mac_address");
-    ///<summary>Bathroom Motion Sensor Presence sensor version</summary>
-    public SensorEntity BathroomMotionSensorPresenceSensorVersion => new(_haContext, "sensor.bathroom_motion_sensor_presence_sensor_version");
     ///<summary>Bathroom Motion Sensor Uptime Sensor</summary>
     public NumericSensorEntity BathroomMotionSensorUptimeSensor => new(_haContext, "sensor.bathroom_motion_sensor_uptime_sensor");
     ///<summary>Front Door Battery (Rechargable)</summary>
     public NumericSensorEntity BatteryRechargable => new(_haContext, "sensor.battery_rechargable");
-    ///<summary>Smart Plug 4 Sonoff S31 Power</summary>
-    public NumericSensorEntity BedroomAcPlugPower => new(_haContext, "sensor.bedroom_ac_plug_power");
-    ///<summary>Zigbee Contact Sensor (Bedroom) Battery</summary>
-    public NumericSensorEntity BedroomDoorSensorBattery => new(_haContext, "sensor.bedroom_door_sensor_battery");
-    ///<summary>Zigbee Contact Sensor (Bedroom) Voltage</summary>
-    public NumericSensorEntity BedroomDoorSensorVoltage => new(_haContext, "sensor.bedroom_door_sensor_voltage");
     ///<summary>Lasco Dual Plug Current</summary>
-    public NumericSensorEntity BedroomDualPlugCurrent => new(_haContext, "sensor.bedroom_dual_plug_current");
+    public NumericSensorEntity BedroomLascoDualPlugCurrent => new(_haContext, "sensor.bedroom_lasco_dual_plug_current");
     ///<summary>Lasco Dual Plug Power</summary>
-    public NumericSensorEntity BedroomDualPlugPower => new(_haContext, "sensor.bedroom_dual_plug_power");
+    public NumericSensorEntity BedroomLascoDualPlugPower => new(_haContext, "sensor.bedroom_lasco_dual_plug_power");
     ///<summary>Lasco Dual Plug Total energy</summary>
-    public NumericSensorEntity BedroomDualPlugTotalEnergy => new(_haContext, "sensor.bedroom_dual_plug_total_energy");
+    public NumericSensorEntity BedroomLascoDualPlugTotalEnergy => new(_haContext, "sensor.bedroom_lasco_dual_plug_total_energy");
     ///<summary>Lasco Dual Plug Voltage</summary>
-    public NumericSensorEntity BedroomDualPlugVoltage => new(_haContext, "sensor.bedroom_dual_plug_voltage");
-    ///<summary>Bed Lights  Signal level</summary>
-    public SensorEntity BedroomLightsSignalLevel => new(_haContext, "sensor.bedroom_lights_signal_level");
+    public NumericSensorEntity BedroomLascoDualPlugVoltage => new(_haContext, "sensor.bedroom_lasco_dual_plug_voltage");
     ///<summary>Bedroom Motion Sensor Clear Countdown</summary>
     public NumericSensorEntity BedroomMotionSensorClearCountdown => new(_haContext, "sensor.bedroom_motion_sensor_clear_countdown");
     ///<summary>Bedroom Motion Sensor g0 move energy</summary>
@@ -1834,16 +2292,6 @@ public partial class SensorEntities
     public NumericSensorEntity BedroomMotionSensorG8MoveEnergy => new(_haContext, "sensor.bedroom_motion_sensor_g8_move_energy");
     ///<summary>Bedroom Motion Sensor g8 still energy</summary>
     public NumericSensorEntity BedroomMotionSensorG8StillEnergy => new(_haContext, "sensor.bedroom_motion_sensor_g8_still_energy");
-    ///<summary>Bedroom Motion Sensor Last Lost</summary>
-    public SensorEntity BedroomMotionSensorLastLost => new(_haContext, "sensor.bedroom_motion_sensor_last_lost");
-    ///<summary>Bedroom Motion Sensor Last Trigger</summary>
-    public SensorEntity BedroomMotionSensorLastTrigger => new(_haContext, "sensor.bedroom_motion_sensor_last_trigger");
-    ///<summary>Bedroom Motion Sensor light</summary>
-    public SensorEntity BedroomMotionSensorLight => new(_haContext, "sensor.bedroom_motion_sensor_light");
-    ///<summary>Bedroom Motion Sensor Presence sensor mac address</summary>
-    public SensorEntity BedroomMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.bedroom_motion_sensor_presence_sensor_mac_address");
-    ///<summary>Bedroom Motion Sensor Presence sensor version</summary>
-    public SensorEntity BedroomMotionSensorPresenceSensorVersion => new(_haContext, "sensor.bedroom_motion_sensor_presence_sensor_version");
     ///<summary>Bedroom Motion Sensor Scale Signal</summary>
     public NumericSensorEntity BedroomMotionSensorScaleSignal => new(_haContext, "sensor.bedroom_motion_sensor_scale_signal");
     ///<summary>Bedroom Motion Sensor Scale Weight</summary>
@@ -1852,120 +2300,32 @@ public partial class SensorEntities
     public NumericSensorEntity BedroomMotionSensorUptimeSensor => new(_haContext, "sensor.bedroom_motion_sensor_uptime_sensor");
     ///<summary>Bedroom Motion Sensor Xiaomi Mi Scale Impedance</summary>
     public NumericSensorEntity BedroomMotionSensorXiaomiMiScaleImpedance => new(_haContext, "sensor.bedroom_motion_sensor_xiaomi_mi_scale_impedance");
-    ///<summary>Bermuda Global Active proxy count</summary>
-    public SensorEntity BermudaGlobalActiveProxyCount => new(_haContext, "sensor.bermuda_global_active_proxy_count");
-    ///<summary>Bermuda Global Total proxy count</summary>
-    public SensorEntity BermudaGlobalTotalProxyCount => new(_haContext, "sensor.bermuda_global_total_proxy_count");
-    ///<summary>Home Assistant Binary sensors</summary>
-    public SensorEntity BinarySensors => new(_haContext, "sensor.binary_sensors");
     ///<summary>BudgetBakers Wallet BPI Balance</summary>
     public NumericSensorEntity BudgetbakersWalletBpiBalance => new(_haContext, "sensor.budgetbakers_wallet_bpi_balance");
-    ///<summary>BudgetBakers Wallet BPI Currency</summary>
-    public SensorEntity BudgetbakersWalletBpiCurrency => new(_haContext, "sensor.budgetbakers_wallet_bpi_currency");
-    ///<summary>BudgetBakers Wallet BPI Last Record Date</summary>
-    public SensorEntity BudgetbakersWalletBpiLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_bpi_last_record_date");
-    ///<summary>BudgetBakers Wallet BPI Record Count</summary>
-    public SensorEntity BudgetbakersWalletBpiRecordCount => new(_haContext, "sensor.budgetbakers_wallet_bpi_record_count");
-    ///<summary>BudgetBakers Wallet BudgetBakers Wallet Accounts</summary>
-    public SensorEntity BudgetbakersWalletBudgetbakersWalletAccounts => new(_haContext, "sensor.budgetbakers_wallet_budgetbakers_wallet_accounts");
-    ///<summary>BudgetBakers Wallet BudgetBakers Wallet Gmail Import</summary>
-    public SensorEntity BudgetbakersWalletBudgetbakersWalletGmailImport => new(_haContext, "sensor.budgetbakers_wallet_budgetbakers_wallet_gmail_import");
-    ///<summary>BudgetBakers Wallet BudgetBakers Wallet Last Sync</summary>
-    public SensorEntity BudgetbakersWalletBudgetbakersWalletLastSync => new(_haContext, "sensor.budgetbakers_wallet_budgetbakers_wallet_last_sync");
-    ///<summary>BudgetBakers Wallet BudgetBakers Wallet Recent Transactions</summary>
-    public SensorEntity BudgetbakersWalletBudgetbakersWalletRecentTransactions => new(_haContext, "sensor.budgetbakers_wallet_budgetbakers_wallet_recent_transactions");
     ///<summary>BudgetBakers Wallet Credit Card Balance</summary>
     public NumericSensorEntity BudgetbakersWalletCreditCardBalance => new(_haContext, "sensor.budgetbakers_wallet_credit_card_balance");
-    ///<summary>BudgetBakers Wallet Credit Card Currency</summary>
-    public SensorEntity BudgetbakersWalletCreditCardCurrency => new(_haContext, "sensor.budgetbakers_wallet_credit_card_currency");
-    ///<summary>BudgetBakers Wallet Credit Card Last Record Date</summary>
-    public SensorEntity BudgetbakersWalletCreditCardLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_credit_card_last_record_date");
-    ///<summary>BudgetBakers Wallet Credit Card Record Count</summary>
-    public SensorEntity BudgetbakersWalletCreditCardRecordCount => new(_haContext, "sensor.budgetbakers_wallet_credit_card_record_count");
     ///<summary>BudgetBakers Wallet Data Annotation Balance</summary>
     public NumericSensorEntity BudgetbakersWalletDataAnnotationBalance => new(_haContext, "sensor.budgetbakers_wallet_data_annotation_balance");
-    ///<summary>BudgetBakers Wallet Data Annotation Currency</summary>
-    public SensorEntity BudgetbakersWalletDataAnnotationCurrency => new(_haContext, "sensor.budgetbakers_wallet_data_annotation_currency");
-    ///<summary>BudgetBakers Wallet Data Annotation Last Record Date</summary>
-    public SensorEntity BudgetbakersWalletDataAnnotationLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_data_annotation_last_record_date");
-    ///<summary>BudgetBakers Wallet Data Annotation Record Count</summary>
-    public SensorEntity BudgetbakersWalletDataAnnotationRecordCount => new(_haContext, "sensor.budgetbakers_wallet_data_annotation_record_count");
     ///<summary>BudgetBakers Wallet GoTyme Balance</summary>
     public NumericSensorEntity BudgetbakersWalletGotymeBalance => new(_haContext, "sensor.budgetbakers_wallet_gotyme_balance");
-    ///<summary>BudgetBakers Wallet GoTyme Currency</summary>
-    public SensorEntity BudgetbakersWalletGotymeCurrency => new(_haContext, "sensor.budgetbakers_wallet_gotyme_currency");
-    ///<summary>BudgetBakers Wallet GoTyme Last Record Date</summary>
-    public SensorEntity BudgetbakersWalletGotymeLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_gotyme_last_record_date");
-    ///<summary>BudgetBakers Wallet GoTyme Record Count</summary>
-    public SensorEntity BudgetbakersWalletGotymeRecordCount => new(_haContext, "sensor.budgetbakers_wallet_gotyme_record_count");
     ///<summary>BudgetBakers Wallet Maribank Balance</summary>
     public NumericSensorEntity BudgetbakersWalletMaribankBalance => new(_haContext, "sensor.budgetbakers_wallet_maribank_balance");
-    ///<summary>BudgetBakers Wallet Maribank Currency</summary>
-    public SensorEntity BudgetbakersWalletMaribankCurrency => new(_haContext, "sensor.budgetbakers_wallet_maribank_currency");
-    ///<summary>BudgetBakers Wallet Maribank Last Record Date</summary>
-    public SensorEntity BudgetbakersWalletMaribankLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_maribank_last_record_date");
-    ///<summary>BudgetBakers Wallet Maribank Record Count</summary>
-    public SensorEntity BudgetbakersWalletMaribankRecordCount => new(_haContext, "sensor.budgetbakers_wallet_maribank_record_count");
     ///<summary>BudgetBakers Wallet Meralco Balance</summary>
     public NumericSensorEntity BudgetbakersWalletMeralcoBalance => new(_haContext, "sensor.budgetbakers_wallet_meralco_balance");
-    ///<summary>BudgetBakers Wallet Meralco Currency</summary>
-    public SensorEntity BudgetbakersWalletMeralcoCurrency => new(_haContext, "sensor.budgetbakers_wallet_meralco_currency");
-    ///<summary>BudgetBakers Wallet Meralco Last Record Date</summary>
-    public SensorEntity BudgetbakersWalletMeralcoLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_meralco_last_record_date");
-    ///<summary>BudgetBakers Wallet Meralco Record Count</summary>
-    public SensorEntity BudgetbakersWalletMeralcoRecordCount => new(_haContext, "sensor.budgetbakers_wallet_meralco_record_count");
     ///<summary>BudgetBakers Wallet Metrobank Balance</summary>
     public NumericSensorEntity BudgetbakersWalletMetrobankBalance => new(_haContext, "sensor.budgetbakers_wallet_metrobank_balance");
-    ///<summary>BudgetBakers Wallet Metrobank Currency</summary>
-    public SensorEntity BudgetbakersWalletMetrobankCurrency => new(_haContext, "sensor.budgetbakers_wallet_metrobank_currency");
-    ///<summary>BudgetBakers Wallet Metrobank Last Record Date</summary>
-    public SensorEntity BudgetbakersWalletMetrobankLastRecordDate => new(_haContext, "sensor.budgetbakers_wallet_metrobank_last_record_date");
-    ///<summary>BudgetBakers Wallet Metrobank Record Count</summary>
-    public SensorEntity BudgetbakersWalletMetrobankRecordCount => new(_haContext, "sensor.budgetbakers_wallet_metrobank_record_count");
-    ///<summary>Home Assistant Buttons</summary>
-    public SensorEntity Buttons => new(_haContext, "sensor.buttons");
-    ///<summary>Home Assistant Calendars</summary>
-    public SensorEntity Calendars => new(_haContext, "sensor.calendars");
-    ///<summary>Home Assistant Cameras</summary>
-    public SensorEntity Cameras => new(_haContext, "sensor.cameras");
-    ///<summary>Home Assistant Climate</summary>
-    public SensorEntity Climate => new(_haContext, "sensor.climate");
     ///<summary>Cloudflared CPU percent</summary>
     public NumericSensorEntity CloudflaredCpuPercent => new(_haContext, "sensor.cloudflared_cpu_percent");
     ///<summary>Cloudflared Memory percent</summary>
     public NumericSensorEntity CloudflaredMemoryPercent => new(_haContext, "sensor.cloudflared_memory_percent");
-    ///<summary>Home Assistant Counters</summary>
-    public SensorEntity Counters => new(_haContext, "sensor.counters");
-    ///<summary>Home Assistant Covers</summary>
-    public SensorEntity Covers => new(_haContext, "sensor.covers");
-    ///<summary>Home Assistant Custom integrations</summary>
-    public SensorEntity CustomIntegrations => new(_haContext, "sensor.custom_integrations");
+    ///<summary>Contact Sensor Battery</summary>
+    public NumericSensorEntity ContactSensorBattery => new(_haContext, "sensor.contact_sensor_battery");
     ///<summary>DANIEL-PC Free memory</summary>
     public NumericSensorEntity DanielPcFreeMemory => new(_haContext, "sensor.daniel_pc_free_memory");
-    ///<summary>DANIEL-PC_hass-agent DANIEL-PC_hass-agent_activewindow</summary>
-    public SensorEntity DanielPcHassAgentActivewindow => new(_haContext, "sensor.daniel_pc_hass_agent_activewindow");
     ///<summary>DANIEL-PC_hass-agent DANIEL-PC_hass-agent_cpuload</summary>
     public NumericSensorEntity DanielPcHassAgentCpuload => new(_haContext, "sensor.daniel_pc_hass_agent_cpuload");
-    ///<summary>DANIEL-PC_hass-agent DANIEL-PC_hass-agent_incognito</summary>
-    public SensorEntity DanielPcHassAgentIncognito => new(_haContext, "sensor.daniel_pc_hass_agent_incognito");
-    ///<summary>DANIEL-PC_hass-agent DANIEL-PC_hass-agent_move_mouse_status</summary>
-    public SensorEntity DanielPcHassAgentMoveMouseStatus => new(_haContext, "sensor.daniel_pc_hass_agent_move_mouse_status");
-    ///<summary>DANIEL-PC_hass-agent MS Teams Active</summary>
-    public SensorEntity DanielPcHassAgentMsteamsactive => new(_haContext, "sensor.daniel_pc_hass_agent_msteamsactive");
-    ///<summary>DANIEL-PC_hass-agent TV Output</summary>
-    public SensorEntity DanielPcHassAgentTvOutput => new(_haContext, "sensor.daniel_pc_hass_agent_tv_output");
-    ///<summary>DANIEL-PC_hass-agent VPN Connected</summary>
-    public SensorEntity DanielPcHassAgentVpnconnected => new(_haContext, "sensor.daniel_pc_hass_agent_vpnconnected");
-    ///<summary>DANIEL-PC Network interface</summary>
-    public SensorEntity DanielPcNetworkInterface => new(_haContext, "sensor.daniel_pc_network_interface");
-    ///<summary>DANIEL-PC Processes</summary>
-    public SensorEntity DanielPcProcesses => new(_haContext, "sensor.daniel_pc_processes");
     ///<summary>DANIEL-PC Temperature</summary>
     public NumericSensorEntity DanielPcTemperature => new(_haContext, "sensor.daniel_pc_temperature");
-    ///<summary>Home Assistant Dates</summary>
-    public SensorEntity Dates => new(_haContext, "sensor.dates");
-    ///<summary>Home Assistant Date/times</summary>
-    public SensorEntity Datetimes => new(_haContext, "sensor.datetimes");
     ///<summary>Delta Monthly Energy Reading</summary>
     public NumericSensorEntity DeltaMonthlyEnergyReading => new(_haContext, "sensor.delta_monthly_energy_reading");
     ///<summary>Desk Motion Sensor Clear Countdown</summary>
@@ -2006,22 +2366,8 @@ public partial class SensorEntities
     public NumericSensorEntity DeskMotionSensorG8MoveEnergy => new(_haContext, "sensor.desk_motion_sensor_g8_move_energy");
     ///<summary>Desk Motion Sensor g8 still energy</summary>
     public NumericSensorEntity DeskMotionSensorG8StillEnergy => new(_haContext, "sensor.desk_motion_sensor_g8_still_energy");
-    ///<summary>Desk Motion Sensor Last Lost</summary>
-    public SensorEntity DeskMotionSensorLastLost => new(_haContext, "sensor.desk_motion_sensor_last_lost");
-    ///<summary>Desk Motion Sensor Last Trigger</summary>
-    public SensorEntity DeskMotionSensorLastTrigger => new(_haContext, "sensor.desk_motion_sensor_last_trigger");
-    ///<summary>Desk Motion Sensor Presence sensor mac address</summary>
-    public SensorEntity DeskMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.desk_motion_sensor_presence_sensor_mac_address");
-    ///<summary>Desk Motion Sensor Presence sensor version</summary>
-    public SensorEntity DeskMotionSensorPresenceSensorVersion => new(_haContext, "sensor.desk_motion_sensor_presence_sensor_version");
     ///<summary>Desk Motion Sensor Uptime Sensor</summary>
     public NumericSensorEntity DeskMotionSensorUptimeSensor => new(_haContext, "sensor.desk_motion_sensor_uptime_sensor");
-    ///<summary>Smart Plug 1 Sonoff S31 Power</summary>
-    public NumericSensorEntity DeskPcPlugPower => new(_haContext, "sensor.desk_pc_plug_power");
-    ///<summary>Home Assistant Device trackers</summary>
-    public SensorEntity DeviceTrackers => new(_haContext, "sensor.device_trackers");
-    ///<summary>Home Assistant Devices</summary>
-    public SensorEntity Devices => new(_haContext, "sensor.devices");
     ///<summary>Energy (AC)</summary>
     public NumericSensorEntity EnergyAc => new(_haContext, "sensor.energy_ac");
     ///<summary>Bathroom Lights Energy</summary>
@@ -2096,28 +2442,12 @@ public partial class SensorEntities
     public NumericSensorEntity EnergyWaterDispenser => new(_haContext, "sensor.energy_water_dispenser");
     ///<summary>Energy water dispenser cost</summary>
     public NumericSensorEntity EnergyWaterDispenserCost2 => new(_haContext, "sensor.energy_water_dispenser_cost_2");
-    ///<summary>Home Assistant Entities</summary>
-    public SensorEntity Entities => new(_haContext, "sensor.entities");
     ///<summary>ESPHome Device Builder CPU percent</summary>
     public NumericSensorEntity EsphomeCpuPercent => new(_haContext, "sensor.esphome_cpu_percent");
     ///<summary>ESPHome Device Builder Memory percent</summary>
     public NumericSensorEntity EsphomeMemoryPercent => new(_haContext, "sensor.esphome_memory_percent");
-    ///<summary>ESPHome Device Builder Newest version</summary>
-    public SensorEntity EsphomeNewestVersion => new(_haContext, "sensor.esphome_newest_version");
-    ///<summary>ESPHome Device Builder Version</summary>
-    public SensorEntity EsphomeVersion => new(_haContext, "sensor.esphome_version");
-    ///<summary>Electricity Bill</summary>
-    public SensorEntity EstimatedMonthlyElectricityBill => new(_haContext, "sensor.estimated_monthly_electricity_bill");
     ///<summary>fa81a3f9-1759-480c-9a23-9defdca9aa14_100_40004 Estimated distance</summary>
     public NumericSensorEntity Fa81a3f91759480c9a239defdca9aa1410040004EstimatedDistance => new(_haContext, "sensor.fa81a3f9_1759_480c_9a23_9defdca9aa14_100_40004_estimated_distance");
-    ///<summary>Home Assistant Fans</summary>
-    public SensorEntity Fans => new(_haContext, "sensor.fans");
-    ///<summary>Flytrap Auto-off at</summary>
-    public SensorEntity FlytrapAutoOffAt => new(_haContext, "sensor.flytrap_auto_off_at");
-    ///<summary>Flytrap Signal level</summary>
-    public SensorEntity FlytrapSignalLevel2 => new(_haContext, "sensor.flytrap_signal_level_2");
-    ///<summary>Home UV Index</summary>
-    public SensorEntity ForecastUvIndex => new(_haContext, "sensor.forecast_uv_index");
     ///<summary>Forecasted Monthly Electricity Bill</summary>
     public NumericSensorEntity ForecastedMonthlyElectricityBill => new(_haContext, "sensor.forecasted_monthly_electricity_bill");
     ///<summary>Forecasted Monthly Energy</summary>
@@ -2128,50 +2458,10 @@ public partial class SensorEntities
     public NumericSensorEntity FrontDoorBattery2 => new(_haContext, "sensor.front_door_battery_2");
     ///<summary>Front Door Battery voltage</summary>
     public NumericSensorEntity FrontDoorBatteryVoltage => new(_haContext, "sensor.front_door_battery_voltage");
-    ///<summary>Front Door Operator</summary>
-    public SensorEntity FrontDoorOperator => new(_haContext, "sensor.front_door_operator");
     ///<summary>Front Door Signal strength</summary>
     public NumericSensorEntity FrontDoorSignalStrength => new(_haContext, "sensor.front_door_signal_strength");
-    ///<summary>Govee to MQTT Version</summary>
-    public SensorEntity GoveeToMqttVersion => new(_haContext, "sensor.govee_to_mqtt_version");
-    ///<summary>Home Assistant Groups</summary>
-    public SensorEntity Groups => new(_haContext, "sensor.groups");
-    ///<summary>Guest Activity</summary>
-    public SensorEntity GuestActivity => new(_haContext, "sensor.guest_activity");
-    ///<summary>Guest App Version</summary>
-    public SensorEntity GuestAppVersion => new(_haContext, "sensor.guest_app_version");
-    ///<summary>Guest Average Active Pace</summary>
-    public SensorEntity GuestAverageActivePace => new(_haContext, "sensor.guest_average_active_pace");
     ///<summary>Guest Battery Level</summary>
     public NumericSensorEntity GuestBatteryLevel => new(_haContext, "sensor.guest_battery_level");
-    ///<summary>Guest Battery State</summary>
-    public SensorEntity GuestBatteryState => new(_haContext, "sensor.guest_battery_state");
-    ///<summary>Guest BSSID</summary>
-    public SensorEntity GuestBssid => new(_haContext, "sensor.guest_bssid");
-    ///<summary>Guest Current Cadence</summary>
-    public SensorEntity GuestCurrentCadence => new(_haContext, "sensor.guest_current_cadence");
-    ///<summary>Guest Current Pace</summary>
-    public SensorEntity GuestCurrentPace => new(_haContext, "sensor.guest_current_pace");
-    ///<summary>Guest Distance</summary>
-    public SensorEntity GuestDistance => new(_haContext, "sensor.guest_distance");
-    ///<summary>Guest Floors Ascended</summary>
-    public SensorEntity GuestFloorsAscended => new(_haContext, "sensor.guest_floors_ascended");
-    ///<summary>Guest Floors Descended</summary>
-    public SensorEntity GuestFloorsDescended => new(_haContext, "sensor.guest_floors_descended");
-    ///<summary>Guest Geocoded Location</summary>
-    public SensorEntity GuestGeocodedLocation => new(_haContext, "sensor.guest_geocoded_location");
-    ///<summary>Guest Location permission</summary>
-    public SensorEntity GuestLocationPermission => new(_haContext, "sensor.guest_location_permission");
-    ///<summary>Guest Pressure</summary>
-    public SensorEntity GuestPressure => new(_haContext, "sensor.guest_pressure");
-    ///<summary>Guest SSID</summary>
-    public SensorEntity GuestSsid => new(_haContext, "sensor.guest_ssid");
-    ///<summary>Guest Steps</summary>
-    public SensorEntity GuestSteps => new(_haContext, "sensor.guest_steps");
-    ///<summary>HA-MCP File &amp; YAML Tools Version</summary>
-    public SensorEntity HaMcpFileYamlToolsVersion => new(_haContext, "sensor.ha_mcp_file_yaml_tools_version");
-    ///<summary>Home Assistant Humidifiers</summary>
-    public SensorEntity Humidifiers => new(_haContext, "sensor.humidifiers");
     ///<summary>Hygrometer Battery</summary>
     public NumericSensorEntity HygrometerBattery => new(_haContext, "sensor.hygrometer_battery");
     ///<summary>Hygrometer Humidity</summary>
@@ -2180,66 +2470,22 @@ public partial class SensorEntities
     public NumericSensorEntity HygrometerTemperature => new(_haContext, "sensor.hygrometer_temperature");
     ///<summary>Repairs Ignored</summary>
     public NumericSensorEntity IgnoredIssues => new(_haContext, "sensor.ignored_issues");
-    ///<summary>Home Assistant Images</summary>
-    public SensorEntity Images => new(_haContext, "sensor.images");
-    ///<summary>Home Assistant Input booleans</summary>
-    public SensorEntity InputBooleans => new(_haContext, "sensor.input_booleans");
-    ///<summary>Home Assistant Input buttons</summary>
-    public SensorEntity InputButtons => new(_haContext, "sensor.input_buttons");
-    ///<summary>Home Assistant Input date/times</summary>
-    public SensorEntity InputDatetimes => new(_haContext, "sensor.input_datetimes");
-    ///<summary>Home Assistant Input numbers</summary>
-    public SensorEntity InputNumbers => new(_haContext, "sensor.input_numbers");
-    ///<summary>Home Assistant Input selects</summary>
-    public SensorEntity InputSelects => new(_haContext, "sensor.input_selects");
-    ///<summary>Home Assistant Input texts</summary>
-    public SensorEntity InputTexts => new(_haContext, "sensor.input_texts");
-    ///<summary>Home Assistant Integrations</summary>
-    public SensorEntity Integrations => new(_haContext, "sensor.integrations");
-    ///<summary>Aenics iPhone Activity</summary>
-    public SensorEntity IphoneActivity => new(_haContext, "sensor.iphone_activity");
-    ///<summary>Aenics iPhone App Version</summary>
-    public SensorEntity IphoneAppVersion => new(_haContext, "sensor.iphone_app_version");
-    ///<summary>Aenics iPhone Audio Output</summary>
-    public SensorEntity IphoneAudioOutput => new(_haContext, "sensor.iphone_audio_output");
     ///<summary>Aenics iPhone Average Active Pace</summary>
     public NumericSensorEntity IphoneAverageActivePace => new(_haContext, "sensor.iphone_average_active_pace");
     ///<summary>Aenics iPhone Battery Level</summary>
     public NumericSensorEntity IphoneBatteryLevel => new(_haContext, "sensor.iphone_battery_level");
-    ///<summary>Aenics iPhone Battery State</summary>
-    public SensorEntity IphoneBatteryState => new(_haContext, "sensor.iphone_battery_state");
-    ///<summary>Aenics iPhone BSSID</summary>
-    public SensorEntity IphoneBssid => new(_haContext, "sensor.iphone_bssid");
-    ///<summary>Aenics iPhone Connection Type</summary>
-    public SensorEntity IphoneConnectionType => new(_haContext, "sensor.iphone_connection_type");
     ///<summary>Aenics iPhone Distance</summary>
     public NumericSensorEntity IphoneDistance => new(_haContext, "sensor.iphone_distance");
     ///<summary>Aenics iPhone Floors Ascended</summary>
     public NumericSensorEntity IphoneFloorsAscended => new(_haContext, "sensor.iphone_floors_ascended");
     ///<summary>Aenics iPhone Floors Descended</summary>
     public NumericSensorEntity IphoneFloorsDescended => new(_haContext, "sensor.iphone_floors_descended");
-    ///<summary>Aenics iPhone Geocoded Location</summary>
-    public SensorEntity IphoneGeocodedLocation => new(_haContext, "sensor.iphone_geocoded_location");
-    ///<summary>Aenics iPhone Last Update Trigger</summary>
-    public SensorEntity IphoneLastUpdateTrigger => new(_haContext, "sensor.iphone_last_update_trigger");
-    ///<summary>Aenics iPhone Location permission</summary>
-    public SensorEntity IphoneLocationPermission => new(_haContext, "sensor.iphone_location_permission");
-    ///<summary>Aenics iPhone SIM 1</summary>
-    public SensorEntity IphoneSim1 => new(_haContext, "sensor.iphone_sim_1");
-    ///<summary>Aenics iPhone SIM 2</summary>
-    public SensorEntity IphoneSim2 => new(_haContext, "sensor.iphone_sim_2");
-    ///<summary>Aenics iPhone SSID</summary>
-    public SensorEntity IphoneSsid => new(_haContext, "sensor.iphone_ssid");
     ///<summary>Aenics iPhone Steps</summary>
     public NumericSensorEntity IphoneSteps => new(_haContext, "sensor.iphone_steps");
     ///<summary>Aenics iPhone Storage</summary>
     public NumericSensorEntity IphoneStorage => new(_haContext, "sensor.iphone_storage");
     ///<summary>Repairs Total</summary>
     public NumericSensorEntity Issues => new(_haContext, "sensor.issues");
-    ///<summary>Smart Plug 3 Sonoff S31 Power</summary>
-    public NumericSensorEntity KitchenInductionCookerPlugPower => new(_haContext, "sensor.kitchen_induction_cooker_plug_power");
-    ///<summary>RGB Light Strip Signal level</summary>
-    public SensorEntity KitchenLightStripSignalLevel => new(_haContext, "sensor.kitchen_light_strip_signal_level");
     ///<summary>Kitchen Motion Sensor Clear Countdown</summary>
     public NumericSensorEntity KitchenMotionSensorClearCountdown => new(_haContext, "sensor.kitchen_motion_sensor_clear_countdown");
     ///<summary>Kitchen Motion Sensor g0 move energy</summary>
@@ -2278,288 +2524,74 @@ public partial class SensorEntities
     public NumericSensorEntity KitchenMotionSensorG8MoveEnergy => new(_haContext, "sensor.kitchen_motion_sensor_g8_move_energy");
     ///<summary>Kitchen Motion Sensor g8 still energy</summary>
     public NumericSensorEntity KitchenMotionSensorG8StillEnergy => new(_haContext, "sensor.kitchen_motion_sensor_g8_still_energy");
-    ///<summary>Kitchen Motion Sensor Last Lost</summary>
-    public SensorEntity KitchenMotionSensorLastLost => new(_haContext, "sensor.kitchen_motion_sensor_last_lost");
-    ///<summary>Kitchen Motion Sensor Last Trigger</summary>
-    public SensorEntity KitchenMotionSensorLastTrigger => new(_haContext, "sensor.kitchen_motion_sensor_last_trigger");
-    ///<summary>Kitchen Motion Sensor light</summary>
-    public SensorEntity KitchenMotionSensorLight => new(_haContext, "sensor.kitchen_motion_sensor_light");
-    ///<summary>Kitchen Motion Sensor Presence sensor mac address</summary>
-    public SensorEntity KitchenMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.kitchen_motion_sensor_presence_sensor_mac_address");
-    ///<summary>Kitchen Motion Sensor Presence sensor version</summary>
-    public SensorEntity KitchenMotionSensorPresenceSensorVersion => new(_haContext, "sensor.kitchen_motion_sensor_presence_sensor_version");
     ///<summary>Kitchen Motion Sensor Uptime Sensor</summary>
     public NumericSensorEntity KitchenMotionSensorUptimeSensor => new(_haContext, "sensor.kitchen_motion_sensor_uptime_sensor");
-    ///<summary>KRZL 👸🏻 Activity</summary>
-    public SensorEntity KrzlActivity => new(_haContext, "sensor.krzl_activity");
-    ///<summary>KRZL 👸🏻 App Version</summary>
-    public SensorEntity KrzlAppVersion => new(_haContext, "sensor.krzl_app_version");
-    ///<summary>KRZL 👸🏻 Average Active Pace</summary>
-    public SensorEntity KrzlAverageActivePace => new(_haContext, "sensor.krzl_average_active_pace");
     ///<summary>KRZL 👸🏻 Battery Level</summary>
     public NumericSensorEntity KrzlBatteryLevel => new(_haContext, "sensor.krzl_battery_level");
-    ///<summary>KRZL 👸🏻 Battery State</summary>
-    public SensorEntity KrzlBatteryState => new(_haContext, "sensor.krzl_battery_state");
-    ///<summary>KRZL 👸🏻 BSSID</summary>
-    public SensorEntity KrzlBssid => new(_haContext, "sensor.krzl_bssid");
-    ///<summary>KRZL 👸🏻 Current Cadence</summary>
-    public SensorEntity KrzlCurrentCadence => new(_haContext, "sensor.krzl_current_cadence");
-    ///<summary>KRZL 👸🏻 Current Pace</summary>
-    public SensorEntity KrzlCurrentPace => new(_haContext, "sensor.krzl_current_pace");
-    ///<summary>KRZL 👸🏻 Distance</summary>
-    public SensorEntity KrzlDistance => new(_haContext, "sensor.krzl_distance");
-    ///<summary>KRZL 👸🏻 Floors Ascended</summary>
-    public SensorEntity KrzlFloorsAscended => new(_haContext, "sensor.krzl_floors_ascended");
-    ///<summary>KRZL 👸🏻 Floors Descended</summary>
-    public SensorEntity KrzlFloorsDescended => new(_haContext, "sensor.krzl_floors_descended");
-    ///<summary>KRZL 👸🏻 Focus name</summary>
-    public SensorEntity KrzlFocusName => new(_haContext, "sensor.krzl_focus_name");
-    ///<summary>KRZL 👸🏻 Geocoded Location</summary>
-    public SensorEntity KrzlGeocodedLocation => new(_haContext, "sensor.krzl_geocoded_location");
-    ///<summary>KRZL 👸🏻 Location permission</summary>
-    public SensorEntity KrzlLocationPermission => new(_haContext, "sensor.krzl_location_permission");
-    ///<summary>KRZL 👸🏻 Pressure</summary>
-    public SensorEntity KrzlPressure => new(_haContext, "sensor.krzl_pressure");
-    ///<summary>KRZL 👸🏻 SSID</summary>
-    public SensorEntity KrzlSsid => new(_haContext, "sensor.krzl_ssid");
-    ///<summary>KRZL 👸🏻 Steps</summary>
-    public SensorEntity KrzlSteps => new(_haContext, "sensor.krzl_steps");
     ///<summary>Mipad Charger Power</summary>
     public NumericSensorEntity LaptopChargerPower => new(_haContext, "sensor.laptop_charger_power");
-    ///<summary>Last Update Babycam Summary</summary>
-    public SensorEntity LastUpdateBabycamSummary => new(_haContext, "sensor.last_update_babycam_summary");
-    ///<summary>Home Assistant Lights</summary>
-    public SensorEntity Lights => new(_haContext, "sensor.lights");
-    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Error</summary>
-    public SensorEntity LivingRoomAirFryerError => new(_haContext, "sensor.living_room_air_fryer_error");
-    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Operating Status</summary>
-    public SensorEntity LivingRoomAirFryerOperatingStatus => new(_haContext, "sensor.living_room_air_fryer_operating_status");
-    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Time Remaining</summary>
-    public NumericSensorEntity LivingRoomAirFryerTimeRemaining => new(_haContext, "sensor.living_room_air_fryer_time_remaining");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Device Fault</summary>
-    public SensorEntity LivingRoomAirPurifierFault => new(_haContext, "sensor.living_room_air_purifier_fault");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Filter Left Time</summary>
-    public NumericSensorEntity LivingRoomAirPurifierFilterLeftTime => new(_haContext, "sensor.living_room_air_purifier_filter_left_time");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Filter Life Level</summary>
-    public NumericSensorEntity LivingRoomAirPurifierFilterLifeLevel => new(_haContext, "sensor.living_room_air_purifier_filter_life_level");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Filter Used Time</summary>
-    public NumericSensorEntity LivingRoomAirPurifierFilterUsedTime => new(_haContext, "sensor.living_room_air_purifier_filter_used_time");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Environment PM2.5</summary>
-    public NumericSensorEntity LivingRoomAirPurifierPm25Density => new(_haContext, "sensor.living_room_air_purifier_pm2_5_density");
-    ///<summary>EWeLink Ceiling Fan Action</summary>
-    public SensorEntity LivingRoomCeilingFanAction => new(_haContext, "sensor.living_room_ceiling_fan_action");
     ///<summary>Front Door Steady Battery Voltage</summary>
     public NumericSensorEntity LivingRoomFrontDoorSteadyBatteryVoltage => new(_haContext, "sensor.living_room_front_door_steady_battery_voltage");
     ///<summary>Front Door Usual Battery Voltage (2 h)</summary>
     public NumericSensorEntity LivingRoomFrontDoorUsualBatteryVoltage2H => new(_haContext, "sensor.living_room_front_door_usual_battery_voltage_2_h");
-    ///<summary>Zigbee Hygrometer Battery</summary>
-    public NumericSensorEntity LivingRoomHygrometerBattery => new(_haContext, "sensor.living_room_hygrometer_battery");
-    ///<summary>Zigbee Hygrometer Humidity</summary>
-    public NumericSensorEntity LivingRoomHygrometerHumidity => new(_haContext, "sensor.living_room_hygrometer_humidity");
-    ///<summary>Zigbee Hygrometer Temperature</summary>
-    public NumericSensorEntity LivingRoomHygrometerTemperature => new(_haContext, "sensor.living_room_hygrometer_temperature");
-    ///<summary>Zigbee Hygrometer Voltage</summary>
-    public NumericSensorEntity LivingRoomHygrometerVoltage => new(_haContext, "sensor.living_room_hygrometer_voltage");
-    ///<summary>Sala Lights Signal level</summary>
-    public SensorEntity LivingRoomLight1SignalLevel => new(_haContext, "sensor.living_room_light_1_signal_level");
-    ///<summary>Sala Lights 2 Signal level</summary>
-    public SensorEntity LivingRoomLight2SignalLevel => new(_haContext, "sensor.living_room_light_2_signal_level");
-    ///<summary>Sala Motion Sensor Clear Countdown</summary>
-    public NumericSensorEntity LivingRoomMotionSensorClearCountdown => new(_haContext, "sensor.living_room_motion_sensor_clear_countdown");
-    ///<summary>Sala Motion Sensor g0 move energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG0MoveEnergy => new(_haContext, "sensor.living_room_motion_sensor_g0_move_energy");
-    ///<summary>Sala Motion Sensor g0 still energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG0StillEnergy => new(_haContext, "sensor.living_room_motion_sensor_g0_still_energy");
-    ///<summary>Sala Motion Sensor g1 move energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG1MoveEnergy => new(_haContext, "sensor.living_room_motion_sensor_g1_move_energy");
-    ///<summary>Sala Motion Sensor g1 still energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG1StillEnergy => new(_haContext, "sensor.living_room_motion_sensor_g1_still_energy");
-    ///<summary>Sala Motion Sensor g2 move energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG2MoveEnergy => new(_haContext, "sensor.living_room_motion_sensor_g2_move_energy");
-    ///<summary>Sala Motion Sensor g2 still energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG2StillEnergy => new(_haContext, "sensor.living_room_motion_sensor_g2_still_energy");
-    ///<summary>Sala Motion Sensor g3 move energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG3MoveEnergy => new(_haContext, "sensor.living_room_motion_sensor_g3_move_energy");
-    ///<summary>Sala Motion Sensor g3 still energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG3StillEnergy => new(_haContext, "sensor.living_room_motion_sensor_g3_still_energy");
-    ///<summary>Sala Motion Sensor g4 move energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG4MoveEnergy => new(_haContext, "sensor.living_room_motion_sensor_g4_move_energy");
-    ///<summary>Sala Motion Sensor g4 still energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG4StillEnergy => new(_haContext, "sensor.living_room_motion_sensor_g4_still_energy");
-    ///<summary>Sala Motion Sensor g5 move energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG5MoveEnergy => new(_haContext, "sensor.living_room_motion_sensor_g5_move_energy");
-    ///<summary>Sala Motion Sensor g5 still energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG5StillEnergy => new(_haContext, "sensor.living_room_motion_sensor_g5_still_energy");
-    ///<summary>Sala Motion Sensor g6 move energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG6MoveEnergy => new(_haContext, "sensor.living_room_motion_sensor_g6_move_energy");
-    ///<summary>Sala Motion Sensor g6 still energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG6StillEnergy => new(_haContext, "sensor.living_room_motion_sensor_g6_still_energy");
-    ///<summary>Sala Motion Sensor g7 move energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG7MoveEnergy => new(_haContext, "sensor.living_room_motion_sensor_g7_move_energy");
-    ///<summary>Sala Motion Sensor g7 still energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG7StillEnergy => new(_haContext, "sensor.living_room_motion_sensor_g7_still_energy");
-    ///<summary>Sala Motion Sensor g8 move energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG8MoveEnergy => new(_haContext, "sensor.living_room_motion_sensor_g8_move_energy");
-    ///<summary>Sala Motion Sensor g8 still energy</summary>
-    public NumericSensorEntity LivingRoomMotionSensorG8StillEnergy => new(_haContext, "sensor.living_room_motion_sensor_g8_still_energy");
-    ///<summary>Sala Motion Sensor Last Lost</summary>
-    public SensorEntity LivingRoomMotionSensorLastLost => new(_haContext, "sensor.living_room_motion_sensor_last_lost");
-    ///<summary>Sala Motion Sensor Last Trigger</summary>
-    public SensorEntity LivingRoomMotionSensorLastTrigger => new(_haContext, "sensor.living_room_motion_sensor_last_trigger");
-    ///<summary>Sala Motion Sensor light</summary>
-    public SensorEntity LivingRoomMotionSensorLight => new(_haContext, "sensor.living_room_motion_sensor_light");
-    ///<summary>Sala Motion Sensor Presence sensor mac address</summary>
-    public SensorEntity LivingRoomMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.living_room_motion_sensor_presence_sensor_mac_address");
-    ///<summary>Sala Motion Sensor Presence sensor version</summary>
-    public SensorEntity LivingRoomMotionSensorPresenceSensorVersion => new(_haContext, "sensor.living_room_motion_sensor_presence_sensor_version");
-    ///<summary>Sala Motion Sensor Uptime Sensor</summary>
-    public NumericSensorEntity LivingRoomMotionSensorUptimeSensor => new(_haContext, "sensor.living_room_motion_sensor_uptime_sensor");
-    ///<summary>EWeLink Plug Sala 1 Action</summary>
-    public SensorEntity LivingRoomStandFanAction => new(_haContext, "sensor.living_room_stand_fan_action");
-    ///<summary>TV Backlight 3 Lite Status</summary>
-    public SensorEntity LivingRoomTvBacklightStatus => new(_haContext, "sensor.living_room_tv_backlight_status");
-    ///<summary>Home Assistant Locks</summary>
-    public SensorEntity Locks => new(_haContext, "sensor.locks");
     ///<summary>Matter Server CPU percent</summary>
     public NumericSensorEntity MatterServerCpuPercent => new(_haContext, "sensor.matter_server_cpu_percent");
     ///<summary>Matter Server Memory percent</summary>
     public NumericSensorEntity MatterServerMemoryPercent => new(_haContext, "sensor.matter_server_memory_percent");
-    ///<summary>Matter Server Newest version</summary>
-    public SensorEntity MatterServerNewestVersion => new(_haContext, "sensor.matter_server_newest_version");
-    ///<summary>Matter Server Version</summary>
-    public SensorEntity MatterServerVersion => new(_haContext, "sensor.matter_server_version");
-    ///<summary>Home Assistant Media players</summary>
-    public SensorEntity MediaPlayers => new(_haContext, "sensor.media_players");
     ///<summary>Meralco Bill Amount due</summary>
     public NumericSensorEntity MeralcoBillAmountDue => new(_haContext, "sensor.meralco_bill_amount_due");
     ///<summary>Meralco Bill Applied credits</summary>
     public NumericSensorEntity MeralcoBillAppliedCredits => new(_haContext, "sensor.meralco_bill_applied_credits");
     ///<summary>Meralco Bill Bill amount</summary>
     public NumericSensorEntity MeralcoBillBillAmount => new(_haContext, "sensor.meralco_bill_bill_amount");
-    ///<summary>Meralco Bill Bill date</summary>
-    public SensorEntity MeralcoBillBillDate => new(_haContext, "sensor.meralco_bill_bill_date");
-    ///<summary>Meralco Bill Bill first seen</summary>
-    public SensorEntity MeralcoBillBillFirstSeen => new(_haContext, "sensor.meralco_bill_bill_first_seen");
     ///<summary>Meralco Bill Consumption</summary>
     public NumericSensorEntity MeralcoBillConsumption => new(_haContext, "sensor.meralco_bill_consumption");
     ///<summary>Meralco Bill Average daily consumption</summary>
     public NumericSensorEntity MeralcoBillDailyConsumption => new(_haContext, "sensor.meralco_bill_daily_consumption");
     ///<summary>Meralco Bill Average daily cost</summary>
     public NumericSensorEntity MeralcoBillDailyCost => new(_haContext, "sensor.meralco_bill_daily_cost");
-    ///<summary>Meralco Bill Due date</summary>
-    public SensorEntity MeralcoBillDueDate => new(_haContext, "sensor.meralco_bill_due_date");
     ///<summary>Meralco Bill Electricity cost</summary>
     public NumericSensorEntity MeralcoBillElectricityCost => new(_haContext, "sensor.meralco_bill_electricity_cost");
-    ///<summary>Meralco Bill Last update</summary>
-    public SensorEntity MeralcoBillLastUpdate => new(_haContext, "sensor.meralco_bill_last_update");
     ///<summary>Meralco Bill Meter reading</summary>
     public NumericSensorEntity MeralcoBillMeterReading => new(_haContext, "sensor.meralco_bill_meter_reading");
     ///<summary>Meralco Bill Average monthly consumption</summary>
     public NumericSensorEntity MeralcoBillMonthlyConsumption => new(_haContext, "sensor.meralco_bill_monthly_consumption");
-    ///<summary>Meralco Bill Next meter reading</summary>
-    public SensorEntity MeralcoBillNextReadingDate => new(_haContext, "sensor.meralco_bill_next_reading_date");
-    ///<summary>Meralco Bill Billing period end</summary>
-    public SensorEntity MeralcoBillPeriodEnd => new(_haContext, "sensor.meralco_bill_period_end");
-    ///<summary>Meralco Bill Billing period start</summary>
-    public SensorEntity MeralcoBillPeriodStart => new(_haContext, "sensor.meralco_bill_period_start");
     ///<summary>Meralco Bill Bill posting delay</summary>
     public NumericSensorEntity MeralcoBillPostingDelay => new(_haContext, "sensor.meralco_bill_posting_delay");
     ///<summary>Meralco Bill Rate</summary>
     public NumericSensorEntity MeralcoBillRate => new(_haContext, "sensor.meralco_bill_rate");
-    ///<summary>Meralco Bill Sign-in expires</summary>
-    public SensorEntity MeralcoBillSessionExpires => new(_haContext, "sensor.meralco_bill_session_expires");
-    ///<summary>bermuda_8c_ce_fd_a9_79_a6 Area</summary>
-    public SensorEntity MiWatchLite79a6Area => new(_haContext, "sensor.mi_watch_lite_79a6_area");
+    ///<summary>Mi Body Composition Scale (B3E1) Impedance</summary>
+    public NumericSensorEntity MiBodyCompositionScaleB3e1Impedance => new(_haContext, "sensor.mi_body_composition_scale_b3e1_impedance");
+    ///<summary>Mi Body Composition Scale (B3E1) Mass</summary>
+    public NumericSensorEntity MiBodyCompositionScaleB3e1Mass => new(_haContext, "sensor.mi_body_composition_scale_b3e1_mass");
+    ///<summary>Mi Body Composition Scale (B3E1) Mass Non Stabilized</summary>
+    public NumericSensorEntity MiBodyCompositionScaleB3e1MassNonStabilized => new(_haContext, "sensor.mi_body_composition_scale_b3e1_mass_non_stabilized");
     ///<summary>bermuda_8c_ce_fd_a9_79_a6 Distance</summary>
     public NumericSensorEntity MiWatchLite79a6Distance => new(_haContext, "sensor.mi_watch_lite_79a6_distance");
-    ///<summary>MiPad5 Battery level</summary>
-    public NumericSensorEntity Mipad5BatteryLevel => new(_haContext, "sensor.mipad5_battery_level");
-    ///<summary>MiPad5 Battery state</summary>
-    public SensorEntity Mipad5BatteryState => new(_haContext, "sensor.mipad5_battery_state");
-    ///<summary>MiPad5 Charger type</summary>
-    public SensorEntity Mipad5ChargerType => new(_haContext, "sensor.mipad5_charger_type");
     ///<summary>MiPad Browser height</summary>
     public NumericSensorEntity MipadBrowserHeight => new(_haContext, "sensor.mipad_browser_height");
-    ///<summary>MiPad Browser ID</summary>
-    public SensorEntity MipadBrowserId => new(_haContext, "sensor.mipad_browser_id");
-    ///<summary>MiPad Browser path</summary>
-    public SensorEntity MipadBrowserPath => new(_haContext, "sensor.mipad_browser_path");
-    ///<summary>MiPad Browser user</summary>
-    public SensorEntity MipadBrowserUser => new(_haContext, "sensor.mipad_browser_user");
-    ///<summary>MiPad Browser userAgent</summary>
-    public SensorEntity MipadBrowserUseragent => new(_haContext, "sensor.mipad_browser_useragent");
-    ///<summary>MiPad Browser visibility</summary>
-    public SensorEntity MipadBrowserVisibility => new(_haContext, "sensor.mipad_browser_visibility");
     ///<summary>MiPad Browser width</summary>
     public NumericSensorEntity MipadBrowserWidth => new(_haContext, "sensor.mipad_browser_width");
     ///<summary>Mipad Charger Total energy</summary>
     public NumericSensorEntity MipadChargerTotalEnergy => new(_haContext, "sensor.mipad_charger_total_energy");
-    ///<summary>Mipad Esphome Assistant Response</summary>
-    public SensorEntity MipadEsphomeAssistantResponse => new(_haContext, "sensor.mipad_esphome_assistant_response");
     ///<summary>Mipad Esphome Baudrate</summary>
     public NumericSensorEntity MipadEsphomeBaudrate => new(_haContext, "sensor.mipad_esphome_baudrate");
     ///<summary>Mipad Esphome Bytes Received</summary>
     public NumericSensorEntity MipadEsphomeBytesReceived => new(_haContext, "sensor.mipad_esphome_bytes_received");
     ///<summary>Mipad Esphome Bytes Sent</summary>
     public NumericSensorEntity MipadEsphomeBytesSent => new(_haContext, "sensor.mipad_esphome_bytes_sent");
-    ///<summary>Mipad Esphome Connected Clients</summary>
-    public SensorEntity MipadEsphomeConnectedClients => new(_haContext, "sensor.mipad_esphome_connected_clients");
-    ///<summary>Mipad Esphome Female Count</summary>
-    public SensorEntity MipadEsphomeFemaleCount => new(_haContext, "sensor.mipad_esphome_female_count");
-    ///<summary>Mipad Esphome Fix Status</summary>
-    public SensorEntity MipadEsphomeFixStatus => new(_haContext, "sensor.mipad_esphome_fix_status");
-    ///<summary>Mipad Esphome Intent Launcher Status</summary>
-    public SensorEntity MipadEsphomeIntentLauncherStatus => new(_haContext, "sensor.mipad_esphome_intent_launcher_status");
-    ///<summary>Mipad Esphome Male Count</summary>
-    public SensorEntity MipadEsphomeMaleCount => new(_haContext, "sensor.mipad_esphome_male_count");
-    ///<summary>Mipad Esphome Serial Port</summary>
-    public SensorEntity MipadEsphomeSerialPort => new(_haContext, "sensor.mipad_esphome_serial_port");
-    ///<summary>Mipad Esphome TCP Port</summary>
-    public SensorEntity MipadEsphomeTcpPort => new(_haContext, "sensor.mipad_esphome_tcp_port");
-    ///<summary>Mipad Esphome Voice Command</summary>
-    public SensorEntity MipadEsphomeVoiceCommand => new(_haContext, "sensor.mipad_esphome_voice_command");
-    ///<summary>MiPad Panel</summary>
-    public SensorEntity MipadPanel => new(_haContext, "sensor.mipad_panel");
-    ///<summary>Home Assistant Numbers</summary>
-    public SensorEntity Numbers => new(_haContext, "sensor.numbers");
+    ///<summary>MiPad5 Battery level</summary>
+    public NumericSensorEntity Mipad5BatteryLevel => new(_haContext, "sensor.mipad5_battery_level");
+    ///<summary>OnePlus 13 Distance</summary>
+    public NumericSensorEntity Oneplus13Distance => new(_haContext, "sensor.oneplus_13_distance");
     ///<summary>OnePlus13 Battery level</summary>
     public NumericSensorEntity Oneplus13BatteryLevel => new(_haContext, "sensor.oneplus13_battery_level");
-    ///<summary>OnePlus13 Battery state</summary>
-    public SensorEntity Oneplus13BatteryState => new(_haContext, "sensor.oneplus13_battery_state");
-    ///<summary>OnePlus13 BLE transmitter</summary>
-    public SensorEntity Oneplus13BleTransmitter => new(_haContext, "sensor.oneplus13_ble_transmitter");
     ///<summary>OnePlus13 Browser battery</summary>
     public NumericSensorEntity Oneplus13BrowserBattery => new(_haContext, "sensor.oneplus13_browser_battery");
     ///<summary>OnePlus13 Browser height</summary>
     public NumericSensorEntity Oneplus13BrowserHeight => new(_haContext, "sensor.oneplus13_browser_height");
-    ///<summary>OnePlus13 Browser ID</summary>
-    public SensorEntity Oneplus13BrowserId => new(_haContext, "sensor.oneplus13_browser_id");
-    ///<summary>OnePlus13 Browser path</summary>
-    public SensorEntity Oneplus13BrowserPath => new(_haContext, "sensor.oneplus13_browser_path");
-    ///<summary>OnePlus13 Browser user</summary>
-    public SensorEntity Oneplus13BrowserUser => new(_haContext, "sensor.oneplus13_browser_user");
-    ///<summary>OnePlus13 Browser userAgent</summary>
-    public SensorEntity Oneplus13BrowserUseragent => new(_haContext, "sensor.oneplus13_browser_useragent");
-    ///<summary>OnePlus13 Browser visibility</summary>
-    public SensorEntity Oneplus13BrowserVisibility => new(_haContext, "sensor.oneplus13_browser_visibility");
     ///<summary>OnePlus13 Browser width</summary>
     public NumericSensorEntity Oneplus13BrowserWidth => new(_haContext, "sensor.oneplus13_browser_width");
-    ///<summary>OnePlus13 Charger type</summary>
-    public SensorEntity Oneplus13ChargerType => new(_haContext, "sensor.oneplus13_charger_type");
-    ///<summary>OnePlus13 Last used app</summary>
-    public SensorEntity Oneplus13LastUsedApp => new(_haContext, "sensor.oneplus13_last_used_app");
-    ///<summary>OnePlus13 Network type</summary>
-    public SensorEntity Oneplus13NetworkType => new(_haContext, "sensor.oneplus13_network_type");
-    ///<summary>OnePlus13 Panel</summary>
-    public SensorEntity Oneplus13Panel => new(_haContext, "sensor.oneplus13_panel");
-    ///<summary>OnePlus13 Wi-Fi connection</summary>
-    public SensorEntity Oneplus13WiFiConnection => new(_haContext, "sensor.oneplus13_wi_fi_connection");
-    ///<summary>OnePlus 13 Area</summary>
-    public SensorEntity Oneplus13Area => new(_haContext, "sensor.oneplus_13_area");
-    ///<summary>OnePlus 13 Distance</summary>
-    public NumericSensorEntity Oneplus13Distance => new(_haContext, "sensor.oneplus_13_distance");
-    ///<summary>S31 Plug 1 (Fridge) Power</summary>
-    public NumericSensorEntity PantryFridgePlugPower => new(_haContext, "sensor.pantry_fridge_plug_power");
     ///<summary>Lasco Dual Plug Current</summary>
     public NumericSensorEntity PantryLascoDualPlugCurrent => new(_haContext, "sensor.pantry_lasco_dual_plug_current");
     ///<summary>Lasco Dual Plug Power</summary>
@@ -2568,8 +2600,6 @@ public partial class SensorEntities
     public NumericSensorEntity PantryLascoDualPlugTotalEnergy => new(_haContext, "sensor.pantry_lasco_dual_plug_total_energy");
     ///<summary>Lasco Dual Plug Voltage</summary>
     public NumericSensorEntity PantryLascoDualPlugVoltage => new(_haContext, "sensor.pantry_lasco_dual_plug_voltage");
-    ///<summary>Pantry Lights Signal level</summary>
-    public SensorEntity PantryLightsSignalLevel2 => new(_haContext, "sensor.pantry_lights_signal_level_2");
     ///<summary>Pantry Motion Sensor Clear Countdown</summary>
     public NumericSensorEntity PantryMotionSensorClearCountdown => new(_haContext, "sensor.pantry_motion_sensor_clear_countdown");
     ///<summary>Pantry Motion Sensor g0 move energy</summary>
@@ -2608,34 +2638,8 @@ public partial class SensorEntities
     public NumericSensorEntity PantryMotionSensorG8MoveEnergy => new(_haContext, "sensor.pantry_motion_sensor_g8_move_energy");
     ///<summary>Pantry Motion Sensor g8 still energy</summary>
     public NumericSensorEntity PantryMotionSensorG8StillEnergy => new(_haContext, "sensor.pantry_motion_sensor_g8_still_energy");
-    ///<summary>Pantry Motion Sensor Last Lost</summary>
-    public SensorEntity PantryMotionSensorLastLost => new(_haContext, "sensor.pantry_motion_sensor_last_lost");
-    ///<summary>Pantry Motion Sensor Last Trigger</summary>
-    public SensorEntity PantryMotionSensorLastTrigger => new(_haContext, "sensor.pantry_motion_sensor_last_trigger");
-    ///<summary>Pantry Motion Sensor light</summary>
-    public SensorEntity PantryMotionSensorLight => new(_haContext, "sensor.pantry_motion_sensor_light");
-    ///<summary>Pantry Motion Sensor Presence sensor mac address</summary>
-    public SensorEntity PantryMotionSensorPresenceSensorMacAddress => new(_haContext, "sensor.pantry_motion_sensor_presence_sensor_mac_address");
-    ///<summary>Pantry Motion Sensor Presence sensor version</summary>
-    public SensorEntity PantryMotionSensorPresenceSensorVersion => new(_haContext, "sensor.pantry_motion_sensor_presence_sensor_version");
     ///<summary>Pantry Motion Sensor Uptime Sensor</summary>
     public NumericSensorEntity PantryMotionSensorUptimeSensor => new(_haContext, "sensor.pantry_motion_sensor_uptime_sensor");
-    ///<summary>Controller RGB DF1C0D Paired remotes</summary>
-    public SensorEntity PantryRgbLightPairedRemotes => new(_haContext, "sensor.pantry_rgb_light_paired_remotes");
-    ///<summary>Mi Body Composition Scale (B3E1) Impedance</summary>
-    public NumericSensorEntity PantryScaleImpedance => new(_haContext, "sensor.pantry_scale_impedance");
-    ///<summary>Mi Body Composition Scale (B3E1) Mass</summary>
-    public NumericSensorEntity PantryScaleMass => new(_haContext, "sensor.pantry_scale_mass");
-    ///<summary>Mi Body Composition Scale (B3E1) Mass Non Stabilized</summary>
-    public NumericSensorEntity PantryScaleMassNonStabilized => new(_haContext, "sensor.pantry_scale_mass_non_stabilized");
-    ///<summary>Smart Plug 2 Sonoff S31 Power</summary>
-    public NumericSensorEntity PantryWashingMachinePlugPower => new(_haContext, "sensor.pantry_washing_machine_plug_power");
-    ///<summary>Pending Update Count</summary>
-    public SensorEntity PendingUpdateCount => new(_haContext, "sensor.pending_update_count");
-    ///<summary>Home Assistant Persistent notifications</summary>
-    public SensorEntity PersistentNotifications => new(_haContext, "sensor.persistent_notifications");
-    ///<summary>Home Assistant Persons</summary>
-    public SensorEntity Persons => new(_haContext, "sensor.persons");
     ///<summary>Pressure Cooker Current</summary>
     public NumericSensorEntity PressureCookerCurrent => new(_haContext, "sensor.pressure_cooker_current");
     ///<summary>Pressure Cooker Power</summary>
@@ -2644,26 +2648,58 @@ public partial class SensorEntities
     public NumericSensorEntity PressureCookerTotalEnergy => new(_haContext, "sensor.pressure_cooker_total_energy");
     ///<summary>Pressure Cooker Voltage</summary>
     public NumericSensorEntity PressureCookerVoltage => new(_haContext, "sensor.pressure_cooker_voltage");
-    ///<summary>System Monitor Recent Entity Updates</summary>
-    public SensorEntity RecentEntityUpdates => new(_haContext, "sensor.recent_entity_updates");
-    ///<summary>Home Assistant Remotes</summary>
-    public SensorEntity Remotes => new(_haContext, "sensor.remotes");
-    ///<summary>Home Assistant Scenes</summary>
-    public SensorEntity Scenes => new(_haContext, "sensor.scenes");
-    ///<summary>Home Assistant Scripts</summary>
-    public SensorEntity Scripts => new(_haContext, "sensor.scripts");
-    ///<summary>Home Assistant Selects</summary>
-    public SensorEntity Selects => new(_haContext, "sensor.selects");
-    ///<summary>Home Assistant Sensors</summary>
-    public SensorEntity Sensors => new(_haContext, "sensor.sensors");
-    ///<summary>Home Assistant Sirens</summary>
-    public SensorEntity Sirens => new(_haContext, "sensor.sirens");
+    ///<summary>Sala Motion Sensor Clear Countdown</summary>
+    public NumericSensorEntity SalaMotionSensorClearCountdown => new(_haContext, "sensor.sala_motion_sensor_clear_countdown");
+    ///<summary>Sala Motion Sensor g0 move energy</summary>
+    public NumericSensorEntity SalaMotionSensorG0MoveEnergy => new(_haContext, "sensor.sala_motion_sensor_g0_move_energy");
+    ///<summary>Sala Motion Sensor g0 still energy</summary>
+    public NumericSensorEntity SalaMotionSensorG0StillEnergy => new(_haContext, "sensor.sala_motion_sensor_g0_still_energy");
+    ///<summary>Sala Motion Sensor g1 move energy</summary>
+    public NumericSensorEntity SalaMotionSensorG1MoveEnergy => new(_haContext, "sensor.sala_motion_sensor_g1_move_energy");
+    ///<summary>Sala Motion Sensor g1 still energy</summary>
+    public NumericSensorEntity SalaMotionSensorG1StillEnergy => new(_haContext, "sensor.sala_motion_sensor_g1_still_energy");
+    ///<summary>Sala Motion Sensor g2 move energy</summary>
+    public NumericSensorEntity SalaMotionSensorG2MoveEnergy => new(_haContext, "sensor.sala_motion_sensor_g2_move_energy");
+    ///<summary>Sala Motion Sensor g2 still energy</summary>
+    public NumericSensorEntity SalaMotionSensorG2StillEnergy => new(_haContext, "sensor.sala_motion_sensor_g2_still_energy");
+    ///<summary>Sala Motion Sensor g3 move energy</summary>
+    public NumericSensorEntity SalaMotionSensorG3MoveEnergy => new(_haContext, "sensor.sala_motion_sensor_g3_move_energy");
+    ///<summary>Sala Motion Sensor g3 still energy</summary>
+    public NumericSensorEntity SalaMotionSensorG3StillEnergy => new(_haContext, "sensor.sala_motion_sensor_g3_still_energy");
+    ///<summary>Sala Motion Sensor g4 move energy</summary>
+    public NumericSensorEntity SalaMotionSensorG4MoveEnergy => new(_haContext, "sensor.sala_motion_sensor_g4_move_energy");
+    ///<summary>Sala Motion Sensor g4 still energy</summary>
+    public NumericSensorEntity SalaMotionSensorG4StillEnergy => new(_haContext, "sensor.sala_motion_sensor_g4_still_energy");
+    ///<summary>Sala Motion Sensor g5 move energy</summary>
+    public NumericSensorEntity SalaMotionSensorG5MoveEnergy => new(_haContext, "sensor.sala_motion_sensor_g5_move_energy");
+    ///<summary>Sala Motion Sensor g5 still energy</summary>
+    public NumericSensorEntity SalaMotionSensorG5StillEnergy => new(_haContext, "sensor.sala_motion_sensor_g5_still_energy");
+    ///<summary>Sala Motion Sensor g6 move energy</summary>
+    public NumericSensorEntity SalaMotionSensorG6MoveEnergy => new(_haContext, "sensor.sala_motion_sensor_g6_move_energy");
+    ///<summary>Sala Motion Sensor g6 still energy</summary>
+    public NumericSensorEntity SalaMotionSensorG6StillEnergy => new(_haContext, "sensor.sala_motion_sensor_g6_still_energy");
+    ///<summary>Sala Motion Sensor g7 move energy</summary>
+    public NumericSensorEntity SalaMotionSensorG7MoveEnergy => new(_haContext, "sensor.sala_motion_sensor_g7_move_energy");
+    ///<summary>Sala Motion Sensor g7 still energy</summary>
+    public NumericSensorEntity SalaMotionSensorG7StillEnergy => new(_haContext, "sensor.sala_motion_sensor_g7_still_energy");
+    ///<summary>Sala Motion Sensor g8 move energy</summary>
+    public NumericSensorEntity SalaMotionSensorG8MoveEnergy => new(_haContext, "sensor.sala_motion_sensor_g8_move_energy");
+    ///<summary>Sala Motion Sensor g8 still energy</summary>
+    public NumericSensorEntity SalaMotionSensorG8StillEnergy => new(_haContext, "sensor.sala_motion_sensor_g8_still_energy");
+    ///<summary>Sala Motion Sensor Uptime Sensor</summary>
+    public NumericSensorEntity SalaMotionSensorUptimeSensor => new(_haContext, "sensor.sala_motion_sensor_uptime_sensor");
+    ///<summary>Smart Plug 1 Sonoff S31 Power</summary>
+    public NumericSensorEntity SmartPlug1SonoffS31Power => new(_haContext, "sensor.smart_plug_1_sonoff_s31_power");
+    ///<summary>Smart Plug 2 Sonoff S31 Power</summary>
+    public NumericSensorEntity SmartPlug2SonoffS31Power => new(_haContext, "sensor.smart_plug_2_sonoff_s31_power");
+    ///<summary>Smart Plug 3 Sonoff S31 Power</summary>
+    public NumericSensorEntity SmartPlug3SonoffS31Power => new(_haContext, "sensor.smart_plug_3_sonoff_s31_power");
+    ///<summary>Smart Plug 4 Sonoff S31 Power</summary>
+    public NumericSensorEntity SmartPlug4SonoffS31Power => new(_haContext, "sensor.smart_plug_4_sonoff_s31_power");
     ///<summary>Energy ac cost</summary>
     public NumericSensorEntity SmartPlugPowerMeterCost => new(_haContext, "sensor.smart_plug_power_meter_cost");
-    ///<summary>EWeLink Plug Sala 2 Action</summary>
-    public SensorEntity Sonoff1002380fe5Action => new(_haContext, "sensor.sonoff_1002380fe5_action");
-    ///<summary>EWeLink Plug Bedroom 1 Action</summary>
-    public SensorEntity Sonoff100238104eAction => new(_haContext, "sensor.sonoff_100238104e_action");
+    ///<summary>S31 Plug 1 (Fridge) Power</summary>
+    public NumericSensorEntity Sonoff1002163cb5Power => new(_haContext, "sensor.sonoff_1002163cb5_power");
     ///<summary>SpeedTest Download</summary>
     public NumericSensorEntity SpeedtestDownload => new(_haContext, "sensor.speedtest_download");
     ///<summary>SpeedTest Ping</summary>
@@ -2684,34 +2720,12 @@ public partial class SensorEntities
     public NumericSensorEntity SpookHappinessSystem => new(_haContext, "sensor.spook_happiness_system");
     ///<summary>Happiness Up to date</summary>
     public NumericSensorEntity SpookHappinessUpToDate => new(_haContext, "sensor.spook_happiness_up_to_date");
-    ///<summary>Happiness Mood</summary>
-    public SensorEntity SpookMood => new(_haContext, "sensor.spook_mood");
-    ///<summary>Home Assistant Speech-to-text</summary>
-    public SensorEntity Stt => new(_haContext, "sensor.stt");
-    ///<summary>Sun Next dawn</summary>
-    public SensorEntity SunNextDawn => new(_haContext, "sensor.sun_next_dawn");
-    ///<summary>Sun Next dusk</summary>
-    public SensorEntity SunNextDusk => new(_haContext, "sensor.sun_next_dusk");
-    ///<summary>Sun Next midnight</summary>
-    public SensorEntity SunNextMidnight => new(_haContext, "sensor.sun_next_midnight");
-    ///<summary>Sun Next noon</summary>
-    public SensorEntity SunNextNoon => new(_haContext, "sensor.sun_next_noon");
-    ///<summary>Sun Next rising</summary>
-    public SensorEntity SunNextRising => new(_haContext, "sensor.sun_next_rising");
-    ///<summary>Sun Next setting</summary>
-    public SensorEntity SunNextSetting => new(_haContext, "sensor.sun_next_setting");
     ///<summary>Sun Solar azimuth</summary>
     public NumericSensorEntity SunSolarAzimuth => new(_haContext, "sensor.sun_solar_azimuth");
     ///<summary>Sun Solar elevation</summary>
     public NumericSensorEntity SunSolarElevation => new(_haContext, "sensor.sun_solar_elevation");
-    ///<summary>Home Assistant Suns</summary>
-    public SensorEntity Suns => new(_haContext, "sensor.suns");
-    ///<summary>Home Assistant Switches</summary>
-    public SensorEntity Switches => new(_haContext, "sensor.switches");
     ///<summary>System Monitor Disk free /</summary>
     public NumericSensorEntity SystemMonitorDiskFree => new(_haContext, "sensor.system_monitor_disk_free");
-    ///<summary>System Monitor Uptime</summary>
-    public SensorEntity SystemMonitorLastBoot => new(_haContext, "sensor.system_monitor_last_boot");
     ///<summary>System Monitor Memory usage</summary>
     public NumericSensorEntity SystemMonitorMemoryUsage => new(_haContext, "sensor.system_monitor_memory_usage");
     ///<summary>System Monitor Memory use</summary>
@@ -2722,42 +2736,16 @@ public partial class SensorEntities
     public NumericSensorEntity TemperatureBedroom => new(_haContext, "sensor.temperature_bedroom");
     ///<summary>Home Temperature (Weather)</summary>
     public NumericSensorEntity TemperatureWeather => new(_haContext, "sensor.temperature_weather");
-    ///<summary>Home Assistant Texts</summary>
-    public SensorEntity Texts => new(_haContext, "sensor.texts");
-    ///<summary>Home Assistant Timers</summary>
-    public SensorEntity Timers => new(_haContext, "sensor.timers");
-    ///<summary>Home Assistant Times</summary>
-    public SensorEntity Times => new(_haContext, "sensor.times");
-    ///<summary>Home Assistant To-do lists</summary>
-    public SensorEntity Todos => new(_haContext, "sensor.todos");
-    ///<summary>Home Assistant Text-to-speech</summary>
-    public SensorEntity Tts => new(_haContext, "sensor.tts");
-    ///<summary>Home Assistant Update</summary>
-    public SensorEntity Update => new(_haContext, "sensor.update");
-    ///<summary>Home Assistant Vacuums</summary>
-    public SensorEntity Vacuums => new(_haContext, "sensor.vacuums");
-    ///<summary>Watchman Ignored Files</summary>
-    public SensorEntity WatchmanIgnoredFiles => new(_haContext, "sensor.watchman_ignored_files");
-    ///<summary>Watchman Last Parse</summary>
-    public SensorEntity WatchmanLastParse => new(_haContext, "sensor.watchman_last_parse");
-    ///<summary>Watchman Last Update</summary>
-    public SensorEntity WatchmanLastUpdated => new(_haContext, "sensor.watchman_last_updated");
     ///<summary>Watchman Missing Actions</summary>
     public NumericSensorEntity WatchmanMissingActions => new(_haContext, "sensor.watchman_missing_actions");
     ///<summary>Watchman Missing Entities</summary>
     public NumericSensorEntity WatchmanMissingEntities => new(_haContext, "sensor.watchman_missing_entities");
     ///<summary>Watchman Parse Duration</summary>
     public NumericSensorEntity WatchmanParseDuration => new(_haContext, "sensor.watchman_parse_duration");
-    ///<summary>Watchman Processed Files</summary>
-    public SensorEntity WatchmanProcessedFiles => new(_haContext, "sensor.watchman_processed_files");
-    ///<summary>Watchman Status</summary>
-    public SensorEntity WatchmanStatus => new(_haContext, "sensor.watchman_status");
     ///<summary>Water Dispenser Power</summary>
     public NumericSensorEntity WaterDispenserPower => new(_haContext, "sensor.water_dispenser_power");
     ///<summary>Water Dispenser Total energy</summary>
     public NumericSensorEntity WaterDispenserTotalEnergy => new(_haContext, "sensor.water_dispenser_total_energy");
-    ///<summary>Home Assistant Water heaters</summary>
-    public SensorEntity WaterHeaters => new(_haContext, "sensor.water_heaters");
     ///<summary>Bathroom Lights Wattage</summary>
     public NumericSensorEntity WattageBathroomLights => new(_haContext, "sensor.wattage_bathroom_lights");
     ///<summary>Bed Lights  Wattage</summary>
@@ -2784,12 +2772,28 @@ public partial class SensorEntities
     public NumericSensorEntity WattageTotal => new(_haContext, "sensor.wattage_total");
     ///<summary>Water Dispenser Wattage</summary>
     public NumericSensorEntity WattageWaterDispenser => new(_haContext, "sensor.wattage_water_dispenser");
-    ///<summary>Home Assistant Weather</summary>
-    public SensorEntity Weather => new(_haContext, "sensor.weather");
-    ///<summary>Zigbee2MQTT Bridge Version</summary>
-    public SensorEntity Zigbee2mqttBridgeVersion => new(_haContext, "sensor.zigbee2mqtt_bridge_version");
-    ///<summary>Home Assistant Zones</summary>
-    public SensorEntity Zones => new(_haContext, "sensor.zones");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Filter Left Time</summary>
+    public NumericSensorEntity XiaomiSg753990712Cpa4FilterLeftTimeP44 => new(_haContext, "sensor.xiaomi_sg_753990712_cpa4_filter_left_time_p_4_4");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Filter Life Level</summary>
+    public NumericSensorEntity XiaomiSg753990712Cpa4FilterLifeLevelP41 => new(_haContext, "sensor.xiaomi_sg_753990712_cpa4_filter_life_level_p_4_1");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Filter Filter Used Time</summary>
+    public NumericSensorEntity XiaomiSg753990712Cpa4FilterUsedTimeP43 => new(_haContext, "sensor.xiaomi_sg_753990712_cpa4_filter_used_time_p_4_3");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Environment PM2.5</summary>
+    public NumericSensorEntity XiaomiSg753990712Cpa4Pm25DensityP34 => new(_haContext, "sensor.xiaomi_sg_753990712_cpa4_pm2_5_density_p_3_4");
+    ///<summary>Xiaomi Smart Air Fryer Pro 4L  Air Fryer Time Remaining</summary>
+    public NumericSensorEntity XiaomiSmartAirFryerPro4lAirFryerTimeRemaining => new(_haContext, "sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_time_remaining");
+    ///<summary>Zigbee Contact Sensor (Bedroom) Battery</summary>
+    public NumericSensorEntity ZigbeeContactSensorBedroomBattery => new(_haContext, "sensor.zigbee_contact_sensor_bedroom_battery");
+    ///<summary>Zigbee Contact Sensor (Bedroom) Voltage</summary>
+    public NumericSensorEntity ZigbeeContactSensorBedroomVoltage => new(_haContext, "sensor.zigbee_contact_sensor_bedroom_voltage");
+    ///<summary>Zigbee Hygrometer Battery</summary>
+    public NumericSensorEntity ZigbeeHygrometerBattery => new(_haContext, "sensor.zigbee_hygrometer_battery");
+    ///<summary>Zigbee Hygrometer Humidity</summary>
+    public NumericSensorEntity ZigbeeHygrometerHumidity => new(_haContext, "sensor.zigbee_hygrometer_humidity");
+    ///<summary>Zigbee Hygrometer Temperature</summary>
+    public NumericSensorEntity ZigbeeHygrometerTemperature => new(_haContext, "sensor.zigbee_hygrometer_temperature");
+    ///<summary>Zigbee Hygrometer Voltage</summary>
+    public NumericSensorEntity ZigbeeHygrometerVoltage => new(_haContext, "sensor.zigbee_hygrometer_voltage");
 }
 
 public partial class SttEntities
@@ -2830,6 +2834,8 @@ public partial class SwitchEntities
 
     /// <summary>Enumerates all switch entities currently registered (at runtime) in Home Assistant as SwitchEntity</summary>
     public IEnumerable<SwitchEntity> EnumerateAll() => _haContext.GetAllEntities().Where(e => e.EntityId.StartsWith("switch.")).Select(e => new SwitchEntity(e));
+    ///<summary>65C755 Mute</summary>
+    public SwitchEntity _65c755Mute2 => new(_haContext, "switch.65c755_mute_2");
     ///<summary>AC 8°C Heat</summary>
     public SwitchEntity Ac8degcHeat => new(_haContext, "switch.ac_8degc_heat");
     ///<summary>AC Air</summary>
@@ -2882,20 +2888,16 @@ public partial class SwitchEntities
     public SwitchEntity BathroomMotionSensorControlBluetooth => new(_haContext, "switch.bathroom_motion_sensor_control_bluetooth");
     ///<summary>Bathroom Motion Sensor engineering mode</summary>
     public SwitchEntity BathroomMotionSensorEngineeringMode => new(_haContext, "switch.bathroom_motion_sensor_engineering_mode");
+    ///<summary>Bed Lights  Auto-update enabled</summary>
+    public SwitchEntity BedLightsAutoUpdateEnabled => new(_haContext, "switch.bed_lights_auto_update_enabled");
     ///<summary>AC Half-degree via Add0.5</summary>
     public SwitchEntity BedroomAcHalfDegreeViaAdd05 => new(_haContext, "switch.bedroom_ac_half_degree_via_add0_5");
-    ///<summary>Smart Plug 4 Sonoff S31 Relay</summary>
-    public SwitchEntity BedroomAcPlugRelay => new(_haContext, "switch.bedroom_ac_plug_relay");
-    ///<summary>Channel 2 Charger</summary>
-    public SwitchEntity BedroomCharger => new(_haContext, "switch.bedroom_charger");
-    ///<summary>Lasco Dual Plug Child lock</summary>
-    public SwitchEntity BedroomDualPlugChildLock => new(_haContext, "switch.bedroom_dual_plug_child_lock");
-    ///<summary>Channel 1 Fan</summary>
-    public SwitchEntity BedroomFan => new(_haContext, "switch.bedroom_fan");
     ///<summary>Bedroom Fan Automation</summary>
     public SwitchEntity BedroomFanAutomation => new(_haContext, "switch.bedroom_fan_automation");
-    ///<summary>Bed Lights  Auto-update enabled</summary>
-    public SwitchEntity BedroomLightsAutoUpdateEnabled => new(_haContext, "switch.bedroom_lights_auto_update_enabled");
+    ///<summary>Channel 2 Charger</summary>
+    public SwitchEntity BedroomLascoDualPlugCharger => new(_haContext, "switch.bedroom_lasco_dual_plug_charger");
+    ///<summary>Lasco Dual Plug Child lock</summary>
+    public SwitchEntity BedroomLascoDualPlugChildLock => new(_haContext, "switch.bedroom_lasco_dual_plug_child_lock");
     ///<summary>Bedroom Motion Sensor</summary>
     public SwitchEntity BedroomMotionSensor => new(_haContext, "switch.bedroom_motion_sensor");
     ///<summary>Bedroom Motion Sensor control Bluetooth</summary>
@@ -2906,6 +2908,8 @@ public partial class SwitchEntities
     public SwitchEntity BigPictureMode => new(_haContext, "switch.big_picture_mode");
     ///<summary>button-card Pre-release</summary>
     public SwitchEntity ButtonCardPreRelease => new(_haContext, "switch.button_card_pre_release");
+    ///<summary>EWeLink Ceiling Fan</summary>
+    public SwitchEntity CeilingFan => new(_haContext, "switch.ceiling_fan");
     ///<summary>Xiaomi Smart Air Purifier 4 Compact Clean Air</summary>
     public SwitchEntity CleanAir => new(_haContext, "switch.clean_air");
     ///<summary>Home Assistant Link Alexa</summary>
@@ -2918,20 +2922,18 @@ public partial class SwitchEntities
     public SwitchEntity CloudGoogleReportState => new(_haContext, "switch.cloud_google_report_state");
     ///<summary>Home Assistant Link Remote</summary>
     public SwitchEntity CloudRemote => new(_haContext, "switch.cloud_remote");
+    ///<summary>Controller RGB DF1C0D Remote access</summary>
+    public SwitchEntity ControllerRgbDf1c0dRemoteAccess => new(_haContext, "switch.controller_rgb_df1c0d_remote_access");
     ///<summary>Cooking Automation</summary>
     public SwitchEntity CookingAutomation => new(_haContext, "switch.cooking_automation");
     ///<summary>DANIEL-PC</summary>
     public SwitchEntity DanielPc => new(_haContext, "switch.daniel_pc");
     ///<summary>AdGuard Home DHCP server</summary>
     public SwitchEntity DeskAdguardHomeDhcpServer => new(_haContext, "switch.desk_adguard_home_dhcp_server");
-    ///<summary>LG webOS TV FE94 Mute</summary>
-    public SwitchEntity DeskLgTvHomekitMute => new(_haContext, "switch.desk_lg_tv_homekit_mute");
     ///<summary>Desk Motion Sensor control Bluetooth</summary>
     public SwitchEntity DeskMotionSensorControlBluetooth => new(_haContext, "switch.desk_motion_sensor_control_bluetooth");
     ///<summary>Desk Motion Sensor engineering mode</summary>
     public SwitchEntity DeskMotionSensorEngineeringMode => new(_haContext, "switch.desk_motion_sensor_engineering_mode");
-    ///<summary>Smart Plug 1 Sonoff S31 Relay</summary>
-    public SwitchEntity DeskPcPlugRelay => new(_haContext, "switch.desk_pc_plug_relay");
     ///<summary>LG webOS Smart TV Display PC</summary>
     public SwitchEntity DisplayPc => new(_haContext, "switch.display_pc");
     ///<summary>Engineering Mode</summary>
@@ -2946,10 +2948,6 @@ public partial class SwitchEntities
     public SwitchEntity FlytrapLed => new(_haContext, "switch.flytrap_led");
     ///<summary>Gree A/C Pre-release</summary>
     public SwitchEntity GreeACPreRelease => new(_haContext, "switch.gree_a_c_pre_release");
-    ///<summary>Smart Plug 3 Sonoff S31 Relay</summary>
-    public SwitchEntity KitchenInductionCookerPlugRelay => new(_haContext, "switch.kitchen_induction_cooker_plug_relay");
-    ///<summary>RGB Light Strip Auto-update enabled</summary>
-    public SwitchEntity KitchenLightStripAutoUpdateEnabled => new(_haContext, "switch.kitchen_light_strip_auto_update_enabled");
     ///<summary>Kitchen Motion Sensor</summary>
     public SwitchEntity KitchenMotionSensor => new(_haContext, "switch.kitchen_motion_sensor");
     ///<summary>Kitchen Motion Sensor control Bluetooth</summary>
@@ -2964,48 +2962,8 @@ public partial class SwitchEntities
     public SwitchEntity LgTv => new(_haContext, "switch.lg_tv");
     ///<summary>LG webOS Smart TV LG TV Motion Sensor</summary>
     public SwitchEntity LgTvMotionSensor => new(_haContext, "switch.lg_tv_motion_sensor");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Alarm Alarm</summary>
-    public SwitchEntity LivingRoomAirPurifierAlarm => new(_haContext, "switch.living_room_air_purifier_alarm");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact Air Purifier Fan Switch</summary>
-    public SwitchEntity LivingRoomAirPurifierFanSwitch => new(_haContext, "switch.living_room_air_purifier_fan_switch");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact Air Purifier LED Status</summary>
-    public SwitchEntity LivingRoomAirPurifierLedStatus => new(_haContext, "switch.living_room_air_purifier_led_status");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Switch Status</summary>
-    public SwitchEntity LivingRoomAirPurifierOn => new(_haContext, "switch.living_room_air_purifier_on");
-    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Physical Control Locked Physical Control Locked</summary>
-    public SwitchEntity LivingRoomAirPurifierPhysicalControlsLocked => new(_haContext, "switch.living_room_air_purifier_physical_controls_locked");
-    ///<summary>EWeLink Ceiling Fan</summary>
-    public SwitchEntity LivingRoomCeilingFan => new(_haContext, "switch.living_room_ceiling_fan");
-    ///<summary>EWeLink Ceiling Fan Detach</summary>
-    public SwitchEntity LivingRoomCeilingFanDetach => new(_haContext, "switch.living_room_ceiling_fan_detach");
-    ///<summary>EWeLink Ceiling Fan LED</summary>
-    public SwitchEntity LivingRoomCeilingFanLed => new(_haContext, "switch.living_room_ceiling_fan_led");
-    ///<summary>Sala Fan Automation</summary>
-    public SwitchEntity LivingRoomFanAutomation => new(_haContext, "switch.living_room_fan_automation");
-    ///<summary>Sala Fans</summary>
-    public SwitchEntity LivingRoomFans => new(_haContext, "switch.living_room_fans");
-    ///<summary>Sala Lights Auto-update enabled</summary>
-    public SwitchEntity LivingRoomLight1AutoUpdateEnabled => new(_haContext, "switch.living_room_light_1_auto_update_enabled");
-    ///<summary>Sala Lights 2 Auto-update enabled</summary>
-    public SwitchEntity LivingRoomLight2AutoUpdateEnabled => new(_haContext, "switch.living_room_light_2_auto_update_enabled");
-    ///<summary>Sala Motion Sensor</summary>
-    public SwitchEntity LivingRoomMotionSensor => new(_haContext, "switch.living_room_motion_sensor");
-    ///<summary>Sala Motion Sensor control Bluetooth</summary>
-    public SwitchEntity LivingRoomMotionSensorControlBluetooth => new(_haContext, "switch.living_room_motion_sensor_control_bluetooth");
-    ///<summary>Sala Motion Sensor engineering mode</summary>
-    public SwitchEntity LivingRoomMotionSensorEngineeringMode => new(_haContext, "switch.living_room_motion_sensor_engineering_mode");
-    ///<summary>EWeLink Plug Sala 1</summary>
-    public SwitchEntity LivingRoomStandFan => new(_haContext, "switch.living_room_stand_fan");
-    ///<summary>EWeLink Plug Sala 1 Detach</summary>
-    public SwitchEntity LivingRoomStandFanDetach => new(_haContext, "switch.living_room_stand_fan_detach");
-    ///<summary>EWeLink Plug Sala 1 LED</summary>
-    public SwitchEntity LivingRoomStandFanLed => new(_haContext, "switch.living_room_stand_fan_led");
-    ///<summary>65C755 Mute</summary>
-    public SwitchEntity LivingRoomTclTvMute => new(_haContext, "switch.living_room_tcl_tv_mute");
-    ///<summary>TV Backlight 3 Lite Gradient Toggle</summary>
-    public SwitchEntity LivingRoomTvBacklightGradientToggle => new(_haContext, "switch.living_room_tv_backlight_gradient_toggle");
-    ///<summary>TV Backlight 3 Lite Power Switch</summary>
-    public SwitchEntity LivingRoomTvBacklightPowerSwitch => new(_haContext, "switch.living_room_tv_backlight_power_switch");
+    ///<summary>LG webOS TV FE94 Mute</summary>
+    public SwitchEntity LgWebosTvFe94Mute => new(_haContext, "switch.lg_webos_tv_fe94_mute");
     ///<summary>lock</summary>
     public SwitchEntity Lock2 => new(_haContext, "switch.lock_2");
     ///<summary>Lock Automation</summary>
@@ -3030,10 +2988,6 @@ public partial class SwitchEntities
     public SwitchEntity MipadEsphomeWakeSound => new(_haContext, "switch.mipad_esphome_wake_sound");
     ///<summary>Motion Sensors</summary>
     public SwitchEntity MotionSensors => new(_haContext, "switch.motion_sensors");
-    ///<summary>S31 Plug 1 (Fridge)</summary>
-    public SwitchEntity PantryFridgePlug => new(_haContext, "switch.pantry_fridge_plug");
-    ///<summary>S31 Plug 1 (Fridge) LED</summary>
-    public SwitchEntity PantryFridgePlugLed => new(_haContext, "switch.pantry_fridge_plug_led");
     ///<summary>Lasco Dual Plug Child lock</summary>
     public SwitchEntity PantryLascoDualPlugChildLock => new(_haContext, "switch.pantry_lasco_dual_plug_child_lock");
     ///<summary>Channel 1 Socket</summary>
@@ -3048,22 +3002,58 @@ public partial class SwitchEntities
     public SwitchEntity PantryMotionSensorControlBluetooth => new(_haContext, "switch.pantry_motion_sensor_control_bluetooth");
     ///<summary>Pantry Motion Sensor engineering mode</summary>
     public SwitchEntity PantryMotionSensorEngineeringMode => new(_haContext, "switch.pantry_motion_sensor_engineering_mode");
-    ///<summary>Controller RGB DF1C0D Remote access</summary>
-    public SwitchEntity PantryRgbLightRemoteAccess => new(_haContext, "switch.pantry_rgb_light_remote_access");
-    ///<summary>Smart Plug 2 Sonoff S31 Relay</summary>
-    public SwitchEntity PantryWashingMachinePlugRelay => new(_haContext, "switch.pantry_washing_machine_plug_relay");
     ///<summary>PC Output TV</summary>
     public SwitchEntity PcOutputTv => new(_haContext, "switch.pc_output_tv");
     ///<summary>Pressure Cooker Child lock</summary>
     public SwitchEntity PressureCookerChildLock => new(_haContext, "switch.pressure_cooker_child_lock");
     ///<summary>Pressure Cooker Socket</summary>
     public SwitchEntity PressureCookerSocket1 => new(_haContext, "switch.pressure_cooker_socket_1");
+    ///<summary>RGB Light Strip Auto-update enabled</summary>
+    public SwitchEntity RgbLightStripAutoUpdateEnabled => new(_haContext, "switch.rgb_light_strip_auto_update_enabled");
+    ///<summary>Sala Fan Automation</summary>
+    public SwitchEntity SalaFanAutomation => new(_haContext, "switch.sala_fan_automation");
+    ///<summary>Sala Fans</summary>
+    public SwitchEntity SalaFans => new(_haContext, "switch.sala_fans");
+    ///<summary>Sala Lights 2 Auto-update enabled</summary>
+    public SwitchEntity SalaLights2AutoUpdateEnabled => new(_haContext, "switch.sala_lights_2_auto_update_enabled");
+    ///<summary>Sala Lights Auto-update enabled</summary>
+    public SwitchEntity SalaLightsAutoUpdateEnabled => new(_haContext, "switch.sala_lights_auto_update_enabled");
+    ///<summary>Sala Motion Sensor</summary>
+    public SwitchEntity SalaMotionSensor => new(_haContext, "switch.sala_motion_sensor");
+    ///<summary>Sala Motion Sensor control Bluetooth</summary>
+    public SwitchEntity SalaMotionSensorControlBluetooth => new(_haContext, "switch.sala_motion_sensor_control_bluetooth");
+    ///<summary>Sala Motion Sensor engineering mode</summary>
+    public SwitchEntity SalaMotionSensorEngineeringMode => new(_haContext, "switch.sala_motion_sensor_engineering_mode");
+    ///<summary>Smart Plug 1 Sonoff S31 Relay</summary>
+    public SwitchEntity SmartPlug1SonoffS31Relay => new(_haContext, "switch.smart_plug_1_sonoff_s31_relay");
+    ///<summary>Smart Plug 2 Sonoff S31 Relay</summary>
+    public SwitchEntity SmartPlug2SonoffS31Relay => new(_haContext, "switch.smart_plug_2_sonoff_s31_relay");
+    ///<summary>Smart Plug 3 Sonoff S31 Relay</summary>
+    public SwitchEntity SmartPlug3SonoffS31Relay => new(_haContext, "switch.smart_plug_3_sonoff_s31_relay");
+    ///<summary>Smart Plug 4 Sonoff S31 Relay</summary>
+    public SwitchEntity SmartPlug4SonoffS31Relay => new(_haContext, "switch.smart_plug_4_sonoff_s31_relay");
+    ///<summary>S31 Plug 1 (Fridge)</summary>
+    public SwitchEntity Sonoff1002163cb5 => new(_haContext, "switch.sonoff_1002163cb5");
+    ///<summary>S31 Plug 1 (Fridge) LED</summary>
+    public SwitchEntity Sonoff1002163cb5Led => new(_haContext, "switch.sonoff_1002163cb5_led");
+    ///<summary>EWeLink Ceiling Fan Detach</summary>
+    public SwitchEntity Sonoff1002352c40Detach => new(_haContext, "switch.sonoff_1002352c40_detach");
+    ///<summary>EWeLink Ceiling Fan LED</summary>
+    public SwitchEntity Sonoff1002352c40Led => new(_haContext, "switch.sonoff_1002352c40_led");
     ///<summary>Laptop Plug</summary>
     public SwitchEntity Sonoff1002380fe51 => new(_haContext, "switch.sonoff_1002380fe5_1");
     ///<summary>EWeLink Plug Sala 2 Detach</summary>
     public SwitchEntity Sonoff1002380fe5Detach => new(_haContext, "switch.sonoff_1002380fe5_detach");
     ///<summary>EWeLink Plug Sala 2 LED</summary>
     public SwitchEntity Sonoff1002380fe5Led => new(_haContext, "switch.sonoff_1002380fe5_led");
+    ///<summary>EWeLink Plug Sala 1</summary>
+    public SwitchEntity Sonoff10023810231 => new(_haContext, "switch.sonoff_1002381023_1");
+    ///<summary>EWeLink Plug Sala 1 Detach</summary>
+    public SwitchEntity Sonoff1002381023Detach => new(_haContext, "switch.sonoff_1002381023_detach");
+    ///<summary>EWeLink Plug Sala 1 LED</summary>
+    public SwitchEntity Sonoff1002381023Led => new(_haContext, "switch.sonoff_1002381023_led");
+    ///<summary>Channel 1 Fan</summary>
+    public SwitchEntity Sonoff100238104e1 => new(_haContext, "switch.sonoff_100238104e_1");
     ///<summary>EWeLink Plug Bedroom 1</summary>
     public SwitchEntity Sonoff100238104e1Original => new(_haContext, "switch.sonoff_100238104e_1_original");
     ///<summary>EWeLink Plug Bedroom 1 Detach</summary>
@@ -3074,12 +3064,26 @@ public partial class SwitchEntities
     public SwitchEntity TabletLight => new(_haContext, "switch.tablet_light");
     ///<summary>65C755 TV Automation</summary>
     public SwitchEntity TvAutomation => new(_haContext, "switch.tv_automation");
+    ///<summary>TV Backlight 3 Lite Gradient Toggle</summary>
+    public SwitchEntity TvBacklight3LiteGradientToggle => new(_haContext, "switch.tv_backlight_3_lite_gradient_toggle");
+    ///<summary>TV Backlight 3 Lite Power Switch</summary>
+    public SwitchEntity TvBacklight3LitePowerSwitch => new(_haContext, "switch.tv_backlight_3_lite_power_switch");
     ///<summary>DANIEL-PC</summary>
     public SwitchEntity WakeOnLan => new(_haContext, "switch.wake_on_lan");
     ///<summary>Water Dispenser Child lock</summary>
     public SwitchEntity WaterDispenserChildLock => new(_haContext, "switch.water_dispenser_child_lock");
     ///<summary>Water Dispenser Socket</summary>
     public SwitchEntity WaterDispenserSocket1 => new(_haContext, "switch.water_dispenser_socket_1");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Alarm Alarm</summary>
+    public SwitchEntity XiaomiSg753990712Cpa4AlarmP61 => new(_haContext, "switch.xiaomi_sg_753990712_cpa4_alarm_p_6_1");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Air Purifier Switch Status</summary>
+    public SwitchEntity XiaomiSg753990712Cpa4OnP21 => new(_haContext, "switch.xiaomi_sg_753990712_cpa4_on_p_2_1");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact  Physical Control Locked Physical Control Locked</summary>
+    public SwitchEntity XiaomiSg753990712Cpa4PhysicalControlsLockedP81 => new(_haContext, "switch.xiaomi_sg_753990712_cpa4_physical_controls_locked_p_8_1");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact Air Purifier Fan Switch</summary>
+    public SwitchEntity XiaomiSmartAirPurifier4CompactAirPurifierFanSwitch => new(_haContext, "switch.xiaomi_smart_air_purifier_4_compact_air_purifier_fan_switch");
+    ///<summary>Xiaomi Smart Air Purifier 4 Compact Air Purifier LED Status</summary>
+    public SwitchEntity XiaomiSmartAirPurifier4CompactAirPurifierLedStatus => new(_haContext, "switch.xiaomi_smart_air_purifier_4_compact_air_purifier_led_status");
     ///<summary>Zigbee2MQTT Bridge Permit join</summary>
     public SwitchEntity Zigbee2mqttBridgePermitJoin => new(_haContext, "switch.zigbee2mqtt_bridge_permit_join");
 }
@@ -3162,10 +3166,6 @@ public partial class UpdateEntities
     public UpdateEntity AttributeAsSensorUpdate => new(_haContext, "update.attribute_as_sensor_update");
     ///<summary>Bathroom Motion Sensor Firmware</summary>
     public UpdateEntity BathroomMotionSensorFirmware => new(_haContext, "update.bathroom_motion_sensor_firmware");
-    ///<summary>Smart Plug 4 Firmware</summary>
-    public UpdateEntity BedroomAcPlugFirmware => new(_haContext, "update.bedroom_ac_plug_firmware");
-    ///<summary>Zigbee Contact Sensor (Bedroom)</summary>
-    public UpdateEntity BedroomDoorSensor => new(_haContext, "update.bedroom_door_sensor");
     ///<summary>Bedroom Motion Sensor Firmware</summary>
     public UpdateEntity BedroomMotionSensorFirmware => new(_haContext, "update.bedroom_motion_sensor_firmware");
     ///<summary>Benchpress Notify Update</summary>
@@ -3184,8 +3184,6 @@ public partial class UpdateEntities
     public UpdateEntity CloudflaredUpdate => new(_haContext, "update.cloudflared_update");
     ///<summary>Desk Motion Sensor Firmware</summary>
     public UpdateEntity DeskMotionSensorFirmware => new(_haContext, "update.desk_motion_sensor_firmware");
-    ///<summary>Smart Plug 1 Firmware</summary>
-    public UpdateEntity DeskPcPlugFirmware => new(_haContext, "update.desk_pc_plug_firmware");
     ///<summary>ESPHome Device Builder Update</summary>
     public UpdateEntity EsphomeUpdate => new(_haContext, "update.esphome_update");
     ///<summary>Frosted Glass Theme</summary>
@@ -3218,12 +3216,6 @@ public partial class UpdateEntities
     public UpdateEntity IphoneDeviceTrackerUpdate => new(_haContext, "update.iphone_device_tracker_update");
     ///<summary>Kiosk Mode</summary>
     public UpdateEntity KioskModeUpdate => new(_haContext, "update.kiosk_mode_update");
-    ///<summary>Smart Plug 3 Firmware</summary>
-    public UpdateEntity KitchenInductionCookerPlugFirmware => new(_haContext, "update.kitchen_induction_cooker_plug_firmware");
-    ///<summary>Zigbee Hygrometer</summary>
-    public UpdateEntity LivingRoomHygrometer => new(_haContext, "update.living_room_hygrometer");
-    ///<summary>Sala Motion Sensor Firmware</summary>
-    public UpdateEntity LivingRoomMotionSensorFirmware => new(_haContext, "update.living_room_motion_sensor_firmware");
     ///<summary>Material You Theme - A Fully Featured Implementation of Material Design 3</summary>
     public UpdateEntity MaterialRoundedThemeBasedOnMaterialYouByGoogleOnAndroidUpdate => new(_haContext, "update.material_rounded_theme_based_on_material_you_by_google_on_android_update");
     ///<summary>Matter Server Update</summary>
@@ -3252,10 +3244,18 @@ public partial class UpdateEntities
     public UpdateEntity NodeRedUpdate => new(_haContext, "update.node_red_update");
     ///<summary>Pantry Motion Sensor Firmware</summary>
     public UpdateEntity PantryMotionSensorFirmware => new(_haContext, "update.pantry_motion_sensor_firmware");
-    ///<summary>Smart Plug 2 Firmware</summary>
-    public UpdateEntity PantryWashingMachinePlugFirmware => new(_haContext, "update.pantry_washing_machine_plug_firmware");
+    ///<summary>Sala Motion Sensor Firmware</summary>
+    public UpdateEntity SalaMotionSensorFirmware => new(_haContext, "update.sala_motion_sensor_firmware");
     ///<summary>Samba share Update</summary>
     public UpdateEntity SambaShareUpdate => new(_haContext, "update.samba_share_update");
+    ///<summary>Smart Plug 1 Firmware</summary>
+    public UpdateEntity SmartPlug1Firmware => new(_haContext, "update.smart_plug_1_firmware");
+    ///<summary>Smart Plug 2 Firmware</summary>
+    public UpdateEntity SmartPlug2Firmware => new(_haContext, "update.smart_plug_2_firmware");
+    ///<summary>Smart Plug 3 Firmware</summary>
+    public UpdateEntity SmartPlug3Firmware => new(_haContext, "update.smart_plug_3_firmware");
+    ///<summary>Smart Plug 4 Firmware</summary>
+    public UpdateEntity SmartPlug4Firmware => new(_haContext, "update.smart_plug_4_firmware");
     ///<summary>Sonoff LAN</summary>
     public UpdateEntity SonoffLanUpdate => new(_haContext, "update.sonoff_lan_update");
     ///<summary>Spook 👻 Your homie</summary>
@@ -3278,6 +3278,10 @@ public partial class UpdateEntities
     public UpdateEntity WebrtcCameraUpdate => new(_haContext, "update.webrtc_camera_update");
     ///<summary>Xiaomi Home</summary>
     public UpdateEntity XiaomiHomeUpdate => new(_haContext, "update.xiaomi_home_update");
+    ///<summary>Zigbee Contact Sensor (Bedroom)</summary>
+    public UpdateEntity ZigbeeContactSensorBedroom => new(_haContext, "update.zigbee_contact_sensor_bedroom");
+    ///<summary>Zigbee Hygrometer</summary>
+    public UpdateEntity ZigbeeHygrometer => new(_haContext, "update.zigbee_hygrometer");
     ///<summary>Zigbee2MQTT Update</summary>
     public UpdateEntity Zigbee2mqttUpdate => new(_haContext, "update.zigbee2mqtt_update");
 }

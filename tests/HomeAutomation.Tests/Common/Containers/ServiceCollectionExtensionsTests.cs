@@ -43,7 +43,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             "number.pantry_motion_sensor_clear_delay",
             "light.pantry_lights"
         );
-        ShouldBe(pantry.MirrorLight, "light.pantry_rgb_light");
+        ShouldBe(pantry.MirrorLight, "light.controller_rgb_df1c0d");
         ShouldBe(pantry.OnScale, "binary_sensor.bedroom_motion_sensor_on_scale");
         ShouldBe(pantry.Bathroom.MasterSwitch, "switch.bathroom_motion_sensor");
         ShouldBe(pantry.Bathroom.Presence, "binary_sensor.bathroom_presence_sensors");
@@ -59,16 +59,16 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             "switch.kitchen_motion_sensor",
             "binary_sensor.kitchen_motion_sensors",
             "number.kitchen_motion_sensor_clear_delay",
-            "light.kitchen_light_strip"
+            "light.rgb_light_strip"
         );
-        ShouldBe(
-            kitchen.PowerPlug,
-            "binary_sensor.kitchen_induction_cooker_plug_power_exceeds_threshold"
-        );
+        ShouldBe(kitchen.PowerPlug, "binary_sensor.smart_plug_3_power_exceeds_threshold");
         ShouldBe(kitchen.CookingAutomation, "switch.cooking_automation");
-        ShouldBe(kitchen.InductionPower, "sensor.kitchen_induction_cooker_plug_power");
+        ShouldBe(kitchen.InductionPower, "sensor.smart_plug_3_sonoff_s31_power");
         ShouldBe(kitchen.InductionTurnOff, "button.induction_cooker_power");
-        ShouldBe(kitchen.AirFryerStatus, "sensor.living_room_air_fryer_operating_status");
+        ShouldBe(
+            kitchen.AirFryerStatus,
+            "sensor.xiaomi_smart_air_fryer_pro_4l_air_fryer_operating_status"
+        );
     }
 
     [Fact]
@@ -81,17 +81,17 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             "switch.bedroom_motion_sensor",
             "binary_sensor.bedroom_presence_sensors",
             "number.bedroom_motion_sensor_clear_delay",
-            "light.bedroom_lights"
+            "light.bed_lights"
         );
         ShouldBe(
             bedroom.Fan,
             "switch.bedroom_fan_automation",
             "binary_sensor.bedroom_presence_sensors",
-            "switch.bedroom_fan"
+            "switch.sonoff_100238104e_1"
         );
-        ShouldBe(bedroom.MainFan, "switch.bedroom_fan");
+        ShouldBe(bedroom.MainFan, "switch.sonoff_100238104e_1");
         ShouldBe(bedroom.Presence, "binary_sensor.bedroom_presence_sensors");
-        ShouldBe(bedroom.Door, "binary_sensor.bedroom_door");
+        ShouldBe(bedroom.Door, "binary_sensor.contact_sensor_door");
         ShouldBe(bedroom.ClimateAutomation, "switch.ac_automation");
         ShouldBe(bedroom.AirConditioner, "climate.ac");
         ShouldBe(bedroom.AcFanModeToggle, "button.ac_fan_mode_toggle");
@@ -107,32 +107,35 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
 
         ShouldBe(
             livingRoom.Light,
-            "switch.living_room_motion_sensor",
+            "switch.sala_motion_sensor",
             "binary_sensor.living_room_presence_sensors",
-            "number.living_room_motion_sensor_clear_delay",
-            "light.living_room_lights"
+            "number.sala_motion_sensor_clear_delay",
+            "light.sala_lights_group"
         );
         ShouldBe(
             livingRoom.Fan,
-            "switch.living_room_fan_automation",
-            "binary_sensor.living_room_motion_sensor_occupancy",
-            "switch.living_room_ceiling_fan",
-            "switch.living_room_stand_fan"
+            "switch.sala_fan_automation",
+            "binary_sensor.sala_motion_sensor_occupancy",
+            "switch.ceiling_fan",
+            "switch.sonoff_1002381023_1"
         );
         ShouldBe(
             livingRoom.AirPurifier,
             "switch.clean_air",
             "binary_sensor.living_room_presence_sensors",
-            "switch.living_room_air_purifier_fan_switch",
-            "switch.living_room_stand_fan"
+            "switch.xiaomi_smart_air_purifier_4_compact_air_purifier_fan_switch",
+            "switch.sonoff_1002381023_1"
         );
-        ShouldBe(livingRoom.StandFan, "switch.living_room_stand_fan");
-        ShouldBe(livingRoom.AirPurifierLed, "switch.living_room_air_purifier_led_status");
-        ShouldBe(livingRoom.Pm25Sensor, "sensor.living_room_air_purifier_pm2_5_density");
-        ShouldBe(livingRoom.Tv, "media_player.living_room_tcl_tv");
-        ShouldBe(livingRoom.TvAdb, "media_player.living_room_tcl_tv_adb");
+        ShouldBe(livingRoom.StandFan, "switch.sonoff_1002381023_1");
+        ShouldBe(
+            livingRoom.AirPurifierLed,
+            "switch.xiaomi_smart_air_purifier_4_compact_air_purifier_led_status"
+        );
+        ShouldBe(livingRoom.Pm25Sensor, "sensor.xiaomi_sg_753990712_cpa4_pm2_5_density_p_3_4");
+        ShouldBe(livingRoom.Tv, "media_player.tcl65c755");
+        ShouldBe(livingRoom.TvAdb, "media_player.adb_65c755");
         ShouldBe(livingRoom.TvDisplay, "light.tcl_display");
-        ShouldBe(livingRoom.TvBacklight, "light.living_room_tv_backlight");
+        ShouldBe(livingRoom.TvBacklight, "light.tv_backlight_3_lite");
         ShouldBe(livingRoom.TvAutomation, "switch.tv_automation");
         ShouldBe(livingRoom.TabletBatteryLevel, "sensor.mipad5_battery_level");
         ShouldBe(livingRoom.TabletCharger, "switch.mipad_charger_socket_1");
@@ -156,9 +159,9 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
             "number.desk_motion_sensor_clear_delay",
             "light.lg_display"
         );
-        ShouldBe(desk.Display, "media_player.desk_lg_tv");
+        ShouldBe(desk.Display, "media_player.lg_tv");
         ShouldBe(desk.DesktopPower, "switch.daniel_pc");
-        ShouldBe(desk.SalaLights, "light.living_room_light_1");
+        ShouldBe(desk.SalaLights, "light.sala_lights");
     }
 
     [Fact]
@@ -173,7 +176,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         ShouldBe(security.House, "binary_sensor.house");
 
         ShouldBe(security.Kitchen.MasterSwitch, "switch.kitchen_motion_sensor");
-        ShouldBe(security.Kitchen.Light, "light.kitchen_light_strip");
+        ShouldBe(security.Kitchen.Light, "light.rgb_light_strip");
         ShouldBe(
             security.OccupancySensors,
             "binary_sensor.house_occupancy",
@@ -181,7 +184,7 @@ public class ServiceCollectionExtensionsTests : HaContextTestBase
         );
         ShouldBe(
             security.EmptyHouseResetSwitches,
-            "switch.living_room_fan_automation",
+            "switch.sala_fan_automation",
             "switch.bedroom_fan_automation",
             "switch.bedroom_motion_sensor",
             "switch.pantry_motion_sensor"

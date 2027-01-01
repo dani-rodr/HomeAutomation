@@ -43,7 +43,7 @@ ha_call() {
 
 }
 
-# ha_call "light/toggle" "{\"entity_id\": \"light.living_room_lights\"}"
+# ha_call "light/toggle" "{\"entity_id\": \"light.sala_lights_group\"}"
 dotnet publish -c Release "$PROJECT_PATH"
 publish_dir=$(find "$PROJECT_DIR/bin/Release" -type d -path "*/$(prop TargetFramework)/publish" | head -n 1)
 

@@ -12,7 +12,7 @@ public class PantryEntities(Entities entities, BathroomEntities bathroom)
             Light: entities.Light.PantryLights
         );
 
-    public LightEntity MirrorLight => entities.Light.PantryRgbLight;
+    public LightEntity MirrorLight => entities.Light.ControllerRgbDf1c0d;
     public BinarySensorEntity OnScale => entities.BinarySensor.BedroomMotionSensorOnScale;
 
     public MotionLight Bathroom => bathroom.Light;

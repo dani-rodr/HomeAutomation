@@ -7,14 +7,14 @@ public class KitchenEntities(Entities entities)
             MasterSwitch: entities.Switch.KitchenMotionSensor,
             Presence: entities.BinarySensor.KitchenMotionSensors,
             SensorDelay: entities.Number.KitchenMotionSensorClearDelay,
-            Light: entities.Light.KitchenLightStrip
+            Light: entities.Light.RgbLightStrip
         );
 
-    public BinarySensorEntity PowerPlug =>
-        entities.BinarySensor.KitchenInductionCookerPlugPowerExceedsThreshold;
+    public BinarySensorEntity PowerPlug => entities.BinarySensor.SmartPlug3PowerExceedsThreshold;
 
     public SwitchEntity CookingAutomation => entities.Switch.CookingAutomation;
-    public NumericSensorEntity InductionPower => entities.Sensor.KitchenInductionCookerPlugPower;
+    public NumericSensorEntity InductionPower => entities.Sensor.SmartPlug3SonoffS31Power;
     public ButtonEntity InductionTurnOff => entities.Button.InductionCookerPower;
-    public SensorEntity AirFryerStatus => entities.Sensor.LivingRoomAirFryerOperatingStatus;
+    public SensorEntity AirFryerStatus =>
+        entities.Sensor.XiaomiSmartAirFryerPro4lAirFryerOperatingStatus;
 }
