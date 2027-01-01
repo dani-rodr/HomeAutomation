@@ -766,6 +766,8 @@ public partial class ButtonEntities
     public ButtonEntity BathroomLightsRestart => new(_haContext, "button.bathroom_lights_restart");
     ///<summary>Launch App</summary>
     public ButtonEntity BathroomMotionSensorLaunchApp => new(_haContext, "button.bathroom_motion_sensor_launch_app");
+    ///<summary>Bathroom Motion Sensor Manual Clear</summary>
+    public ButtonEntity BathroomMotionSensorManualClear => new(_haContext, "button.bathroom_motion_sensor_manual_clear");
     ///<summary>Bathroom Motion Sensor query params</summary>
     public ButtonEntity BathroomMotionSensorQueryParams => new(_haContext, "button.bathroom_motion_sensor_query_params");
     ///<summary>Bathroom Motion Sensor restart</summary>
@@ -776,6 +778,8 @@ public partial class ButtonEntities
     public ButtonEntity BedroomMotionSensorFactoryReset => new(_haContext, "button.bedroom_motion_sensor_factory_reset");
     ///<summary>Launch App</summary>
     public ButtonEntity BedroomMotionSensorLaunchApp => new(_haContext, "button.bedroom_motion_sensor_launch_app");
+    ///<summary>Bedroom Motion Sensor Manual Clear</summary>
+    public ButtonEntity BedroomMotionSensorManualClear => new(_haContext, "button.bedroom_motion_sensor_manual_clear");
     ///<summary>Bedroom Motion Sensor query params</summary>
     public ButtonEntity BedroomMotionSensorQueryParams => new(_haContext, "button.bedroom_motion_sensor_query_params");
     ///<summary>Bedroom Motion Sensor restart</summary>
@@ -816,6 +820,8 @@ public partial class ButtonEntities
     public ButtonEntity DeskMotionSensorFactoryReset => new(_haContext, "button.desk_motion_sensor_factory_reset");
     ///<summary>Launch App</summary>
     public ButtonEntity DeskMotionSensorLaunchApp => new(_haContext, "button.desk_motion_sensor_launch_app");
+    ///<summary>Desk Motion Sensor Manual Clear</summary>
+    public ButtonEntity DeskMotionSensorManualClear => new(_haContext, "button.desk_motion_sensor_manual_clear");
     ///<summary>Desk Motion Sensor query params</summary>
     public ButtonEntity DeskMotionSensorQueryParams => new(_haContext, "button.desk_motion_sensor_query_params");
     ///<summary>Desk Motion Sensor restart</summary>
@@ -838,6 +844,8 @@ public partial class ButtonEntities
     public ButtonEntity InductionCookerPower => new(_haContext, "button.induction_cooker_power");
     ///<summary>Launch App</summary>
     public ButtonEntity KitchenMotionSensorLaunchApp => new(_haContext, "button.kitchen_motion_sensor_launch_app");
+    ///<summary>Kitchen Motion Sensor Manual Clear</summary>
+    public ButtonEntity KitchenMotionSensorManualClear => new(_haContext, "button.kitchen_motion_sensor_manual_clear");
     ///<summary>Kitchen Motion Sensor query params</summary>
     public ButtonEntity KitchenMotionSensorQueryParams => new(_haContext, "button.kitchen_motion_sensor_query_params");
     ///<summary>Kitchen Motion Sensor restart</summary>
@@ -874,6 +882,8 @@ public partial class ButtonEntities
     public ButtonEntity PantryMotionSensorFactoryReset => new(_haContext, "button.pantry_motion_sensor_factory_reset");
     ///<summary>Launch App</summary>
     public ButtonEntity PantryMotionSensorLaunchApp => new(_haContext, "button.pantry_motion_sensor_launch_app");
+    ///<summary>Pantry Motion Sensor Manual Clear</summary>
+    public ButtonEntity PantryMotionSensorManualClear => new(_haContext, "button.pantry_motion_sensor_manual_clear");
     ///<summary>Pantry Motion Sensor query params</summary>
     public ButtonEntity PantryMotionSensorQueryParams => new(_haContext, "button.pantry_motion_sensor_query_params");
     ///<summary>Pantry Motion Sensor restart</summary>
@@ -886,6 +896,8 @@ public partial class ButtonEntities
     public ButtonEntity RgbLightStripRestart => new(_haContext, "button.rgb_light_strip_restart");
     ///<summary>Launch App</summary>
     public ButtonEntity SalaMotionSensorLaunchApp => new(_haContext, "button.sala_motion_sensor_launch_app");
+    ///<summary>Sala Motion Sensor Manual Clear</summary>
+    public ButtonEntity SalaMotionSensorManualClear => new(_haContext, "button.sala_motion_sensor_manual_clear");
     ///<summary>Sala Motion Sensor query params</summary>
     public ButtonEntity SalaMotionSensorQueryParams => new(_haContext, "button.sala_motion_sensor_query_params");
     ///<summary>Sala Motion Sensor restart</summary>
