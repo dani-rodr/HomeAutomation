@@ -5,14 +5,14 @@ HomeAutomation.apps.Area.Bedroom.Config.BedroomSettings:
       hourEnd: 18
       doorOpenTemp: 25
       comfortTemp: 24
-      awayTemp: 27
+      awayTemp: 26
       mode: cool
     sunset:
       hourStart: 18
       hourEnd: 0
       doorOpenTemp: 25
       comfortTemp: 23
-      awayTemp: 27
+      awayTemp: 26
       mode: cool
     midnight:
       hourStart: 0
