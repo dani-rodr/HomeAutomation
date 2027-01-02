@@ -235,6 +235,17 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
     }
 
     [Fact]
+    public void LightTurnedOn_Should_TurnOnKitchenMotionAutomation_WhenAutomationIsOff()
+    {
+        _mockHaContext.SimulateStateChange(_entities.Light.MasterSwitch.EntityId, "on", "off");
+        _mockHaContext.ClearServiceCalls();
+
+        _mockHaContext.SimulateStateChange(_entities.Light.Light.EntityId, "off", "on");
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Kitchen.MasterSwitch.EntityId);
+    }
+
+    [Fact]
     public void LightAlreadyOnAtStartup_Should_NotTurnOnKitchenMotionAutomation()
     {
         var context = new MockHaContext();

@@ -27,10 +27,6 @@ public class LightAutomation(
     {
         yield return entities.FrontDoor.OnOpened().Subscribe(TurnOnLights);
 
-        yield return Light
-            .OnTurnedOn(new(StartImmediately: false))
-            .Subscribe(_ => entities.Kitchen.MasterSwitch.TurnOn());
-
         yield return MotionSensor.OnOccupied().Subscribe(TurnOnLights);
 
         yield return MotionSensor
@@ -41,6 +37,11 @@ public class LightAutomation(
     protected override IEnumerable<IDisposable> GetAdditionalPersistentAutomations()
     {
         yield return TurnOnMotionSensorOnTvOff();
+
+        // Turning the lights on by hand is also what turns this automation on, so it may still be off here
+        yield return Light
+            .OnTurnedOn(new(StartImmediately: false))
+            .Subscribe(_ => entities.Kitchen.MasterSwitch.TurnOn());
     }
 
     protected override IEnumerable<IDisposable> GetAdditionalSwitchableAutomations()
