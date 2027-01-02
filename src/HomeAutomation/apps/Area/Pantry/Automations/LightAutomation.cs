@@ -12,6 +12,8 @@ public class LightAutomation(
 {
     private readonly PantryLightSettings _settings = settings;
 
+    protected override bool DisableOnManualOff => true;
+
     protected override IEnumerable<IDisposable> GetAdditionalPersistentAutomations() =>
         [.. AutoToggleBathroomMotionSensor(), .. TurnOnMasterSwitchDaily()];
 

@@ -910,6 +910,58 @@ public class LightAutomationTests : AutomationTestBase<LightAutomation>
         errors.ContainsKey("light.masterSwitchTurnOnTime").Should().Be(!isValid);
     }
 
+    [Theory]
+    [InlineData("on", "off", "on")]
+    [InlineData("on", "off", "off")]
+    [InlineData("off", "on", "off")]
+    public void ManualLightChange_Should_DisableMasterSwitch(
+        string oldState,
+        string newState,
+        string motionState
+    )
+    {
+        EmitLightChange(oldState, newState, motionState, HaIdentity.DANIEL_RODRIGUEZ);
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOff(_entities.Light.MasterSwitch.EntityId);
+    }
+
+    [Fact]
+    public void ManualLightOn_WhileOccupied_Should_EnableMasterSwitch()
+    {
+        EmitLightChange("off", "on", "on", HaIdentity.DANIEL_RODRIGUEZ);
+
+        _mockHaContext.ShouldHaveCalledSwitchTurnOn(_entities.Light.MasterSwitch.EntityId);
+    }
+
+    [Fact]
+    public void AutomatedLightOff_Should_NotAffectMasterSwitch()
+    {
+        EmitLightChange("on", "off", "off", HaIdentity.SUPERVISOR);
+
+        _mockHaContext.ShouldHaveNoServiceCallsForDomain("switch");
+    }
+
+    private void EmitLightChange(
+        string oldState,
+        string newState,
+        string motionState,
+        string userId
+    )
+    {
+        _mockHaContext.SetEntityState(_entities.Light.Presence.EntityId, motionState);
+        _mockHaContext.SetEntityState(_entities.Light.Light.EntityId, newState);
+        _mockHaContext.ClearServiceCalls();
+
+        _mockHaContext.EmitStateChange(
+            StateChangeHelpers.CreateLightStateChange(
+                _entities.Light.Light,
+                oldState,
+                newState,
+                userId
+            )
+        );
+    }
+
     private LightAutomation CreateAutomation(string turnOnTime) =>
         new(_entities, CreateSettings(turnOnTime).Light, _mockLogger.Object);
 
